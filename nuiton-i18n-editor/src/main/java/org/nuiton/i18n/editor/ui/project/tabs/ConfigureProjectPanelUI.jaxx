@@ -1,0 +1,70 @@
+<!--
+
+/**
+ * *##% Nuiton I18n Editor
+ * Copyright (C) 2008 - 2009 CodeLutin
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as
+ * published by the Free Software Foundation, either version 3 of the
+ * License, or (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Lesser Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public
+ * License along with this program.  If not, see
+ * <http://www.gnu.org/licenses/gpl-3.0.html>. ##%*
+ */
+
+-->
+
+<AbstractProjectTabPanelUI _step='{ProjectStep.CONFIGURE_PROJECT}'>
+
+    <script><![CDATA[
+
+import java.lang.reflect.Constructor;
+
+import org.nuiton.i18n.editor.*;
+import org.nuiton.i18n.editor.project.I18nProjectProvider;
+import org.nuiton.i18n.editor.project.I18nProjectFactory;
+import org.nuiton.i18n.editor.project.I18nProjectConfigurePanelUI;
+import org.nuiton.i18n.editor.ui.project.*;
+
+protected String updateContentLayout(I18nProjectProvider<?> projectType) {
+    if (projectType == null) {
+        return "null";
+    }
+    return projectType.getType().getName();
+}
+
+void $afterCompleteSetup() {
+    if (getStep()!=null) {
+        setDescriptionText(_(getStep().getDescription()));
+    }
+    for (I18nProjectProvider<?> p : I18nProjectFactory.getProviders()) {
+        try {
+            Class<? extends I18nProjectConfigurePanelUI> c = p.getUIClass();
+            Constructor<? extends I18nProjectConfigurePanelUI> constructor = c.getConstructor(jaxx.runtime.JAXXContext.class);
+            I18nProjectConfigurePanelUI ui = constructor.newInstance(this);
+            getContent().add((java.awt.Component) ui, p.getType().getName());
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+}
+]]>
+    </script>
+
+    <jaxx.runtime.swing.CardLayout2Ext id='contentLayout'
+                                       selected='{updateContentLayout(model.getType())}'/>
+
+    <JPanel id='content' layout='{contentLayout}'>
+
+        <JLabel text='i18neditor.createproject.no.type' constraints='"null"'/>
+
+    </JPanel>
+    
+</AbstractProjectTabPanelUI>

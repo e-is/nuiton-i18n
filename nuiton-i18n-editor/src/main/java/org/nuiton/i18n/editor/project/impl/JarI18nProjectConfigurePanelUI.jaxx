@@ -1,0 +1,106 @@
+<!--
+
+/**
+ * *##% Nuiton I18n Editor
+ * Copyright (C) 2008 - 2009 CodeLutin
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as
+ * published by the Free Software Foundation, either version 3 of the
+ * License, or (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Lesser Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public
+ * License along with this program.  If not, see
+ * <http://www.gnu.org/licenses/gpl-3.0.html>. ##%*
+ */
+
+-->
+
+<Table fill='both' constraints='JarI18nProject.class.getName()'
+       implements='org.nuiton.i18n.editor.project.I18nProjectConfigurePanelUI&lt;JarI18nProject&gt;'>
+
+    <script><![CDATA[
+import jaxx.runtime.SwingUtil;
+
+import org.nuiton.i18n.editor.*;
+import org.nuiton.i18n.editor.project.I18nProject;
+import org.nuiton.i18n.editor.project.impl.*;
+import org.nuiton.i18n.editor.ui.project.*;
+
+import java.io.File;
+
+protected ProjectUIModel model = getContextValue(ProjectUIModel.class);
+
+protected JarI18nProject project = model.getProject(JarI18nProject.class);
+
+@Override
+public ProjectUIModel getModel() {
+    return model;
+}
+
+@Override
+public JarI18nProject getProject() {
+    return project;
+    //I18nProject p = model.getProject();
+    //if (p instanceof JarI18nProject) {
+    //    return (JarI18nProject) p;
+    //}
+    //return null;
+}
+
+public void chooseJarSource() {
+    File f = model.chooseFile (
+                this,
+                _("i18neditor.title.choose.jar.source"),
+                _("i18neditor.action.choose.jar.source"),
+                getProject().getJarSource(),
+                "^.+\\.jar$",
+                _("i18neditor.action.choose.jar.source.description"));
+    getProject().setJarSource(f);
+}
+]]>
+    </script>
+
+    <row>
+        <cell columns="2">
+            <JLabel text='i18neditor.createproject.name.label'/>
+        </cell>
+    </row>
+    <row>
+        <cell columns="2">
+            <JTextField text='{SwingUtil.getStringValue(getProject().getName())}'
+                        onKeyReleased='getProject().setName(((JTextField)event.getSource()).getText())'/>
+        </cell>
+    </row>
+    <row>
+        <cell columns="2">
+            <JLabel text='i18neditor.createproject.jar.source.label'/>
+        </cell>
+    </row>
+    <row>
+        <cell weightx='1' fill="both">
+            <JTextField id="jarSourceFile"
+                        text='{SwingUtil.getStringValue(getProject().getJarSource()+"")}'
+                        onKeyReleased='getProject().setJarSource(new File(((JTextField)event.getSource()).getText()))'/>
+        </cell>
+        <cell anchor="east">
+            <JButton actionIcon="fileChooser"
+                     onActionPerformed="chooseJarSource()"/>
+        </cell>
+    </row>
+    <row>
+        <cell columns="2">
+            <JCheckBox id='uniqueJarDefinition'
+                       text='i18neditor.createproject.uniqueJarDefinition'
+                       toolTipText='i18neditor.createproject.uniqueJarDefinition.tip'
+                       selected='{getProject().isUniqueJarDefinition()}'
+                       onItemStateChanged='getProject().setUniqueJarDefinition(event.getStateChange() == ItemEvent.SELECTED)'/>
+        </cell>
+    </row>
+</Table>
+

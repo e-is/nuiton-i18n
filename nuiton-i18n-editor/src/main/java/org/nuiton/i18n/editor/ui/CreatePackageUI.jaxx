@@ -1,0 +1,72 @@
+<!--
+
+/**
+ * *##% Nuiton I18n Editor
+ * Copyright (C) 2008 - 2009 CodeLutin
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as
+ * published by the Free Software Foundation, either version 3 of the
+ * License, or (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Lesser Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public
+ * License along with this program.  If not, see
+ * <http://www.gnu.org/licenses/gpl-3.0.html>. ##%*
+ */
+
+-->
+
+<JDialog id='main'>
+
+    <style source='CreatePackageUI.css'/>
+
+    <String id='bundle'/>
+    <script><![CDATA[
+import java.util.Locale;
+import org.nuiton.i18n.editor.*;
+
+public boolean acceptLocale(Locale l, String expected) {
+  return l !=null && l.toString().equals(expected);
+}
+
+public I18nEditorUIHandler getHandler() {
+    return getContextValue(I18nEditorUIHandler.class);
+}
+
+protected I18nEditorContext getContext() {
+    return I18nEditorContext.get();
+}
+
+void $afterCompleteSetup() {
+
+    //getBroker().setHandler(getHandler());
+}
+]]>
+    </script>
+    <JPanel layout='{new BorderLayout()}'>
+        <JPanel constraints='BorderLayout.NORTH' background='{Color.WHITE}'>
+            <JLabel id='label'/>
+        </JPanel>
+
+        <Table fill="both" constraints='BorderLayout.CENTER'>
+            <row weightx="1" weighty="1">
+                <cell>
+                    <JLabel id='packageLabel'/>
+                </cell>
+                <cell>
+                    <JTextField id='packageName'/>
+                </cell>
+            </row>            
+        </Table>
+    
+        <JPanel constraints='BorderLayout.SOUTH' layout='{new GridLayout()}'>
+            <JButton id='buttonCancel' onActionPerformed='bundle = null;dispose();'/>
+            <JButton id='buttonCreate' onActionPerformed='getContext().createPackage(bundle = packageName.getText());dispose();'/>
+        </JPanel>
+    </JPanel>
+</JDialog>

@@ -1,0 +1,2 @@
+1.0.0 xxx xxx
+  * Initial release (merge of previous lutin projects)

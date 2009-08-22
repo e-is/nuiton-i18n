@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="${project.name}">
+
+    <bannerLeft>
+        <name>${project.name}</name>
+        <href>index.html</href>
+    </bannerLeft>
+
+    <body>
+
+        <breadcrumbs>
+            <item name="${project.name}" href="${project.url}" />
+        </breadcrumbs>
+
+        <menu ref="parent"/>
+
+        <menu name="Utilisateur">
+            <item name="Accueil" href="index.html"/>
+        </menu>
+
+        <menu name="Téléchargement">
+            <item href="${repository.home.url}/org/nuiton/i18n/${project.artifactId}/${project.version}/${project.build.finalName}.jar"
+                  name="Librairie (jar)"/>
+            <item href="${repository.home.url}/org/nuiton/i18n/${project.artifactId}/${project.version}/${project.build.finalName}-javadoc.jar"
+                  name="Javadoc (jar)"/>
+            <item href="${repository.home.url}/org/nuiton/i18n/${project.artifactId}/${project.version}/${project.build.finalName}-sources.jar"
+                  name="Sources (jar)"/>
+        </menu>
+
+        <menu ref="reports"/>
+
+    </body>
+</project>

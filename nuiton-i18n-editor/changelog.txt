@@ -1,0 +1,8 @@
+0.3 ?? 2008????
+  * 20090205 [chemit] use lutinproject 3.4, improve jnlp making
+  * 20081205 [chemit] use lutinproject 3.2, make minimal site
+  * 20081118 [chemit] use lutinproject 3.1, produce javadoc
+  * 20081117 [chemit] bump jaxx to 0.6
+  * use src/main/java to store jaxx, no more use of uimodel directory
+  * Update groupId to org.codelutin
+  * Use org.codelutin:lutinproject:3.0 super-pom

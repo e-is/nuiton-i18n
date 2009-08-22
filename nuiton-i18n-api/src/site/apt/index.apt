@@ -1,0 +1,20 @@
+----
+Nuiton-i18n-api
+----
+----
+2009-08-22
+----
+
+Présentation
+
+  Librairie permettant de rendre les programmes Java multilangue de façon
+  simple. Il utilise la même philosophie que gettext. C'est à dire que chaque
+  chaîne de caractères devant être traduite sont tagge avec I18n._("...").
+
+  Ensuite il suffit d'extraire ces chaînes pour les mettres dans un fichier de
+  propriété, et d'indiquer quel fichier de propriéttés charger au démarrage de
+  l'application selon la langue souhaitée.
+
+
+  <Veuillez consulter la JavaDoc pour de plus ample détails sur les différentes
+  librairies.>

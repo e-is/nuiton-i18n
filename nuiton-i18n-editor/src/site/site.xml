@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="${project.name}">
+
+    <skin>
+        <groupId>org.nuiton</groupId>
+        <artifactId>maven-nuiton-skin</artifactId>
+        <version>1.0.0</version>
+    </skin>
+
+    <bannerLeft>
+        <name>${project.name}</name>
+        <href>index.html</href>
+    </bannerLeft>
+
+    <bannerRight>
+        <src>http://www.codelutin.com/images/lutinorange-codelutin.png</src>
+        <href>${project.organization.url}</href>
+    </bannerRight>
+
+    <poweredBy>
+        <logo href="http://maven-site.nuiton.org/jaxx" name="JAXX" img="images/jaxx-logo.png"/>
+        <logo href="http://jrst.labs.libre-entreprise.org/jrst" name="JRst"
+              img="images/jrst-logo.png"/>
+
+        <logo href="http://docutils.sourceforge.net/rst.html" name="ReStructuredText"
+              img="images/restructuredtext-logo.png"/>
+    </poweredBy>
+
+    <body>
+        
+        <breadcrumbs>
+            <item name="${project.name}" href="${project.url}" />
+        </breadcrumbs>
+        
+        <menu name="Utilisateur">
+            <item name="Accueil" href="index.html"/>
+            <item href="launch-${project.artifactId}.jnlp"
+                  src="images/webstart.gif"
+                  name="Démarrer la dernière version"/>
+            <item href="${project.build.finalName}-bin.zip"
+                  name="Télécharger la dernière version"/>
+        </menu>
+
+        <menu name="Développeur">
+            <item name="A faire" href="Todo.html"/>
+        </menu>
+
+        <menu ref="reports"/>
+
+    </body>
+</project>

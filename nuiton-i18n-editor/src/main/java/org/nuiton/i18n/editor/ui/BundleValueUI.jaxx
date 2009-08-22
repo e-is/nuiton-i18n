@@ -1,0 +1,87 @@
+<!--
+
+/**
+ * *##% Nuiton I18n Editor
+ * Copyright (C) 2008 - 2009 CodeLutin
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as
+ * published by the Free Software Foundation, either version 3 of the
+ * License, or (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Lesser Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public
+ * License along with this program.  If not, see
+ * <http://www.gnu.org/licenses/gpl-3.0.html>. ##%*
+ */
+
+-->
+
+<JPanel layout='{new BorderLayout()}'>
+
+    <style source='BundleValueUI.css'/>
+
+    <!-- la locale -->
+    <Locale id='bundle' javaBean='null'/>
+
+    <!-- le nom du package -->
+    <String id='packageName' javaBean='null'/>
+
+    <!-- la clef -->
+    <String id='key' javaBean='null'/>
+
+    <!-- la valeur initiale -->
+    <String id='initialValue' javaBean='null'/>
+
+    <Boolean id='modified' javaBean='Boolean.FALSE'/>
+
+    <script><![CDATA[
+import java.util.Locale;
+import jaxx.runtime.SwingUtil;
+import org.nuiton.i18n.editor.*;
+
+protected I18nEditorUIHandler handler = getContextValue(I18nEditorUIHandler.class);
+protected I18nEditorContext context = getContextValue(I18nEditorContext.class);
+
+public void updateValue(String newValue) {
+    if (initialValue.equals(newValue)) {
+        // valeur non changee
+        return;
+    }
+    setModified(true);
+}
+
+protected String updateLabel(Locale l) {
+    String result = null;
+    if (l != null) {
+        result  = _("i18neditor.bundle.name", l.getDisplayName());
+    }
+    return result;
+}
+
+protected String getValue() {
+    return editor.getText();
+}
+]]>
+    </script>
+
+    <JToolBar id='toolbar'>
+        
+        <JLabel id='label'/>
+        
+        <javax.swing.Box.Filler constructorParams='SwingUtil.newMinDimension(), SwingUtil.newMinDimension(), SwingUtil.newMaxXDimension()'/>
+
+        <JButton id='delete' onActionPerformed='handler.deleteSelectedValueForLocale(context, this, packageName, bundle, key)'/>
+        <JButton id='reset' onActionPerformed='String t = initialValue; initialValue=null; setInitialValue(t);setModified(false);'/>
+        <JButton id='save' onActionPerformed='handler.updateSelectedValue(context, packageName, bundle, key, getValue()); initialValue = getValue();setModified(false);'/>
+    </JToolBar>
+
+    <JScrollPane id='editorPane' constraints='BorderLayout.CENTER'>
+        <JTextArea id='editor'
+                   onKeyReleased='updateValue(((JTextArea) event.getSource()).getText())'/>
+    </JScrollPane>
+</JPanel>
