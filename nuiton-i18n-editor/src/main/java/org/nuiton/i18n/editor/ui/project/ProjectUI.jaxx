@@ -1,0 +1,299 @@
+<!--
+
+/**
+ * *##% Nuiton I18n Editor
+ * Copyright (C) 2008 - 2009 CodeLutin
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as
+ * published by the Free Software Foundation, either version 3 of the
+ * License, or (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Lesser Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public
+ * License along with this program.  If not, see
+ * <http://www.gnu.org/licenses/gpl-3.0.html>. ##%*
+ */
+
+-->
+
+<JDialog id="mainUI"
+         implements='jaxx.runtime.swing.wizard.WizardUI&lt;ProjectStep, ProjectUIModel&gt;'
+         width='550' height='560' defaultCloseOperation='dispose_on_close'>
+
+    <style source='ProjectUI.css'/>
+    
+    <script><![CDATA[
+import javax.swing.table.DefaultTableCellRenderer;
+
+import jaxx.runtime.JAXXContext;
+import jaxx.runtime.SwingUtil;
+import jaxx.runtime.swing.MyDefaultCellEditor;
+import jaxx.runtime.swing.wizard.WizardOperationState;
+import jaxx.runtime.swing.wizard.WizardUtil;
+import static jaxx.runtime.JAXXContextEntryDef.newDef;
+import static jaxx.runtime.Util.checkJAXXContextEntry;
+
+import org.nuiton.i18n.editor.I18nEditorContext;
+import org.nuiton.i18n.editor.I18nEditorConfig;
+import org.nuiton.i18n.editor.ui.I18nEditorUIHandler;
+import org.nuiton.i18n.editor.ui.project.ProjectStep;
+import org.nuiton.i18n.editor.ui.project.ProjectUIModel;
+import org.nuiton.i18n.editor.ui.project.tabs.*;
+import static org.nuiton.i18n.I18n.n_;
+
+protected I18nEditorUIHandler handler = getContextValue(I18nEditorUIHandler.class);
+protected I18nEditorConfig config = getContextValue(I18nEditorConfig.class);
+protected I18nEditorContext context = getContextValue(I18nEditorContext.class);
+protected ProjectUIModel model = getContextValue(ProjectUIModel.class);
+
+
+private boolean contextInitialized;
+
+public ProjectUI(Window owner, JAXXContext parentContext) {
+    super(owner);
+
+    // verification du context parent
+    checkJAXXContextEntry(parentContext, newDef(ProjectUIModel.class));
+    checkJAXXContextEntry(parentContext, newDef("apply", Runnable.class));
+    checkJAXXContextEntry(parentContext, newDef("cancel", Runnable.class));
+
+    if (owner != null) {
+        setContextValue(owner, "parent");
+    }
+    if (parentContext instanceof jaxx.runtime.JAXXInitialContext) {
+        ((jaxx.runtime.JAXXInitialContext)parentContext).to(this);
+    } else {
+        setContextValue(parentContext);
+    }
+    contextInitialized = true;
+}
+
+@Override
+public ProjectUIModel getModel() {
+    return model;
+}
+
+@Override
+public void start() {
+    
+    // on demarre le modele
+    getModel().start();
+
+    // centrage sur la frame parent
+    SwingUtil.center(getContextValue(Window.class, "parent"), this);
+
+    // affichage ui
+    setVisible(true);
+}
+
+@Override
+public ProjectStep getSelectedStep() {
+    int index = tabs.getSelectedIndex();
+    AbstractProjectTabPanelUI c = null;
+    if (index > -1) {
+        c = (AbstractProjectTabPanelUI)  tabs.getComponentAt(index);
+    }
+    ProjectStep result = c == null ? null : c.getStep();
+    return result;
+}
+
+@Override
+public AbstractProjectTabPanelUI getStepUI(ProjectStep step) {
+    if (step != null) {
+        return (AbstractProjectTabPanelUI) getObjectById(step.name());
+    }
+    return null;
+}
+
+@Override
+public AbstractProjectTabPanelUI getStepUI(int stepIndex) {
+    if (stepIndex > tabs.getTabCount()) {
+        return null;
+    }
+    return (AbstractProjectTabPanelUI)  tabs.getComponentAt(stepIndex);
+}
+
+@Override
+public AbstractProjectTabPanelUI getSelectedStepUI() {
+    ProjectStep step = getSelectedStep();
+    AbstractProjectTabPanelUI ui = getStepUI(step);
+    return ui;
+}
+
+@Override
+public void onWasStarted() {    
+}
+
+@Override
+public void onModelStateChanged(WizardOperationState newState) {
+}
+
+@Override
+public void onOperationStateChanged(ProjectStep step, WizardOperationState newState) {
+    // mettre a jour l'onglet
+}
+
+@Override
+public void onStepChanged(ProjectStep newStep) {
+    if (newStep == ProjectStep.SELECT_BUNDLES) {
+        // recalcule des urls disponibles
+        SELECT_BUNDLES.getBundlesModel().setUrls(model.detectBundles());
+        if (!model.isCreate()) {
+            // on reselectionne les urls du projet
+            SELECT_BUNDLES.getBundlesModel().setSelectedUrls(model.getProject().getUrls());
+        }
+        return;
+    }    
+}
+
+@Override
+public void onStepsChanged(ProjectStep[] steps) {
+
+}
+
+public I18nEditorUIHandler getHandler() {
+    return handler;
+}
+
+public void apply() {
+    SwingUtilities.invokeLater(new Runnable() {
+        @Override
+        public void run() {
+            try {
+                Runnable action = getContextValue(Runnable.class, "apply");
+                action.run();
+            } catch (Exception e) {
+                jaxx.runtime.swing.ErrorDialogUI.showError(e);
+                log.error(e.getMessage(), e);
+            } finally {
+                dispose();
+            }
+        }
+    });
+}
+
+public void cancel() {
+    SwingUtilities.invokeLater(new Runnable() {
+        @Override
+        public void run() {
+            try {
+                Runnable action = getContextValue(Runnable.class, "cancel");
+                action.run();
+            } catch (Exception e) {
+                jaxx.runtime.swing.ErrorDialogUI.showError(e);
+                log.error(e.getMessage(), e);
+            } finally {
+                dispose();
+            }
+        }
+    });
+}
+
+void $afterCompleteSetup() {
+
+    // installation du dispatcher de modifications du modele
+    WizardUtil.installWizardUIListeners(this);
+
+    // ajout de la politique d'affichage des onglets
+    WizardUtil.addTabsDisplayUntilStepListener(this);
+
+    // tableau de la synchronisation des données des references obsoletes
+
+    final JTable table = SELECT_BUNDLES.getBundles();
+    table.setRowHeight(24);
+    SwingUtil.fixTableColumnWidth(table, 0, 20);
+
+    SwingUtil.setI18nTableHeaderRenderer(table,
+            n_("i18neditor.createProject.table.bundles.select"),
+            n_("i18neditor.createProject.table.bundles.select.tip"),
+            n_("i18neditor.createProject.table.bundles.url"),
+            n_("i18neditor.createProject.table.bundles.url.tip"));
+
+    DefaultTableCellRenderer renderer = new DefaultTableCellRenderer();
+
+    DefaultTableCellRenderer renderer2 = new DefaultTableCellRenderer() {
+        private static final long serialVersionUID = 1L;
+        @Override
+        public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected, boolean hasFocus, int row, int column) {
+            int modelColumn = table.convertColumnIndexToModel(column);
+            int modelRow = table.convertRowIndexToModel(row);
+            SelectBundlesTableModel model = (SelectBundlesTableModel) table.getModel();            
+            String text = model.getTextValueAt(modelRow, modelColumn);
+            JComponent c = (JComponent) super.getTableCellRendererComponent(table, text, isSelected, hasFocus, row, column);                        
+            return c;
+        }
+    };
+    
+    SwingUtil.setTableColumnRenderer(table, 0, SwingUtil.newBooleanTableCellRenderer(renderer));
+    SwingUtil.setTableColumnRenderer(table, 1, SwingUtil.newStringTableCellRenderer(renderer2, 100, true));
+    SwingUtil.setTableColumnEditor(table, 0, MyDefaultCellEditor.newBooleanEditor(false));
+
+    // pour tout selectionner - deselectionner dans l'entete du tableau
+    table.getTableHeader().addMouseListener(new MouseAdapter() {
+
+        @Override
+        public void mouseClicked(MouseEvent e) {
+
+            int colIndex = table.getTableHeader().columnAtPoint(e.getPoint());
+            colIndex = table.convertColumnIndexToModel(colIndex);
+            if (colIndex == 0) {
+                SelectBundlesTableModel model = (SelectBundlesTableModel) table.getModel();
+                boolean oldValue = model.isSelectAll();
+                // toggle selectAll
+                model.setSelectAll(!oldValue);
+            }
+        }
+    });
+
+    // chargement du modèle
+    getModel().finalizeUIInit(this);
+}
+]]>
+    </script>
+
+    <CardLayout>
+        <!-- les differents contenu d'onglets -->
+        <ChooseProjectTypePanelUI id='CHOOSE_PROJECT_TYPE' constructorParams='this'/>
+        <ConfigureProjectPanelUI id='CONFIGURE_PROJECT' constructorParams='this'/>
+        <SelectBundlesPanelUI id='SELECT_BUNDLES' constructorParams='this'/>
+        <PersistPanelUI id='PERSIST' constructorParams='this'/>
+        <ResumePanelUI id='RESUME' constructorParams='this'/>
+    </CardLayout>
+
+    <!-- les onglets -->
+    <JTabbedPane id='tabs'
+                 constraints='BorderLayout.CENTER'
+                 onStateChanged='getModel().gotoStep(getSelectedStep())'/>
+                     
+    <!-- les actions -->
+    <Table  weightx='1' fill='both' constraints='BorderLayout.SOUTH'>
+        <row>
+            <cell weightx='0.5' fill="both">
+                <!-- pour annuler  -->
+                <JButton id="cancelAction"
+                         onActionPerformed='cancel()'/>
+            </cell>
+            <cell weightx='0.5' fill="both">
+                <!-- pour aller sur l'onglet précédent -->
+                <JButton id="previousAction"
+                         onActionPerformed='getModel().gotoPreviousStep()'/>
+            </cell>
+            <cell weightx='0.5' fill="both">
+                <!-- pour aller sur l'onglet suivant -->
+                <JButton id="nextAction"
+                         onActionPerformed='getModel().gotoNextStep()'/>
+            </cell>
+            <cell weightx='0.5' fill="both">
+                <!-- pour apliquer la configuration -->
+                <JButton id="applyAction"
+                         onActionPerformed='apply()'/>
+            </cell>
+        </row>
+    </Table>
+
+</JDialog>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="${project.name}">
+
+    <bannerLeft>
+        <name>${project.name}</name>
+        <href>index.html</href>
+    </bannerLeft>
+
+    <body>
+
+        <breadcrumbs>
+            <item name="${project.name}" href="${project.url}" />
+        </breadcrumbs>
+
+        <menu ref="parent"/>
+        
+        <menu name="Utilisateur">
+            <item name="Introduction" href="index.html"/>
+            <item name="Usages" href="usages.html"/>
+            <item name="Goals" href="plugin-info.html">
+                <item name="parserJava" href="parserJava-mojo.html"/>
+                <item name="parserJaxx" href="parserJaxx-mojo.html"/>
+                <item name="parserSwixat" href="parserSwixat-mojo.html"/>
+                <item name="parserJavaActionConfig" href="parserJavaActionConfig-mojo.html"/>
+                <item name="parserJavaTabConfig" href="parserJavaTabConfig-mojo.html"/>
+                <item name="parserXWorks" href="parserValidation-mojo.html"/>
+                <item name="get" href="get-mojo.html"/>
+                <item name="gen" href="gen-mojo.html"/>
+                <item name="bundle" href="bundle-mojo.html"/>
+                <item name="help" href="help-mojo.html"/>
+            </item>
+        </menu>
+
+        <menu name="Téléchargement">
+            <item href="${repository.home.url}/org/nuiton/${project.artifactId}/${project.version}/${project.build.finalName}.jar"
+                  name="Librairie (jar)"/>
+            <item href="${repository.home.url}/org/nuiton/${project.artifactId}/${project.version}/${project.build.finalName}-javadoc.jar"
+                  name="Javadoc (jar)"/>
+            <item href="${repository.home.url}/org/nuiton/${project.artifactId}/${project.version}/${project.build.finalName}-sources.jar"
+                  name="Sources (jar)"/>
+        </menu>
+        
+        <menu ref="reports"/>
+
+    </body>
+</project>

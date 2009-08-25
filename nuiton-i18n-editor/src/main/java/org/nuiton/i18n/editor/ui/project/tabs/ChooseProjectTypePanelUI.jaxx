@@ -1,0 +1,72 @@
+<!--
+
+/**
+ * *##% Nuiton I18n Editor
+ * Copyright (C) 2008 - 2009 CodeLutin
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as
+ * published by the Free Software Foundation, either version 3 of the
+ * License, or (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Lesser Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public
+ * License along with this program.  If not, see
+ * <http://www.gnu.org/licenses/gpl-3.0.html>. ##%*
+ */
+
+-->
+<!-- ***************************************** -->
+<!-- L'écran de sélection de type de connexion -->
+<!-- ***************************************** -->
+<AbstractProjectTabPanelUI _step='{ProjectStep.CHOOSE_PROJECT_TYPE}'>
+
+    <script><![CDATA[
+import org.nuiton.i18n.editor.*;
+import org.nuiton.i18n.editor.project.*;
+import org.nuiton.i18n.editor.ui.project.*;
+
+void $afterCompleteSetup() {
+    // ajout des types de projets connus a partir des providers connus
+    int index = 0;
+    for (I18nProjectProvider<?> p : I18nProjectFactory.getProviders()) {
+        JRadioButton b = new JRadioButton();
+        String name = "$JRadioButton" + index;
+        $objectMap.put( name, b);
+        b.setName(name);
+        b.putClientProperty("$buttonGroup", mode);
+        mode.add(b);
+        b.setText(_(p.getLabel()));
+        b.setToolTipText(_(p.getDescription()));
+        b.putClientProperty("$value", p);
+        mode.updateSelectedValue();
+        content.add(b, new GridBagConstraints(0, index++, 1, 1, 1.0, 0.0, 10, 1, new Insets(3, 3, 3, 3), 0, 0));
+    }
+    // on ecoute les changement de type de projet
+    model.addPropertyChangeListener(ProjectUIModel.TYPE_PROPERTY_NAME, new PropertyChangeListener() {
+
+        @Override
+        public void propertyChange(PropertyChangeEvent evt) {
+            I18nProjectProvider<?> newMode = (I18nProjectProvider<?>) evt.getNewValue();
+            if (newMode != null) {
+                log.info("new project type : " + newMode);
+                AbstractButton c = mode.getButton(newMode);
+                c.setSelected(true);
+                setDescriptionText(_(newMode.getDescription()));
+            }
+        }
+    });
+}
+]]>
+    </script>
+
+    <ButtonGroup id='mode'
+                 onStateChanged='model.setType((I18nProjectProvider) mode.getSelectedValue())'/>
+
+    <Table id='content' fill='both' weightx='1' constraints='BorderLayout.CENTER'/>
+
+</AbstractProjectTabPanelUI>

@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- ************************************************************* -->
+    <!-- *** POM Relationships *************************************** -->
+    <!-- ************************************************************* -->
+    <parent>
+        <groupId>org.nuiton</groupId>
+        <artifactId>mavenpom</artifactId>
+        <version>1.0.0</version>
+    </parent>
+
+    <artifactId>i18n</artifactId>
+    <version>1.0.1-SNAPSHOT</version>
+
+    <modules>
+        <module>nuiton-i18n-api</module>
+        <module>maven-i18n-plugin</module>
+        <!--module>nuiton-i18n-editor</module-->
+    </modules>
+
+    <dependencyManagement>
+        <dependencies>
+
+            <dependency>
+                <groupId>commons-logging</groupId>
+                <artifactId>commons-logging</artifactId>
+                <version>1.1.1</version>
+            </dependency>
+
+            <dependency>
+                <groupId>commons-beanutils</groupId>
+                <artifactId>commons-beanutils</artifactId>
+                <version>1.8.0</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.nuiton.processor</groupId>
+                <artifactId>nuiton-processor</artifactId>
+                <version>${processor.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.nuiton</groupId>
+                <artifactId>maven-helper-plugin</artifactId>
+                <version>${helper.version}</version>
+                <type>maven-plugin</type>
+            </dependency>
+
+            <dependency>
+                <groupId>xalan</groupId>
+                <artifactId>xalan</artifactId>
+                <version>2.7.1</version>
+            </dependency>
+
+            <dependency>
+                <groupId>commons-collections</groupId>
+                <artifactId>commons-collections</artifactId>
+                <version>3.1</version>
+            </dependency>
+  
+            <!-- tests dependencies -->
+
+            <dependency>
+                <groupId>junit</groupId>
+                <artifactId>junit</artifactId>
+                <version>4.6</version>
+                <scope>test</scope>
+            </dependency>
+
+            <!--dependency>
+                <groupId>org.nuiton</groupId>
+                <artifactId>maven-helper-plugin</artifactId>
+                <version>${helper.version}</version>
+                <scope>test</scope>
+                <classifier>tests</classifier>
+            </dependency-->
+
+            <!-- provided dependencies -->
+            <dependency>
+                <groupId>org.apache.maven</groupId>
+                <artifactId>maven-project</artifactId>
+                <version>${maven.version}</version>
+                <scope>provided</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>org.apache.maven</groupId>
+                <artifactId>maven-plugin-api</artifactId>
+                <version>${maven.version}</version>
+                <scope>provided</scope>
+            </dependency>
+
+            <!-- FIXME si on ne le rajoute pas, on se retrouve avec la version 1.1 qui ne convient pas -->
+            <dependency>
+                <groupId>org.codehaus.plexus</groupId>
+                <artifactId>plexus-utils</artifactId>
+                <version>1.5.15</version>
+                <scope>compile</scope>
+            </dependency>
+
+        </dependencies>
+    </dependencyManagement>
+
+    <!-- ************************************************************* -->
+    <!-- *** Project Information ************************************* -->
+    <!-- ************************************************************* -->
+    <name>nuiton-i18n - pom</name>
+    <description>Nuiton i18n tools</description>
+    <inceptionYear>2008</inceptionYear>
+    <url>http://maven-site.nuiton.org/i18n</url>
+
+    <!-- ************************************************************* -->
+    <!-- *** Build Settings ****************************************** -->
+    <!-- ************************************************************* -->
+
+    <packaging>pom</packaging>
+
+    <properties>
+        <!-- pour un muli module on doit fixer le projectId -->
+        <projectId>i18n</projectId>
+
+        <processor.version>1.0.0</processor.version>
+        
+    </properties>
+
+    <build>
+
+        <defaultGoal>install</defaultGoal>
+
+    </build>
+
+    <!-- ************************************************************* -->
+    <!-- *** Build Environment  ************************************** -->
+    <!-- ************************************************************* -->
+
+    <!-- Source control management. -->
+    <scm>
+        <connection>scm:svn:http://svn.nuiton.org/svn/i18n/trunk</connection>
+        <developerConnection>scm:svn:http://svn.nuiton.org/svn/i18n/trunk</developerConnection>
+        <url>http://www.nuiton.org/repositories/browse/i18n/trunk</url>
+    </scm>
+    
+</project>
+

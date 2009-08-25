@@ -1,0 +1,25 @@
+----
+Nuiton-i18n-editor
+----
+----
+2009-08-22
+----
+
+Présentation
+
+  Application swing pour éditer des bundles i18n.
+
+Set it in action from Web
+
+~~[images/webstart.gif] webstart
+
+  To run this application in 
+  {{{http://java.sun.com/products/javawebstart/} Java Web Start}},
+  click the {{{launch-nuiton-i18n-editor.jnlp}following link}}.
+
+  Actually does not work very well, prefer use the zip version...
+
+Set it in action from Zip
+
+  You can download at the section download the zip file, extract it and then
+  launch <go.sh> or <go.bat>.

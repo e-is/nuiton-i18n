@@ -1,0 +1,2 @@
+org.nuiton.i18n.editor.project.impl.JarI18nProjectProvider
+org.nuiton.i18n.editor.project.impl.DirectoryI18nProjectProvider

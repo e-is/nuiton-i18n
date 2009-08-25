@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?><umlet_diagram><element><type>com.umlet.element.base.SequenceDiagram</type><coordinates><x>80</x><y>20</y><w>975</w><h>500</h></coordinates><panel_attributes>_factory:CFactory_|_XMLConverter_|_SQLConverter_|_values:FormatMap_|_App_
+5-&gt;4:put(FORMAT_SQL, val)
+5-&gt;4:5,4:convert(FORMAT_XML)
+4-&gt;1:4,1:convert(clazz, FORMAT_XML, values)
+1-&gt;2:1,2:convert(factory, clazz, FORMAT_XML, values)
+2-&gt;4:2,4:containsKey(FORMAT_SQL)
+4.&gt;2:2,4:true
+2-&gt;4:2,4:convert(factory, FORMAT_SQL)
+4.&gt;2:2,4:result
+2-&gt;2:2:sqlToXML
+2.&gt;1:2,1:result
+1.&gt;4:1,4:result
+4-&gt;4:4:put(FORMAT_XML, result)
+4.&gt;5:4,5:result
+</panel_attributes><additional_attributes></additional_attributes></element><element><type>com.umlet.element.base.Note</type><coordinates><x>400</x><y>0</y><w>340</w><h>20</h></coordinates><panel_attributes>Convertion entre deux format compatible</panel_attributes><additional_attributes></additional_attributes></element><element><type>com.umlet.element.base.Note</type><coordinates><x>380</x><y>530</y><w>340</w><h>20</h></coordinates><panel_attributes>Convertion entre deux format imcompatible</panel_attributes><additional_attributes></additional_attributes></element><element><type>com.umlet.element.base.SequenceDiagram</type><coordinates><x>80</x><y>550</y><w>975</w><h>740</h></coordinates><panel_attributes>_factory:CFactory_|_XMLConverter_|_YYYConverter_|_values:FormatMap_|_App_
+5-&gt;4:put(FORMAT_YYY, val)
+5-&gt;4:5,4:convert(FORMAT_XML)
+4-&gt;1:4,1:convert(clazz, FORMAT_XML, values)
+1-&gt;2:1,2:convert(factory, clazz, FORMAT_XML, values)
+2-&gt;4:2,4:containsKey(FORMAT_SQL)
+4.&gt;2:2,4:false
+2-&gt;4:2,4:convert(factory, FORMAT_JAVA)
+4-&gt;4:4:unconvert(factory, FORMAT_YYY)
+4-&gt;1:1,4:unconvert(clazz, FORMAT_YYY, values)
+1-&gt;3:1,3:unconvert(factory, clazz, FORMAT_YYY, values)
+3.&gt;1:1,3:result[java]
+1.&gt;4:1,4:result[java]
+4-&gt;4:4:put(FORMAT_JAVA, result)
+4.&gt;2:2,4:result[java]
+2-&gt;2:2:javaToXML
+2.&gt;1:2,1:result[xml]
+1.&gt;4:1,4:result[xml]
+4-&gt;4:4:put(FORMAT_XML, result)
+4.&gt;5:4,5:result[xml]</panel_attributes><additional_attributes></additional_attributes></element></umlet_diagram>
