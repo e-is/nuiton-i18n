@@ -1,4 +1,9 @@
-1.0.0 ?
+1.0.1 chemit 20090825
+  * [FIX] #27 : regex no more compatible with plexus-utils
+  * [FIX] #29 : urls of plugin download are wrong
+  * [FEATURE] : improve the documentation of the plugin
+
+1.0.0 chemit 20090823
   * migrate to groupId org.nuiton
 
 0.12 chemit 20090511
