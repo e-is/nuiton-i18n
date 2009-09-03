@@ -24,37 +24,23 @@ How it works
   Here is the directory layout convention used by the plugin
 
 -----------------------------------------------------------------------------
-
- mymodule
- |
- +- src
- |  |
- |  +- main
- |     |
- |     +- resources
- |        |
- |        +- i18n
- |           |
- |           +- mymodule-fr_FR.properties
- |           +- mymodule-en_UK.properties
- |
- +- target
-    |
-    +- classes
-    |  |
-    |  +- META-INF
-    |     |
-    |     +- mymodule-i18n-definition.properties
-    |     +- mymodule-i18n-fr_FR.properties
-    |     +- mymodule-i18n-en_UK.properties
-    |
-    +- generated-sources
-       |
-       +- i18n
-          |
-          +- mymodule-fr_FR.properties
-          +- mymodule-en_UK.properties
-
+mymodule/
+|-- src
+|   `-- main
+|       `-- resources
+|           `-- i18n
+|               |-- mymodule-en_GB.properties
+|               `-- mymodule-fr_FR.properties
+`-- target
+    |-- classes
+    |   `-- META-INF
+    |       |-- mymodule-en_GB.properties
+    |       |-- mymodule-fr_FR.properties
+    |       `-- mymodule-i18n-definition.properties
+    `-- generated-sources
+        `-- i18n
+            |-- mymodule-en_GB.properties
+            `-- mymodule-fr_FR.properties
 
 -----------------------------------------------------------------------------
 
