@@ -1,2 +1,9 @@
+1.0.1
+
+  * [FIX] #27: les fichiers java ne sont plus détectés
+  * [FIX] #29: les urls de telechargements ne sont pas ok pour le plugin
+
+-- chemit -- Thu, 03 Sep 2009 18:51:54 +0200
+
 1.0.0 xxx xxx
   * Initial release (merge of previous lutin projects)
