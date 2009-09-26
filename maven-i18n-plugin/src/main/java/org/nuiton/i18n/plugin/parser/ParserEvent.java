@@ -28,7 +28,7 @@ import java.io.File;
 public interface ParserEvent {
 
     /**
-     * M�thode appelée quand on change de fichier parsé
+     * Méthode appelée quand on change de fichier parsé
      *
      * @param file
      */
@@ -50,9 +50,9 @@ public interface ParserEvent {
     public void eventChangeKey(String keyI18n, boolean newKey);
 
     /**
-     * M�thode appelée pour récupérer la nouvelle valeur de clé
+     * Méthode appelée pour récupérer la nouvelle valeur de clé
      *
-     * @return
+     * @return la nouvelle clé
      */
     public String eventGetRealKey();
 

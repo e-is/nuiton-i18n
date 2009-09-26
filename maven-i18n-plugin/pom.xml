@@ -31,7 +31,6 @@
         <dependency>
             <groupId>org.nuiton</groupId>
             <artifactId>maven-helper-plugin</artifactId>
-            <type>maven-plugin</type>
         </dependency>
 
         <dependency>
@@ -44,6 +43,10 @@
             <artifactId>commons-collections</artifactId>
         </dependency>
 
+        <dependency>
+            <groupId>org.apache.maven.shared</groupId>
+            <artifactId>maven-dependency-tree</artifactId>
+        </dependency>
         <!-- tests dependencies -->
 
         <!--dependency>
@@ -92,7 +95,7 @@
     <!-- ************************************************************* -->
 
     <packaging>maven-plugin</packaging>
-    
+
     <build>
         <defaultGoal>install</defaultGoal>
 
@@ -112,6 +115,185 @@
             
         </plugins>
 
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <artifactId>maven-javadoc-plugin</artifactId>
+                    <version>${javadoc.version}</version>
+                    <configuration>
+                        <taglets>
+                            <taglet>
+                                <tagletClass>org.apache.maven.tools.plugin.javadoc.MojoAggregatorTypeTaglet</tagletClass>
+                                <tagletArtifact>
+                                    <groupId>org.apache.maven.plugin-tools</groupId>
+                                    <artifactId>maven-plugin-tools-javadoc</artifactId>
+                                    <version>2.4.2</version>
+                                </tagletArtifact>
+                            </taglet>
+                            <taglet>
+                                <tagletClass>org.apache.maven.tools.plugin.javadoc.MojoComponentFieldTaglet</tagletClass>
+                                <tagletArtifact>
+                                    <groupId>org.apache.maven.plugin-tools</groupId>
+                                    <artifactId>maven-plugin-tools-javadoc</artifactId>
+                                    <version>2.4.2</version>
+                                </tagletArtifact>
+                            </taglet>
+                            <taglet>
+                                <tagletClass>org.apache.maven.tools.plugin.javadoc.MojoConfiguratorTypeTaglet</tagletClass>
+                                <tagletArtifact>
+                                    <groupId>org.apache.maven.plugin-tools</groupId>
+                                    <artifactId>maven-plugin-tools-javadoc</artifactId>
+                                    <version>2.4.2</version>
+                                </tagletArtifact>
+                            </taglet>
+                            <taglet>
+                                <tagletClass>org.apache.maven.tools.plugin.javadoc.MojoExecuteTypeTaglet</tagletClass>
+                                <tagletArtifact>
+                                    <groupId>org.apache.maven.plugin-tools</groupId>
+                                    <artifactId>maven-plugin-tools-javadoc</artifactId>
+                                    <version>2.4.2</version>
+                                </tagletArtifact>
+                            </taglet>
+                            <taglet>
+                                <tagletClass>org.apache.maven.tools.plugin.javadoc.MojoExecutionStrategyTypeTaglet</tagletClass>
+                                <tagletArtifact>
+                                    <groupId>org.apache.maven.plugin-tools</groupId>
+                                    <artifactId>maven-plugin-tools-javadoc</artifactId>
+                                    <version>2.4.2</version>
+                                </tagletArtifact>
+                            </taglet>
+                            <taglet>
+                                <tagletClass>org.apache.maven.tools.plugin.javadoc.MojoGoalTypeTaglet</tagletClass>
+                                <tagletArtifact>
+                                    <groupId>org.apache.maven.plugin-tools</groupId>
+                                    <artifactId>maven-plugin-tools-javadoc</artifactId>
+                                    <version>2.4.2</version>
+                                </tagletArtifact>
+                            </taglet>
+                            <taglet>
+                                <tagletClass>org.apache.maven.tools.plugin.javadoc.MojoInheritByDefaultTypeTaglet</tagletClass>
+                                <tagletArtifact>
+                                    <groupId>org.apache.maven.plugin-tools</groupId>
+                                    <artifactId>maven-plugin-tools-javadoc</artifactId>
+                                    <version>2.4.2</version>
+                                </tagletArtifact>
+                            </taglet>
+                            <taglet>
+                                <tagletClass>org.apache.maven.tools.plugin.javadoc.MojoInstantiationStrategyTypeTaglet</tagletClass>
+                                <tagletArtifact>
+                                    <groupId>org.apache.maven.plugin-tools</groupId>
+                                    <artifactId>maven-plugin-tools-javadoc</artifactId>
+                                    <version>2.4.2</version>
+                                </tagletArtifact>
+                            </taglet>
+                            <taglet>
+                                <tagletClass>org.apache.maven.tools.plugin.javadoc.MojoParameterFieldTaglet</tagletClass>
+                                <tagletArtifact>
+                                    <groupId>org.apache.maven.plugin-tools</groupId>
+                                    <artifactId>maven-plugin-tools-javadoc</artifactId>
+                                    <version>2.4.2</version>
+                                </tagletArtifact>
+                            </taglet>
+                            <taglet>
+                                <tagletClass>org.apache.maven.tools.plugin.javadoc.MojoPhaseTypeTaglet</tagletClass>
+                                <tagletArtifact>
+                                    <groupId>org.apache.maven.plugin-tools</groupId>
+                                    <artifactId>maven-plugin-tools-javadoc</artifactId>
+                                    <version>2.4.2</version>
+                                </tagletArtifact>
+                            </taglet>
+                            <taglet>
+                                <tagletClass>org.apache.maven.tools.plugin.javadoc.MojoReadOnlyFieldTaglet</tagletClass>
+                                <tagletArtifact>
+                                    <groupId>org.apache.maven.plugin-tools</groupId>
+                                    <artifactId>maven-plugin-tools-javadoc</artifactId>
+                                    <version>2.4.2</version>
+                                </tagletArtifact>
+                            </taglet>
+                            <taglet>
+                                <tagletClass>org.apache.maven.tools.plugin.javadoc.MojoRequiredFieldTaglet</tagletClass>
+                                <tagletArtifact>
+                                    <groupId>org.apache.maven.plugin-tools</groupId>
+                                    <artifactId>maven-plugin-tools-javadoc</artifactId>
+                                    <version>2.4.2</version>
+                                </tagletArtifact>
+                            </taglet>
+                            <taglet>
+                                <tagletClass>org.apache.maven.tools.plugin.javadoc.MojoRequiresDependencyResolutionTypeTaglet</tagletClass>
+                                <tagletArtifact>
+                                    <groupId>org.apache.maven.plugin-tools</groupId>
+                                    <artifactId>maven-plugin-tools-javadoc</artifactId>
+                                    <version>2.4.2</version>
+                                </tagletArtifact>
+                            </taglet>
+                            <taglet>
+                                <tagletClass>org.apache.maven.tools.plugin.javadoc.MojoRequiresDirectInvocationTypeTaglet</tagletClass>
+                                <tagletArtifact>
+                                    <groupId>org.apache.maven.plugin-tools</groupId>
+                                    <artifactId>maven-plugin-tools-javadoc</artifactId>
+                                    <version>2.4.2</version>
+                                </tagletArtifact>
+                            </taglet>
+                            <taglet>
+                                <tagletClass>org.apache.maven.tools.plugin.javadoc.MojoRequiresOnLineTypeTaglet</tagletClass>
+                                <tagletArtifact>
+                                    <groupId>org.apache.maven.plugin-tools</groupId>
+                                    <artifactId>maven-plugin-tools-javadoc</artifactId>
+                                    <version>2.4.2</version>
+                                </tagletArtifact>
+                            </taglet>
+                            <taglet>
+                                <tagletClass>org.apache.maven.tools.plugin.javadoc.MojoRequiresProjectTypeTaglet</tagletClass>
+                                <tagletArtifact>
+                                    <groupId>org.apache.maven.plugin-tools</groupId>
+                                    <artifactId>maven-plugin-tools-javadoc</artifactId>
+                                    <version>2.4.2</version>
+                                </tagletArtifact>
+                            </taglet>
+                            <taglet>
+                                <tagletClass>org.apache.maven.tools.plugin.javadoc.MojoRequiresReportsTypeTaglet</tagletClass>
+                                <tagletArtifact>
+                                    <groupId>org.apache.maven.plugin-tools</groupId>
+                                    <artifactId>maven-plugin-tools-javadoc</artifactId>
+                                    <version>2.4.2</version>
+                                </tagletArtifact>
+                            </taglet>
+
+                            <taglet>
+                                <tagletClass>org.codehaus.plexus.javadoc.PlexusComponentTaglet</tagletClass>
+                                <tagletArtifact>
+                                    <groupId>org.codehaus.plexus</groupId>
+                                    <artifactId>plexus-javadoc</artifactId>
+                                    <version>1.0</version>
+                                </tagletArtifact>
+                            </taglet>
+                            <taglet>
+                                <tagletClass>org.codehaus.plexus.javadoc.PlexusConfigurationTaglet</tagletClass>
+                                <tagletArtifact>
+                                    <groupId>org.codehaus.plexus</groupId>
+                                    <artifactId>plexus-javadoc</artifactId>
+                                    <version>1.0</version>
+                                </tagletArtifact>
+                            </taglet>
+                            <taglet>
+                                <tagletClass>org.codehaus.plexus.javadoc.PlexusRequirementTaglet</tagletClass>
+                                <tagletArtifact>
+                                    <groupId>org.codehaus.plexus</groupId>
+                                    <artifactId>plexus-javadoc</artifactId>
+                                    <version>1.0</version>
+                                </tagletArtifact>
+                            </taglet>
+                        </taglets>
+                    </configuration>
+                    <executions>
+                        <execution>
+                            <id>attach-javadocs</id>
+                        </execution>
+                    </executions>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+
     </build>
 
     <reporting>
@@ -119,6 +301,177 @@
             <plugin>
                 <artifactId>maven-plugin-plugin</artifactId>
             </plugin>
+      
+            <plugin>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <version>${javadoc.version}</version>
+                <configuration>
+                    <taglets>
+                        <taglet>
+                            <tagletClass>org.apache.maven.tools.plugin.javadoc.MojoAggregatorTypeTaglet</tagletClass>
+                            <tagletArtifact>
+                                <groupId>org.apache.maven.plugin-tools</groupId>
+                                <artifactId>maven-plugin-tools-javadoc</artifactId>
+                                <version>2.4.2</version>
+                            </tagletArtifact>
+                        </taglet>
+                        <taglet>
+                            <tagletClass>org.apache.maven.tools.plugin.javadoc.MojoComponentFieldTaglet</tagletClass>
+                            <tagletArtifact>
+                                <groupId>org.apache.maven.plugin-tools</groupId>
+                                <artifactId>maven-plugin-tools-javadoc</artifactId>
+                                <version>2.4.2</version>
+                            </tagletArtifact>
+                        </taglet>
+                        <taglet>
+                            <tagletClass>org.apache.maven.tools.plugin.javadoc.MojoConfiguratorTypeTaglet</tagletClass>
+                            <tagletArtifact>
+                                <groupId>org.apache.maven.plugin-tools</groupId>
+                                <artifactId>maven-plugin-tools-javadoc</artifactId>
+                                <version>2.4.2</version>
+                            </tagletArtifact>
+                        </taglet>
+                        <taglet>
+                            <tagletClass>org.apache.maven.tools.plugin.javadoc.MojoExecuteTypeTaglet</tagletClass>
+                            <tagletArtifact>
+                                <groupId>org.apache.maven.plugin-tools</groupId>
+                                <artifactId>maven-plugin-tools-javadoc</artifactId>
+                                <version>2.4.2</version>
+                            </tagletArtifact>
+                        </taglet>
+                        <taglet>
+                            <tagletClass>org.apache.maven.tools.plugin.javadoc.MojoExecutionStrategyTypeTaglet</tagletClass>
+                            <tagletArtifact>
+                                <groupId>org.apache.maven.plugin-tools</groupId>
+                                <artifactId>maven-plugin-tools-javadoc</artifactId>
+                                <version>2.4.2</version>
+                            </tagletArtifact>
+                        </taglet>
+                        <taglet>
+                            <tagletClass>org.apache.maven.tools.plugin.javadoc.MojoGoalTypeTaglet</tagletClass>
+                            <tagletArtifact>
+                                <groupId>org.apache.maven.plugin-tools</groupId>
+                                <artifactId>maven-plugin-tools-javadoc</artifactId>
+                                <version>2.4.2</version>
+                            </tagletArtifact>
+                        </taglet>
+                        <taglet>
+                            <tagletClass>org.apache.maven.tools.plugin.javadoc.MojoInheritByDefaultTypeTaglet</tagletClass>
+                            <tagletArtifact>
+                                <groupId>org.apache.maven.plugin-tools</groupId>
+                                <artifactId>maven-plugin-tools-javadoc</artifactId>
+                                <version>2.4.2</version>
+                            </tagletArtifact>
+                        </taglet>
+                        <taglet>
+                            <tagletClass>org.apache.maven.tools.plugin.javadoc.MojoInstantiationStrategyTypeTaglet</tagletClass>
+                            <tagletArtifact>
+                                <groupId>org.apache.maven.plugin-tools</groupId>
+                                <artifactId>maven-plugin-tools-javadoc</artifactId>
+                                <version>2.4.2</version>
+                            </tagletArtifact>
+                        </taglet>
+                        <taglet>
+                            <tagletClass>org.apache.maven.tools.plugin.javadoc.MojoParameterFieldTaglet</tagletClass>
+                            <tagletArtifact>
+                                <groupId>org.apache.maven.plugin-tools</groupId>
+                                <artifactId>maven-plugin-tools-javadoc</artifactId>
+                                <version>2.4.2</version>
+                            </tagletArtifact>
+                        </taglet>
+                        <taglet>
+                            <tagletClass>org.apache.maven.tools.plugin.javadoc.MojoPhaseTypeTaglet</tagletClass>
+                            <tagletArtifact>
+                                <groupId>org.apache.maven.plugin-tools</groupId>
+                                <artifactId>maven-plugin-tools-javadoc</artifactId>
+                                <version>2.4.2</version>
+                            </tagletArtifact>
+                        </taglet>
+                        <taglet>
+                            <tagletClass>org.apache.maven.tools.plugin.javadoc.MojoReadOnlyFieldTaglet</tagletClass>
+                            <tagletArtifact>
+                                <groupId>org.apache.maven.plugin-tools</groupId>
+                                <artifactId>maven-plugin-tools-javadoc</artifactId>
+                                <version>2.4.2</version>
+                            </tagletArtifact>
+                        </taglet>
+                        <taglet>
+                            <tagletClass>org.apache.maven.tools.plugin.javadoc.MojoRequiredFieldTaglet</tagletClass>
+                            <tagletArtifact>
+                                <groupId>org.apache.maven.plugin-tools</groupId>
+                                <artifactId>maven-plugin-tools-javadoc</artifactId>
+                                <version>2.4.2</version>
+                            </tagletArtifact>
+                        </taglet>
+                        <taglet>
+                            <tagletClass>org.apache.maven.tools.plugin.javadoc.MojoRequiresDependencyResolutionTypeTaglet</tagletClass>
+                            <tagletArtifact>
+                                <groupId>org.apache.maven.plugin-tools</groupId>
+                                <artifactId>maven-plugin-tools-javadoc</artifactId>
+                                <version>2.4.2</version>
+                            </tagletArtifact>
+                        </taglet>
+                        <taglet>
+                            <tagletClass>org.apache.maven.tools.plugin.javadoc.MojoRequiresDirectInvocationTypeTaglet</tagletClass>
+                            <tagletArtifact>
+                                <groupId>org.apache.maven.plugin-tools</groupId>
+                                <artifactId>maven-plugin-tools-javadoc</artifactId>
+                                <version>2.4.2</version>
+                            </tagletArtifact>
+                        </taglet>
+                        <taglet>
+                            <tagletClass>org.apache.maven.tools.plugin.javadoc.MojoRequiresOnLineTypeTaglet</tagletClass>
+                            <tagletArtifact>
+                                <groupId>org.apache.maven.plugin-tools</groupId>
+                                <artifactId>maven-plugin-tools-javadoc</artifactId>
+                                <version>2.4.2</version>
+                            </tagletArtifact>
+                        </taglet>
+                        <taglet>
+                            <tagletClass>org.apache.maven.tools.plugin.javadoc.MojoRequiresProjectTypeTaglet</tagletClass>
+                            <tagletArtifact>
+                                <groupId>org.apache.maven.plugin-tools</groupId>
+                                <artifactId>maven-plugin-tools-javadoc</artifactId>
+                                <version>2.4.2</version>
+                            </tagletArtifact>
+                        </taglet>
+                        <taglet>
+                            <tagletClass>org.apache.maven.tools.plugin.javadoc.MojoRequiresReportsTypeTaglet</tagletClass>
+                            <tagletArtifact>
+                                <groupId>org.apache.maven.plugin-tools</groupId>
+                                <artifactId>maven-plugin-tools-javadoc</artifactId>
+                                <version>2.4.2</version>
+                            </tagletArtifact>
+                        </taglet>
+
+                        <taglet>
+                            <tagletClass>org.codehaus.plexus.javadoc.PlexusComponentTaglet</tagletClass>
+                            <tagletArtifact>
+                                <groupId>org.codehaus.plexus</groupId>
+                                <artifactId>plexus-javadoc</artifactId>
+                                <version>1.0</version>
+                            </tagletArtifact>
+                        </taglet>
+                        <taglet>
+                            <tagletClass>org.codehaus.plexus.javadoc.PlexusConfigurationTaglet</tagletClass>
+                            <tagletArtifact>
+                                <groupId>org.codehaus.plexus</groupId>
+                                <artifactId>plexus-javadoc</artifactId>
+                                <version>1.0</version>
+                            </tagletArtifact>
+                        </taglet>
+                        <taglet>
+                            <tagletClass>org.codehaus.plexus.javadoc.PlexusRequirementTaglet</tagletClass>
+                            <tagletArtifact>
+                                <groupId>org.codehaus.plexus</groupId>
+                                <artifactId>plexus-javadoc</artifactId>
+                                <version>1.0</version>
+                            </tagletArtifact>
+                        </taglet>
+                    </taglets>
+                </configuration>
+            </plugin>
+
         </plugins>
     </reporting>
 

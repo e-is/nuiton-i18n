@@ -9,7 +9,7 @@
     <parent>
         <groupId>org.nuiton</groupId>
         <artifactId>mavenpom</artifactId>
-        <version>1.0.2</version>
+        <version>1.0.3-SNAPSHOT</version>
     </parent>
 
     <artifactId>i18n</artifactId>
@@ -46,9 +46,89 @@
                 <groupId>org.nuiton</groupId>
                 <artifactId>maven-helper-plugin</artifactId>
                 <version>${helper.version}</version>
-                <type>maven-plugin</type>
-            </dependency>
+                <exclusions>
+                    <exclusion>
+                        <groupId>org.apache.maven</groupId>
+                        <artifactId>maven-artifact</artifactId>
+                    </exclusion>
 
+                    <exclusion>
+                        <groupId>org.apache.maven</groupId>
+                        <artifactId>maven-artifact-manager</artifactId>
+                    </exclusion>
+
+                    <exclusion>
+                        <groupId>org.apache.maven.shared</groupId>
+                        <artifactId>maven-dependency-tree</artifactId>
+                    </exclusion>
+
+                    <exclusion>
+                        <groupId>org.apache.maven</groupId>
+                        <artifactId>maven-model</artifactId>
+                    </exclusion>
+
+                    <exclusion>
+                        <groupId>org.apache.maven</groupId>
+                        <artifactId>maven-profile</artifactId>
+                    </exclusion>
+
+                    <exclusion>
+                        <groupId>org.apache.maven</groupId>
+                        <artifactId>maven-settings</artifactId>
+                    </exclusion>
+                    <exclusion>
+                        <groupId>commons-httpclient</groupId>
+                        <artifactId>commons-httpclient</artifactId>
+                    </exclusion>
+
+                    <exclusion>
+                        <groupId>plexus</groupId>
+                        <artifactId>plexus-mail-sender-simple</artifactId>
+                    </exclusion>
+
+                    <exclusion>
+                        <groupId>plexus</groupId>
+                        <artifactId>plexus-mail-sender-api</artifactId>
+                    </exclusion>
+
+                    <exclusion>
+                        <groupId>plexus</groupId>
+                        <artifactId>plexus-mail-sender-javamail</artifactId>
+                    </exclusion>
+
+                    <exclusion>
+                        <groupId>javax.mail</groupId>
+                        <artifactId>mail</artifactId>
+                    </exclusion>
+
+                    <exclusion>
+                        <groupId>org.sonatype.plexus</groupId>
+                        <artifactId>plexus-cipher</artifactId>
+                    </exclusion>
+
+                    <exclusion>
+                        <groupId>org.sonatype.plexus</groupId>
+                        <artifactId>plexus-sec-dispatcher</artifactId>
+                    </exclusion>
+
+                    <exclusion>
+                        <groupId>org.codehaus.plexus</groupId>
+                        <artifactId>plexus-container-default</artifactId>
+                    </exclusion>
+
+                    <exclusion>
+                        <groupId>org.apache.velocity</groupId>
+                        <artifactId>velocity</artifactId>
+                    </exclusion>
+                
+                </exclusions>
+            </dependency>
+            
+            <dependency>
+                <groupId>org.apache.maven.shared</groupId>
+                <artifactId>maven-dependency-tree</artifactId>
+                <version>1.2</version>
+            </dependency>
             <dependency>
                 <groupId>xalan</groupId>
                 <artifactId>xalan</artifactId>
@@ -66,7 +146,7 @@
             <dependency>
                 <groupId>junit</groupId>
                 <artifactId>junit</artifactId>
-                <version>4.6</version>
+                <version>4.7</version>
                 <scope>test</scope>
             </dependency>
 
@@ -122,7 +202,7 @@
         <!-- pour un muli module on doit fixer le projectId -->
         <projectId>i18n</projectId>
 
-        <processor.version>1.0.0</processor.version>
+        <processor.version>1.0.1-SNAPSHOT</processor.version>
         
     </properties>
 
