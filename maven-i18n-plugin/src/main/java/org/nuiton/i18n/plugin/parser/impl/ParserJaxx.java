@@ -18,9 +18,9 @@
 
 package org.nuiton.i18n.plugin.parser.impl;
 
-import org.nuiton.util.SourceEntry;
-import org.nuiton.util.FileUpdater;
-import org.nuiton.util.FileUpdaterHelper;
+import org.nuiton.i18n.plugin.SourceEntry;
+import org.nuiton.io.FileUpdater;
+import org.nuiton.io.FileUpdaterHelper;
 
 import java.io.File;
 

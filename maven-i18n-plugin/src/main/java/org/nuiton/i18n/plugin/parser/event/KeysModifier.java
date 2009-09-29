@@ -39,7 +39,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import org.nuiton.util.PluginHelper;
+import org.nuiton.plugin.PluginHelper;
 
 /**
  * IHM permettant de modifier les clés de traduction en direct dans les fichiers

@@ -21,14 +21,14 @@ import org.apache.maven.plugin.MojoExecutionException;
 import org.apache.maven.plugin.MojoFailureException;
 import org.nuiton.i18n.plugin.AbstractI18nPlugin;
 import org.nuiton.i18n.plugin.I18nLogger;
-import org.nuiton.util.PluginHelper.SortedProperties;
+import org.nuiton.io.SortedProperties;
 import org.nuiton.i18n.plugin.parser.event.KeysModifier;
-import org.nuiton.util.FileUpdater;
+import org.nuiton.io.FileUpdater;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import org.nuiton.util.SourceEntry;
+import org.nuiton.i18n.plugin.SourceEntry;
 
 /**
  * Abstract implementation for parsing goal.

@@ -44,10 +44,10 @@ import org.apache.maven.shared.dependency.tree.DependencyNode;
 import org.apache.maven.shared.dependency.tree.DependencyTreeBuilder;
 import org.apache.maven.shared.dependency.tree.DependencyTreeBuilderException;
 import org.nuiton.i18n.bundle.I18nBundleEntry;
-import org.nuiton.util.PluginHelper.SortedProperties;
+import org.nuiton.io.SortedProperties;
 import org.nuiton.i18n.bundle.I18nBundleFactory;
-import org.nuiton.util.DependencyUtil;
-import org.nuiton.util.PluginHelper;
+import org.nuiton.plugin.DependencyUtil;
+import org.nuiton.plugin.PluginHelper;
 
 /**
  * Créer un bundle pour une application finale.

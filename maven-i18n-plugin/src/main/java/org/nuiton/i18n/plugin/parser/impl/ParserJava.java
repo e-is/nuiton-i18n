@@ -19,12 +19,12 @@
 package org.nuiton.i18n.plugin.parser.impl;
 
 import org.apache.maven.project.MavenProject;
-import org.nuiton.util.SourceEntry;
+import org.nuiton.i18n.plugin.SourceEntry;
 import org.nuiton.i18n.plugin.parser.AbstractI18nParser;
 import org.nuiton.i18n.plugin.parser.ParserEvent;
 import org.nuiton.i18n.plugin.parser.ParserException;
-import org.nuiton.util.FileUpdater;
-import org.nuiton.util.FileUpdaterHelper;
+import org.nuiton.io.FileUpdater;
+import org.nuiton.io.FileUpdaterHelper;
 
 import java.io.File;
 import java.io.FileInputStream;

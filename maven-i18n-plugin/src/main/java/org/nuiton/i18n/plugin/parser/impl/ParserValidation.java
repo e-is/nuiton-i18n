@@ -19,9 +19,9 @@ package org.nuiton.i18n.plugin.parser.impl;
 
 import java.io.IOException;
 import java.net.URLConnection;
-import org.nuiton.util.SourceEntry;
-import org.nuiton.util.FileUpdater;
-import org.nuiton.util.MirroredFileUpdater;
+import org.nuiton.i18n.plugin.SourceEntry;
+import org.nuiton.io.FileUpdater;
+import org.nuiton.io.MirroredFileUpdater;
 
 import java.io.File;
 import java.net.SocketTimeoutException;

@@ -25,8 +25,8 @@ import java.io.File;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.Locale;
-import org.nuiton.util.PluginHelper;
-import org.nuiton.util.PluginHelper.SortedProperties;
+import org.nuiton.plugin.PluginHelper;
+import org.nuiton.io.SortedProperties;
 
 /**
  * Recupere les différents fichiers des parsers en un fichier de proprietes.

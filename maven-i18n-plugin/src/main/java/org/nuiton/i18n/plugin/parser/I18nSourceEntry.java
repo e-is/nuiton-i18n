@@ -3,7 +3,7 @@ package org.nuiton.i18n.plugin.parser;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
-import org.nuiton.util.SourceEntry;
+import org.nuiton.i18n.plugin.SourceEntry;
 
 /**
  * Customized {@link SourceEntry} for parsers goals.

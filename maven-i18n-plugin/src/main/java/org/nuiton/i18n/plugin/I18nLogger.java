@@ -18,12 +18,11 @@
  */
 package org.nuiton.i18n.plugin;
 
-import org.nuiton.util.SourceEntry;
 import org.apache.maven.plugin.logging.SystemStreamLog;
 
 import java.beans.Introspector;
 import java.io.File;
-import org.nuiton.util.PluginHelper;
+import org.nuiton.plugin.PluginHelper;
 /**
  * Le logger utilisé par les mojo.
  *

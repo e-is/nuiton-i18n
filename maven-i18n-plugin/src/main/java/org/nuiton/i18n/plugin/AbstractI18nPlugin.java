@@ -28,7 +28,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Properties;
 import java.util.SortedSet;
-import org.nuiton.util.PluginHelper;
+import org.nuiton.plugin.PluginHelper;
 
 /**
  * Classe permettant d'obenir les parametres pendant les différentes phases

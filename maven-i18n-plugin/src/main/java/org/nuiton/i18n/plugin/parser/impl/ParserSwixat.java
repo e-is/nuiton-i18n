@@ -18,8 +18,8 @@
 
 package org.nuiton.i18n.plugin.parser.impl;
 
-import org.nuiton.util.SourceEntry;
-import org.nuiton.util.FileUpdater;
+import org.nuiton.i18n.plugin.SourceEntry;
+import org.nuiton.io.FileUpdater;
 
 /**
  * Recuperation des chaines à traduire depuis les fichiers xml Swixat.

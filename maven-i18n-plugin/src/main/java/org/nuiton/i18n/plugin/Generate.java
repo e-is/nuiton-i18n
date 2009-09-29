@@ -19,7 +19,7 @@ package org.nuiton.i18n.plugin;
 
 import org.apache.maven.plugin.MojoExecutionException;
 import org.apache.maven.plugin.MojoFailureException;
-import org.nuiton.util.PluginHelper.SortedProperties;
+import org.nuiton.io.SortedProperties;
 
 import java.io.File;
 import java.io.FileOutputStream;

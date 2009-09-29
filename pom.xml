@@ -202,6 +202,9 @@
         <!-- pour un muli module on doit fixer le projectId -->
         <projectId>i18n</projectId>
 
+        <!-- must be removed after mavenpom release, avoid hudson to break -->
+        <helper.version>1.1.0-SNAPSHOT</helper.version>
+
         <processor.version>1.0.1-SNAPSHOT</processor.version>
         
     </properties>
