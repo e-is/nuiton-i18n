@@ -202,7 +202,7 @@
         <!-- pour un muli module on doit fixer le projectId -->
         <projectId>i18n</projectId>
 
-        <processor.version>1.0.1-SNAPSHOT</processor.version>
+        <processor.version>1.0.1</processor.version>
         
     </properties>
 

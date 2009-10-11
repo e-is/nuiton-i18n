@@ -51,10 +51,10 @@
     <packaging>jar</packaging>
 
     <properties>
+
         <!-- extra files to include in release -->
-        <redmine.releaseFiles>target/${project.artifactId}-${project.version}-deps.zip,
-        target/${project.artifactId}-${project.version}-full.zip
-        </redmine.releaseFiles>
+        <redmine.releaseFiles>${redmine.libReleaseFiles}</redmine.releaseFiles>
+
     </properties>
     
     <build>
