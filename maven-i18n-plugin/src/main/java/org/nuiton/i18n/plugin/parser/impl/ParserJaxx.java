@@ -101,10 +101,6 @@ public class ParserJaxx extends ParserXml {
         this.rulesJaxx = rulesJaxx;
     }
 
-    /*
-     * (non-Javadoc)
-     * @see org.codelutin.i18n.plugin.extension.XmlParser#extract(java.lang.String)
-     */
     @Override
     public String extract(String i18nString) {
         return i18nString.length() == 0 ? null : i18nString;

@@ -134,10 +134,6 @@ public class ParserJava extends AbstractI18nParser {
         }
     }
 
-    /*
-     * (non-Javadoc)
-     * @see org.codelutin.i18n.plugin.core.Parser#parseLine(java.io.File, java.lang.String)
-     */
     @Override
     public void parseLine(File srcFile, String line) {
         String keysSet = filter.parse(line);

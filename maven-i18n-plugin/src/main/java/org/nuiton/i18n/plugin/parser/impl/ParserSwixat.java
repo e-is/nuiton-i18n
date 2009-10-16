@@ -93,10 +93,6 @@ public class ParserSwixat extends ParserXml {
         return "swixat.rules";
     }
 
-    /*
-     * (non-Javadoc)
-     * @see org.codelutin.i18n.plugin.extension.XmlParser#extract(java.lang.String)
-     */
     @Override
     public String extract(String i18nString) {
         return i18nString;

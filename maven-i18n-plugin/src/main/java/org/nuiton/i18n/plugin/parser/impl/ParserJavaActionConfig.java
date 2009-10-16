@@ -49,11 +49,6 @@ public class ParserJavaActionConfig extends ParserJava {
         return "java-action-config.getter";
     }
 
-    /*
-    * (non-Javadoc)
-    * @see org.codelutin.i18n.plugin.extension.XmlParser#extract(java.lang.String)
-    */
-
     public String extract(String i18nString) {
         Matcher matcher = MATCH_PATTERN.matcher(i18nString.trim());
         if (matcher.matches()) {
@@ -62,10 +57,6 @@ public class ParserJavaActionConfig extends ParserJava {
         return null;
     }
 
-    /*
-    * (non-Javadoc)
-    * @see org.codelutin.i18n.plugin.core.Parser#parseLine(java.io.File, java.lang.String)
-    */
     @Override
     public void parseLine(File srcFile, String line) {
         String key = extract(line);
