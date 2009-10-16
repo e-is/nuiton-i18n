@@ -32,10 +32,10 @@ import javax.swing.table.DefaultTableCellRenderer;
 
 import jaxx.runtime.JAXXContext;
 import jaxx.runtime.SwingUtil;
-import jaxx.runtime.swing.MyDefaultCellEditor;
+import jaxx.runtime.swing.editor.MyDefaultCellEditor;
 import jaxx.runtime.swing.wizard.WizardOperationState;
 import jaxx.runtime.swing.wizard.WizardUtil;
-import static jaxx.runtime.JAXXContextEntryDef.newDef;
+import static jaxx.runtime.context.JAXXContextEntryDef.newDef;
 import static jaxx.runtime.Util.checkJAXXContextEntry;
 
 import org.nuiton.i18n.editor.I18nEditorContext;
@@ -65,11 +65,7 @@ public ProjectUI(Window owner, JAXXContext parentContext) {
     if (owner != null) {
         setContextValue(owner, "parent");
     }
-    if (parentContext instanceof jaxx.runtime.JAXXInitialContext) {
-        ((jaxx.runtime.JAXXInitialContext)parentContext).to(this);
-    } else {
-        setContextValue(parentContext);
-    }
+    SwingUtil.initContext(this, parentContext);
     contextInitialized = true;
 }
 

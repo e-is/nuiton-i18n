@@ -279,8 +279,8 @@ treeSelectionModel.addTreeSelectionListener(new TreeSelectionListener() {
         <JToggleButton id='toFlatMode'/>
         <JSeparator orientation='vertical'/>
         <javax.swing.Box.Filler constructorParams='SwingUtil.newMinDimension(), SwingUtil.newMinDimension(), SwingUtil.newMaxXDimension()'/>
-        <JButton id='collapseAll' onActionPerformed='collapseAll((PropertieNode)tree.getSelectionValue())'/>
-        <JButton id='expandAll' onActionPerformed='expandAll((PropertieNode)tree.getSelectionValue())'/>
+        <JButton id='collapseAll' onActionPerformed='collapseAll((PropertieNode)tree.getSelectionPath().getLastPathComponent())'/>
+        <JButton id='expandAll' onActionPerformed='expandAll((PropertieNode)tree.getSelectionPath().getLastPathComponent())'/>
     </JToolBar>
 
     <PropertiesTreeModel id='treeModel' mode='{context.getTreeModelMode()}'/>
@@ -295,8 +295,8 @@ treeSelectionModel.addTreeSelectionListener(new TreeSelectionListener() {
         <!--JScrollPane id='keysView' columnHeaderView='{treeToolBar}'-->
         <JScrollPane id='keysView'>
             <JTree id="tree" constructorParams='treeModel'
-                   onKeyReleased='updateSelectedKey((PropertieNode) tree.getSelectionValue())'
-                   onMouseClicked='updateSelectedKey((PropertieNode) tree.getSelectionValue())'
+                   onKeyReleased='updateSelectedKey((PropertieNode) tree.getSelectionPath().getLastPathComponent())'
+                   onMouseClicked='updateSelectedKey((PropertieNode) tree.getSelectionPath().getLastPathComponent())'
                    cellRenderer='{
                    new DefaultTreeCellRenderer() {
             private static final long serialVersionUID=1L;

@@ -44,9 +44,9 @@ import org.nuiton.util.VersionUtil;
  * et quel est son type (local ou pas).
  * 
  * @author chemit
- * @see jaxx.runtime.DefaultApplicationContext.AutoLoad
+ * @see jaxx.runtime.context.DefaultApplicationContext.AutoLoad
  */
-@jaxx.runtime.DefaultApplicationContext.AutoLoad
+@jaxx.runtime.context.DefaultApplicationContext.AutoLoad
 public class I18nEditorConfig extends org.nuiton.util.ApplicationConfig {
 
     /** to use log facility, just put in your code: log.info(\"...\"); */

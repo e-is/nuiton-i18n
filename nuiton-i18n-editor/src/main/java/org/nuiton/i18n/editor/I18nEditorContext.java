@@ -21,7 +21,7 @@ package org.nuiton.i18n.editor;
 import java.beans.PropertyChangeListener;
 import java.util.List;
 import java.util.Locale;
-import jaxx.runtime.JAXXContextEntryDef;
+import jaxx.runtime.context.JAXXContextEntryDef;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.nuiton.i18n.editor.project.I18nProject;
@@ -37,7 +37,7 @@ import org.nuiton.i18n.editor.ui.I18nEditorUI;
  *
  * @author chemit
  */
-public class I18nEditorContext extends jaxx.runtime.DefaultApplicationContext {
+public class I18nEditorContext extends jaxx.runtime.context.DefaultApplicationContext {
 
     /** to use log facility, just put in your code: log.info(\"...\"); */
     static private final Log log = LogFactory.getLog(I18nEditorContext.class);

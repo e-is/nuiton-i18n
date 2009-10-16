@@ -23,7 +23,7 @@ import org.nuiton.i18n.I18n;
 
 import java.io.IOException;
 import javax.swing.SwingUtilities;
-import jaxx.runtime.JAXXContextEntryDef;
+import jaxx.runtime.context.JAXXContextEntryDef;
 import jaxx.runtime.SwingUtil;
 import jaxx.runtime.Util;
 import org.apache.commons.logging.Log;

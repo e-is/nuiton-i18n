@@ -43,7 +43,7 @@ import javax.swing.JMenuItem;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
-import jaxx.runtime.DefaultApplicationContext.AutoLoad;
+import jaxx.runtime.context.DefaultApplicationContext.AutoLoad;
 import jaxx.runtime.JAXXContext;
 import jaxx.runtime.swing.AboutPanel;
 import jaxx.runtime.swing.editor.config.ConfigUI;
