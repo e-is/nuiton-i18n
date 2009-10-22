@@ -23,7 +23,6 @@ import org.nuiton.i18n.I18n;
 
 import java.io.IOException;
 import javax.swing.SwingUtilities;
-import jaxx.runtime.context.JAXXContextEntryDef;
 import jaxx.runtime.SwingUtil;
 import jaxx.runtime.Util;
 import org.apache.commons.logging.Log;
@@ -61,7 +60,7 @@ public class I18nEditor {
 
             log.info(_("i18neditor.init.context.done", StringUtil.convertTime(startingTime, System.nanoTime())));
 
-            Util.checkJAXXContextEntry(context, JAXXContextEntryDef.newDef(I18nEditorConfig.class));
+            Util.checkJAXXContextEntry(context, Util.newContextEntryDef(I18nEditorConfig.class));
 
             I18nEditorConfig config = context.getContextValue(I18nEditorConfig.class);
 

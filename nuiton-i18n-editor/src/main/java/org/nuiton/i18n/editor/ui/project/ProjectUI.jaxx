@@ -35,7 +35,7 @@ import jaxx.runtime.SwingUtil;
 import jaxx.runtime.swing.editor.MyDefaultCellEditor;
 import jaxx.runtime.swing.wizard.WizardOperationState;
 import jaxx.runtime.swing.wizard.WizardUtil;
-import static jaxx.runtime.context.JAXXContextEntryDef.newDef;
+import static jaxx.runtime.Util.newContextEntryDef;
 import static jaxx.runtime.Util.checkJAXXContextEntry;
 
 import org.nuiton.i18n.editor.I18nEditorContext;
@@ -58,9 +58,9 @@ public ProjectUI(Window owner, JAXXContext parentContext) {
     super(owner);
 
     // verification du context parent
-    checkJAXXContextEntry(parentContext, newDef(ProjectUIModel.class));
-    checkJAXXContextEntry(parentContext, newDef("apply", Runnable.class));
-    checkJAXXContextEntry(parentContext, newDef("cancel", Runnable.class));
+    checkJAXXContextEntry(parentContext, newContextEntryDef(ProjectUIModel.class));
+    checkJAXXContextEntry(parentContext, newContextEntryDef("apply", Runnable.class));
+    checkJAXXContextEntry(parentContext, newContextEntryDef("cancel", Runnable.class));
 
     if (owner != null) {
         setContextValue(owner, "parent");
