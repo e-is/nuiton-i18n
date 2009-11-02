@@ -1,0 +1,16 @@
+----
+Nuiton I18n
+----
+----
+2009-11-02
+----
+
+Présentation
+
+  Projet I18n de traduction composé de deux modules :
+
+  - {{{nuiton-i18n-api/index.html}I18n Api}}
+
+  - {{{maven-i18n-plugin/index.html}I18n Maven Plugin}}
+
+

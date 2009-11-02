@@ -11,10 +11,14 @@
     </poweredBy>
 
     <body>
-        
-        <breadcrumbs>            
-            <item name="${project.name}" href="${project.url}" />
+
+        <breadcrumbs>
+            <item name="${project.name}" href="${project.url}"/>
         </breadcrumbs>
+
+        <menu name="Utilisateur">
+            <item name="Accueil" href="index.html"/>
+        </menu>
 
         <menu ref="modules"/>
 
