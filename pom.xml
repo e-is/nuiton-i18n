@@ -188,7 +188,7 @@
     <!-- ************************************************************* -->
     <!-- *** Project Information ************************************* -->
     <!-- ************************************************************* -->
-    <name>nuiton-i18n - pom</name>
+    <name>I18n project</name>
     <description>Nuiton i18n tools</description>
     <inceptionYear>2008</inceptionYear>
     <url>http://maven-site.nuiton.org/i18n</url>
