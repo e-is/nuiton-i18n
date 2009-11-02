@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
 
     <modelVersion>4.0.0</modelVersion>
 
@@ -9,7 +10,7 @@
     <parent>
         <groupId>org.nuiton</groupId>
         <artifactId>mavenpom</artifactId>
-        <version>1.1.0-SNAPSHOT</version>
+        <version>1.1.0</version>
     </parent>
 
     <artifactId>i18n</artifactId>
@@ -120,10 +121,10 @@
                         <groupId>org.apache.velocity</groupId>
                         <artifactId>velocity</artifactId>
                     </exclusion>
-                
+
                 </exclusions>
             </dependency>
-            
+
             <dependency>
                 <groupId>org.apache.maven.shared</groupId>
                 <artifactId>maven-dependency-tree</artifactId>
@@ -140,7 +141,7 @@
                 <artifactId>commons-collections</artifactId>
                 <version>3.1</version>
             </dependency>
-  
+
             <!-- tests dependencies -->
 
             <dependency>
@@ -203,7 +204,7 @@
         <projectId>i18n</projectId>
 
         <processor.version>1.0.1</processor.version>
-        
+
     </properties>
 
     <build>
@@ -222,6 +223,6 @@
         <developerConnection>scm:svn:http://svn.nuiton.org/svn/i18n/trunk</developerConnection>
         <url>http://www.nuiton.org/repositories/browse/i18n/trunk</url>
     </scm>
-    
+
 </project>
 
