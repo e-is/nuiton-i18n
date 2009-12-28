@@ -1,5 +1,6 @@
 /*
- * *##% Plugin maven pour i18n
+ * *##% 
+ * I18n :: Maven Plugin
  * Copyright (C) 2007 - 2009 CodeLutin
  *
  * This program is free software: you can redistribute it and/or modify
@@ -14,21 +15,20 @@
  *
  * You should have received a copy of the GNU General Lesser Public
  * License along with this program.  If not, see
- * <http://www.gnu.org/licenses/lgpl-3.0.html>. ##%* */
+ * <http://www.gnu.org/licenses/lgpl-3.0.html>.
+ * ##%* */
 package org.nuiton.i18n.plugin;
 
 import org.apache.maven.plugin.AbstractMojo;
-import org.nuiton.i18n.plugin.parser.ParserEvent;
+import org.apache.maven.project.MavenProject;
 import org.nuiton.i18n.I18nUtil;
+import org.nuiton.plugin.PluginHelper;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Locale;
 import java.util.Properties;
 import java.util.SortedSet;
-import org.nuiton.plugin.PluginHelper;
 
 /**
  * Classe permettant d'obenir les parametres pendant les différentes phases
@@ -36,17 +36,20 @@ import org.nuiton.plugin.PluginHelper;
  *
  * @author julien
  */
-public abstract class AbstractI18nPlugin extends AbstractMojo {
+public abstract class AbstractI18nMojo extends AbstractMojo {
 
     /**
      * Le nombre de getters détectés pendant le cycle de vie du build.
      */
     private static int NB_GETTER_FILES = 0;
     /**
-     * Répertoire de stockage des fichiers i18n pour la recuperation des fichiers
-     * de traduction entre librairie
+     * Dependance du projet.
+     *
+     * @parameter default-value="${project}"
+     * @required
+     * @since 1.0.2
      */
-    protected static final String DIRECTORY_INSTALL = "i18n" + File.separatorChar;
+    protected MavenProject project;
     /**
      * Nom du projet.
      *
@@ -92,14 +95,6 @@ public abstract class AbstractI18nPlugin extends AbstractMojo {
      */
     protected boolean genSrc;
     /**
-     * Active la modification de cle.
-     * <p/>
-     * Note: par defaut, on ne l'active pas (build sur serveur non ui).
-     *
-     * @parameter expression="${i18n.keysModifier}" default-value="false"
-     */
-    protected boolean keysModifier;
-    /**
      * verbose flag
      * <p/>
      * Note: si non renseigne, on utilise la propiété <code>maven.verbose</code>.
@@ -115,47 +110,24 @@ public abstract class AbstractI18nPlugin extends AbstractMojo {
      */
     protected boolean silent;
     /**
-     * conserve les anciens fichiers de traduction avec un suffix ~
-     * <p/>
-     * Note: par defaut, on ne l'active pas.
-     *
-     * @parameter expression="${i18n.keepBackup}" default-value="false"
-     */
-    protected boolean keepBackup;
-    /**
      * ne conserve que les clef scannees (et donc traite tous les fichiers)
-     *
+     * <p/>
      * <p/>
      * Note : par default, on ne l'active car rescanne tous les fichiers.
-     *s
+     * s
+     *
      * @parameter expression="${i18n.strictMode}" default-value="false"
      */
     protected boolean strictMode;
-    /** Liste des évènements */
-    protected List<ParserEvent> events = new ArrayList<ParserEvent>();
+
     protected Locale[] locales;
-    /**logger verbeux */
+    /**
+     * logger verbeux
+     */
     protected I18nLogger verboseLog;
 
-    /**
-     * Ajoute un évènement
-     *
-     * @param parserEvent l'évènement d'ajout
-     */
-    protected void addParserEvent(ParserEvent parserEvent) {
-        this.events.add(parserEvent);
-    }
 
-    /**
-     * Supprime un évènement
-     *
-     * @param parserEvent l'évènement de suppression
-     */
-    protected void removeParserEvent(ParserEvent parserEvent) {
-        this.events.remove(parserEvent);
-    }
-
-    public void init() {
+    public void init() throws Exception {
 
         verboseLog = new I18nLogger(this);
 
@@ -170,9 +142,8 @@ public abstract class AbstractI18nPlugin extends AbstractMojo {
     }
 
     /**
-     *
      * @return <code>true</code> si des getters ont etes enregistres pendant
-     * le cycle de vie, <code>false</code> sinon.
+     *         le cycle de vie, <code>false</code> sinon.
      */
     protected boolean needGeneration() {
         boolean needGeneration = NB_GETTER_FILES > 0;
@@ -181,7 +152,7 @@ public abstract class AbstractI18nPlugin extends AbstractMojo {
 
     /**
      * Prend en compte qu'un getter a été détecté.
-     *
+     * <p/>
      * Cela veut dire qu'un goal de parser a détecté des clefs. Il
      * faudra donc activer les goal get et gen.
      */
@@ -204,10 +175,8 @@ public abstract class AbstractI18nPlugin extends AbstractMojo {
     public File getI18nFile(File root, String artifactId, Locale locale, boolean create) throws IOException {
         File file = new File(root.getAbsolutePath() + File.separatorChar + artifactId + "-" + locale.toString() + ".properties");
         if (create && !file.exists()) {
-            if (!file.exists()) {
-                file.getParentFile().mkdirs();
-            }
-            file.createNewFile();
+            PluginHelper.createDirectoryIfNecessary(file.getParentFile());
+            PluginHelper.createNewFile(file);
         }
         return file;
     }
@@ -222,10 +191,8 @@ public abstract class AbstractI18nPlugin extends AbstractMojo {
     public File getGetterFile(File root, String getter, boolean create) throws IOException {
         File file = new File(root.getAbsolutePath() + File.separatorChar + getter);
         if (create && !file.exists()) {
-            if (!file.exists()) {
-                file.getParentFile().mkdirs();
-            }
-            file.createNewFile();
+            PluginHelper.createDirectoryIfNecessary(file.getParentFile());
+            PluginHelper.createNewFile(file);
         }
         return file;
     }
@@ -255,11 +222,17 @@ public abstract class AbstractI18nPlugin extends AbstractMojo {
         if (!emptyEntries.isEmpty()) {
             StringBuilder buffer = new StringBuilder();
             int size = emptyEntries.size();
-            buffer.append("bundle " + locale + " contains " + size + "/" + propertiesOut.size() + " empty entries!");
+            buffer.append("bundle ");
+            buffer.append(locale);
+            buffer.append(" contains ");
+            buffer.append(size);
+            buffer.append("/");
+            buffer.append(propertiesOut.size());
+            buffer.append(" empty entries!");
             if (showEmpty) {
                 int index = 0;
                 for (String key : emptyEntries) {
-                    buffer.append("\n  - " + (index++) + "/" + size + " : " + key);
+                    buffer.append("\n  - ").append(index++).append("/").append(size).append(" : ").append(key);
                 }
             } else {
                 buffer.append(" (use -Di18n.showEmpty to see these entries)");

@@ -1,7 +1,7 @@
 /* 
  * *##% 
- * Maven helper plugin
- * Copyright (C) 2009 CodeLutin
+ * I18n :: Maven Plugin
+ * Copyright (C) 2007 - 2009 CodeLutin
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License as
@@ -20,9 +20,9 @@
  */
 package org.nuiton.i18n.plugin;
 
-import org.nuiton.io.FileUpdater;
 import org.apache.maven.plugin.logging.Log;
 import org.codehaus.plexus.util.DirectoryScanner;
+import org.nuiton.io.FileUpdater;
 
 import java.io.File;
 import java.lang.annotation.Annotation;
@@ -59,7 +59,9 @@ public class SourceEntry {
 
     protected String[] includes;
     protected String[] excludes;
-    /** Files to be find */
+    /**
+     * Files to be find
+     */
     protected String[] files;
 
     protected String[] skipFiles;

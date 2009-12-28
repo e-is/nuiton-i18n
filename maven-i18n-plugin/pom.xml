@@ -85,7 +85,7 @@
     <!-- ************************************************************* -->
     <name>I18n :: Maven Plugin</name>
     <description>
-        Plugin pour maven 2 de génération des bundles pour l'internationnalisation (i18n) des applications java
+        Plugin pour maven 2 de génération des bundles pour l'internationalisation (i18n) des applications java
         basé sur nuiton-i18n-api.
     </description>
     <inceptionYear>2007</inceptionYear>

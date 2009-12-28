@@ -1,5 +1,6 @@
 /* 
- * *##% Plugin maven pour i18n
+ * *##% 
+ * I18n :: Maven Plugin
  * Copyright (C) 2007 - 2009 CodeLutin
  *
  * This program is free software: you can redistribute it and/or modify
@@ -14,48 +15,71 @@
  *
  * You should have received a copy of the GNU General Lesser Public
  * License along with this program.  If not, see
- * <http://www.gnu.org/licenses/lgpl-3.0.html>. ##%* */
+ * <http://www.gnu.org/licenses/lgpl-3.0.html>.
+ * ##%* */
 package org.nuiton.i18n.plugin.parser;
 
 import org.apache.maven.plugin.MojoExecutionException;
 import org.apache.maven.plugin.MojoFailureException;
-import org.nuiton.i18n.plugin.AbstractI18nPlugin;
+import org.nuiton.i18n.plugin.AbstractI18nMojo;
 import org.nuiton.i18n.plugin.I18nLogger;
-import org.nuiton.io.SortedProperties;
-import org.nuiton.i18n.plugin.parser.event.KeysModifier;
+import org.nuiton.i18n.plugin.SourceEntry;
 import org.nuiton.io.FileUpdater;
+import org.nuiton.io.SortedProperties;
+import org.nuiton.plugin.PluginHelper;
+
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import org.nuiton.i18n.plugin.SourceEntry;
 
 /**
  * Abstract implementation for parsing goal.
  *
  * @author tony
  */
-public abstract class AbstractI18nParser extends AbstractI18nPlugin implements Parser {
+public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements Parser {
 
-    /** @return the outGetter to use for the instance (java.getter,...) */
+    /**
+     * @return the outGetter to use for the instance (java.getter,...)
+     */
     protected abstract String getOutGetter();
 
-    /** @return the starting regex expression to catch keys in key modifier */
+    /**
+     * @return the starting regex expression to catch keys in key modifier
+     */
     protected abstract String getKeyModifierStart();
 
-    /** @return the ending regex expression to catch keys in key modifier */
+    /**
+     * @return the ending regex expression to catch keys in key modifier
+     */
     protected abstract String getKeyModifierEnd();
 
-    /** @return the default includes to add to directory scanner */
+    /**
+     * @return the default includes to add to directory scanner
+     */
     protected abstract String[] getDefaultIncludes();
 
-    /** @return the default excludes to add to directory scanner */
+    /**
+     * @return the default excludes to add to directory scanner
+     */
     protected abstract String[] getDefaultExcludes();
 
-    /** @return the default src directory to use in directory scanner */
+    /**
+     * @return the default src directory to use in directory scanner
+     */
     protected abstract File getDefaultBasedir();
 
     public abstract FileUpdater newFileUpdater(SourceEntry entry);
+
+    /**
+     * Active la modification de cle.
+     * <p/>
+     * Note: par defaut, on ne l'active pas (build sur serveur non ui).
+     *
+     * @parameter expression="${i18n.keysModifier}" default-value="false"
+     */
+    protected boolean keysModifier;
     /**
      * treate default entry
      *
@@ -85,6 +109,10 @@ public abstract class AbstractI18nParser extends AbstractI18nPlugin implements P
      * @since 0.9
      */
     protected boolean safeMode;
+    /**
+     * Liste des évènements
+     */
+    protected List<ParserEvent> events = new ArrayList<ParserEvent>();
     protected SortedProperties result;
     protected SortedProperties oldParser;
     protected SortedProperties oldLanguage;
@@ -96,15 +124,16 @@ public abstract class AbstractI18nParser extends AbstractI18nPlugin implements P
     public boolean isStrictMode() {
         return strictMode;
     }
-    
+
     @Override
-    public void init() {
+    public void init() throws Exception {
         super.init();
         t0 = System.nanoTime();
         result = new SortedProperties(encoding);
         oldParser = new SortedProperties(encoding);
         oldLanguage = new SortedProperties(encoding);
-        out.mkdirs();
+        PluginHelper.createDirectoryIfNecessary(out);
+//        out.mkdirs();
         // evenements
         if (keysModifier) {
             addParserEvent(KeysModifier.getInstance(getKeyModifierStart(), getKeyModifierEnd(), encoding));
@@ -115,15 +144,15 @@ public abstract class AbstractI18nParser extends AbstractI18nPlugin implements P
         }
     }
 
-
-    /*
-     * (non-Javadoc)
-     * @see org.apache.maven.plugin.AbstractMojo#execute()
-     */
     @Override
     public void execute() throws MojoExecutionException, MojoFailureException {
 
-        init();
+        try {
+            init();
+        } catch (Exception e) {
+            throw new MojoExecutionException("could not init goal for reason " + e.getMessage(), e);
+        }
+
         if (entries == null || entries.length == 0 && !treateDefaultEntry) {
             // nothing to do
             return;
@@ -154,7 +183,10 @@ public abstract class AbstractI18nParser extends AbstractI18nPlugin implements P
             parse();
 
             // Suppression du fichier sauvegarder
-            saveFile.delete();
+            boolean b = saveFile.delete();
+            if (!b) {
+                throw new IOException("could not delete file " + saveFile);
+            }
 
             int i = treadedFiles.size();
             if (fileTreated == 0) {
@@ -175,11 +207,6 @@ public abstract class AbstractI18nParser extends AbstractI18nPlugin implements P
 
     }
 
-    /**
-     * launch the parse on every given entries.
-     *
-     * @throws IOException if any io pb
-     */
     @Override
     public void parse() throws IOException {
         if (treateDefaultEntry) {
@@ -308,6 +335,24 @@ public abstract class AbstractI18nParser extends AbstractI18nPlugin implements P
     protected void saveGetterFile() throws IOException {
         File getterFile = getGetterFile(out, getOutGetter(), false);
         result.store(getterFile);
+    }
+
+    /**
+     * Ajoute un évènement
+     *
+     * @param parserEvent l'évènement d'ajout
+     */
+    protected void addParserEvent(ParserEvent parserEvent) {
+        this.events.add(parserEvent);
+    }
+
+    /**
+     * Supprime un évènement
+     *
+     * @param parserEvent l'évènement de suppression
+     */
+    protected void removeParserEvent(ParserEvent parserEvent) {
+        this.events.remove(parserEvent);
     }
 
 }

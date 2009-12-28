@@ -1,5 +1,6 @@
 /**
- * *##% Plugin maven pour i18n
+ * *##% 
+ * I18n :: Maven Plugin
  * Copyright (C) 2007 - 2009 CodeLutin
  *
  * This program is free software: you can redistribute it and/or modify
@@ -14,7 +15,8 @@
  *
  * You should have received a copy of the GNU General Lesser Public
  * License along with this program.  If not, see
- * <http://www.gnu.org/licenses/lgpl-3.0.html>. ##%*
+ * <http://www.gnu.org/licenses/lgpl-3.0.html>.
+ * ##%*
  */
 package org.nuiton.i18n.plugin.parser.impl;
 
@@ -25,7 +27,7 @@ package org.nuiton.i18n.plugin.parser.impl;
  * @goal parserJavaTabConfig
  * @phase generate-resources
  */
-public class ParserJavaTabConfig extends ParserJavaActionConfig {
+public class ParserJavaTabConfigMojo extends ParserJavaActionConfigMojo {
 
     @Override
     protected String getOutGetter() {

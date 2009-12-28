@@ -26,6 +26,7 @@
                 <item name="parserXWorks" href="parserValidation-mojo.html"/>
                 <item name="get" href="get-mojo.html"/>
                 <item name="gen" href="gen-mojo.html"/>
+                <item name="collect-i18n-artifacts" href="collect-i18n-artifacts-mojo.html"/>
                 <item name="bundle" href="bundle-mojo.html"/>
                 <item name="help" href="help-mojo.html"/>
             </item>

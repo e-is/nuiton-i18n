@@ -29,6 +29,8 @@ Goals Overview
 
   * {{{gen-mojo.html} i18n:gen}} generate i18n bundle from getters.
 
+  * {{{collect-i18n-artifacts-mojo.html} i18n:collect-i18n-artifacts}} collects all i18n resources throught project dependencies and store the location of resources in a file.
+
   * {{{bundle-mojo.html} i18n:bundle}} generate unique i18n bundle for final application.
 
   * {{{help-mojo.html} i18n:help}} display help.

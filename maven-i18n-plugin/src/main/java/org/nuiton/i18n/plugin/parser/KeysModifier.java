@@ -1,5 +1,6 @@
 /*
- * *##% Plugin maven pour i18n
+ * *##% 
+ * I18n :: Maven Plugin
  * Copyright (C) 2007 - 2009 CodeLutin
  *
  * This program is free software: you can redistribute it and/or modify
@@ -14,20 +15,15 @@
  *
  * You should have received a copy of the GNU General Lesser Public
  * License along with this program.  If not, see
- * <http://www.gnu.org/licenses/lgpl-3.0.html>. ##%* */
+ * <http://www.gnu.org/licenses/lgpl-3.0.html>.
+ * ##%* */
 
-package org.nuiton.i18n.plugin.parser.event;
+package org.nuiton.i18n.plugin.parser;
 
-import org.nuiton.i18n.plugin.parser.ParserEvent;
-import org.nuiton.i18n.plugin.parser.ParserException;
+import org.nuiton.plugin.PluginHelper;
 
-import javax.swing.JButton;
-import javax.swing.JCheckBox;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JTextField;
-import java.awt.Container;
-import java.awt.GridLayout;
+import javax.swing.*;
+import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.WindowAdapter;
@@ -39,7 +35,6 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import org.nuiton.plugin.PluginHelper;
 
 /**
  * IHM permettant de modifier les clés de traduction en direct dans les fichiers

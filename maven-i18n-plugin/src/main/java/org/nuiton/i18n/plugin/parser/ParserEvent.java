@@ -1,5 +1,6 @@
 /*
- * *##% Plugin maven pour i18n
+ * *##% 
+ * I18n :: Maven Plugin
  * Copyright (C) 2007 - 2009 CodeLutin
  *
  * This program is free software: you can redistribute it and/or modify
@@ -14,7 +15,8 @@
  *
  * You should have received a copy of the GNU General Lesser Public
  * License along with this program.  If not, see
- * <http://www.gnu.org/licenses/lgpl-3.0.html>. ##%* */
+ * <http://www.gnu.org/licenses/lgpl-3.0.html>.
+ * ##%* */
 
 package org.nuiton.i18n.plugin.parser;
 
@@ -32,28 +34,28 @@ public interface ParserEvent {
      *
      * @param file
      */
-    public void eventChangeFile(File file);
+    void eventChangeFile(File file);
 
     /**
      * Méthode appelée après le parsing du fichier
      *
      * @param file
      */
-    public void eventNextFile(File file);
+    void eventNextFile(File file);
 
     /**
-     * M�thode appelée quand on change de clé
+     * Méthode appelée quand on change de clé
      *
      * @param keyI18n
      * @param newKey
      */
-    public void eventChangeKey(String keyI18n, boolean newKey);
+    void eventChangeKey(String keyI18n, boolean newKey);
 
     /**
      * Méthode appelée pour récupérer la nouvelle valeur de clé
      *
      * @return la nouvelle clé
      */
-    public String eventGetRealKey();
+    String eventGetRealKey();
 
 }

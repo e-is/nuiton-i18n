@@ -1,5 +1,6 @@
 /*
- * *##% Plugin maven pour i18n
+ * *##% 
+ * I18n :: Maven Plugin
  * Copyright (C) 2007 - 2009 CodeLutin
  *
  * This program is free software: you can redistribute it and/or modify
@@ -14,21 +15,22 @@
  *
  * You should have received a copy of the GNU General Lesser Public
  * License along with this program.  If not, see
- * <http://www.gnu.org/licenses/lgpl-3.0.html>. ##%* */
+ * <http://www.gnu.org/licenses/lgpl-3.0.html>.
+ * ##%* */
 package org.nuiton.i18n.plugin.parser.impl;
 
-import java.io.IOException;
-import java.net.URLConnection;
 import org.nuiton.i18n.plugin.SourceEntry;
 import org.nuiton.io.FileUpdater;
 import org.nuiton.io.MirroredFileUpdater;
-
-import java.io.File;
-import java.net.SocketTimeoutException;
-import java.net.URL;
 import org.xml.sax.EntityResolver;
 import org.xml.sax.InputSource;
 import org.xml.sax.SAXException;
+
+import java.io.File;
+import java.io.IOException;
+import java.net.SocketTimeoutException;
+import java.net.URL;
+import java.net.URLConnection;
 
 /**
  * Récupération des chaine à traduire depuis les fichiers xml de validation.
@@ -40,9 +42,8 @@ import org.xml.sax.SAXException;
  * @goal parserValidation
  * @phase generate-resources
  */
-public class ParserValidation extends ParserXml {
+public class ParserValidationMojo extends ParserXmlMojo {
 
-    public static final String XWORK_PUBLIC_ID = "-//OpenSymphony Group//XWork Validator 1.0.2//EN";
     final URL xworksResource = getClass().getResource("/xwork-validator-1.0.2.dtd");
     /**
      * Source entries (src+includes+excludes) .
@@ -128,10 +129,6 @@ public class ParserValidation extends ParserXml {
     protected String getCoreFileRules() {
         return "validation.rules";
     }
-
-//    public void setRulesJaxx(String rulesJaxx) {
-//        this.rulesValidation = rulesJaxx;
-//    }
 
     @Override
     public String extract(String i18nString) {

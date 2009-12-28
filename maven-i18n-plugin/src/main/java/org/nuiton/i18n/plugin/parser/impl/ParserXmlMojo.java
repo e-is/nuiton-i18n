@@ -1,5 +1,6 @@
 /*
- * *##% Plugin maven pour i18n
+ * *##% 
+ * I18n :: Maven Plugin
  * Copyright (C) 2007 - 2009 CodeLutin
  *
  * This program is free software: you can redistribute it and/or modify
@@ -14,40 +15,38 @@
  *
  * You should have received a copy of the GNU General Lesser Public
  * License along with this program.  If not, see
- * <http://www.gnu.org/licenses/lgpl-3.0.html>. ##%* */
+ * <http://www.gnu.org/licenses/lgpl-3.0.html>.
+ * ##%* */
 package org.nuiton.i18n.plugin.parser.impl;
 
-import javax.xml.parsers.ParserConfigurationException;
-import org.nuiton.i18n.plugin.parser.AbstractI18nParser;
+import org.nuiton.i18n.plugin.parser.AbstractI18nParserMojo;
 import org.nuiton.i18n.plugin.parser.ParserEvent;
 import org.nuiton.i18n.plugin.parser.ParserException;
+import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
+import org.xml.sax.EntityResolver;
 import org.xml.sax.InputSource;
 
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.parsers.ParserConfigurationException;
 import javax.xml.xpath.XPath;
 import javax.xml.xpath.XPathConstants;
 import javax.xml.xpath.XPathExpression;
 import javax.xml.xpath.XPathFactory;
-import java.io.BufferedInputStream;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
-import java.io.IOException;
-import java.io.InputStream;
-import javax.xml.parsers.DocumentBuilder;
-import javax.xml.parsers.DocumentBuilderFactory;
-import org.w3c.dom.Document;
-import org.xml.sax.EntityResolver;
+import java.io.*;
 
 /**
  * Récupération des chaines à traduire depuis les fichiers xml.
  *
  * @author julien
  */
-public abstract class ParserXml extends AbstractI18nParser {
+public abstract class ParserXmlMojo extends AbstractI18nParserMojo {
 
-    /** Taille du buffer pour les lectures/écritures */
+    /**
+     * Taille du buffer pour les lectures/écritures
+     */
     protected static final int BUFFER_SIZE = 8 * 1024;
     /**
      * default src for an entry.
@@ -69,14 +68,18 @@ public abstract class ParserXml extends AbstractI18nParser {
      */
     public abstract String extract(String i18nString);
 
-    /** @return le fichier des rules */
+    /**
+     * @return le fichier des rules
+     */
     protected abstract String getFileRules();
 
-    /** @return le fichier des rules de base à toujours charger */
+    /**
+     * @return le fichier des rules de base à toujours charger
+     */
     protected abstract String getCoreFileRules();
 
     @Override
-    public void init() {
+    public void init() throws Exception {
         super.init();
         this.factory = XPathFactory.newInstance();
         this.rules = getRules(getFileRules());
@@ -110,7 +113,6 @@ public abstract class ParserXml extends AbstractI18nParser {
     @Override
     public void parseFile(File file) {
         NodeList list;
-//        InputSource inputSource = new InputSource(file.getAbsolutePath()); // TODO: A deplacer pour les performances
 
         try {
             int size = result.size();
@@ -118,10 +120,8 @@ public abstract class ParserXml extends AbstractI18nParser {
             // Recherche des clés à partir d'un xpath
 
             Document doc = builder.parse(file.getAbsolutePath());
-//            Document doc = builder.parse(new FileInputStream(file.getAbsolutePath()),xworksResource.getFile());
             XPathExpression expression = xpath.compile(rules);
             list = (NodeList) expression.evaluate(doc, XPathConstants.NODESET);
-//            list = (NodeList) expression.evaluate(inputSource, XPathConstants.NODESET);
 
             for (int index = 0; index < list.getLength(); index++) {
                 Node node = list.item(index);

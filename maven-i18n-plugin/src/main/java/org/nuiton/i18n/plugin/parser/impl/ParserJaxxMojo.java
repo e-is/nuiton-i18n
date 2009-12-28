@@ -1,5 +1,6 @@
 /*
- * *##% Plugin maven pour i18n
+ * *##% 
+ * I18n :: Maven Plugin
  * Copyright (C) 2007 - 2009 CodeLutin
  *
  * This program is free software: you can redistribute it and/or modify
@@ -14,44 +15,49 @@
  *
  * You should have received a copy of the GNU General Lesser Public
  * License along with this program.  If not, see
- * <http://www.gnu.org/licenses/lgpl-3.0.html>. ##%* */
+ * <http://www.gnu.org/licenses/lgpl-3.0.html>.
+ * ##%* */
 
 package org.nuiton.i18n.plugin.parser.impl;
 
 import org.nuiton.i18n.plugin.SourceEntry;
 import org.nuiton.io.FileUpdater;
+import org.nuiton.io.FileUpdaterHelper;
+
+import java.io.File;
 
 /**
- * Recuperation des chaines à traduire depuis les fichiers xml Swixat.
+ * Récupération des chaine à traduire depuis les fichiers xml Jaxx.
  *
  * @author julien
- * @goal parserSwixat
+ * @goal parserJaxx
  * @phase generate-resources
- * @deprecated since 1.0.0 : swixat is dead...
+ * @deprecated since 1.0.0, prefer use the java parser since xml parser can not
+ *             be easly extendable
  */
 @Deprecated
-public class ParserSwixat extends ParserXml {
+public class ParserJaxxMojo extends ParserXmlMojo {
 
     /**
-     * Source entries (src+includes) .
+     * Source entries (src+includes+excludes) .
      *
-     * @parameter expression="${i18n.defaultIncludes}" default-value="**\/*.xml"
+     * @parameter expression="${i18n.defaultIncludes}" default-value="**\/*.jaxx"
      */
     protected String defaultIncludes;
 
     /**
-     * Source entries (src+excludes) .
+     * Where jaxx files should have been generated.
      *
-     * @parameter expression="${i18n.defaultIncludes}" default-value="**\/context.xml"
+     * @parameter expression="${i18n.defaultGenerateBasedir}" default-value="${basedir}/target/generated-sources/java"
      */
-    protected String defaultExcludes;
+    protected File defaultGenerateBasedir;
 
     /**
      * Regles xml.
      *
-     * @parameter expression="${i18n.rulesSwixat}" default-value="swixat.rules"
+     * @parameter expression="${i18n.rulesJaxx}" default-value="jaxx.rules"
      */
-    protected String rulesSwixat;
+    protected String rulesJaxx;
 
     @Override
     public String[] getDefaultIncludes() {
@@ -60,12 +66,17 @@ public class ParserSwixat extends ParserXml {
 
     @Override
     public String[] getDefaultExcludes() {
-        return new String[]{defaultExcludes};
+        return new String[]{};
     }
 
     @Override
     public FileUpdater newFileUpdater(SourceEntry entry) {
-        return null;
+        return FileUpdaterHelper.newJavaFileUpdater(entry.getBasedir(), defaultGenerateBasedir);
+    }
+
+    @Override
+    protected String getOutGetter() {
+        return "jaxx.getter";
     }
 
     @Override
@@ -79,22 +90,22 @@ public class ParserSwixat extends ParserXml {
     }
 
     @Override
-    protected String getOutGetter() {
-        return "swixat.getter";
-    }
-
-    @Override
     protected String getFileRules() {
-        return rulesSwixat;
+        return rulesJaxx;
     }
 
     @Override
     protected String getCoreFileRules() {
-        return "swixat.rules";
+        return "jaxx.rules";
+    }
+
+    public void setRulesJaxx(String rulesJaxx) {
+        this.rulesJaxx = rulesJaxx;
     }
 
     @Override
     public String extract(String i18nString) {
-        return i18nString;
+        return i18nString.length() == 0 ? null : i18nString;
     }
+
 }

@@ -1,5 +1,6 @@
 /*
- * *##% Plugin maven pour i18n
+ * *##% 
+ * I18n :: Maven Plugin
  * Copyright (C) 2007 - 2009 CodeLutin
  *
  * This program is free software: you can redistribute it and/or modify
@@ -14,23 +15,24 @@
  *
  * You should have received a copy of the GNU General Lesser Public
  * License along with this program.  If not, see
- * <http://www.gnu.org/licenses/lgpl-3.0.html>. ##%* */
+ * <http://www.gnu.org/licenses/lgpl-3.0.html>.
+ * ##%* */
 
 package org.nuiton.i18n.plugin.parser.impl;
 
 import org.apache.maven.project.MavenProject;
 import org.nuiton.i18n.plugin.SourceEntry;
-import org.nuiton.i18n.plugin.parser.AbstractI18nParser;
+import org.nuiton.i18n.plugin.parser.AbstractI18nParserMojo;
 import org.nuiton.i18n.plugin.parser.ParserEvent;
 import org.nuiton.i18n.plugin.parser.ParserException;
 import org.nuiton.io.FileUpdater;
 import org.nuiton.io.FileUpdaterHelper;
+import org.nuiton.processor.filters.I18nFilter;
 
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.InputStreamReader;
 import java.io.LineNumberReader;
-import org.nuiton.processor.filters.I18nFilter;
 
 /**
  * Récupération des chaine a traduire depuis les fichiers java.
@@ -39,7 +41,7 @@ import org.nuiton.processor.filters.I18nFilter;
  * @goal parserJava
  * @phase generate-resources
  */
-public class ParserJava extends AbstractI18nParser {
+public class ParserJavaMojo extends AbstractI18nParserMojo {
 
     /**
      * Source entries (src+includes+excludes) .
@@ -109,15 +111,15 @@ public class ParserJava extends AbstractI18nParser {
     protected I18nFilter filter;
 
     @Override
-    public void init() {
+    public void init() throws Exception {
         super.init();
         filter = new I18nFilter();
     }
 
     @Override
     public void parseFile(File srcFile) {
-        LineNumberReader lnr=null;
-        String line=null;
+        LineNumberReader lnr = null;
+        String line = null;
         try {
             lnr = new LineNumberReader(new InputStreamReader(new FileInputStream(srcFile)));
 
@@ -127,8 +129,8 @@ public class ParserJava extends AbstractI18nParser {
             }
 
         } catch (Exception e) {
-            if (line!=null) {
-                getLog().error("could not parse line "+line);
+            if (line != null) {
+                getLog().error("could not parse line " + line);
             }
             throw new ParserException(e);
         }

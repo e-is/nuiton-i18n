@@ -1,5 +1,6 @@
 /*
- * *##% Plugin maven pour i18n
+ * *##% 
+ * I18n :: Maven Plugin
  * Copyright (C) 2007 - 2009 CodeLutin
  *
  * This program is free software: you can redistribute it and/or modify
@@ -14,7 +15,8 @@
  *
  * You should have received a copy of the GNU General Lesser Public
  * License along with this program.  If not, see
- * <http://www.gnu.org/licenses/lgpl-3.0.html>. ##%* */
+ * <http://www.gnu.org/licenses/lgpl-3.0.html>.
+ * ##%* */
 package org.nuiton.i18n.plugin;
 
 import org.apache.maven.plugin.MojoExecutionException;
@@ -35,8 +37,7 @@ import java.util.Locale;
  * @phase generate-resources
  * @execute goal=get
  */
-public class Generate extends AbstractI18nPlugin {
-
+public class GenerateMojo extends AbstractI18nMojo {
     /**
      * Un drapeau pour vérifier que les bundles ne contiennent pas d'entrées vides.
      *
@@ -53,11 +54,23 @@ public class Generate extends AbstractI18nPlugin {
      * @since 1.0.0
      */
     protected boolean showEmpty;
+    /**
+     * conserve les anciens fichiers de traduction avec un suffix ~
+     * <p/>
+     * Note: par defaut, on ne l'active pas.
+     *
+     * @parameter expression="${i18n.keepBackup}" default-value="false"
+     */
+    protected boolean keepBackup;
 
     @Override
     public void execute() throws MojoExecutionException, MojoFailureException {
 
-        init();
+        try {
+            init();
+        } catch (Exception e) {
+            throw new MojoExecutionException("could not init goal for reason " + e.getMessage(), e);
+        }
 
         if (!needGeneration()) {
             getLog().info("Nothing to generate - all files are up to date.");
@@ -133,7 +146,7 @@ public class Generate extends AbstractI18nPlugin {
                         getLog().info("copy  bundle " + locale + " to src");
                     }
                     //}
-                    }
+                }
 
             } catch (IOException e) {
                 getLog().error("File Error I/O ", e);

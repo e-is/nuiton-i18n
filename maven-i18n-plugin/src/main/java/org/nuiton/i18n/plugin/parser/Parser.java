@@ -1,5 +1,6 @@
 /*
- * *##% Plugin maven pour i18n
+ * *##% 
+ * I18n :: Maven Plugin
  * Copyright (C) 2007 - 2009 CodeLutin
  *
  * This program is free software: you can redistribute it and/or modify
@@ -14,7 +15,8 @@
  *
  * You should have received a copy of the GNU General Lesser Public
  * License along with this program.  If not, see
- * <http://www.gnu.org/licenses/lgpl-3.0.html>. ##%* */
+ * <http://www.gnu.org/licenses/lgpl-3.0.html>.
+ * ##%* */
 
 package org.nuiton.i18n.plugin.parser;
 
@@ -24,7 +26,7 @@ import java.io.IOException;
 /**
  * Interface type pour la définition d'un nouveau parser.
  * <p/>
- * Une implantation abstraite est proposée : {@link AbstractI18nParser}.
+ * Une implantation abstraite est proposée : {@link AbstractI18nParserMojo}.
  *
  * @author julien
  */
@@ -35,14 +37,14 @@ public interface Parser {
      *
      * @throws java.io.IOException if any io pb
      */
-    public void parse() throws IOException;
+    void parse() throws IOException;
 
     /**
      * Parse sur un fichier
      *
      * @param file le fichier à parser
      */
-    public void parseFile(File file);
+    void parseFile(File file);
 
     /**
      * Parse une partie du fichier
@@ -50,6 +52,6 @@ public interface Parser {
      * @param file le fichier à parser
      * @param args ? TODO
      */
-    public void parseLine(File file, String args);
+    void parseLine(File file, String args);
 
 }

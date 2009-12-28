@@ -1,5 +1,6 @@
 /*
- * *##% Plugin maven pour i18n
+ * *##% 
+ * I18n :: Maven Plugin
  * Copyright (C) 2007 - 2009 CodeLutin
  *
  * This program is free software: you can redistribute it and/or modify
@@ -14,19 +15,20 @@
  *
  * You should have received a copy of the GNU General Lesser Public
  * License along with this program.  If not, see
- * <http://www.gnu.org/licenses/lgpl-3.0.html>. ##%* */
+ * <http://www.gnu.org/licenses/lgpl-3.0.html>.
+ * ##%* */
 package org.nuiton.i18n.plugin;
 
 import org.apache.maven.plugin.MojoExecutionException;
 import org.apache.maven.plugin.MojoFailureException;
 import org.codehaus.plexus.util.DirectoryScanner;
+import org.nuiton.io.SortedProperties;
+import org.nuiton.plugin.PluginHelper;
 
 import java.io.File;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.Locale;
-import org.nuiton.plugin.PluginHelper;
-import org.nuiton.io.SortedProperties;
 
 /**
  * Recupere les différents fichiers des parsers en un fichier de proprietes.
@@ -35,16 +37,16 @@ import org.nuiton.io.SortedProperties;
  * @goal get
  * @phase generate-resources
  */
-public class Getter extends AbstractI18nPlugin {
+public class GetterMojo extends AbstractI18nMojo {
 
-    /*
-     * (non-Javadoc)
-     * @see org.apache.maven.plugin.AbstractMojo#execute()
-     */
     @Override
     public void execute() throws MojoExecutionException, MojoFailureException {
 
-        init();
+        try {
+            init();
+        } catch (Exception e) {
+            throw new MojoExecutionException("could not init goal for reason " + e.getMessage(), e);
+        }
 
         if (!needGeneration()) {
             if (verbose) {
@@ -59,8 +61,10 @@ public class Getter extends AbstractI18nPlugin {
 
         try {
             File bundleGetters = new File(out.getAbsolutePath() + File.separatorChar + artifactId + ".properties");
-            bundleGetters.createNewFile();
-
+            boolean b = bundleGetters.createNewFile();
+            if (!b) {
+                throw new IOException("could not create file " + bundleGetters);
+            }
             DirectoryScanner ds = new DirectoryScanner();
             ds.setBasedir(out);
             ds.setIncludes(new String[]{"*.getter"});
@@ -73,7 +77,7 @@ public class Getter extends AbstractI18nPlugin {
                 File bundleGetter = getGetterFile(out, file, false);
                 concactProperties(bundleGetter, bundleGetters);
                 if (genSrc) {
-                    bundleGetter.delete();
+                    PluginHelper.deleteFile(bundleGetter);
                 }
                 if (!silent) {
                     getLog().info("import getter " + bundleGetter.getName() + " in " + PluginHelper.convertTime(System.nanoTime() - t0));
@@ -82,7 +86,7 @@ public class Getter extends AbstractI18nPlugin {
 
             // Création des bundles
             for (Locale locale : locales) {
-                if (!silent && getLog().isDebugEnabled()) {
+                if (getLog().isDebugEnabled()) {
                     getLog().debug("generate bundle for locale " + locale);
                 }
                 File bundleOut = getI18nFile(out, artifactId, locale, false);
@@ -91,20 +95,20 @@ public class Getter extends AbstractI18nPlugin {
                     getLog().info("generate bundle " + locale);
                 }
             }
-
-            bundleGetters.delete();
+            PluginHelper.deleteFile(bundleGetters);
         } catch (IOException e) {
             getLog().error("File Error I/O ", e);
             throw new MojoFailureException("File Error I/O");
         }
     }
 
+
     /**
      * Concatene deux fichiers de proprietes
      *
      * @param in  le fichier entrant
      * @param out le fichier sortant
-     * @throws IOException  si problème pendant la sauvegarde ou fichier non trouvé.
+     * @throws IOException si problème pendant la sauvegarde ou fichier non trouvé.
      */
     protected void concactProperties(File in, File out) throws IOException {
         SortedProperties propertiesIn = new SortedProperties(encoding).load(in);
