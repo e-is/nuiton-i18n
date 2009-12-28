@@ -1,5 +1,6 @@
 /* 
- * *##% Lutin utilities library
+ * *##% 
+ * I18n :: Api
  * Copyright (C) 2004 - 2009 CodeLutin
  *
  * This program is free software: you can redistribute it and/or modify
@@ -14,7 +15,8 @@
  *
  * You should have received a copy of the GNU General Lesser Public
  * License along with this program.  If not, see
- * <http://www.gnu.org/licenses/lgpl-3.0.html>. ##%* */
+ * <http://www.gnu.org/licenses/lgpl-3.0.html>.
+ * ##%* */
 
 package org.nuiton.util;
 
