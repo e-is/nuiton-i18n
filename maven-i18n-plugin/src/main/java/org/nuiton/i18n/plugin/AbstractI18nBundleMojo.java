@@ -79,13 +79,4 @@ public abstract class AbstractI18nBundleMojo extends AbstractI18nMojo {
         return bundleOut;
     }
 
-    @Override
-    public void init() throws Exception {
-        super.init();
-
-        if (locales == null || locales.length == 0) {
-            throw new IllegalStateException("il faut au moins une locale declaree (utiliser la propriete 'bundles')");
-        }
-    }
-
 }

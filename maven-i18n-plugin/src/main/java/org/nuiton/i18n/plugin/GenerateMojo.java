@@ -19,13 +19,10 @@
  * ##%* */
 package org.nuiton.i18n.plugin;
 
-import org.apache.maven.plugin.MojoExecutionException;
-import org.apache.maven.plugin.MojoFailureException;
 import org.nuiton.io.SortedProperties;
 
 import java.io.File;
 import java.io.FileOutputStream;
-import java.io.IOException;
 import java.util.Arrays;
 import java.util.Locale;
 
@@ -64,19 +61,16 @@ public class GenerateMojo extends AbstractI18nMojo {
     protected boolean keepBackup;
 
     @Override
-    public void execute() throws MojoExecutionException, MojoFailureException {
-
-        try {
-            init();
-        } catch (Exception e) {
-            throw new MojoExecutionException("could not init goal for reason " + e.getMessage(), e);
-        }
-
+    protected boolean checkSkip() {
         if (!needGeneration()) {
-            getLog().info("Nothing to generate - all files are up to date.");
-            return;
+            getLog().info("No getter detected - all files are up to date.");
+            return false;
         }
+        return true;
+    }
 
+    @Override
+    protected void doAction() throws Exception {
         if (!silent) {
             getLog().info("config - src basedir : " + src.getAbsolutePath());
             getLog().info("config - out basedir : " + out.getAbsolutePath());
@@ -86,72 +80,156 @@ public class GenerateMojo extends AbstractI18nMojo {
             if (!silent) {
                 getLog().info("prepare bundle for locale " + locale);
             }
-            try {
-                // Merge
-                File bundleSrc = getI18nFile(src, artifactId, locale, false);
-                File bundleOut = getI18nFile(out, artifactId, locale, false);
+            // Merge
+            File bundleSrc = getI18nFile(src, artifactId, locale, false);
+            File bundleOut = getI18nFile(out, artifactId, locale, false);
 
-                SortedProperties propertiesSrc = new SortedProperties(encoding);
+            SortedProperties propertiesSrc = new SortedProperties(encoding);
 
-                if (bundleSrc.exists()) {
-                    propertiesSrc.load(bundleSrc);
+            if (bundleSrc.exists()) {
+                propertiesSrc.load(bundleSrc);
+            }
+
+            SortedProperties propertiesOut = new SortedProperties(encoding);
+
+            if (!strictMode) {
+                // si on n'est pas en mode strict, on doit push back in bundle out, all the bundle src keys
+                propertiesOut.putAll(propertiesSrc);
+            }
+            propertiesOut.load(bundleOut);
+
+            // Parcours des clés
+            for (Object key : propertiesOut.keySet()) {
+                Object oldKey = propertiesOut.get(key);
+                Object value = propertiesSrc.get(oldKey);
+
+                // Récupération de la clé si elle a été renommée
+                if (!key.equals(oldKey) && value == null) {
+                    value = propertiesSrc.get(key);
                 }
 
-                SortedProperties propertiesOut = new SortedProperties(encoding);
-
-                if (!strictMode) {
-                    // si on n'est pas en mode strict, on doit push back in bundle out, all the bundle src keys
-                    propertiesOut.putAll(propertiesSrc);
+                if (value != null) {
+                    propertiesOut.put(key, value);
+                } else {
+                    propertiesOut.put(key, "");
                 }
-                propertiesOut.load(bundleOut);
+            }
 
-                // Parcours des clés
-                for (Object key : propertiesOut.keySet()) {
-                    Object oldKey = propertiesOut.get(key);
-                    Object value = propertiesSrc.get(oldKey);
+            //fixme : on devrait laisser le fichier en utf8 ?
+            //propertiesOut.store(bundleOut);
+            propertiesOut.store(new FileOutputStream(bundleOut));
 
-                    // Récupération de la clé si elle a été renommée
-                    if (!key.equals(oldKey) && value == null) {
-                        value = propertiesSrc.get(key);
-                    }
+            // Sauvegarde avant copie
+            if (genSrc && keepBackup) {
+                backupFile(bundleSrc);
+            }
+            if (!silent) {
+                getLog().info("merge bundle " + locale + " to out");
+            }
 
-                    if (value != null) {
-                        propertiesOut.put(key, value);
-                    } else {
-                        propertiesOut.put(key, "");
-                    }
-                }
+            if (checkBundle) {
+                checkBundle(locale, propertiesOut, showEmpty);
+            }
 
-                //fixme : on devrait laisser le fichier en utf8 ?
-                //propertiesOut.store(bundleOut);
-                propertiesOut.store(new FileOutputStream(bundleOut));
-
-                // Sauvegarde avant copie
-                if (genSrc && keepBackup) {
-                    backupFile(bundleSrc);
-                }
+            if (genSrc) {
+                // Copie des fichiers dans les sources
+                copyFile(bundleOut, bundleSrc);
                 if (!silent) {
-                    getLog().info("merge bundle " + locale + " to out");
+                    getLog().info("copy bundle " + locale + " to src");
                 }
-
-                if (checkBundle) {
-                    checkBundle(locale, propertiesOut, showEmpty);
-                }
-
-                if (genSrc) {
-                    // Copie des fichiers dans les sources
-                    copyFile(bundleOut, bundleSrc);
-                    //if (verbose) {
-                    if (!silent) {
-                        getLog().info("copy  bundle " + locale + " to src");
-                    }
-                    //}
-                }
-
-            } catch (IOException e) {
-                getLog().error("File Error I/O ", e);
-                throw new MojoFailureException("File Error I/O ");
             }
         }
     }
+
+//    @Override
+//    public void execute() throws MojoExecutionException, MojoFailureException {
+//
+//        try {
+//            init();
+//        } catch (Exception e) {
+//            throw new MojoExecutionException("could not init goal for reason " + e.getMessage(), e);
+//        }
+//
+//        if (!needGeneration()) {
+//            getLog().info("Nothing to generate - all files are up to date.");
+//            return;
+//        }
+//
+//        if (!silent) {
+//            getLog().info("config - src basedir : " + src.getAbsolutePath());
+//            getLog().info("config - out basedir : " + out.getAbsolutePath());
+//            getLog().info("config - locales     : " + Arrays.toString(locales));
+//        }
+//        for (Locale locale : locales) {
+//            if (!silent) {
+//                getLog().info("prepare bundle for locale " + locale);
+//            }
+//            try {
+//                // Merge
+//                File bundleSrc = getI18nFile(src, artifactId, locale, false);
+//                File bundleOut = getI18nFile(out, artifactId, locale, false);
+//
+//                SortedProperties propertiesSrc = new SortedProperties(encoding);
+//
+//                if (bundleSrc.exists()) {
+//                    propertiesSrc.load(bundleSrc);
+//                }
+//
+//                SortedProperties propertiesOut = new SortedProperties(encoding);
+//
+//                if (!strictMode) {
+//                    // si on n'est pas en mode strict, on doit push back in bundle out, all the bundle src keys
+//                    propertiesOut.putAll(propertiesSrc);
+//                }
+//                propertiesOut.load(bundleOut);
+//
+//                // Parcours des clés
+//                for (Object key : propertiesOut.keySet()) {
+//                    Object oldKey = propertiesOut.get(key);
+//                    Object value = propertiesSrc.get(oldKey);
+//
+//                    // Récupération de la clé si elle a été renommée
+//                    if (!key.equals(oldKey) && value == null) {
+//                        value = propertiesSrc.get(key);
+//                    }
+//
+//                    if (value != null) {
+//                        propertiesOut.put(key, value);
+//                    } else {
+//                        propertiesOut.put(key, "");
+//                    }
+//                }
+//
+//                //fixme : on devrait laisser le fichier en utf8 ?
+//                //propertiesOut.store(bundleOut);
+//                propertiesOut.store(new FileOutputStream(bundleOut));
+//
+//                // Sauvegarde avant copie
+//                if (genSrc && keepBackup) {
+//                    backupFile(bundleSrc);
+//                }
+//                if (!silent) {
+//                    getLog().info("merge bundle " + locale + " to out");
+//                }
+//
+//                if (checkBundle) {
+//                    checkBundle(locale, propertiesOut, showEmpty);
+//                }
+//
+//                if (genSrc) {
+//                    // Copie des fichiers dans les sources
+//                    copyFile(bundleOut, bundleSrc);
+//                    //if (verbose) {
+//                    if (!silent) {
+//                        getLog().info("copy  bundle " + locale + " to src");
+//                    }
+//                    //}
+//                }
+//
+//            } catch (IOException e) {
+//                getLog().error("File Error I/O ", e);
+//                throw new MojoFailureException("File Error I/O ");
+//            }
+//        }
+//    }
 }

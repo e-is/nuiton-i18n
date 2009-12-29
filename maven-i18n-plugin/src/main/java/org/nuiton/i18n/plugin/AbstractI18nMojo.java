@@ -19,9 +19,9 @@
  * ##%* */
 package org.nuiton.i18n.plugin;
 
-import org.apache.maven.plugin.AbstractMojo;
 import org.apache.maven.project.MavenProject;
 import org.nuiton.i18n.I18nUtil;
+import org.nuiton.plugin.AbstractPlugin;
 import org.nuiton.plugin.PluginHelper;
 
 import java.io.File;
@@ -36,7 +36,7 @@ import java.util.SortedSet;
  *
  * @author julien
  */
-public abstract class AbstractI18nMojo extends AbstractMojo {
+public abstract class AbstractI18nMojo extends AbstractPlugin {
 
     /**
      * Le nombre de getters détectés pendant le cycle de vie du build.
@@ -119,15 +119,23 @@ public abstract class AbstractI18nMojo extends AbstractMojo {
      * @parameter expression="${i18n.strictMode}" default-value="false"
      */
     protected boolean strictMode;
-
+    /**
+     * les locales a traiter
+     */
     protected Locale[] locales;
     /**
      * logger verbeux
      */
     protected I18nLogger verboseLog;
 
+    @Override
+    protected boolean checkPackaging() {
+        // nothing to do on a pom module
+        return !acceptPackaging(Packaging.pom);
+    }
 
     public void init() throws Exception {
+//    public boolean init() throws Exception {
 
         verboseLog = new I18nLogger(this);
 
@@ -135,6 +143,10 @@ public abstract class AbstractI18nMojo extends AbstractMojo {
             getLog().info("config - verbose mode is on");
         }
         locales = I18nUtil.parseLocales(bundles);
+        if (locales == null || locales.length == 0) {
+            throw new IllegalStateException("Il faut au moins une locale declaree (utiliser la propriete 'bundles')");
+        }
+//        return true;
     }
 
     public String getArtifactId() {
@@ -175,8 +187,7 @@ public abstract class AbstractI18nMojo extends AbstractMojo {
     public File getI18nFile(File root, String artifactId, Locale locale, boolean create) throws IOException {
         File file = new File(root.getAbsolutePath() + File.separatorChar + artifactId + "-" + locale.toString() + ".properties");
         if (create && !file.exists()) {
-            PluginHelper.createDirectoryIfNecessary(file.getParentFile());
-            PluginHelper.createNewFile(file);
+            createNewFile(file);
         }
         return file;
     }
@@ -191,30 +202,30 @@ public abstract class AbstractI18nMojo extends AbstractMojo {
     public File getGetterFile(File root, String getter, boolean create) throws IOException {
         File file = new File(root.getAbsolutePath() + File.separatorChar + getter);
         if (create && !file.exists()) {
-            PluginHelper.createDirectoryIfNecessary(file.getParentFile());
-            PluginHelper.createNewFile(file);
+            createNewFile(file);
         }
         return file;
     }
 
-    /**
-     * @param root   le repertoire ou sont stockes les fichiers getter
-     * @param getter le nom du getter
-     * @return le fichier i18n
-     */
-    public File getGetterFileBackup(File root, String getter) {
-        return new File(root.getAbsolutePath() + File.separatorChar + getter + '~');
-    }
 
-    /**
-     * @param root       le reertoire ou sont stockes les fichiers i18n
-     * @param artifactId le nom de l'artifact
-     * @param bundle     le nom du bundle
-     * @return le fichier i18n de backup
-     */
-    public File getI18nFileBackup(File root, String artifactId, Locale bundle) {
-        return new File(root.getAbsolutePath() + File.separatorChar + artifactId + "-" + bundle.toString() + ".properties~");
-    }
+//    /**
+//     * @param root   le repertoire ou sont stockes les fichiers getter
+//     * @param getter le nom du getter
+//     * @return le fichier i18n
+//     */
+//    public File getGetterFileBackup(File root, String getter) {
+//        return new File(root.getAbsolutePath() + File.separatorChar + getter + '~');
+//    }
+
+//    /**
+//     * @param root       le reertoire ou sont stockes les fichiers i18n
+//     * @param artifactId le nom de l'artifact
+//     * @param bundle     le nom du bundle
+//     * @return le fichier i18n de backup
+//     */
+//    public File getI18nFileBackup(File root, String artifactId, Locale bundle) {
+//        return new File(root.getAbsolutePath() + File.separatorChar + artifactId + "-" + bundle.toString() + ".properties~");
+//    }
 
     protected void checkBundle(Locale locale, Properties propertiesOut, boolean showEmpty) {
         // on verifie qu'il n'y a pas de traduction vide
@@ -245,11 +256,42 @@ public abstract class AbstractI18nMojo extends AbstractMojo {
         }
     }
 
-    protected void backupFile(File f) throws IOException {
-        PluginHelper.copy(f, new File(f.getAbsolutePath() + "~"));
+
+    public File getBackupFile(File file) {
+        return new File(file.getAbsolutePath() + "~");
     }
 
-    protected void copyFile(File src, File dst) throws IOException {
-        PluginHelper.copy(src, dst);
+    protected void backupFile(File f) throws IOException {
+        File dst = getBackupFile(f);
+        copyFile(f, dst);
+    }
+
+//    protected void copyFile(File src, File dst) throws IOException {
+//        PluginHelper.copy(src, dst);
+//    }
+
+
+    public String getEncoding() {
+        return encoding;
+    }
+
+    public void setEncoding(String encoding) {
+        this.encoding = encoding;
+    }
+
+    public MavenProject getProject() {
+        return project;
+    }
+
+    public void setProject(MavenProject project) {
+        this.project = project;
+    }
+
+    public boolean isVerbose() {
+        return verbose;
+    }
+
+    public void setVerbose(boolean verbose) {
+        this.verbose = verbose;
     }
 }

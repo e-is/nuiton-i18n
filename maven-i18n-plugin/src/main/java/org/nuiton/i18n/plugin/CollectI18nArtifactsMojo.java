@@ -27,8 +27,6 @@ import org.apache.maven.artifact.repository.ArtifactRepository;
 import org.apache.maven.artifact.resolver.ArtifactCollector;
 import org.apache.maven.artifact.resolver.filter.ArtifactFilter;
 import org.apache.maven.artifact.resolver.filter.ScopeArtifactFilter;
-import org.apache.maven.plugin.MojoExecutionException;
-import org.apache.maven.plugin.MojoFailureException;
 import org.apache.maven.shared.dependency.tree.DependencyNode;
 import org.apache.maven.shared.dependency.tree.DependencyTreeBuilder;
 import org.apache.maven.shared.dependency.tree.DependencyTreeBuilderException;
@@ -56,7 +54,6 @@ import java.util.Map;
  *          $Author: tchemit $
  * @goal collect-i18n-artifacts
  * @phase generate-resources
- * @execute goal=gen
  * @requiresProject true
  * @requiresDependencyResolution runtime
  * @since 1.0.2
@@ -106,61 +103,88 @@ public class CollectI18nArtifactsMojo extends AbstractI18nBundleMojo {
     public void init() throws Exception {
         super.init();
 
-        if (locales == null || locales.length == 0) {
-            throw new IllegalStateException("il faut au moins une locale declaree (utiliser la propriete 'bundles')");
-        }
-
         PluginHelper.createDirectoryIfNecessary(collectOutputDir);
     }
 
     @Override
-    public void execute() throws MojoExecutionException, MojoFailureException {
+    protected void doAction() throws Exception {
 
-        if ("pom".equals(project.getPackaging()) || "site".equals(project.getPackaging())) {
-            getLog().info("skip goal for none java-based packaging.");
+        // detects the i18n artifacts (only once since it cost some times)...
+        i18nArtifacts = detectI18nArtifacts();
+
+        if (i18nArtifacts.length == 0) {
+            getLog().warn("no i18n artifact detected.");
             return;
         }
 
-        try {
-            init();
-        } catch (Exception e) {
-            throw new MojoExecutionException("could not init goal for reason " + e.getMessage(), e);
-        }
+        for (Locale locale : locales) {
 
-        try {
+            if (!silent) {
+                getLog().info("generate collected i18n artifacts for locale " + locale);
+            }
+            URL[] urls = getCollectI18nResources(locale);
 
-            // detects the i18n artifacts (only once since it cost some times)...
-            i18nArtifacts = detectI18nArtifacts();
-
-            if (i18nArtifacts.length == 0) {
-                getLog().warn("no i18n artifact detected.");
+            if (urls.length == 0) {
+                getLog().warn("no i18n bundles for locale " + locale);
                 return;
             }
 
-            for (Locale locale : locales) {
+            File bundleOut = getCollectOutputFile(locale, true);
 
-                if (!silent) {
-                    getLog().info("generate collected i18n artifacts for locale " + locale);
-                }
-                URL[] urls = getCollectI18nResources(locale);
+            storeCollectI18nResources(bundleOut, urls);
 
-                if (urls.length == 0) {
-                    getLog().warn("no i18n bundles for locale " + locale);
-                    return;
-                }
-
-                File bundleOut = getCollectOutputFile(locale, true);
-
-                storeCollectI18nResources(bundleOut, urls);
-
-                getLog().info("collected " + urls.length + " i18n artifacts for locale " + locale + " stored in " + bundleOut);
-            }
-        } catch (IOException e) {
-            throw new MojoExecutionException("could not treate i18n artifacts", e);
-        } catch (DependencyTreeBuilderException e) {
-            throw new MojoExecutionException("could not obtain i18n artifacts", e);
+            getLog().info("collected " + urls.length + " i18n artifacts for locale " + locale + " stored in " + bundleOut);
         }
     }
+
+//    @Override
+//    public void execute() throws MojoExecutionException, MojoFailureException {
+//
+//        if ("pom".equals(project.getPackaging()) || "site".equals(project.getPackaging())) {
+//            getLog().info("skip goal for none java-based packaging.");
+//            return;
+//        }
+//
+//        try {
+//            init();
+//        } catch (Exception e) {
+//            throw new MojoExecutionException("could not init goal for reason " + e.getMessage(), e);
+//        }
+//
+//        try {
+//
+//            // detects the i18n artifacts (only once since it cost some times)...
+//            i18nArtifacts = detectI18nArtifacts();
+//
+//            if (i18nArtifacts.length == 0) {
+//                getLog().warn("no i18n artifact detected.");
+//                return;
+//            }
+//
+//            for (Locale locale : locales) {
+//
+//                if (!silent) {
+//                    getLog().info("generate collected i18n artifacts for locale " + locale);
+//                }
+//                URL[] urls = getCollectI18nResources(locale);
+//
+//                if (urls.length == 0) {
+//                    getLog().warn("no i18n bundles for locale " + locale);
+//                    return;
+//                }
+//
+//                File bundleOut = getCollectOutputFile(locale, true);
+//
+//                storeCollectI18nResources(bundleOut, urls);
+//
+//                getLog().info("collected " + urls.length + " i18n artifacts for locale " + locale + " stored in " + bundleOut);
+//            }
+//        } catch (IOException e) {
+//            throw new MojoExecutionException("could not treate i18n artifacts", e);
+//        } catch (DependencyTreeBuilderException e) {
+//            throw new MojoExecutionException("could not obtain i18n artifacts", e);
+//        }
+//    }
 
     @Override
     protected URL[] getCollectI18nResources(Locale locale) throws IOException, DependencyTreeBuilderException {
@@ -194,7 +218,7 @@ public class CollectI18nArtifactsMojo extends AbstractI18nBundleMojo {
                 getLog().info("add " + path);
             }
         }
-        PluginHelper.writeString(bundleOut, buffer.toString(), encoding);
+        writeFile(bundleOut, buffer.toString(), encoding);
     }
 
     /**

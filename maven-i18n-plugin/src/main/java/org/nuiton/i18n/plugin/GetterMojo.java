@@ -19,8 +19,6 @@
  * ##%* */
 package org.nuiton.i18n.plugin;
 
-import org.apache.maven.plugin.MojoExecutionException;
-import org.apache.maven.plugin.MojoFailureException;
 import org.codehaus.plexus.util.DirectoryScanner;
 import org.nuiton.io.SortedProperties;
 import org.nuiton.plugin.PluginHelper;
@@ -40,67 +38,122 @@ import java.util.Locale;
 public class GetterMojo extends AbstractI18nMojo {
 
     @Override
-    public void execute() throws MojoExecutionException, MojoFailureException {
-
-        try {
-            init();
-        } catch (Exception e) {
-            throw new MojoExecutionException("could not init goal for reason " + e.getMessage(), e);
-        }
+    protected boolean checkSkip() {
 
         if (!needGeneration()) {
-            if (verbose) {
-                getLog().info("Nothing to generate - all files are up to date.");
-            }
-            return;
+//            if (verbose) {
+            getLog().info("No getter detected - all files are up to date.");
+//            }
+            return false;
         }
+        return true;
+    }
+
+    @Override
+    protected void doAction() throws Exception {
+
         if (!silent) {
             getLog().info("config - basedir : " + out.getAbsolutePath());
             getLog().info("config - locales     : " + Arrays.toString(locales));
         }
 
-        try {
-            File bundleGetters = new File(out.getAbsolutePath() + File.separatorChar + artifactId + ".properties");
-            boolean b = bundleGetters.createNewFile();
-            if (!b) {
-                throw new IOException("could not create file " + bundleGetters);
-            }
-            DirectoryScanner ds = new DirectoryScanner();
-            ds.setBasedir(out);
-            ds.setIncludes(new String[]{"*.getter"});
-            ds.scan();
-            String[] files = ds.getIncludedFiles();
+        File bundleGetters = new File(out.getAbsolutePath() + File.separatorChar + artifactId + ".properties");
+        createNewFile(bundleGetters);
+        DirectoryScanner ds = new DirectoryScanner();
+        ds.setBasedir(out);
+        ds.setIncludes(new String[]{"*.getter"});
+        ds.scan();
+        String[] files = ds.getIncludedFiles();
 
-            // Fusion des fichiers propriétés des différents parsers
-            for (String file : files) {
-                long t0 = System.nanoTime();
-                File bundleGetter = getGetterFile(out, file, false);
-                concactProperties(bundleGetter, bundleGetters);
-                if (genSrc) {
-                    PluginHelper.deleteFile(bundleGetter);
-                }
-                if (!silent) {
-                    getLog().info("import getter " + bundleGetter.getName() + " in " + PluginHelper.convertTime(System.nanoTime() - t0));
-                }
+        // Fusion des fichiers propriétés des différents parsers
+        for (String file : files) {
+            long t0 = System.nanoTime();
+            File bundleGetter = getGetterFile(out, file, false);
+            concactProperties(bundleGetter, bundleGetters);
+            if (genSrc) {
+                deleteFile(bundleGetter);
             }
-
-            // Création des bundles
-            for (Locale locale : locales) {
-                if (getLog().isDebugEnabled()) {
-                    getLog().debug("generate bundle for locale " + locale);
-                }
-                File bundleOut = getI18nFile(out, artifactId, locale, false);
-                copyFile(bundleGetters, bundleOut);
-                if (!silent && verbose) {
-                    getLog().info("generate bundle " + locale);
-                }
+            if (!silent) {
+                getLog().info("import getter " + bundleGetter.getName() + " in " + PluginHelper.convertTime(System.nanoTime() - t0));
             }
-            PluginHelper.deleteFile(bundleGetters);
-        } catch (IOException e) {
-            getLog().error("File Error I/O ", e);
-            throw new MojoFailureException("File Error I/O");
         }
+
+        // Création des bundles
+        for (Locale locale : locales) {
+            if (getLog().isDebugEnabled()) {
+                getLog().debug("generate bundle for locale " + locale);
+            }
+            File bundleOut = getI18nFile(out, artifactId, locale, false);
+            copyFile(bundleGetters, bundleOut);
+            if (!silent && verbose) {
+                getLog().info("generate bundle " + locale);
+            }
+        }
+        deleteFile(bundleGetters);
     }
+
+//    @Override
+//    public void execute() throws MojoExecutionException, MojoFailureException {
+//
+//        try {
+//            init();
+//        } catch (Exception e) {
+//            throw new MojoExecutionException("could not init goal for reason " + e.getMessage(), e);
+//        }
+//
+//        if (!needGeneration()) {
+//            if (verbose) {
+//                getLog().info("Nothing to generate - all files are up to date.");
+//            }
+//            return;
+//        }
+//        if (!silent) {
+//            getLog().info("config - basedir : " + out.getAbsolutePath());
+//            getLog().info("config - locales     : " + Arrays.toString(locales));
+//        }
+//
+//        try {
+//            File bundleGetters = new File(out.getAbsolutePath() + File.separatorChar + artifactId + ".properties");
+//            boolean b = bundleGetters.createNewFile();
+//            if (!b) {
+//                throw new IOException("could not create file " + bundleGetters);
+//            }
+//            DirectoryScanner ds = new DirectoryScanner();
+//            ds.setBasedir(out);
+//            ds.setIncludes(new String[]{"*.getter"});
+//            ds.scan();
+//            String[] files = ds.getIncludedFiles();
+//
+//            // Fusion des fichiers propriétés des différents parsers
+//            for (String file : files) {
+//                long t0 = System.nanoTime();
+//                File bundleGetter = getGetterFile(out, file, false);
+//                concactProperties(bundleGetter, bundleGetters);
+//                if (genSrc) {
+//                    PluginHelper.deleteFile(bundleGetter);
+//                }
+//                if (!silent) {
+//                    getLog().info("import getter " + bundleGetter.getName() + " in " + PluginHelper.convertTime(System.nanoTime() - t0));
+//                }
+//            }
+//
+//            // Création des bundles
+//            for (Locale locale : locales) {
+//                if (getLog().isDebugEnabled()) {
+//                    getLog().debug("generate bundle for locale " + locale);
+//                }
+//                File bundleOut = getI18nFile(out, artifactId, locale, false);
+//                copyFile(bundleGetters, bundleOut);
+//                if (!silent && verbose) {
+//                    getLog().info("generate bundle " + locale);
+//                }
+//            }
+//            PluginHelper.deleteFile(bundleGetters);
+//        } catch (IOException e) {
+//            getLog().error("File Error I/O ", e);
+//            throw new MojoFailureException("File Error I/O");
+//        }
+//    }
 
 
     /**

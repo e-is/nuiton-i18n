@@ -19,14 +19,11 @@
  * ##%* */
 package org.nuiton.i18n.plugin.parser;
 
-import org.apache.maven.plugin.MojoExecutionException;
-import org.apache.maven.plugin.MojoFailureException;
 import org.nuiton.i18n.plugin.AbstractI18nMojo;
 import org.nuiton.i18n.plugin.I18nLogger;
 import org.nuiton.i18n.plugin.SourceEntry;
 import org.nuiton.io.FileUpdater;
 import org.nuiton.io.SortedProperties;
-import org.nuiton.plugin.PluginHelper;
 
 import java.io.File;
 import java.io.IOException;
@@ -110,6 +107,15 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
      */
     protected boolean safeMode;
     /**
+     * flag to save previous getter in a backup before doing parsing.
+     * <p/>
+     * Note: by default, do not perform backup (but it was here originaly so let it possible...)
+     *
+     * @parameter expression="${i18n.backupGetter}" default-value="false"
+     * @since 1.0.2
+     */
+    protected boolean backupGetter;
+    /**
      * Liste des évènements
      */
     protected List<ParserEvent> events = new ArrayList<ParserEvent>();
@@ -132,12 +138,19 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
         result = new SortedProperties(encoding);
         oldParser = new SortedProperties(encoding);
         oldLanguage = new SortedProperties(encoding);
-        PluginHelper.createDirectoryIfNecessary(out);
+        createDirectoryIfNecessary(out);
 //        out.mkdirs();
         // evenements
         if (keysModifier) {
             addParserEvent(KeysModifier.getInstance(getKeyModifierStart(), getKeyModifierEnd(), encoding));
         }
+
+        // check there is something to treate
+        if (entries == null || entries.length == 0 && !treateDefaultEntry) {
+            // nothing to do
+            throw new IllegalStateException("No entry defined and treateDefaultEntry is false, will skip the goal.");
+        }
+
         treadedFiles = new ArrayList<File>();
         if (!silent && verbose) {
             showTouchedFiles = true;
@@ -145,19 +158,7 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
     }
 
     @Override
-    public void execute() throws MojoExecutionException, MojoFailureException {
-
-        try {
-            init();
-        } catch (Exception e) {
-            throw new MojoExecutionException("could not init goal for reason " + e.getMessage(), e);
-        }
-
-        if (entries == null || entries.length == 0 && !treateDefaultEntry) {
-            // nothing to do
-            return;
-        }
-
+    protected void doAction() throws Exception {
         if (!silent && safeMode) {
             getLog().info("config - safeMode is on (could be slower).");
         }
@@ -165,47 +166,107 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
             getLog().info("config - strictMode is on (all files will be parsed).");
         }
 
-        try {
-            // Reprise sur un ancien parsing
-            File oldParserFile = getGetterFile(out, getOutGetter(), true);
-            File saveFile = getGetterFileBackup(out, getOutGetter());
+        // Reprise sur un ancien parsing
+        File oldParserFile = getGetterFile(out, getOutGetter(), true);
+        File saveFile = getBackupFile(oldParserFile);
+//        File saveFile = getGetterFileBackup(out, getOutGetter());
 
-            oldParser.load(oldParserFile);
-            copyFile(oldParserFile, saveFile);
-
-            // Anciennes cles disponnibles
-            //fixme : pourquoi on utilise un bundle precis ? le premier ici, je ne comprends pas
-            File oldLanguageFile = getI18nFile(src, artifactId, locales[0], true);
-
-            oldLanguage.load(oldLanguageFile);
-
-            // Parsing
-            parse();
-
-            // Suppression du fichier sauvegarder
-            boolean b = saveFile.delete();
-            if (!b) {
-                throw new IOException("could not delete file " + saveFile);
-            }
-
-            int i = treadedFiles.size();
-            if (fileTreated == 0) {
-                if (!silent) {
-                    getLog().info("Nothing to generate - all files are up to date.");
-                }
-            } else {
-                if (!silent) {
-                    getLog().info(getVerboseLog().getLogEntry("parsing is done. [treated file(s) : " + i + '/' + fileTreated + "]", fileTreated, 0, t0));
-                }
-                addGetter();
-            }
-
-        } catch (Exception e) {
-            getLog().error("Error code parsing ", e);
-            throw new MojoFailureException("Error code parsing");
+        oldParser.load(oldParserFile);
+        if (backupGetter) {
+            backupFile(oldParserFile);
+//            copyFile(oldParserFile, saveFile);
         }
 
+        // Anciennes cles disponnibles
+        //fixme : pourquoi on utilise un bundle precis ? le premier ici, je ne comprends pas
+        File oldLanguageFile = getI18nFile(src, artifactId, locales[0], true);
+
+        oldLanguage.load(oldLanguageFile);
+
+        // Parsing
+        parse();
+
+        // Suppression du fichier sauvegarder
+        if (!backupGetter) {
+            deleteFile(saveFile);
+        }
+
+        int i = treadedFiles.size();
+
+        if (fileTreated == 0) {
+            if (!silent) {
+                getLog().info("Nothing was parsed - all files are up to date.");
+            }
+        } else {
+            if (!silent) {
+                getLog().info(getVerboseLog().getLogEntry("Parsing is done. [treated file(s) : " + i + '/' + fileTreated + "]", fileTreated, 0, t0));
+            }
+            addGetter();
+        }
     }
+
+//    @Override
+//    public void execute() throws MojoExecutionException, MojoFailureException {
+//
+//        try {
+//            init();
+//        } catch (Exception e) {
+//            throw new MojoExecutionException("could not init goal for reason " + e.getMessage(), e);
+//        }
+//
+//        if (entries == null || entries.length == 0 && !treateDefaultEntry) {
+//            // nothing to do
+//            return;
+//        }
+//
+//        if (!silent && safeMode) {
+//            getLog().info("config - safeMode is on (could be slower).");
+//        }
+//        if (!silent && strictMode) {
+//            getLog().info("config - strictMode is on (all files will be parsed).");
+//        }
+//
+//        try {
+//            // Reprise sur un ancien parsing
+//            File oldParserFile = getGetterFile(out, getOutGetter(), true);
+//            File saveFile = getGetterFileBackup(out, getOutGetter());
+//
+//            oldParser.load(oldParserFile);
+//            copyFile(oldParserFile, saveFile);
+//
+//            // Anciennes cles disponnibles
+//            //fixme : pourquoi on utilise un bundle precis ? le premier ici, je ne comprends pas
+//            File oldLanguageFile = getI18nFile(src, artifactId, locales[0], true);
+//
+//            oldLanguage.load(oldLanguageFile);
+//
+//            // Parsing
+//            parse();
+//
+//            // Suppression du fichier sauvegarder
+//            boolean b = saveFile.delete();
+//            if (!b) {
+//                throw new IOException("could not delete file " + saveFile);
+//            }
+//
+//            int i = treadedFiles.size();
+//            if (fileTreated == 0) {
+//                if (!silent) {
+//                    getLog().info("Nothing to generate - all files are up to date.");
+//                }
+//            } else {
+//                if (!silent) {
+//                    getLog().info(getVerboseLog().getLogEntry("parsing is done. [treated file(s) : " + i + '/' + fileTreated + "]", fileTreated, 0, t0));
+//                }
+//                addGetter();
+//            }
+//
+//        } catch (Exception e) {
+//            getLog().error("Error code parsing ", e);
+//            throw new MojoFailureException("Error code parsing");
+//        }
+//
+//    }
 
     @Override
     public void parse() throws IOException {

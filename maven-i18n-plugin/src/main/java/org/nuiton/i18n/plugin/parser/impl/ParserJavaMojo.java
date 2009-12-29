@@ -20,7 +20,6 @@
 
 package org.nuiton.i18n.plugin.parser.impl;
 
-import org.apache.maven.project.MavenProject;
 import org.nuiton.i18n.plugin.SourceEntry;
 import org.nuiton.i18n.plugin.parser.AbstractI18nParserMojo;
 import org.nuiton.i18n.plugin.parser.ParserEvent;
@@ -56,14 +55,6 @@ public class ParserJavaMojo extends AbstractI18nParserMojo {
      * @parameter expression="${i18n.defaultBasedir}" default-value="${basedir}/src/main/java"
      */
     protected File defaultBasedir;
-
-    /**
-     * Dependance du projet.
-     *
-     * @parameter default-value="${project}"
-     * @readonly
-     */
-    protected MavenProject project;
 
     /**
      * Repertoire sources des fichiers i18n.
@@ -118,7 +109,7 @@ public class ParserJavaMojo extends AbstractI18nParserMojo {
 
     @Override
     public void parseFile(File srcFile) {
-        LineNumberReader lnr = null;
+        LineNumberReader lnr;
         String line = null;
         try {
             lnr = new LineNumberReader(new InputStreamReader(new FileInputStream(srcFile)));
