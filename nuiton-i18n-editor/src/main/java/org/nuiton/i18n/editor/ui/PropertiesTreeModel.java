@@ -56,7 +56,7 @@ public class PropertiesTreeModel extends DefaultTreeModel {
      */
     public PropertiesTreeModel(TreeModelMode mode, String... list) {
         super(null);
-        this.keys = list;
+        keys = list;
 
         // Création de la racine (qui n'est jamais affichee)
         PropertieNode r = new PropertieNode("");

@@ -31,7 +31,7 @@
 }
 
 #descriptionPane {
-    columnHeaderView:{new JLabel(_("i18neditor.common.descrition"), jaxx.runtime.Util.getUIManagerActionIcon("information"), 10)};
+    columnHeaderView:{new JLabel(_("i18neditor.common.descrition"), SwingUtil.getUIManagerActionIcon("information"), 10)};
 }
 
 #description {

@@ -34,7 +34,6 @@ public class DirectoryI18nProject extends AbstractI18nProject {
     protected File directorySource = new File("");
 
     public DirectoryI18nProject() {
-        super();
     }
 
     public File getDirectorySource() {

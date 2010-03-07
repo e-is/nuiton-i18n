@@ -92,7 +92,11 @@ public class I18nProjectFactory {
         try {
             Properties p = new Properties();
             stream = new FileInputStream(projectFile);
-            p.load(stream);
+            try {
+                p.load(stream);
+            } finally {
+                stream.close();
+            }
 
             String tmp = p.getProperty(AbstractI18nProjectProvider.CLASS_PARAMETER);
             Class<? extends I18nProject> projectClass = (Class<? extends I18nProject>) Class.forName(tmp);
@@ -152,7 +156,7 @@ public class I18nProjectFactory {
     public static <P extends I18nProject> I18nProjectProvider<P> getProvider(Class<P> projectClass) {
 
         for (I18nProjectProvider<?> p : getProviders()) {
-            if (p.getType() == projectClass) {
+            if (projectClass.equals(p.getType())) {
                 return (I18nProjectProvider<P>) p;
             }
         }

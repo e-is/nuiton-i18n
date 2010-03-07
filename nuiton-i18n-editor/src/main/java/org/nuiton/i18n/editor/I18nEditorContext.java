@@ -21,7 +21,9 @@ package org.nuiton.i18n.editor;
 import java.beans.PropertyChangeListener;
 import java.util.List;
 import java.util.Locale;
-import jaxx.runtime.Util;
+
+import jaxx.runtime.JAXXUtil;
+import jaxx.runtime.context.DefaultApplicationContext;
 import jaxx.runtime.context.JAXXContextEntryDef;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
@@ -38,18 +40,18 @@ import org.nuiton.i18n.editor.ui.I18nEditorUI;
  *
  * @author chemit
  */
-public class I18nEditorContext extends jaxx.runtime.context.DefaultApplicationContext {
+public class I18nEditorContext extends DefaultApplicationContext {
 
     /** to use log facility, just put in your code: log.info(\"...\"); */
     static private final Log log = LogFactory.getLog(I18nEditorContext.class);
     //-------------------------------------------
     // UI instances
     //-------------------------------------------    
-    public static final JAXXContextEntryDef<I18nEditorUI> MAIN_UI_ENTRY_DEF = Util.newContextEntryDef("mainui", I18nEditorUI.class);
-    public static final JAXXContextEntryDef<I18nProject> PROJECT_DEF = Util.newContextEntryDef(I18nProject.class);
-    private static final JAXXContextEntryDef<String> SELECTED_KEY_DEF = Util.newContextEntryDef("selectedKey", String.class);
-    private static final JAXXContextEntryDef<String> RE_SELECTED_KEY_DEF = Util.newContextEntryDef("reSelectedKey", String.class);
-    private static final JAXXContextEntryDef<TreeModelMode> TREE_MODEL_MODE_DEF = Util.newContextEntryDef(TreeModelMode.class);
+    public static final JAXXContextEntryDef<I18nEditorUI> MAIN_UI_ENTRY_DEF = JAXXUtil.newContextEntryDef("mainui", I18nEditorUI.class);
+    public static final JAXXContextEntryDef<I18nProject> PROJECT_DEF = JAXXUtil.newContextEntryDef(I18nProject.class);
+    private static final JAXXContextEntryDef<String> SELECTED_KEY_DEF = JAXXUtil.newContextEntryDef("selectedKey", String.class);
+    private static final JAXXContextEntryDef<String> RE_SELECTED_KEY_DEF = JAXXUtil.newContextEntryDef("reSelectedKey", String.class);
+    private static final JAXXContextEntryDef<TreeModelMode> TREE_MODEL_MODE_DEF = JAXXUtil.newContextEntryDef(TreeModelMode.class);
     public static final String PROJECT_PROPERTY = "project";
     public static final String SELECTED_PACKAGES_PROPERTY = "selectedPackages";
     public static final String SELECTED_BUNDLES_PROPERTY = "selectedBundles";
@@ -58,8 +60,7 @@ public class I18nEditorContext extends jaxx.runtime.context.DefaultApplicationCo
     /** Séparateur des propriétés */
     public static final String SEPARATOR = ".";
     /**
-     * l'intance partagée accessible après un appel à la méthode
-     * {@link #init()}
+     * l'intance partagée accessible
      */
     protected static I18nEditorContext instance;
 
@@ -67,10 +68,8 @@ public class I18nEditorContext extends jaxx.runtime.context.DefaultApplicationCo
      * Récupération du contexte applicatif.
      *
      * @return l'instance partagé du contexte.
-     * @throws IllegalStateException si le contexte n'a pas été initialisé via
-     *                               la méthode {@link #init()}
      */
-    public static synchronized I18nEditorContext get() throws IllegalStateException {
+    public static synchronized I18nEditorContext get() {
         if (instance == null) {
             instance = new I18nEditorContext();
         }
@@ -82,7 +81,6 @@ public class I18nEditorContext extends jaxx.runtime.context.DefaultApplicationCo
     protected final Object lock = new Object();
 
     protected I18nEditorContext() {
-        super();
         TREE_MODEL_MODE_DEF.setContextValue(this, TreeModelMode.TREE);
     }
 
@@ -205,7 +203,7 @@ public class I18nEditorContext extends jaxx.runtime.context.DefaultApplicationCo
     /**
      * close the application's context.
      *
-     * @throws java.lang.Exception if any pb while closing
+     * @throws Exception if any pb while closing
      */
     public void close() throws Exception {
         if (log.isDebugEnabled()) {
@@ -326,7 +324,9 @@ public class I18nEditorContext extends jaxx.runtime.context.DefaultApplicationCo
     };
 
     public void removeJaxxPropertyChangeListener() {
-        PropertyChangeListener[] toRemove = jaxx.runtime.Util.findJaxxPropertyChangeListener(DEFAULT_JAXX_PCS, getPropertyChangeListeners());
+        PropertyChangeListener[] toRemove =
+                JAXXUtil.findJaxxPropertyChangeListener(
+                        DEFAULT_JAXX_PCS, getPropertyChangeListeners());
         if (toRemove == null || toRemove.length == 0) {
             return;
         }

@@ -40,7 +40,6 @@ public class JarI18nProject extends AbstractI18nProject {
     protected boolean uniqueJarDefinition;
 
     public JarI18nProject() {
-        super();
     }
 
     public File getJarSource() {

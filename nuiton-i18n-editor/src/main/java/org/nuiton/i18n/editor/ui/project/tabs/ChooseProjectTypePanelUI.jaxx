@@ -26,6 +26,9 @@
 <AbstractProjectTabPanelUI _step='{ProjectStep.CHOOSE_PROJECT_TYPE}'>
 
     <script><![CDATA[
+import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
+    
 import org.nuiton.i18n.editor.*;
 import org.nuiton.i18n.editor.project.*;
 import org.nuiton.i18n.editor.ui.project.*;

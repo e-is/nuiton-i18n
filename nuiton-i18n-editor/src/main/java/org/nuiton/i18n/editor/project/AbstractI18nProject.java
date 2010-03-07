@@ -37,7 +37,7 @@ import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.nuiton.i18n.bundle.I18nBundle;
 import org.nuiton.i18n.bundle.I18nBundleEntry;
-import org.nuiton.i18n.bundle.I18nBundleFactory;
+import org.nuiton.i18n.bundle.I18nBundleUtil;
 
 /**
  *
@@ -75,10 +75,10 @@ public class AbstractI18nProject implements I18nProject {
     protected PropertyChangeSupport pcs;
 
     protected AbstractI18nProject() {
-        this.resources = new LinkedHashMap<String, Properties>();
-        this.selectedBundles = new ArrayList<Locale>();
-        this.selectedPackages = new ArrayList<String>();
-        this.pcs = new PropertyChangeSupport(this);
+        resources = new LinkedHashMap<String, Properties>();
+        selectedBundles = new ArrayList<Locale>();
+        selectedPackages = new ArrayList<String>();
+        pcs = new PropertyChangeSupport(this);
     }
 
     @Override
@@ -129,12 +129,12 @@ public class AbstractI18nProject implements I18nProject {
 
     @Override
     public String[] getPackages() {
-        return I18nBundleFactory.getBundleNames(i18nBundles);
+        return I18nBundleUtil.getBundleNames(i18nBundles);
     }
 
     @Override
     public Locale[] getBundles() {
-        return I18nBundleFactory.getLocales(i18nBundles);
+        return I18nBundleUtil.getLocales(i18nBundles);
     }
 
     @Override
@@ -249,7 +249,7 @@ public class AbstractI18nProject implements I18nProject {
     @Override
     public void copyDefinitionTo(I18nProject project) {
         // check we are on the same type of project
-        if (project.getClass() != getClass()) {
+        if (!getClass().equals(project.getClass())) {
             throw new IllegalArgumentException("copyDefinitionTo method must use same project type, but was not! (required : " + getClass() + ", but find " + project.getClass() + 3);
         }
         project.setName(name);
@@ -268,7 +268,7 @@ public class AbstractI18nProject implements I18nProject {
                 selectedPackages.clear();
 
                 // detections des bundles i18n a partir des urls donnees
-                List<I18nBundle> tmp = I18nBundleFactory.detectBundles(urls.toArray(new URL[urls.size()]));
+                List<I18nBundle> tmp = I18nBundleUtil.detectBundles(urls.toArray(new URL[urls.size()]));
                 i18nBundles = tmp.toArray(new I18nBundle[tmp.size()]);
 
                 selectedBundles.addAll(Arrays.asList(getBundles()));

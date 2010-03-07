@@ -18,13 +18,15 @@
  */
 package org.nuiton.i18n.editor;
 
+import jaxx.runtime.JAXXUtil;
 import org.nuiton.i18n.editor.ui.I18nEditorUIHandler;
 import org.nuiton.i18n.I18n;
 
 import java.io.IOException;
+import java.util.Arrays;
+import java.util.Date;
 import javax.swing.SwingUtilities;
 import jaxx.runtime.SwingUtil;
-import jaxx.runtime.Util;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.nuiton.i18n.editor.ui.I18nEditorUI;
@@ -47,12 +49,12 @@ public class I18nEditor {
      * Lancement de l'interface
      *
      * @param args path to manage
-     * @throws java.io.IOException if any IO exception
+     * @throws IOException if any IO exception
      */
     public static void main(String[] args) throws IOException {
 
         startingTime = System.nanoTime();
-        log.info("I18nEditor start at " + new java.util.Date() + " args: " + java.util.Arrays.toString(args));
+        log.info("I18nEditor start at " + new Date() + " args: " + Arrays.toString(args));
 
         try {
 
@@ -60,7 +62,7 @@ public class I18nEditor {
 
             log.info(_("i18neditor.init.context.done", StringUtil.convertTime(startingTime, System.nanoTime())));
 
-            Util.checkJAXXContextEntry(context, Util.newContextEntryDef(I18nEditorConfig.class));
+            JAXXUtil.checkJAXXContextEntry(context, JAXXUtil.newContextEntryDef(I18nEditorConfig.class));
 
             I18nEditorConfig config = context.getContextValue(I18nEditorConfig.class);
 
@@ -115,7 +117,7 @@ public class I18nEditor {
 
                     // force to kill main thread
 
-                    log.info(_("i18neditor.init.closed", new java.util.Date()));
+                    log.info(_("i18neditor.init.closed", new Date()));
                     Runtime.getRuntime().halt(0);
                 } catch (Exception ex) {
                     log.error("error while closing " + ex.getMessage(), ex);
@@ -154,7 +156,7 @@ public class I18nEditor {
         }
 
         if (log.isDebugEnabled()) {
-            log.debug("init done in " + (StringUtil.convertTime(t0, System.nanoTime())));
+            log.debug("init done in " + StringUtil.convertTime(t0, System.nanoTime()));
         }
         return context;
     }
@@ -170,7 +172,7 @@ public class I18nEditor {
 
         System.out.println("Actions:");
         for (I18nEditorConfig.Action a : I18nEditorConfig.Action.values()) {
-            System.out.println("\t" + java.util.Arrays.toString(a.aliases) + "(" + a.action + "):" + a.description);
+            System.out.println("\t" + Arrays.toString(a.aliases) + "(" + a.action + "):" + a.description);
         }
         disableMainUI();
     }

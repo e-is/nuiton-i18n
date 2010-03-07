@@ -30,6 +30,9 @@
     <style source='I18nEditorUI.css'/>
 
     <script><![CDATA[
+import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
+
 import jaxx.runtime.SwingUtil;
 import javax.swing.tree.*;
 import java.util.Locale;
@@ -266,7 +269,7 @@ treeSelectionModel.addTreeSelectionListener(new TreeSelectionListener() {
             <jaxx.runtime.swing.editor.I18nEditor id='changeI18n'
                                                   opaque='false'
                                                   showText='false'
-                                                  locales='{java.util.Arrays.asList(org.nuiton.i18n.I18n.getLoader().getLocales())}'
+                                                  locales='{java.util.Arrays.asList(org.nuiton.i18n.I18n.getStore().getLocales())}'
                                                   selectedLocale='{config.getLocale()}'/>
         </JToolBar>
     </JMenuBar>

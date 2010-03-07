@@ -26,6 +26,9 @@
     <script><![CDATA[
 import jaxx.runtime.SwingUtil;
 
+import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
+
 import org.nuiton.i18n.editor.*;
 import org.nuiton.i18n.editor.project.I18nProject;
 import org.nuiton.i18n.editor.project.AbstractI18nProject;

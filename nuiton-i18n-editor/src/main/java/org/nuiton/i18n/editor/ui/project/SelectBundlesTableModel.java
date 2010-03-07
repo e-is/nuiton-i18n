@@ -20,6 +20,7 @@ package org.nuiton.i18n.editor.ui.project;
 
 import java.net.URL;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import javax.swing.table.AbstractTableModel;
@@ -46,8 +47,7 @@ public class SelectBundlesTableModel extends AbstractTableModel {
     protected boolean selectAll;
 
     public SelectBundlesTableModel() {
-        super();
-        selected = new java.util.HashSet<Integer>();
+        selected = new HashSet<Integer>();
     }
 
     @Override
@@ -62,7 +62,7 @@ public class SelectBundlesTableModel extends AbstractTableModel {
 
     public void setUrls(List<URL> entries) {
         // on nettoye toujours le model lors de l'init d'une entité
-        this.entries = new java.util.ArrayList<URL>(entries);
+        this.entries = new ArrayList<URL>(entries);
 //        selected.clear();
         // par defaut, on selectionne toutes les references
         setSelectAll(true);
@@ -173,7 +173,6 @@ public class SelectBundlesTableModel extends AbstractTableModel {
                 }
             }
             fireTableCellUpdated(rowIndex, columnIndex);
-            return;
         }
 
         // no edit for others columns

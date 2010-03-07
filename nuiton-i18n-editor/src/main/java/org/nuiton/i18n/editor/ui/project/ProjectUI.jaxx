@@ -35,8 +35,8 @@ import jaxx.runtime.SwingUtil;
 import jaxx.runtime.swing.editor.MyDefaultCellEditor;
 import jaxx.runtime.swing.wizard.WizardOperationState;
 import jaxx.runtime.swing.wizard.WizardUtil;
-import static jaxx.runtime.Util.newContextEntryDef;
-import static jaxx.runtime.Util.checkJAXXContextEntry;
+import static jaxx.runtime.JAXXUtil.newContextEntryDef;
+import static jaxx.runtime.JAXXUtil.checkJAXXContextEntry;
 
 import org.nuiton.i18n.editor.I18nEditorContext;
 import org.nuiton.i18n.editor.I18nEditorConfig;

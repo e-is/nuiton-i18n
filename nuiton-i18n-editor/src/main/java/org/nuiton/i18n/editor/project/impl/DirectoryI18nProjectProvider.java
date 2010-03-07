@@ -27,10 +27,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.Properties;
 import java.util.TreeMap;
-import org.nuiton.i18n.I18n;
 import org.nuiton.i18n.editor.project.I18nProjectConfigurePanelUI;
 import org.nuiton.i18n.editor.ui.project.ProjectUIModel;
 import org.nuiton.util.ConverterUtil;
+
+import static org.nuiton.i18n.I18n.*;
 
 /**
  *
@@ -39,7 +40,10 @@ import org.nuiton.util.ConverterUtil;
 public class DirectoryI18nProjectProvider extends AbstractI18nProjectProvider<DirectoryI18nProject> {
 
     public DirectoryI18nProjectProvider() {
-        super(DirectoryI18nProject.class, I18n.n_("i18neditor.project.type.directory"), I18n.n_("i18neditor.project.type.directory.description"));
+        super(DirectoryI18nProject.class,
+              n_("i18neditor.project.type.directory"),
+              n_("i18neditor.project.type.directory.description")
+        );
     }
 
     @Override

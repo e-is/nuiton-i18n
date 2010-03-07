@@ -18,6 +18,8 @@
  */
 package org.nuiton.i18n.editor.ui.project;
 
+import jaxx.runtime.swing.wizard.WizardStep;
+
 import static org.nuiton.i18n.I18n.n_;
 
 /**
@@ -25,32 +27,32 @@ import static org.nuiton.i18n.I18n.n_;
  *
  * @author tchemit
  */
-public enum ProjectStep implements jaxx.runtime.swing.wizard.WizardStep {
+public enum ProjectStep implements WizardStep {
 
-    /**
-     * pour choisir le type de projet a creer (@see ProjectType)
-     */
-    CHOOSE_PROJECT_TYPE(n_("i18neditor.project.step.chooseProjectType"), n_("i18neditor.project.step.chooseProjectType.description")),
-    /**
-     * pour configurer un projet
-     */
-    CONFIGURE_PROJECT(n_("i18neditor.project.step.configureProject"), n_("i18neditor.project.step.configureProject.description")),
-    /**
-     * pour choisir les bundles parmis ceux trouvés
-     */
-    SELECT_BUNDLES(n_("i18neditor.project.step.selecteBundles"), n_("i18neditor.project.step.selecteBundles.description")),
-    /**
-     * pour renseigner si on persiste le projet
-     */
-    PERSIST(n_("i18neditor.project.step.persist"), n_("i18neditor.project.step.persist.description")),
-    /**
-     * pour confirmer et charger le projet
-     */
-    RESUME(n_("i18neditor.project.step.resume"), n_("i18neditor.project.step.resume.description"));
+    /** pour choisir le type de projet a creer (@see ProjectType) */
+    CHOOSE_PROJECT_TYPE(
+            n_("i18neditor.project.step.chooseProjectType"),
+            n_("i18neditor.project.step.chooseProjectType.description")),
+    /** pour configurer un projet */
+    CONFIGURE_PROJECT(
+            n_("i18neditor.project.step.configureProject"),
+            n_("i18neditor.project.step.configureProject.description")),
+    /** pour choisir les bundles parmis ceux trouvés */
+    SELECT_BUNDLES(
+            n_("i18neditor.project.step.selecteBundles"),
+            n_("i18neditor.project.step.selecteBundles.description")),
+    /** pour renseigner si on persiste le projet */
+    PERSIST(n_("i18neditor.project.step.persist"),
+            n_("i18neditor.project.step.persist.description")),
+    /** pour confirmer et charger le projet */
+    RESUME(n_("i18neditor.project.step.resume"),
+           n_("i18neditor.project.step.resume.description"));
+
     private final String label;
+
     private final String description;
 
-    private ProjectStep(String label, String description) {
+    ProjectStep(String label, String description) {
         this.label = label;
         this.description = description;
     }

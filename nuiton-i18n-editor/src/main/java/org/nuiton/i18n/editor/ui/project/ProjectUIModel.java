@@ -70,12 +70,12 @@ public class ProjectUIModel extends WizardModel<ProjectStep> {
                 ProjectStep.SELECT_BUNDLES,
                 ProjectStep.PERSIST,
                 ProjectStep.RESUME);
-        this.projects = new HashMap<I18nProjectProvider<?>, I18nProject>();
+        projects = new HashMap<I18nProjectProvider<?>, I18nProject>();
         // init map of different types of projects
         Set<I18nProjectProvider<?>> providers = I18nProjectFactory.getProviders();
         for (I18nProjectProvider<?> p : providers) {
             I18nProject newProject = p.newProject();
-            this.projects.put(p, newProject);
+            projects.put(p, newProject);
             // the model listens every modification of each project
             // and at each time revalidate the model
             newProject.addPropertyChangeListener(new PropertyChangeListener() {
@@ -96,7 +96,7 @@ public class ProjectUIModel extends WizardModel<ProjectStep> {
      *
      * @param ui l'ui de l'assistant
      */
-    public void finalizeUIInit(final ProjectUI ui) {
+    public void finalizeUIInit(ProjectUI ui) {
 
         config = ui.getContextValue(I18nEditorConfig.class);
 
@@ -211,9 +211,9 @@ public class ProjectUIModel extends WizardModel<ProjectStep> {
         I18nProjectProvider<?> oldType = this.type;
         this.type = type;
         firePropertyChange(TYPE_PROPERTY_NAME, oldType, type);
-        I18nProject oldProject = this.project;
+        I18nProject oldProject = project;
         I18nProject newProject = projects.get(type);
-        this.project = newProject;
+        project = newProject;
         firePropertyChange(PROJECT_PROPERTY_NAME, oldProject, newProject);
         validate();
     }

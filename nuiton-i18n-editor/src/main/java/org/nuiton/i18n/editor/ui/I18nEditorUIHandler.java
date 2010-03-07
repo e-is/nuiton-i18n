@@ -25,6 +25,8 @@ import java.io.IOException;
 import java.util.Map;
 import java.util.Set;
 import javax.swing.JMenu;
+
+import jaxx.runtime.swing.editor.config.model.ConfigUIModelBuilder;
 import org.nuiton.i18n.editor.*;
 import java.awt.Desktop;
 import java.io.File;
@@ -61,6 +63,7 @@ import org.nuiton.i18n.editor.ui.project.ProjectUI;
 import org.nuiton.i18n.editor.ui.project.ProjectUIModel;
 import static org.nuiton.i18n.I18n._;
 import static org.nuiton.i18n.I18n.n_;
+import static org.nuiton.i18n.editor.I18nEditorConfig.Option;
 
 /**
  *
@@ -83,7 +86,7 @@ public class I18nEditorUIHandler {
      */
     public I18nEditorUI initUI(I18nEditorContext context, boolean fullscreen) {
 
-        final I18nEditorUI ui = new I18nEditorUI(context);
+        I18nEditorUI ui = new I18nEditorUI(context);
 
         I18nEditorContext.MAIN_UI_ENTRY_DEF.setContextValue(context, ui);
 
@@ -399,7 +402,7 @@ public class I18nEditorUIHandler {
             project.deleteKey(packageName, locale, key);
         }
 
-        final BundleValuesUI ui = sourceUI.getParentContainer(BundleValuesUI.class);
+        BundleValuesUI ui = sourceUI.getParentContainer(BundleValuesUI.class);
         ui.getBundlesContent().remove(sourceUI);
         if (ui.getBundlesContent().getComponentCount() == 0) {
             Container parent = ui.getParent();
@@ -484,21 +487,48 @@ public class I18nEditorUIHandler {
     public void showConfig(I18nEditorContext context) {
         I18nEditorUI ui = getUI(context);
 
-        ConfigUIModel model = new ConfigUIModel(context.getConfig());
-        model.addCategory(
-                n_("i18neditor.config.category.directories"),
-                n_("i18neditor.config.category.directories.description"),
-                I18nEditorConfig.Option.CONFIG_FILE,
-                I18nEditorConfig.Option.PROJECTS_DIRECTORY,
-                I18nEditorConfig.Option.TMP_DIRECTORY);
+        ConfigUIModelBuilder builder = new ConfigUIModelBuilder();
 
-        model.addCategory(
-                n_("i18neditor.config.category.ui"),
-                n_("i18neditor.config.category.ui.description"),
-                I18nEditorConfig.Option.FULL_SCREEN,
-                I18nEditorConfig.Option.LOCALE);
+        builder.createModel(ui.getContext().getConfig());
 
-        ConfigUI configUI = ConfigUIBuilder.newConfigUI(context, model, "i18neditor.config.category.ui");
+        //TODO Add callbacks
+
+//        builder.registerCallBack(
+//                "application",
+//                n_("i18neditor.action.reload.application"),
+//                UIHelper.createActionIcon("reload-application"),
+//                reloadApplicationCallback
+//          );
+
+        builder.addOption(Option.CONFIG_FILE);
+        builder.addOption(Option.PROJECTS_DIRECTORY);
+        builder.addOption(Option.TMP_DIRECTORY);
+//
+//        model.addCategory(
+//                n_("i18neditor.config.category.directories"),
+//                n_("i18neditor.config.category.directories.description"),
+//                Option.CONFIG_FILE,
+//                Option.PROJECTS_DIRECTORY,
+//                Option.TMP_DIRECTORY);
+
+        builder.addCategory(
+                 n_("i18neditor.config.category.ui"),
+                n_("i18neditor.config.category.ui.description")
+        );
+
+        builder.addOption(Option.FULL_SCREEN);
+        builder.addOption(Option.LOCALE);
+//
+//        model.addCategory(
+//                n_("i18neditor.config.category.ui"),
+//                n_("i18neditor.config.category.ui.description"),
+//                Option.FULL_SCREEN,
+//                Option.LOCALE);
+        
+        ConfigUIModel model = builder.flushModel();
+
+        ConfigUI configUI = ConfigUIBuilder.newConfigUI(
+                context, model, "i18neditor.config.category.ui");
 
         ConfigUIBuilder.showConfigUI(configUI, ui, false);
 //        configUI.showInDialog(ui, ui != null);
@@ -769,7 +799,7 @@ public class I18nEditorUIHandler {
         reloadKeys(ui);
     }
 
-    protected void closeProjectUI(final I18nEditorUI ui, I18nProject project) {
+    protected void closeProjectUI(I18nEditorUI ui, I18nProject project) {
 
         if (ui == null) {
             return;
@@ -883,7 +913,7 @@ public class I18nEditorUIHandler {
                         log.debug("adding package " + p);
                     }
                     bundleValuesUI.setBundles(new ArrayList<Locale>(values.keySet()));
-                    for (java.util.Map.Entry<Locale, String> e : values.entrySet()) {
+                    for (Map.Entry<Locale, String> e : values.entrySet()) {
                         BundleValueUI v = new BundleValueUI(bundleValuesUI);
                         v.setBundle(e.getKey());
                         if (log.isDebugEnabled()) {

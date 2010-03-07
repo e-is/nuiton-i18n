@@ -26,7 +26,6 @@ import java.util.Collections;
 import java.util.Map;
 import java.util.Map.Entry;
 import org.nuiton.i18n.I18n;
-import org.nuiton.i18n.editor.project.impl.DirectoryI18nProject;
 import org.nuiton.i18n.editor.ui.project.ProjectUIModel;
 
 /**
@@ -82,7 +81,7 @@ public abstract class AbstractI18nProjectProvider<P extends I18nProject> impleme
         return p;
     }
 
-    public <T extends Object> T getParameter(Class<T> returnType, String propertyName, Map<String, Object> parameters, boolean mustExist) {
+    public <T> T getParameter(Class<T> returnType, String propertyName, Map<String, Object> parameters, boolean mustExist) {
         Map<String, Class<?>> map = getAuthorizedParameters();
         // check name
         if (!map.containsKey(propertyName)) {
@@ -90,7 +89,7 @@ public abstract class AbstractI18nProjectProvider<P extends I18nProject> impleme
         }
         // check type
         Class<?> requiredType = map.get(propertyName);
-        if (returnType != requiredType && !returnType.isAssignableFrom(requiredType)) {
+        if (!returnType.equals(requiredType) && !returnType.isAssignableFrom(requiredType)) {
             throw new IllegalArgumentException("the property " + propertyName + " must be of the type " + requiredType + ", but was : " + requiredType);
         }
 

@@ -20,9 +20,14 @@ package org.nuiton.i18n.editor;
 
 import java.io.IOException;
 import java.io.InputStream;
+
+import jaxx.runtime.JAXXUtil;
+import jaxx.runtime.context.DefaultApplicationContext;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import static org.nuiton.i18n.I18n._;
+
+import org.nuiton.util.ApplicationConfig;
 import org.nuiton.util.FileUtil;
 import org.nuiton.util.Version;
 
@@ -44,10 +49,10 @@ import org.nuiton.util.VersionUtil;
  * et quel est son type (local ou pas).
  * 
  * @author chemit
- * @see jaxx.runtime.context.DefaultApplicationContext.AutoLoad
+ * @see DefaultApplicationContext.AutoLoad
  */
-@jaxx.runtime.context.DefaultApplicationContext.AutoLoad
-public class I18nEditorConfig extends org.nuiton.util.ApplicationConfig {
+@DefaultApplicationContext.AutoLoad
+public class I18nEditorConfig extends ApplicationConfig {
 
     /** to use log facility, just put in your code: log.info(\"...\"); */
     static private Log log = LogFactory.getLog(I18nEditorConfig.class);
@@ -238,7 +243,7 @@ public class I18nEditorConfig extends org.nuiton.util.ApplicationConfig {
     };
 
     public void removeJaxxPropertyChangeListener() {
-        PropertyChangeListener[] toRemove = jaxx.runtime.Util.findJaxxPropertyChangeListener(DEFAULT_JAXX_PCS, getPropertyChangeListeners());
+        PropertyChangeListener[] toRemove = JAXXUtil.findJaxxPropertyChangeListener(DEFAULT_JAXX_PCS, getPropertyChangeListeners());
         if (toRemove == null || toRemove.length == 0) {
             return;
         }
@@ -261,7 +266,7 @@ public class I18nEditorConfig extends org.nuiton.util.ApplicationConfig {
     //////////////////////////////////////////////////
     // Toutes les options disponibles
     //////////////////////////////////////////////////
-    public static enum Option implements OptionDef {
+    public enum Option implements OptionDef {
 
         CONFIG_FILE(CONFIG_FILE_NAME, _("i18neditor.config.configFileName.description"), "nuitoni18neditor-config", String.class, true, true),
         // directories        
@@ -277,7 +282,7 @@ public class I18nEditorConfig extends org.nuiton.util.ApplicationConfig {
         public final boolean _transient;
         public final boolean _final;
 
-        private Option(String key, String description, String defaultValue, Class<?> type, boolean _transient, boolean _final) {
+        Option(String key, String description, String defaultValue, Class<?> type, boolean _transient, boolean _final) {
             this.key = key;
             this.description = description;
             this.defaultValue = defaultValue;
@@ -317,12 +322,12 @@ public class I18nEditorConfig extends org.nuiton.util.ApplicationConfig {
         }
     }
 
-    public static enum Step {
+    public enum Step {
 
         AfterInit, BeforeExit
     }
 
-    public static enum Action {
+    public enum Action {
 
         HELP(_("i18neditor.action.commandline.help"), I18nEditor.class.getName() + "#help", "-h", "--help"),
         CONFIGURE(_("i18neditor.action.commandline.configure"), I18nEditor.class.getName() + "#configure", "-c", "--configure"),
@@ -331,7 +336,7 @@ public class I18nEditorConfig extends org.nuiton.util.ApplicationConfig {
         public String action;
         public String[] aliases;
 
-        private Action(String description, String action, String... aliases) {
+        Action(String description, String action, String... aliases) {
             this.description = description;
             this.action = action;
             this.aliases = aliases;
