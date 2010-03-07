@@ -1,4 +1,4 @@
-/**
+/*
  * *##% 
  * I18n :: Maven Plugin
  * Copyright (C) 2007 - 2009 CodeLutin
@@ -25,7 +25,7 @@ import org.apache.commons.logging.LogFactory;
 import org.apache.maven.artifact.Artifact;
 import org.nuiton.i18n.bundle.I18nBundle;
 import org.nuiton.i18n.bundle.I18nBundleEntry;
-import org.nuiton.i18n.bundle.I18nBundleFactory;
+import org.nuiton.i18n.bundle.I18nBundleUtil;
 
 import java.io.File;
 import java.io.IOException;
@@ -35,24 +35,28 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * @author chemit
+ * @author tchemit <chemit@codelutin.com>
  * @since 0.12
  */
 public class I18nArtifact {
 
     static final Log log = LogFactory.getLog(I18nArtifact.class);
+
     protected final Artifact artifact;
+
     protected final URL url;
+
     protected I18nBundle[] bundles;
 
     public I18nArtifact(Artifact artifact) throws MalformedURLException {
         this.artifact = artifact;
-        this.url = artifact.getFile().toURI().toURL();
+        url = artifact.getFile().toURI().toURL();
     }
 
-    public I18nArtifact(Artifact artifact, File file) throws MalformedURLException {
+    public I18nArtifact(Artifact artifact,
+                        File file) throws MalformedURLException {
         this.artifact = artifact;
-        this.url = file.toURI().toURL();
+        url = file.toURI().toURL();
     }
 
     public Artifact getArtifact() {
@@ -65,14 +69,15 @@ public class I18nArtifact {
 
     public I18nBundleEntry[] getBundleEntries(Locale l, Locale defaultLocale) {
         if (bundles == null) {
-            throw new NullPointerException("le bundleManager n'a pas ete initialise!");
+            throw new NullPointerException(
+                    "le bundleManager n'a pas ete initialise!");
         }
-        return I18nBundleFactory.getBundleEntries(l, defaultLocale, bundles);
+        return I18nBundleUtil.getBundleEntries(l, defaultLocale, bundles);
     }
 
     public boolean detectBundles() throws IOException {
 
-        URL[] i18nUrls = I18nBundleFactory.getURLs(url);
+        URL[] i18nUrls = I18nBundleUtil.getURLs(url);
 
         if (i18nUrls == null || i18nUrls.length == 0) {
             // aucune url sur un fichier de traduction trouve
@@ -83,20 +88,22 @@ public class I18nArtifact {
             return false;
         }
 
-        List<I18nBundle> listBundles = I18nBundleFactory.detectBundles(i18nUrls);
+        List<I18nBundle> listBundles =
+                I18nBundleUtil.detectBundles(i18nUrls);
 
         if (listBundles.isEmpty()) {
             // pas de bundle instancie (cela ne devrait jamais arrive...)
             return false;
         }
 
-        this.bundles = listBundles.toArray(new I18nBundle[listBundles.size()]);
+        bundles = listBundles.toArray(new I18nBundle[listBundles.size()]);
 
         return true;
     }
 
     @Override
     public String toString() {
-        return artifact.getGroupId() + ":" + artifact.getArtifactId() + ":" + artifact.getVersion();
+        return artifact.getGroupId() + ":" + artifact.getArtifactId() + ":" +
+               artifact.getVersion();
     }
 }

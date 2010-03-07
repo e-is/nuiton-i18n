@@ -42,6 +42,7 @@ public abstract class AbstractI18nMojo extends AbstractPlugin {
      * Le nombre de getters détectés pendant le cycle de vie du build.
      */
     private static int NB_GETTER_FILES = 0;
+
     /**
      * Dependance du projet.
      *
@@ -50,6 +51,7 @@ public abstract class AbstractI18nMojo extends AbstractPlugin {
      * @since 1.0.2
      */
     protected MavenProject project;
+
     /**
      * Nom du projet.
      *
@@ -57,6 +59,7 @@ public abstract class AbstractI18nMojo extends AbstractPlugin {
      * @readonly
      */
     protected String artifactId;
+
     /**
      * Langues des bundles generes.
      * <p/>
@@ -65,6 +68,7 @@ public abstract class AbstractI18nMojo extends AbstractPlugin {
      * @required
      */
     protected String bundles;
+
     /**
      * Repertoire sources des fichiers i18n.
      *
@@ -72,6 +76,7 @@ public abstract class AbstractI18nMojo extends AbstractPlugin {
      * @required
      */
     protected File src;
+
     /**
      * Repertoire des fichiers generes i18n.
      *
@@ -79,6 +84,7 @@ public abstract class AbstractI18nMojo extends AbstractPlugin {
      * @required
      */
     protected File out;
+
     /**
      * encoding a utiliser pour charger et sauver les bundles
      *
@@ -86,6 +92,7 @@ public abstract class AbstractI18nMojo extends AbstractPlugin {
      * @required
      */
     protected String encoding;
+
     /**
      * Met les fichiers generes dans le repertoire des sources i18n.
      * <p/>
@@ -94,6 +101,7 @@ public abstract class AbstractI18nMojo extends AbstractPlugin {
      * @parameter expression="${i18n.genSrc}" default-value="true"
      */
     protected boolean genSrc;
+
     /**
      * verbose flag
      * <p/>
@@ -102,6 +110,7 @@ public abstract class AbstractI18nMojo extends AbstractPlugin {
      * @parameter expression="${i18n.verbose}" default-value="${maven.verbose}"
      */
     protected boolean verbose;
+
     /**
      * silent flag
      *
@@ -109,6 +118,7 @@ public abstract class AbstractI18nMojo extends AbstractPlugin {
      * @since 1.0.0-rc-5
      */
     protected boolean silent;
+
     /**
      * ne conserve que les clef scannees (et donc traite tous les fichiers)
      * <p/>
@@ -119,10 +129,12 @@ public abstract class AbstractI18nMojo extends AbstractPlugin {
      * @parameter expression="${i18n.strictMode}" default-value="false"
      */
     protected boolean strictMode;
+
     /**
      * les locales a traiter
      */
     protected Locale[] locales;
+
     /**
      * logger verbeux
      */
@@ -144,7 +156,9 @@ public abstract class AbstractI18nMojo extends AbstractPlugin {
         }
         locales = I18nUtil.parseLocales(bundles);
         if (locales == null || locales.length == 0) {
-            throw new IllegalStateException("Il faut au moins une locale declaree (utiliser la propriete 'bundles')");
+            throw new IllegalStateException(
+                    "Il faut au moins une locale declaree (utiliser " +
+                    "la propriete 'bundles')");
         }
 //        return true;
     }
@@ -182,10 +196,13 @@ public abstract class AbstractI18nMojo extends AbstractPlugin {
      * @param locale     le nom du bundle
      * @param create     <code>true</code> pour creer le fichier si non present
      * @return le fichier i18n
-     * @throws java.io.IOException si probleme lors de la creation du fichier
+     * @throws IOException si probleme lors de la creation du fichier
      */
-    public File getI18nFile(File root, String artifactId, Locale locale, boolean create) throws IOException {
-        File file = new File(root.getAbsolutePath() + File.separatorChar + artifactId + "-" + locale.toString() + ".properties");
+    public File getI18nFile(File root, String artifactId,
+                            Locale locale, boolean create) throws IOException {
+        File file = new File(
+                root.getAbsolutePath() + File.separatorChar + artifactId +
+                "-" + locale.toString() + ".properties");
         if (create && !file.exists()) {
             createNewFile(file);
         }
@@ -197,10 +214,12 @@ public abstract class AbstractI18nMojo extends AbstractPlugin {
      * @param getter le nom du getter
      * @param create <code>true</code> pour creer le fichier si non present
      * @return le fichier i18n
-     * @throws java.io.IOException si probleme lors de la creation du fichier
+     * @throws IOException si probleme lors de la creation du fichier
      */
-    public File getGetterFile(File root, String getter, boolean create) throws IOException {
-        File file = new File(root.getAbsolutePath() + File.separatorChar + getter);
+    public File getGetterFile(File root, String getter, boolean create)
+            throws IOException {
+        File file = new File(
+                root.getAbsolutePath() + File.separatorChar + getter);
         if (create && !file.exists()) {
             createNewFile(file);
         }
@@ -227,7 +246,8 @@ public abstract class AbstractI18nMojo extends AbstractPlugin {
 //        return new File(root.getAbsolutePath() + File.separatorChar + artifactId + "-" + bundle.toString() + ".properties~");
 //    }
 
-    protected void checkBundle(Locale locale, Properties propertiesOut, boolean showEmpty) {
+    protected void checkBundle(Locale locale, Properties propertiesOut,
+                               boolean showEmpty) {
         // on verifie qu'il n'y a pas de traduction vide
         SortedSet<String> emptyEntries = PluginHelper.getEmptyKeys(propertiesOut);
         if (!emptyEntries.isEmpty()) {
@@ -243,15 +263,22 @@ public abstract class AbstractI18nMojo extends AbstractPlugin {
             if (showEmpty) {
                 int index = 0;
                 for (String key : emptyEntries) {
-                    buffer.append("\n  - ").append(index++).append("/").append(size).append(" : ").append(key);
+                    buffer.append("\n  - ");
+                    buffer.append(index++);
+                    buffer.append("/");
+                    buffer.append(size);
+                    buffer.append(" : ");
+                    buffer.append(key);
                 }
             } else {
-                buffer.append(" (use -Di18n.showEmpty to see these entries)");
+                buffer.append(" (use -Di18n.showEmpty to see these" +
+                              " entries)");
             }
             getLog().warn(buffer.toString());
         } else {
             if (!silent && verbose) {
-                getLog().info("bundle " + locale + " is valid (no empty entries).");
+                getLog().info("bundle " + locale + " is valid (no empty" +
+                              " entries).");
             }
         }
     }
@@ -265,11 +292,6 @@ public abstract class AbstractI18nMojo extends AbstractPlugin {
         File dst = getBackupFile(f);
         copyFile(f, dst);
     }
-
-//    protected void copyFile(File src, File dst) throws IOException {
-//        PluginHelper.copy(src, dst);
-//    }
-
 
     public String getEncoding() {
         return encoding;

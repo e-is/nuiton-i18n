@@ -57,7 +57,9 @@ public class GetterMojo extends AbstractI18nMojo {
             getLog().info("config - locales     : " + Arrays.toString(locales));
         }
 
-        File bundleGetters = new File(out.getAbsolutePath() + File.separatorChar + artifactId + ".properties");
+        File bundleGetters = new File(out.getAbsolutePath() +
+                                      File.separatorChar + artifactId +
+                                      ".properties");
         createNewFile(bundleGetters);
         DirectoryScanner ds = new DirectoryScanner();
         ds.setBasedir(out);
@@ -74,7 +76,9 @@ public class GetterMojo extends AbstractI18nMojo {
                 deleteFile(bundleGetter);
             }
             if (!silent) {
-                getLog().info("import getter " + bundleGetter.getName() + " in " + PluginHelper.convertTime(System.nanoTime() - t0));
+                String time = PluginHelper.convertTime(System.nanoTime() - t0);
+                getLog().info("import getter " + bundleGetter.getName() +
+                              " in " + time);
             }
         }
 
@@ -161,11 +165,13 @@ public class GetterMojo extends AbstractI18nMojo {
      *
      * @param in  le fichier entrant
      * @param out le fichier sortant
-     * @throws IOException si problème pendant la sauvegarde ou fichier non trouvé.
+     * @throws IOException si problème pendant la sauvegarde ou fichier non
+     *                     trouvé.
      */
     protected void concactProperties(File in, File out) throws IOException {
         SortedProperties propertiesIn = new SortedProperties(encoding).load(in);
-        SortedProperties propertiesOut = new SortedProperties(encoding).load(out);
+        SortedProperties propertiesOut =
+                new SortedProperties(encoding).load(out);
         propertiesOut.putAll(propertiesIn);
         propertiesOut.store(out);
     }

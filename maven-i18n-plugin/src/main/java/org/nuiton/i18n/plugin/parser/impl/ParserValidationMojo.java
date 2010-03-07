@@ -20,6 +20,7 @@
 package org.nuiton.i18n.plugin.parser.impl;
 
 import org.nuiton.i18n.plugin.SourceEntry;
+import org.nuiton.i18n.plugin.parser.I18nSourceEntry;
 import org.nuiton.io.FileUpdater;
 import org.nuiton.io.MirroredFileUpdater;
 import org.xml.sax.EntityResolver;
@@ -45,24 +46,28 @@ import java.net.URLConnection;
 public class ParserValidationMojo extends ParserXmlMojo {
 
     final URL xworksResource = getClass().getResource("/xwork-validator-1.0.2.dtd");
+
     /**
      * Source entries (src+includes+excludes) .
      *
      * @parameter expression="${i18n.defaultIncludes}" default-value="**\/**-validation.xml"
      */
     protected String defaultIncludes;
+
     /**
      * Where jaxx files should have been generated.
      *
      * @parameter expression="${i18n.cp}" default-value="${basedir}/target/classes"
      */
     protected File cp;
+
     /**
      * Regles xml.
      *
      * @parameter expression="${i18n.rulesValidation}" default-value="validation.rules"
      */
     protected String rulesValidation;
+
     /**
      * default src for an entry.
      *
@@ -70,6 +75,7 @@ public class ParserValidationMojo extends ParserXmlMojo {
      * @required
      */
     protected File defaultBasedir;
+
     /**
      * Always use the local xowrks dtd to increase performance.
      *
@@ -85,7 +91,7 @@ public class ParserValidationMojo extends ParserXmlMojo {
 
     @Override
     public String[] getDefaultExcludes() {
-        return new String[]{};
+        return I18nSourceEntry.EMPTY_STRING_ARRAY;
     }
 
     @Override
@@ -95,12 +101,13 @@ public class ParserValidationMojo extends ParserXmlMojo {
 
     @Override
     public FileUpdater newFileUpdater(SourceEntry entry) {
-        return new MirroredFileUpdater("", "", entry.getBasedir(), this.cp) {
+        return new MirroredFileUpdater("", "", entry.getBasedir(), cp) {
 
             @Override
             public File getMirrorFile(File f) {
-                String file = f.getAbsolutePath().substring(this.prefixSourceDirecotory);
-                return new File(this.destinationDirectory + File.separator + file);
+                String file =
+                        f.getAbsolutePath().substring(prefixSourceDirecotory);
+                return new File(destinationDirectory + File.separator + file);
             }
         };
     }
@@ -152,13 +159,16 @@ public class ParserValidationMojo extends ParserXmlMojo {
 
         return new EntityResolver() {
 
-            public static final String XWORK_PUBLIC_ID = "-//OpenSymphony Group//XWork Validator 1.0.2//EN";
+            public static final String XWORK_PUBLIC_ID =
+                    "-//OpenSymphony Group//XWork Validator 1.0.2//EN";
             boolean useLocal = useLocalResolver;
 
             @Override
-            public InputSource resolveEntity(String publicId, String systemId) throws SAXException, IOException {
+            public InputSource resolveEntity(String publicId, String systemId)
+                    throws SAXException, IOException {
                 if (getLog().isDebugEnabled()) {
-                    getLog().debug("publicID:" + publicId + ", systemId:" + systemId);
+                    getLog().debug("publicID:" + publicId + ", systemId:" +
+                                   systemId);
                 }
                 if (XWORK_PUBLIC_ID.equals(publicId)) {
                     if (!useLocal) {
@@ -171,7 +181,8 @@ public class ParserValidationMojo extends ParserXmlMojo {
                         openConnection.setConnectTimeout(1000);
                         try {
                             openConnection.connect();
-                            return new InputSource(openConnection.getInputStream());
+                            return new InputSource(
+                                    openConnection.getInputStream());
                         } catch (SocketTimeoutException e) {
                             useLocal = true;
                         } catch (IOException e) {
@@ -180,7 +191,8 @@ public class ParserValidationMojo extends ParserXmlMojo {
                     }
 
                     // use directly local resource
-                    InputSource inputSource = new InputSource(xworksResource.openStream());
+                    InputSource inputSource =
+                            new InputSource(xworksResource.openStream());
                     return inputSource;
                 }
                 // use the default behaviour

@@ -32,21 +32,24 @@ import java.util.Arrays;
 import java.util.List;
 
 /**
- * A simple model for a sourceEntry represents by a basedir and includes and/or exlucdes pattern.
+ * A simple model for a sourceEntry represents by a basedir and includes
+ *  and/or exlucdes pattern.
  * <p/>
  * The class offers the usefull method :
  * {@link #getIncludedFiles(File, String[], String[])}
  * <p/>
  * to obtain the list of files from
  * the {@link #basedir} directory which respects the {@link #includes} and/or
- * {@link #excludes} patterns using an internal  {@link DirectoryScanner} object.
+ * {@link #excludes} patterns using an internal  {@link DirectoryScanner}
+ * object.
  * <p/>
- * Note : <b>The class does not extends <code>DirectoryScanner</code> since we DO not want
- * to expose his methods.</b>
+ * Note : <b>The class does not extends <code>DirectoryScanner</code> since
+ * we DO not want to expose his methods.</b>
  *
- * @author tony
+ * @author tchemit <chemit@codelutin.com>
  */
 public class SourceEntry {
+
     /**
      * If you want to restrict use of the entry, set the class name goal to
      * this property via {@link #setSpecificGoal(String)}.
@@ -58,7 +61,9 @@ public class SourceEntry {
     protected File basedir;
 
     protected String[] includes;
+
     protected String[] excludes;
+
     /**
      * Files to be find
      */
@@ -123,14 +128,16 @@ public class SourceEntry {
      * <p/>
      *
      * @param file the file path to test
-     * @return <code>true</code> if file is up to date and do not need to be parsed
+     * @return {@code true} if file is up to date and do not need to be parsed
      * @see FileUpdater
      */
     public final boolean isFileUptodate(File file) {
         return updater != null && updater.isFileUpToDate(file);
     }
 
-    public String[] getIncludedFiles(File defaultBasedir, String[] defaultIncludes, String[] defaultExcludes) {
+    public String[] getIncludedFiles(File defaultBasedir,
+                                     String[] defaultIncludes,
+                                     String[] defaultExcludes) {
         // normalized entry
         if (!hasSrc()) {
             setBasedir(defaultBasedir);
@@ -168,10 +175,16 @@ public class SourceEntry {
         return sb.toString();
     }
 
-    public String[] getIncludedFiles(File basedir, String[] defaultIncludes, String[] defaultExcludes, URLClassLoader loader, List<String> annotationClass, Log log) {
+    public String[] getIncludedFiles(File basedir,
+                                     String[] defaultIncludes,
+                                     String[] defaultExcludes,
+                                     URLClassLoader loader,
+                                     List<String> annotationClass,
+                                     Log log) {
         List<String> result = new ArrayList<String>();
 
-        for (String s : getIncludedFiles(basedir, defaultIncludes, defaultExcludes)) {
+        for (String s :
+                getIncludedFiles(basedir, defaultIncludes, defaultExcludes)) {
             if (filterByAnnotation(s, loader, annotationClass, log)) {
                 result.add(s);
             }
@@ -179,10 +192,14 @@ public class SourceEntry {
         return result.toArray(new String[result.size()]);
     }
 
-    protected boolean filterByAnnotation(String file, URLClassLoader loader, List<String> annotationClass, Log log) {
+    protected boolean filterByAnnotation(String file,
+                                         URLClassLoader loader,
+                                         List<String> annotationClass,
+                                         Log log) {
 
 
-        Annotation annotation = getAnnotation(file, loader, annotationClass, log);
+        Annotation annotation = getAnnotation(file, loader, annotationClass,
+                                              log);
 
         boolean result = annotation != null;
 
@@ -210,7 +227,10 @@ public class SourceEntry {
         }
     }
 
-    public Annotation getAnnotation(String file, URLClassLoader loader, List<String> annotationClass, Log log) {
+    public Annotation getAnnotation(String file,
+                                    URLClassLoader loader,
+                                    List<String> annotationClass,
+                                    Log log) {
 
         Class<?> currentClass = getClass(file, loader, log);
 
@@ -218,7 +238,8 @@ public class SourceEntry {
             Annotation[] annos = currentClass.getAnnotations();
             if (annos != null && annos.length > 0) {
                 for (Annotation anno : annos) {
-                    if (annotationClass.contains(anno.annotationType().getName())) {
+                    if (annotationClass.contains(
+                            anno.annotationType().getName())) {
                         return anno;
                     }
                 }
@@ -231,12 +252,17 @@ public class SourceEntry {
     }
 
     public Class<?> getClass(File file, URLClassLoader loader, Log log) {
-        String f = file.getAbsolutePath().substring(basedir.getAbsolutePath().length() + 1);
+        String f = file.getAbsolutePath().substring(
+                basedir.getAbsolutePath().length() + 1);
         return getClass(f, loader, log);
     }
 
-    public Annotation getAnnotation(File file, URLClassLoader loader, List<String> annotationClass, Log log) {
-        String f = file.getAbsolutePath().substring(basedir.getAbsolutePath().length() + 1);
+    public Annotation getAnnotation(File file,
+                                    URLClassLoader loader,
+                                    List<String> annotationClass,
+                                    Log log) {
+        String f = file.getAbsolutePath().substring(
+                basedir.getAbsolutePath().length() + 1);
         return getAnnotation(f, loader, annotationClass, log);
     }
 

@@ -93,7 +93,8 @@ public class GenerateMojo extends AbstractI18nMojo {
             SortedProperties propertiesOut = new SortedProperties(encoding);
 
             if (!strictMode) {
-                // si on n'est pas en mode strict, on doit push back in bundle out, all the bundle src keys
+                // si on n'est pas en mode strict, on doit push back in
+                //  bundle out, all the bundle src keys
                 propertiesOut.putAll(propertiesSrc);
             }
             propertiesOut.load(bundleOut);

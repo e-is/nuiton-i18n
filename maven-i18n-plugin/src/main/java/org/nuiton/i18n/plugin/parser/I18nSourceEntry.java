@@ -33,6 +33,8 @@ import java.util.List;
  */
 public class I18nSourceEntry extends SourceEntry {
 
+    public static final String[] EMPTY_STRING_ARRAY = new String[0];
+
     public boolean init(AbstractI18nParserMojo mojo) {
         if (!useForGoal(mojo.getClass().getSimpleName())) {
             // skip not for this goal
@@ -51,8 +53,8 @@ public class I18nSourceEntry extends SourceEntry {
 
         if (mojo.isStrictMode() || updater == null) {
             // mojo strict mode or not updater, so force all files
-            skipFiles = new String[0];
-            this.files = filesForEntry;
+            skipFiles = EMPTY_STRING_ARRAY;
+            files = filesForEntry;
             return false;
         }
 
@@ -72,12 +74,13 @@ public class I18nSourceEntry extends SourceEntry {
         if (!todo) {
             // skip, no file out-of -date
             skipMessage = "all files are up to date.";
-            this.skipFiles = listSkipFiles.toArray(new String[listSkipFiles.size()]);
-            this.files = new String[0];
+            skipFiles = listSkipFiles.toArray(
+                    new String[listSkipFiles.size()]);
+            files = EMPTY_STRING_ARRAY;
             return true;
         }
-        this.skipFiles = listSkipFiles.toArray(new String[listSkipFiles.size()]);
-        this.files = listFiles.toArray(new String[listFiles.size()]);
+        skipFiles = listSkipFiles.toArray(new String[listSkipFiles.size()]);
+        files = listFiles.toArray(new String[listFiles.size()]);
         return false;
     }
 
@@ -88,6 +91,8 @@ public class I18nSourceEntry extends SourceEntry {
      * @return the list of relative path of files for the given entry
      */
     protected String[] getFilesForEntry(AbstractI18nParserMojo mojo) {
-        return getIncludedFiles(mojo.getDefaultBasedir(), mojo.getDefaultIncludes(), mojo.getDefaultExcludes());
+        return getIncludedFiles(mojo.getDefaultBasedir(),
+                                mojo.getDefaultIncludes(),
+                                mojo.getDefaultExcludes());
     }
 }

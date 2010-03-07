@@ -35,7 +35,7 @@ public interface Parser {
     /**
      * Lancement du parser
      *
-     * @throws java.io.IOException if any io pb
+     * @throws IOException if any io pb
      */
     void parse() throws IOException;
 
@@ -50,8 +50,8 @@ public interface Parser {
      * Parse une partie du fichier
      *
      * @param file le fichier à parser
-     * @param args ? TODO
+     * @param line la ligne à parser
      */
-    void parseLine(File file, String args);
+    void parseLine(File file, String line);
 
 }

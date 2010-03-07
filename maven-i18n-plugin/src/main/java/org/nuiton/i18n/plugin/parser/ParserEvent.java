@@ -32,22 +32,22 @@ public interface ParserEvent {
     /**
      * Méthode appelée quand on change de fichier parsé
      *
-     * @param file
+     * @param file le nouveau fichier a parser
      */
     void eventChangeFile(File file);
 
     /**
      * Méthode appelée après le parsing du fichier
      *
-     * @param file
+     * @param file le prochain fichier a parser
      */
     void eventNextFile(File file);
 
     /**
      * Méthode appelée quand on change de clé
      *
-     * @param keyI18n
-     * @param newKey
+     * @param keyI18n la clef i18n
+     * @param newKey  la nouvelle clef i18n
      */
     void eventChangeKey(String keyI18n, boolean newKey);
 

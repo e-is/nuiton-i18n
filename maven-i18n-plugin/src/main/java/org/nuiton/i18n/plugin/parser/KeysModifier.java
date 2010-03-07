@@ -48,20 +48,28 @@ public class KeysModifier extends JFrame implements ParserEvent {
 
     // Modification des clés dans le fichier
     protected List<String> newKeys;
+
     protected boolean needModifiedFile;
+
     protected String patternLeft;
+
     protected String patternRight;
+
     protected String encoding;
 
     // Interface
     protected JLabel name = new JLabel();
+
     protected JLabel path = new JLabel();
+
     protected JTextField key = new JTextField();
+
     protected JTextField pattern = new JTextField(".*");
+
     protected JCheckBox onlyNewKey = new JCheckBox();
 
-
     protected JButton next = new JButton("Next >>");
+
     private static KeysModifier keysModifier;
 
     /**
@@ -72,7 +80,9 @@ public class KeysModifier extends JFrame implements ParserEvent {
      * @param encoding     encoding
      * @return the shared instance with new config
      */
-    public static KeysModifier getInstance(String patternLeft, String patternRight, String encoding) {
+    public static KeysModifier getInstance(String patternLeft,
+                                           String patternRight,
+                                           String encoding) {
         if (keysModifier == null) {
             keysModifier = new KeysModifier();
         }
@@ -149,10 +159,13 @@ public class KeysModifier extends JFrame implements ParserEvent {
                 throw new ParserException(e);
             }
 
-            for (Iterator<String> iterator = newKeys.iterator(); iterator.hasNext();) {
+            for (Iterator<String> iterator = newKeys.iterator();
+                 iterator.hasNext();) {
                 String oldKey = iterator.next();
                 String realKey = iterator.next();
-                Pattern p = Pattern.compile("(" + patternLeft + ")(" + Pattern.quote(oldKey) + ")(" + patternRight + ")");
+                Pattern p = Pattern.compile("(" + patternLeft +
+                                            ")(" + Pattern.quote(oldKey) +
+                                            ")(" + patternRight + ")");
                 Matcher matcher = p.matcher(content);
                 matcher.region(region, content.length());
                 matcher.find();
@@ -173,7 +186,9 @@ public class KeysModifier extends JFrame implements ParserEvent {
         key.setText(keyI18n);
         newKeys.add(key.getText());
         repaint();
-        if (isVisible() && keyI18n.matches(pattern.getText()) && (!onlyNewKey.isSelected() || newKey)) {
+        if (isVisible() &&
+            keyI18n.matches(pattern.getText()) &&
+            (!onlyNewKey.isSelected() || newKey)) {
             try {
                 wait();
             } catch (InterruptedException e) {
@@ -185,7 +200,8 @@ public class KeysModifier extends JFrame implements ParserEvent {
     @Override
     public String eventGetRealKey() {
         newKeys.add(key.getText());
-        needModifiedFile |= !newKeys.get(newKeys.size() - 1).equals(newKeys.get(newKeys.size() - 2));
+        needModifiedFile |= !newKeys.get(newKeys.size() - 1).equals(
+                newKeys.get(newKeys.size() - 2));
         return key.getText();
     }
 

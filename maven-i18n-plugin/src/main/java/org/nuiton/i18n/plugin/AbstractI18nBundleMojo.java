@@ -28,7 +28,7 @@ import java.util.Locale;
 /**
  * Created: 26 déc. 2009
  *
- * @author Tony Chemit <chemit@codelutin.com> Copyright Code Lutin
+ * @author tchemit <chemit@codelutin.com>
  * @version $Revision$
  *          <p/>
  *          Mise a jour: $Date$ par :
@@ -44,6 +44,7 @@ public abstract class AbstractI18nBundleMojo extends AbstractI18nMojo {
      * @since 1.0.2
      */
     protected File collectOutputDir;
+
     /**
      * Nom de base des fichiers qui contient les localisations des bundles.
      *
@@ -63,19 +64,24 @@ public abstract class AbstractI18nBundleMojo extends AbstractI18nMojo {
      * @return les urls des bundles i18n detectees pour le projet.
      * @throws Exception pour tout problème
      */
-    protected abstract URL[] getCollectI18nResources(Locale locale) throws Exception;
+    protected abstract URL[] getCollectI18nResources(Locale locale)
+            throws Exception;
 
     /**
-     * Pour obtenir le fichier contenant les localisation des bundles i18n du projet
-     * pour une {@code locale} donnée.
+     * Pour obtenir le fichier contenant les localisation des bundles i18n du
+     * projet pour une {@code locale} donnée.
      *
      * @param locale la locale
-     * @param create un drapeau pour forcer la création du fichier s'il n'existe pas
-     * @return le fichier qui contient les urls des bundles i18n pour la locale donnée.
+     * @param create un drapeau pour forcer la création du fichier
+     *               s'il n'existe pas
+     * @return le fichier qui contient les urls des bundles i18n pour la
+     *         locale donnée.
      * @throws IOException pour tout pb
      */
-    protected File getCollectOutputFile(Locale locale, boolean create) throws IOException {
-        File bundleOut = getI18nFile(collectOutputDir, collectOutputName, locale, create);
+    protected File getCollectOutputFile(Locale locale, boolean create)
+            throws IOException {
+        File bundleOut = getI18nFile(collectOutputDir, collectOutputName,
+                                     locale, create);
         return bundleOut;
     }
 

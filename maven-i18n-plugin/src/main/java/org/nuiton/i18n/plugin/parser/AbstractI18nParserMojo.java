@@ -77,18 +77,21 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
      * @parameter expression="${i18n.keysModifier}" default-value="false"
      */
     protected boolean keysModifier;
+
     /**
      * treate default entry
      *
      * @parameter expression="${i18n.treateDefaultEntry}" default-value="true"
      */
     protected boolean treateDefaultEntry;
+
     /**
      * Source entries (src+includes+excludes) .
      *
      * @parameter expression="${i18n.entries}"
      */
     protected I18nSourceEntry[] entries;
+
     /**
      * flag to display touched files while parsing.
      * <p/>
@@ -99,6 +102,7 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
      * @since 0.9
      */
     protected boolean showTouchedFiles;
+
     /**
      * flag to save at eachfile treated the getter file
      *
@@ -106,6 +110,7 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
      * @since 0.9
      */
     protected boolean safeMode;
+
     /**
      * flag to save previous getter in a backup before doing parsing.
      * <p/>
@@ -115,16 +120,24 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
      * @since 1.0.2
      */
     protected boolean backupGetter;
+
     /**
      * Liste des évènements
      */
     protected List<ParserEvent> events = new ArrayList<ParserEvent>();
+
     protected SortedProperties result;
+
     protected SortedProperties oldParser;
+
     protected SortedProperties oldLanguage;
+
     protected int fileTreated = 0;
+
     protected long t0;
+
     protected boolean touchFile;
+
     protected List<File> treadedFiles;
 
     public boolean isStrictMode() {
@@ -142,13 +155,16 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
 //        out.mkdirs();
         // evenements
         if (keysModifier) {
-            addParserEvent(KeysModifier.getInstance(getKeyModifierStart(), getKeyModifierEnd(), encoding));
+            addParserEvent(KeysModifier.getInstance(
+                    getKeyModifierStart(), getKeyModifierEnd(), encoding));
         }
 
         // check there is something to treate
         if (entries == null || entries.length == 0 && !treateDefaultEntry) {
             // nothing to do
-            throw new IllegalStateException("No entry defined and treateDefaultEntry is false, will skip the goal.");
+            throw new IllegalStateException(
+                    "No entry defined and treateDefaultEntry is false, " +
+                    "will skip the goal.");
         }
 
         treadedFiles = new ArrayList<File>();
@@ -163,7 +179,8 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
             getLog().info("config - safeMode is on (could be slower).");
         }
         if (!silent && strictMode) {
-            getLog().info("config - strictMode is on (all files will be parsed).");
+            getLog().info("config - strictMode is on (all files will be" +
+                          " parsed).");
         }
 
         // Reprise sur un ancien parsing
@@ -178,7 +195,8 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
         }
 
         // Anciennes cles disponnibles
-        //fixme : pourquoi on utilise un bundle precis ? le premier ici, je ne comprends pas
+        //fixme : pourquoi on utilise un bundle precis ? le premier ici,
+        // je ne comprends pas
         File oldLanguageFile = getI18nFile(src, artifactId, locales[0], true);
 
         oldLanguage.load(oldLanguageFile);
@@ -199,7 +217,9 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
             }
         } else {
             if (!silent) {
-                getLog().info(getVerboseLog().getLogEntry("Parsing is done. [treated file(s) : " + i + '/' + fileTreated + "]", fileTreated, 0, t0));
+                getLog().info(getVerboseLog().getLogEntry(
+                        "Parsing is done. [treated file(s) : " + i + '/' +
+                        fileTreated + "]", fileTreated, 0, t0));
             }
             addGetter();
         }
@@ -291,7 +311,9 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
             long t000 = System.nanoTime();
             int nbFiles = entry.getFiles().length;
             if (!silent && verbose) {
-                vLog.infoEntry("start", vLog.getLogEntry("[incoming file(s) : " + entry.getFoudFiles() + "]", 0, 0, 0));
+                vLog.infoEntry("start", vLog.getLogEntry(
+                        "[incoming file(s) : " + entry.getFoudFiles() + "]",
+                        0, 0, 0));
             }
 
             // launch parser for found files
@@ -306,7 +328,9 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
             }
             fileTreated += nbFiles;
             if (!silent && verbose) {
-                vLog.infoEntry("end", vLog.getLogEntry("[treated file(s)  : " + nbFiles + "]", nbFiles, t000, t00));
+                vLog.infoEntry("end", vLog.getLogEntry(
+                        "[treated file(s)  : " + nbFiles + "]", nbFiles, t000,
+                        t00));
             }
             t00 = System.nanoTime();
         }
@@ -323,7 +347,8 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
             getLog().info("add default entry");
         }
         boolean hasEntries = entries != null && entries.length > 0;
-        I18nSourceEntry[] tmp = new I18nSourceEntry[hasEntries ? entries.length + 1 : 1];
+        I18nSourceEntry[] tmp =
+                new I18nSourceEntry[hasEntries ? entries.length + 1 : 1];
         if (hasEntries) {
             System.arraycopy(entries, 0, tmp, 0, entries.length);
         }
@@ -344,7 +369,8 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
         for (int i = 0, max = files.length; i < max; i++) {
             String file1 = files[i];
             long t000 = System.nanoTime();
-            String fileName = entry.getBasedir().getAbsolutePath() + File.separator + file1;
+            String fileName = entry.getBasedir().getAbsolutePath() +
+                              File.separator + file1;
             File file = new File(fileName);
             for (ParserEvent event : events) {
                 event.eventChangeFile(file);
@@ -359,10 +385,11 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
             }
             parseFile(file);
 
-            //TC-20090214 pour des questions de performance, on ne sauvegarde pas
-            // a chaque traitement de fichier, les clefs mais une fois pour chaque
-            // source entry
-            // Detection de nouvelles cles, sauvegarde du fichier pour pouvoir le restaurer en cas de plantage
+            //TC-20090214 pour des questions de performance, on ne sauvegarde
+            // pas a chaque traitement de fichier, les clefs mais une fois pour 
+            // chaque source entry
+            // Detection de nouvelles cles, sauvegarde du fichier pour pouvoir
+            //  le restaurer en cas de plantage
             if (safeMode) {
                 if (size != result.size()) {
                     saveGetterFile();

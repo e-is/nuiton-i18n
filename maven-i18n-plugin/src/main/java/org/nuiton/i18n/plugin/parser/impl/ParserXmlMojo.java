@@ -55,9 +55,13 @@ public abstract class ParserXmlMojo extends AbstractI18nParserMojo {
      * @required
      */
     protected File defaultBasedir;
+
     protected String rules;
+
     protected XPathFactory factory;
+
     protected XPath xpath;
+
     protected DocumentBuilder builder;
 
     /**
@@ -81,10 +85,11 @@ public abstract class ParserXmlMojo extends AbstractI18nParserMojo {
     @Override
     public void init() throws Exception {
         super.init();
-        this.factory = XPathFactory.newInstance();
-        this.rules = getRules(getFileRules());
-        this.xpath = factory.newXPath();
-        DocumentBuilderFactory documentBuilderFactory = DocumentBuilderFactory.newInstance();
+        factory = XPathFactory.newInstance();
+        rules = getRules(getFileRules());
+        xpath = factory.newXPath();
+        DocumentBuilderFactory documentBuilderFactory =
+                DocumentBuilderFactory.newInstance();
         documentBuilderFactory.setNamespaceAware(true); // never forget this!
 
         try {
@@ -98,7 +103,9 @@ public abstract class ParserXmlMojo extends AbstractI18nParserMojo {
             }
 
         } catch (ParserConfigurationException ex) {
-            throw new IllegalStateException("could not load DocumentBuilder for reason " + ex.getMessage(), ex);
+            throw new IllegalStateException(
+                    "could not load DocumentBuilder for reason " +
+                    ex.getMessage(), ex);
         }
     }
 
@@ -128,7 +135,8 @@ public abstract class ParserXmlMojo extends AbstractI18nParserMojo {
                 parseLine(file, node.getTextContent());
             }
             if (safeMode) {
-                // Détection de nouvelles clés, sauvegarde du fichier pour pouvoir le restaurer en cas de plantage
+                // Détection de nouvelles clés, sauvegarde du fichier pour
+                // pouvoir le restaurer en cas de plantage
                 if (size != result.size()) {
                     saveGetterFile();
                 }
@@ -213,7 +221,8 @@ public abstract class ParserXmlMojo extends AbstractI18nParserMojo {
             inputStream = classLoader.getResourceAsStream(fileRules);
         }
         if (inputStream == null) {
-            throw new ParserException("could not found file of rules : " + fileRules);
+            throw new ParserException(
+                    "could not found file of rules : " + fileRules);
         }
 
         inputStream = new BufferedInputStream(inputStream);
@@ -247,9 +256,12 @@ public abstract class ParserXmlMojo extends AbstractI18nParserMojo {
         in.close();
         // Suppression
         String txt = sb.toString().trim();
-        txt = txt.replaceAll("#.*\n", ""); // suppression des commentaires
-        txt = txt.replaceAll("\\s+", " | "); // contruction du xpath avec des ou
-        txt = txt.replaceAll("(^ \\| )|( \\| $)", ""); // suppression des ou de début ee fin
+        // suppression des commentaires
+        txt = txt.replaceAll("#.*\n", "");
+        // contruction du xpath avec des ou
+        txt = txt.replaceAll("\\s+", " | ");
+        // suppression des ou de début ee fin
+        txt = txt.replaceAll("(^ \\| )|( \\| $)", "");
         return txt;
     }
 }

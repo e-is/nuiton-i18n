@@ -22,6 +22,7 @@ package org.nuiton.i18n.plugin.parser.impl;
 
 import org.nuiton.i18n.plugin.SourceEntry;
 import org.nuiton.i18n.plugin.parser.AbstractI18nParserMojo;
+import org.nuiton.i18n.plugin.parser.I18nSourceEntry;
 import org.nuiton.i18n.plugin.parser.ParserEvent;
 import org.nuiton.i18n.plugin.parser.ParserException;
 import org.nuiton.io.FileUpdater;
@@ -71,7 +72,7 @@ public class ParserJavaMojo extends AbstractI18nParserMojo {
 
     @Override
     public String[] getDefaultExcludes() {
-        return new String[]{};
+        return I18nSourceEntry.EMPTY_STRING_ARRAY;
     }
 
     @Override
@@ -112,7 +113,8 @@ public class ParserJavaMojo extends AbstractI18nParserMojo {
         LineNumberReader lnr;
         String line = null;
         try {
-            lnr = new LineNumberReader(new InputStreamReader(new FileInputStream(srcFile)));
+            lnr = new LineNumberReader(new InputStreamReader(
+                    new FileInputStream(srcFile)));
 
             while (lnr.ready()) {
                 line = lnr.readLine();

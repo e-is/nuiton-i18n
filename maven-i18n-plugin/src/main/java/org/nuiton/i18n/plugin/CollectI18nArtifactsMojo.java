@@ -38,6 +38,7 @@ import java.io.File;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -47,7 +48,7 @@ import java.util.Map;
  * <p/>
  * Created: 24 déc. 2009
  *
- * @author Tony Chemit <chemit@codelutin.com> Copyright Code Lutin
+ * @author tchemit <chemit@codelutin.com>
  * @version $Revision$
  *          <p/>
  *          Mise a jour: $Date$ par :
@@ -59,6 +60,7 @@ import java.util.Map;
  * @since 1.0.2
  */
 public class CollectI18nArtifactsMojo extends AbstractI18nBundleMojo {
+
     /**
      * Local Repository.
      *
@@ -68,6 +70,7 @@ public class CollectI18nArtifactsMojo extends AbstractI18nBundleMojo {
      * @since 1.0.2
      */
     protected ArtifactRepository localRepository;
+
     /**
      * Dependency tree builder component.
      *
@@ -75,6 +78,7 @@ public class CollectI18nArtifactsMojo extends AbstractI18nBundleMojo {
      * @since 1.0.2
      */
     protected DependencyTreeBuilder dependencyTreeBuilder;
+
     /**
      * Artifact Factory component.
      *
@@ -82,6 +86,7 @@ public class CollectI18nArtifactsMojo extends AbstractI18nBundleMojo {
      * @since 1.0.2
      */
     protected ArtifactFactory factory;
+
     /**
      * Artifact metadata source component.
      *
@@ -89,6 +94,7 @@ public class CollectI18nArtifactsMojo extends AbstractI18nBundleMojo {
      * @since 1.0.2
      */
     protected ArtifactMetadataSource artifactMetadataSource;
+
     /**
      * Artifact collector component.
      *
@@ -120,7 +126,8 @@ public class CollectI18nArtifactsMojo extends AbstractI18nBundleMojo {
         for (Locale locale : locales) {
 
             if (!silent) {
-                getLog().info("generate collected i18n artifacts for locale " + locale);
+                getLog().info("generate collected i18n artifacts for locale " +
+                              locale);
             }
             URL[] urls = getCollectI18nResources(locale);
 
@@ -133,7 +140,9 @@ public class CollectI18nArtifactsMojo extends AbstractI18nBundleMojo {
 
             storeCollectI18nResources(bundleOut, urls);
 
-            getLog().info("collected " + urls.length + " i18n artifacts for locale " + locale + " stored in " + bundleOut);
+            getLog().info("collected " + urls.length +
+                          " i18n artifacts for locale " + locale +
+                          " stored in " + bundleOut);
         }
     }
 
@@ -187,14 +196,16 @@ public class CollectI18nArtifactsMojo extends AbstractI18nBundleMojo {
 //    }
 
     @Override
-    protected URL[] getCollectI18nResources(Locale locale) throws IOException, DependencyTreeBuilderException {
+    protected URL[] getCollectI18nResources(Locale locale)
+            throws IOException, DependencyTreeBuilderException {
 
         // la locale par defaut est la première
         Locale defaultLocale = locales[0];
 
         List<URL> urls = new ArrayList<URL>();
         for (I18nArtifact artifact : i18nArtifacts) {
-            I18nBundleEntry[] bundleEntries = artifact.getBundleEntries(locale, defaultLocale);
+            I18nBundleEntry[] bundleEntries =
+                    artifact.getBundleEntries(locale, defaultLocale);
             for (I18nBundleEntry bundleEntry : bundleEntries) {
 
                 URL path = bundleEntry.getPath();
@@ -207,7 +218,8 @@ public class CollectI18nArtifactsMojo extends AbstractI18nBundleMojo {
         return urls.toArray(new URL[urls.size()]);
     }
 
-    protected void storeCollectI18nResources(File bundleOut, URL[] urls) throws IOException {
+    protected void storeCollectI18nResources(File bundleOut, URL[] urls)
+            throws IOException {
         StringBuilder buffer = new StringBuilder();
 
         for (URL path : urls) {
@@ -222,17 +234,20 @@ public class CollectI18nArtifactsMojo extends AbstractI18nBundleMojo {
     }
 
     /**
-     * Detecte les {@link I18nArtifact} et les retourne dans l'ordre de chargement
-     * dans le système i18n, i.e l'ordre des dependances entre artifacts.
+     * Detecte les {@link I18nArtifact} et les retourne dans l'ordre de
+     * chargement dans le système i18n, i.e l'ordre des dependances entre
+     * artifacts.
      *
-     * @return les artifacts  i18nables triés par leur ordre de chargement dans le système i18n.
-     * @throws java.io.IOException while detecting bundles from artifacts
-     * @throws org.apache.maven.shared.dependency.tree.DependencyTreeBuilderException
-     *                             if any error while building the depencendy tree
+     * @return les artifacts  i18nables triés par leur ordre de chargement dans
+     *                        le système i18n.
+     * @throws IOException while detecting bundles from artifacts
+     * @throws DependencyTreeBuilderException if any error while building the
+     *                                        depencendy tree
      */
-    protected I18nArtifact[] detectI18nArtifacts() throws IOException, DependencyTreeBuilderException {
+    protected I18nArtifact[] detectI18nArtifacts()
+            throws IOException, DependencyTreeBuilderException {
 
-        Map<Artifact, I18nArtifact> dico = new java.util.HashMap<Artifact, I18nArtifact>();
+        Map<Artifact, I18nArtifact> dico = new HashMap<Artifact, I18nArtifact>();
 
         I18nArtifact i18nArtifact;
         for (Object o : project.getArtifacts()) {
@@ -249,14 +264,17 @@ public class CollectI18nArtifactsMojo extends AbstractI18nBundleMojo {
             }
         }
 
-        ArtifactFilter artifactFilter = new ScopeArtifactFilter(Artifact.SCOPE_RUNTIME);
+        ArtifactFilter artifactFilter
+                = new ScopeArtifactFilter(Artifact.SCOPE_RUNTIME);
 
-        DependencyNode rootNode = dependencyTreeBuilder.buildDependencyTree(project, localRepository, factory,
+        DependencyNode rootNode = dependencyTreeBuilder.buildDependencyTree(
+                project, localRepository, factory,
                 artifactMetadataSource, artifactFilter, collector);
 
-        List<Artifact> artifacts = new java.util.ArrayList<Artifact>(dico.keySet());
+        List<Artifact> artifacts = new ArrayList<Artifact>(dico.keySet());
 
-        DependencyUtil.sortArtifacts(rootNode, artifacts, getLog().isDebugEnabled());
+        DependencyUtil.sortArtifacts(rootNode, artifacts,
+                                     getLog().isDebugEnabled());
 
         // l'artifact du projet est traite en dernier car s'il possède des
         // bundles alors ils doivent etre charge en dernier

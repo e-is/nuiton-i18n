@@ -29,7 +29,7 @@ import java.io.File;
 /**
  * Le logger utilisé par les mojo.
  *
- * @author chemit
+ * @author tchemit <chemit@codelutin.com>
  * @since 0.9
  */
 public class I18nLogger extends SystemStreamLog {
@@ -50,7 +50,9 @@ public class I18nLogger extends SystemStreamLog {
     protected String parser;
 
     public I18nLogger(AbstractI18nMojo parser) {
-        this.parser = "i18n:" + Introspector.decapitalize(parser.getClass().getSimpleName()) + " on " + parser.getArtifactId();
+        this.parser = "i18n:" + Introspector.decapitalize(
+                parser.getClass().getSimpleName()) + " on " +
+                      parser.getArtifactId();
     }
 
     @Override
@@ -64,18 +66,22 @@ public class I18nLogger extends SystemStreamLog {
     }
 
     public void infoEntry(String action, CharSequence content) {
-        print(0, "INFO", action, entry.toString() + (content == null ? "" : " - " + content.toString()));
+        print(0, "INFO", action,
+              entry.toString() +
+              (content == null ? "" : " - " + content.toString()));
     }
 
     public void infoFile(String action, String content) {
-        print(2, "INFO", action, file.toString() + (content == null ? "" : " - " + content));
+        print(2, "INFO", action, file.toString() +
+                                 (content == null ? "" : " - " + content));
     }
 
     public void infoAction(String action, String content) {
-        print(2, "INFO", action, (content == null ? "" : " - " + content));
+        print(2, "INFO", action, content == null ? "" : " - " + content);
     }
 
-    private void print(int start, String prefix, String context, String content) {
+    private void print(int start, String prefix, String context,
+                       String content) {
         StringBuilder sb = new StringBuilder();
         sb.append("[").append(prefix).append("] [").append(parser).append("] ");
 
@@ -113,7 +119,8 @@ public class I18nLogger extends SystemStreamLog {
             s += "(total time:" + PluginHelper.convertTime(now - all) + ")";
         }
         if (nbFiles > 0) {
-            s += " ( ~ " + PluginHelper.convertTime(((now - all) / (nbFiles))) + " / file)";
+            s += " ( ~ " +
+                 PluginHelper.convertTime((now - all) / nbFiles) + " / file)";
         }
         return s;
     }
