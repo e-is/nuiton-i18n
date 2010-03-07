@@ -1,7 +1,7 @@
 /* 
  * *##% 
  * I18n :: Api
- * Copyright (C) 2004 - 2009 CodeLutin
+ * Copyright (C) 2004 - 2010 CodeLutin
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License as
@@ -16,16 +16,19 @@
  * You should have received a copy of the GNU General Lesser Public
  * License along with this program.  If not, see
  * <http://www.gnu.org/licenses/lgpl-3.0.html>.
- * ##%* */
+ * ##%*
+ */
 package org.nuiton.i18n;
 
 /**
  * Une énumération pour représenter le langue d'une locale définie dans la norme
- * <a href="http://www.iso.org/iso/iso_catalogue/catalogue_ics/catalogue_detail_ics.htm?csnumber=22109&ICS1=1&ICS2=140&ICS3=20"><code>ISO 639-1:1998  (ICS n° 01.140.20)</code></a>.
+ * <a href="http://www.iso.org/iso/iso_catalogue/catalogue_ics/catalogue_detail_ics.htm?csnumber=22109&ICS1=1&ICS2=140&ICS3=20"><code>ISO
+ * 639-1:1998  (ICS n° 01.140.20)</code></a>.
  * <p/>
- * <a href="http://www.loc.gov/standards/iso639-2/php/French_list.php">la liste des codes</a>
+ * <a href="http://www.loc.gov/standards/iso639-2/php/French_list.php">la liste
+ * des codes</a>
  *
- * @author chemit
+ * @author tchemit <chemit@codelutin.com>
  */
 public enum LanguageEnum {
 
@@ -169,14 +172,17 @@ public enum LanguageEnum {
     zh, // Chinese
     zu; // Zulu
 
-    public static LanguageEnum valueOf(String language, LanguageEnum defaultValue) {
+    public static LanguageEnum valueOf(String language,
+                                       LanguageEnum defaultValue) {
         LanguageEnum languageValue = null;
         try {
-            languageValue = LanguageEnum.valueOf(language.toLowerCase());
+            languageValue = valueOf(language.toLowerCase());
         } catch (IllegalArgumentException e) {
-            System.err.println("Unfound language " + language + ", will use default one " + defaultValue);
+            System.err.println("Unfound language " + language +
+                               ", will use default one " + defaultValue);
         } catch (NullPointerException e) {
-            System.err.println("Unfound language " + language + ", will use default one " + defaultValue);
+            System.err.println("Unfound language " + language +
+                               ", will use default one " + defaultValue);
         }
         return languageValue == null ? defaultValue : languageValue;
     }

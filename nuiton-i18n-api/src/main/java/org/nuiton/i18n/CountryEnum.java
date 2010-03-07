@@ -1,7 +1,7 @@
 /* 
  * *##% 
  * I18n :: Api
- * Copyright (C) 2004 - 2009 CodeLutin
+ * Copyright (C) 2004 - 2010 CodeLutin
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License as
@@ -16,20 +16,23 @@
  * You should have received a copy of the GNU General Lesser Public
  * License along with this program.  If not, see
  * <http://www.gnu.org/licenses/lgpl-3.0.html>.
- * ##%* */
+ * ##%*
+ */
 package org.nuiton.i18n;
 
 /**
  * Une énumération pour représenter le pays d'une locale
  * <p/>
- * <a href="http://www.iso.org/iso/country_codes"><code>ISO 3166-1:1998  (ICS n° 01.140.20)</code></a>.
+ * <a href="http://www.iso.org/iso/country_codes"><code>ISO 3166-1:1998 (ICS n°
+ * 01.140.20)</code></a>.
  * <p/>
- * <a href="http://www.iso.org/iso/french_country_names_and_code_elements">la liste des codes</a>
+ * <a href="http://www.iso.org/iso/french_country_names_and_code_elements">la
+ * liste des codes</a>
  * <p/>
  * Chaque pays est repésenté ainsi :
  * <pre>A2, //     A3     Number Country name</pre>
  *
- * @author chemit
+ * @author tchemit <chemit@codelutin.com>
  */
 public enum CountryEnum {
 
@@ -272,14 +275,17 @@ public enum CountryEnum {
     ZM, //      ZMB     894 ZAMBIA
     ZW; //      ZWE     716 ZIMBABWE
 
-    public static CountryEnum valueOf(String country, CountryEnum defaultValue) {
+    public static CountryEnum valueOf(String country,
+                                      CountryEnum defaultValue) {
         CountryEnum countryValue = null;
         try {
-            countryValue = CountryEnum.valueOf(country.toUpperCase());
+            countryValue = valueOf(country.toUpperCase());
         } catch (IllegalArgumentException e) {
-            System.err.println("unfound country " + country + ", will use default one : " + defaultValue);
+            System.err.println("unfound country " + country +
+                               ", will use default one : " + defaultValue);
         } catch (NullPointerException e) {
-            System.err.println("unfound country " + country + ", will use default one : " + defaultValue);
+            System.err.println("unfound country " + country +
+                               ", will use default one : " + defaultValue);
         }
         return countryValue == null ? defaultValue : countryValue;
     }

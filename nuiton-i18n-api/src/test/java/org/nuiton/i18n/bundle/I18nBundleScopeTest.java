@@ -1,7 +1,7 @@
-/**
- * *##% 
+/*
+ * *##%
  * I18n :: Api
- * Copyright (C) 2004 - 2009 CodeLutin
+ * Copyright (C) 2004 - 2010 CodeLutin
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License as
@@ -25,10 +25,15 @@ import org.junit.Test;
 
 import java.util.Locale;
 
-/** @author chemit */
-public class I18nBunsleScopeTest {
+/**
+ * Tests {@link I18nBundleScope}
+ *
+ * @author tchemit <chemit@codelutin.com>
+ */
+public class I18nBundleScopeTest {
 
     Locale locale;
+
     I18nBundleScope excepted;
 
     @Test

@@ -1,7 +1,7 @@
-/**
- * *##% 
+/*
+ * *##%
  * I18n :: Api
- * Copyright (C) 2004 - 2009 CodeLutin
+ * Copyright (C) 2004 - 2010 CodeLutin
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License as
@@ -25,11 +25,17 @@ import org.apache.commons.beanutils.Converter;
 
 import java.util.Locale;
 
-/** @author chemit */
+/**
+ * Tests {@link LocaleConverter}.
+ *
+ * @author tchemit <chemit@codelutin.com>
+ */
 public class LocaleConverterTest extends TestCase {
 
     String toConvert;
+
     Locale excepted;
+
     Converter converter;
 
     @Override
@@ -65,7 +71,7 @@ public class LocaleConverterTest extends TestCase {
 
         //TODO Arch, we must also check coherence !
         toConvert = "fr_GB";
-        excepted = new Locale("fr","GB");
+        excepted = new Locale("fr", "GB");
         assertEquals(toConvert, excepted);
     }
 

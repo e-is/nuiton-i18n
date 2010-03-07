@@ -23,6 +23,8 @@ package org.nuiton.util;
 import org.apache.commons.beanutils.ConversionException;
 import org.apache.commons.beanutils.Converter;
 import static org.apache.commons.logging.LogFactory.getLog;
+
+import org.apache.commons.logging.Log;
 import org.nuiton.i18n.CountryEnum;
 import org.nuiton.i18n.LanguageEnum;
 
@@ -31,22 +33,26 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * classe pour convertir une chaine en un objet {@link java.util.Locale}.
+ * classe pour convertir une chaine en un objet {@link Locale}.
  *
- * @author chemit
+ * @author chemit <chemit@codelutin.com>
  */
 public class LocaleConverter implements Converter {
 
-    private static final Pattern FULL_SCOPE_PATTERN = Pattern.compile("([a-zA-Z]{2})_([a-zA-Z]{2})");
+    private static final Pattern FULL_SCOPE_PATTERN =
+            Pattern.compile("([a-zA-Z]{2})_([a-zA-Z]{2})");
 
-    private static final Pattern MEDIUM_SCOPE_PATTERN = Pattern.compile("([a-zA-Z]{2})");
+    private static final Pattern MEDIUM_SCOPE_PATTERN =
+            Pattern.compile("([a-zA-Z]{2})");
 
     /** to use log facility, just put in your code: log.info(\"...\"); */
-    static org.apache.commons.logging.Log log = getLog(LocaleConverter.class);
+    static Log log = getLog(LocaleConverter.class);
 
+    @Override
     public Object convert(Class aClass, Object value) {
         if (value == null) {
-            throw new ConversionException("can not convert null value in " + this + " convertor");
+            throw new ConversionException("can not convert null value in " +
+                                          this + " convertor");
         }
         if (isEnabled(aClass)) {
             Object result;
@@ -59,10 +65,12 @@ public class LocaleConverter implements Converter {
                 return result;
             }
         }
-        throw new ConversionException("could not find a convertor for type " + aClass.getName() + " and value : " + value);
+        throw new ConversionException(
+                "could not find a convertor for type " + aClass.getName() +
+                " and value : " + value);
     }
 
-    protected Locale valueOf(String value) {
+    public Locale valueOf(String value) {
         try {
             Locale result = convertFullScope(value);
 
@@ -71,12 +79,14 @@ public class LocaleConverter implements Converter {
             }
 
             if (result == null) {
-                throw new ConversionException("could not convert locale " + value);
+                throw new ConversionException("could not convert locale " +
+                                              value);
             }
 
             return result;
         } catch (Exception e) {
-            throw new ConversionException("could not convert locale " + value + " for reason " + e.getMessage());
+            throw new ConversionException("could not convert locale " + value +
+                                          " for reason " + e.getMessage());
         }
     }
 
@@ -84,11 +94,13 @@ public class LocaleConverter implements Converter {
         Matcher m = FULL_SCOPE_PATTERN.matcher(value);
         if (m.matches()) {
             // found a full scope pattern (language + country)
-            LanguageEnum language = LanguageEnum.valueOf(m.group(1).toLowerCase());
+            LanguageEnum language =
+                    LanguageEnum.valueOf(m.group(1).toLowerCase());
             CountryEnum country = CountryEnum.valueOf(m.group(2).toUpperCase());
             if (language == null || country == null) {
                 // not safe
-                throw new ConversionException("could not convert locale " + value);
+                throw new ConversionException("could not convert locale " +
+                                              value);
             }
             return new Locale(language.name(), country.name());
         }
@@ -99,11 +111,13 @@ public class LocaleConverter implements Converter {
         Matcher m = MEDIUM_SCOPE_PATTERN.matcher(value);
         if (m.matches()) {
             // found a medium scope pattern (only language)
-            LanguageEnum language = LanguageEnum.valueOf(m.group(1).toLowerCase());
+            LanguageEnum language =
+                    LanguageEnum.valueOf(m.group(1).toLowerCase());
 
             if (language == null) {
                 // not safe
-                throw new ConversionException("could not convert locale " + value);
+                throw new ConversionException("could not convert locale " +
+                                              value);
             }
             return new Locale(language.name());
         }
@@ -117,8 +131,8 @@ public class LocaleConverter implements Converter {
         }
     }
 
-    protected boolean isEnabled(Class aClass) {
-        return aClass == Locale.class;
+    protected boolean isEnabled(Class<?> aClass) {
+        return Locale.class.equals(aClass);
     }
     
     public Class<?> getType() {

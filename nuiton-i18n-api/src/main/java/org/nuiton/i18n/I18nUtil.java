@@ -1,7 +1,7 @@
 /*
  * *##% 
  * I18n :: Api
- * Copyright (C) 2004 - 2009 CodeLutin
+ * Copyright (C) 2004 - 2010 CodeLutin
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License as
@@ -20,52 +20,60 @@
  */
 package org.nuiton.i18n;
 
-import java.io.File;
-import java.io.IOException;
-import java.net.MalformedURLException;
-import java.net.URL;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Locale;
-import java.util.logging.Logger;
-import java.util.zip.ZipFile;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.nuiton.util.LocaleConverter;
 
-/**
- *
- * @author chemit
- */
+import java.io.File;
+import java.io.IOException;
+import java.lang.reflect.Method;
+import java.net.MalformedURLException;
+import java.net.URISyntaxException;
+import java.net.URL;
+import java.net.URLClassLoader;
+import java.util.*;
+import java.util.jar.Attributes;
+import java.util.jar.JarFile;
+import java.util.jar.Manifest;
+import java.util.zip.ZipFile;
+
+/** @author tchemit <chemit@codelutin.com> */
 public class I18nUtil {
 
     /** to use log facility, just put in your code: log.info(\"...\"); */
     private static final Log log = LogFactory.getLog(I18nUtil.class);
+
     public static final String ISO_8859_1_ENCONDING = "ISO-8859-1";
+
     public static final String UTF_8_ENCONDING = "UTF-8";
+
     public static final String DEFAULT_ENCODING = ISO_8859_1_ENCONDING;
+
     public static final Locale DEFAULT_LOCALE = Locale.UK;
 
     /**
      * Parse a list of {@link Locale} seperated by comma.
-     *
+     * <p/>
      * Example : fr_FR,en_GB
      *
      * @param str the string representation of locale separated by comma
      * @return list of available locales
      * @throws IllegalArgumentException ia a locale is not valid
      */
-    public static Locale[] parseLocales(String str) throws IllegalArgumentException {
-        List<Locale> result = new java.util.ArrayList<Locale>();
+    public static Locale[] parseLocales(String str) throws
+                                                    IllegalArgumentException {
+        List<Locale> result = new ArrayList<Locale>();
         String[] bundlesToUse = str.split(",");
+        LocaleConverter converter = new LocaleConverter();
         for (int i = 0, j = bundlesToUse.length; i < j; i++) {
             String s = bundlesToUse[i].trim();
             // on devrait verifier que le bundle existe
             try {
-                Locale l = (Locale) new LocaleConverter().convert(Locale.class, s);
+                Locale l = (Locale) converter.convert(Locale.class, s);
                 result.add(l);
             } catch (Exception e) {
-                throw new IllegalArgumentException("bundle " + s + " is not a valid locale,e");
+                throw new IllegalArgumentException("bundle " + s +
+                                                   " is not a valid locale,e");
             }
         }
         return result.toArray(new Locale[result.size()]);
@@ -79,7 +87,8 @@ public class I18nUtil {
         try {
             return (Locale) new LocaleConverter().convert(Locale.class, str);
         } catch (Exception e) {
-            Logger.getLogger("org.nuiton.i18n.I18n").warning("could not load locale '" + str + " for reason : " + e.getMessage());
+            log.warn("could not load locale '" + str + " for reason : " +
+                     e.getMessage());
             // use default locale
             return DEFAULT_LOCALE;
         }
@@ -88,8 +97,10 @@ public class I18nUtil {
     public static Locale newLocale(String language, String country) {
         if (language == null) {
             // get user locale
-            language = System.getProperty("user.language", DEFAULT_LOCALE.getLanguage());
-            country = System.getProperty("user.country", DEFAULT_LOCALE.getCountry());
+            language = System.getProperty("user.language",
+                                          DEFAULT_LOCALE.getLanguage());
+            country = System.getProperty("user.country",
+                                         DEFAULT_LOCALE.getCountry());
         }
         return newLocale(language + (country == null ? "" : '_' + country));
     }
@@ -99,12 +110,14 @@ public class I18nUtil {
      *
      * @param url       the url to seek
      * @param directory the directory to find
-     * @return <code>true</code> if directory was found, <code>false</code> otherwise.
-     * @throws java.io.IOException if any io pb
+     * @return {@code true} if directory was found, {@code false} otherwise.
+     * @throws IOException if any io pb
      */
-    public static boolean containsDirectDirectory(URL url, String directory) throws IOException {
+    public static boolean containsDirectDirectory(URL url, String directory)
+            throws IOException {
         String fileName = url.getFile();
-        // TODO deal with encoding in windows, this is very durty, but it works...
+        // TODO deal with encoding in windows, this is very durty,
+        // TODO but it works...
         File file = new File(fileName.replaceAll("%20", " "));
         if (!file.exists()) {
             return false;
@@ -163,12 +176,14 @@ public class I18nUtil {
      * ordre ne doit être supposé sur les fichiers.
      *
      * @param repository repertoire dans lequel on recherche les fichiers
-     * @param pattern    le nom du fichier a extraire du fichier du repertoire doit
-     *                   correspondre au pattern (repertoire + nom compris). si le
-     *                   pattern est null, tous les fichiers trouvé sont retourné.
+     * @param pattern    le nom du fichier a extraire du fichier du repertoire
+     *                   doit correspondre au pattern (repertoire + nom
+     *                   compris). si le pattern est null, tous les fichiers
+     *                   trouvé sont retourné.
      * @return la liste des urls correspondant au pattern
      */
-    static public List<URL> getURLsFromDirectory(File repository, String pattern) {
+    static public List<URL> getURLsFromDirectory(File repository,
+                                                 String pattern) {
         try {
             if (log.isTraceEnabled()) {
                 log.trace("search '" + pattern + "' in " + repository);
@@ -184,19 +199,21 @@ public class I18nUtil {
                     String name = file.getAbsolutePath();
 
                     if (log.isTraceEnabled()) {
-                        log.trace("directory: " + repository + " name: " + name);
+                        log.trace("directory: " + repository + " name: " +
+                                  name);
                     }
 
                     // cas de recursivite : repertoire dans un repertoire
                     if (file.exists() && file.isDirectory()) {
                         urlList.addAll(getURLsFromDirectory(file,
-                                pattern));
+                                                            pattern));
                         // si le fichier du repertoire n'est pas un repertoire
                         // on verifie s'il correspond au pattern
                     } else if (pattern == null || name.matches(pattern)) {
                         URL url = file.toURI().toURL();
                         if (log.isTraceEnabled()) {
-                            log.trace("directory: " + repository + " url: " + url);
+                            log.trace("directory: " + repository + " url: " +
+                                      url);
                         }
                         urlList.add(url);
                     }
@@ -207,8 +224,147 @@ public class I18nUtil {
             }
             return urlList;
         } catch (MalformedURLException eee) {
-            throw new IllegalArgumentException("Erreur lors de la conversion de l'url " + repository + " (pattern " + pattern + ") " + eee.getMessage(), eee);
+            throw new IllegalArgumentException(
+                    "Erreur lors de la conversion de l'url " + repository +
+                    " (pattern " + pattern + ") " + eee.getMessage(), eee);
             //throw new ResourceException("Le fichier n'a pu être converti en URL", eee);
         }
+    }
+
+    /**
+     * Returns the all urls to be used in a {@link URLClassLoader}.
+     * <p/>
+     * If classloader  has only one url and the url is a jar, try to load in
+     * manifest class-path.
+     *
+     * @param loader the classloader (if null will use system one)
+     * @return all the url found in the classloader
+     */
+    static public URL[] getDeepURLs(URLClassLoader loader) {
+        Stack<URL> urlToTreate = new Stack<URL>();
+        List<URL> urlTreated = new ArrayList<URL>();
+
+        // first get the urls from classloader
+        URL[] result = getURLs(loader);
+
+        urlToTreate.addAll(Arrays.asList(result));
+        while (!urlToTreate.isEmpty()) {
+            URL currentUrl = urlToTreate.pop();
+            // save the url
+            urlTreated.add(currentUrl);
+            if (isJar(currentUrl.toString())) {
+                // jar invocation
+                try {
+                    URL[] newArrayURLs =
+                            getClassPathURLsFromJarManifest(
+                                    currentUrl);
+                    if (newArrayURLs == null) {
+                        continue;
+                    }
+                    List<URL> newURLs = Arrays.asList(newArrayURLs);
+                    for (URL newURL : newURLs) {
+                        if (!urlTreated.contains(newURL) &&
+                            !urlToTreate.contains(newURL)) {
+                            urlToTreate.add(newURL);
+                        }
+                    }
+                } catch (Exception e) {
+                    if (log.isDebugEnabled()) {
+                        // this is not a such error, but some jar can not be
+                        log.debug("error with url" + currentUrl +
+                                  " for reason : " + e.getMessage());
+                    }
+                }
+            }
+        }
+        return urlTreated.toArray(new URL[urlToTreate.size()]);
+    }
+
+    /**
+     * Recupere la liste des urls d'un {@link URLClassLoader}.
+     * <p/>
+     * Note : Un cas particulier est positionné pour JBoss qui utilise la method
+     * getAllURLs.
+     *
+     * @param classLoader le class loader a scanner
+     * @return les urls du classloade.
+     */
+    static public URL[] getURLs(URLClassLoader classLoader) {
+        if (classLoader == null) {
+            classLoader = (URLClassLoader) ClassLoader.getSystemClassLoader();
+        }
+        Method m;
+        try {
+            // Essai de récupération de la méthode getAllURLs() de
+            // RepositoryClassLoader (JBoss)
+            m = classLoader.getClass().getMethod("getAllURLs");
+        } catch (Exception e) {
+            m = null;
+        }
+        URL[] result;
+        if (m == null) {
+            result = classLoader.getURLs();
+        } else {
+            try {
+                result = (URL[]) m.invoke(classLoader);
+            } catch (Exception e) {
+                throw new IllegalStateException(e);
+            }
+        }
+        return result;
+    }
+
+    static public URL[] getClassPathURLsFromJarManifest(URL jarURL)
+            throws IOException, URISyntaxException {
+        JarFile jar = null;
+        URL[] result;
+        try {
+            String jarPath = jarURL.toURI().getPath();
+            File jarFile = new File(jarPath);
+            if (log.isDebugEnabled()) {
+                log.debug("class-path jar to scan " + jarPath);
+            }
+            jar = new JarFile(jarFile);
+            File container = jarFile.getParentFile();
+            Manifest mf = jar.getManifest();
+            String classPath = null;
+            if (mf != null && mf.getMainAttributes() != null) {
+                classPath = mf.getMainAttributes().getValue(Attributes.Name.CLASS_PATH);
+            }
+            String[] paths;
+            if (classPath != null) {
+                paths = classPath.split(" ");
+            } else {
+                paths = new String[0];
+            }
+            result = new URL[paths.length + 1];
+            result[0] = jarURL;
+            File path;
+            for (int i = 0; i < paths.length; i++) {
+                String s = paths[i];
+                // test de l'existence d'un protocole dans le path (genre file:...)
+                if (s.indexOf(':') != -1) {
+                    result[i + 1] = new URL(s);
+                    continue;
+                }
+
+                if (s.startsWith(".") || !s.startsWith("/")) {
+                    // relative url
+                    path = new File(container, s);
+                } else {
+                    path = new File(s);
+                }
+                if (log.isDebugEnabled()) {
+                    log.debug(path);
+                }
+                result[i + 1] = path.toURI().toURL();
+            }
+            jar.close();
+        } finally {
+            if (jar != null) {
+                jar.close();
+            }
+        }
+        return result;
     }
 }

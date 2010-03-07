@@ -1,7 +1,7 @@
 /* 
-* *##% 
+ * *##%
  * I18n :: Api
- * Copyright (C) 2004 - 2009 CodeLutin
+ * Copyright (C) 2004 - 2010 CodeLutin
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License as
@@ -16,43 +16,49 @@
  * You should have received a copy of the GNU General Lesser Public
  * License along with this program.  If not, see
  * <http://www.gnu.org/licenses/lgpl-3.0.html>.
- * ##%* */
+ * ##%*
+ */
 package org.nuiton.i18n.bundle;
 
-import java.util.Iterator;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 
 /**
  * Class to represent a i18n Bundle.
  * <p/>
- * A bundle is defined by a resource prefix (eg /tmp/bundle.properties), and a list of locale implemented entries.
+ * A bundle is defined by a resource prefix (eg /tmp/bundle.properties), and a
+ * list of locale implemented entries.
  * <p/>
  * The property {@link #bundlePrefix} is the equals order property.
  * <p/>
  * The property {@link #entries} contains all entries defined for this bundle.
  * <p/>
- * The method {@link #getEntries(java.util.Locale)} filter entries for a given  locale, including scope inclusive property.
+ * The method {@link #getEntries(Locale)} filter entries for a given  locale,
+ * including scope inclusive property.
  * <p/>
- * The method {@link #getEntries(I18nBundleScope)} filter entries for a givne scope, with no inclusive logi.
+ * The method {@link #getEntries(I18nBundleScope)} filter entries for a given
+ * scope, with no inclusive logi.
  * <p/>
- * Thoses filter methods return result in the order defines in {@link I18nBundleEntry}, e.g
+ * Thoses filter methods return result in the order defines in {@link
+ * I18nBundleEntry}, e.g
  * <pre>
  * XXX.properties
  * XXX-fr.properties
  * XXX-fr_FR.properties
  * </pre>
- * In that way, we can load resource in the good order : load before more general scope to more specialized.
+ * In that way, we can load resource in the good order : load before more
+ * general scope to more specialized.
  *
- * @author chemit
+ * @author tchemit <chemit@codelutin.com>
  * @see I18nBundleScope
  * @see I18nBundleEntry
  */
-public class I18nBundle implements Iterable<I18nBundleEntry>{
+public class I18nBundle implements Iterable<I18nBundleEntry> {
 
     /** to use log facility, just put in your code: log.info(\"...\"); */
     static final Log log = LogFactory.getLog(I18nBundle.class);
@@ -77,7 +83,8 @@ public class I18nBundle implements Iterable<I18nBundleEntry>{
      * The order of result respect {@link I18nBundleEntry} order.
      *
      * @param locale the required locale
-     * @return the array of entries matching extacly the locale or one of the lesser scope one.
+     * @return the array of entries matching extacly the locale or one of the
+     *         lesser scope one.
      */
     public I18nBundleEntry[] getEntries(Locale locale) {
         I18nBundleScope scope = I18nBundleScope.valueOf(locale);
@@ -85,8 +92,11 @@ public class I18nBundle implements Iterable<I18nBundleEntry>{
         List<I18nBundleEntry> result = new ArrayList<I18nBundleEntry>();
         for (I18nBundleEntry entry : entries) {
             I18nBundleScope i18nBundleScope = entry.getScope();
-            // load from general to the max scope and always if there is only one bundle entry found
-            if ((i18nBundleScope == scope || i18nBundleScope.ordinal() < scope.ordinal()) && entry.matchLocale(locale, scope)) {
+            // load from general to the max scope and always if there is
+            // only one bundle entry found
+            if ((i18nBundleScope == scope ||
+                 i18nBundleScope.ordinal() < scope.ordinal()) &&
+                entry.matchLocale(locale, scope)) {
                 result.add(entry);
             }
         }
@@ -94,7 +104,8 @@ public class I18nBundle implements Iterable<I18nBundleEntry>{
     }
 
     /**
-     * Obtain the entries for a given <code>scope</code> <ith no incluvie logic.
+     * Obtain the entries for a given <code>scope</code> with no incluvie
+     * logic.
      * <p/>
      * The order of result respect {@link I18nBundleEntry} order.
      *
@@ -105,7 +116,8 @@ public class I18nBundle implements Iterable<I18nBundleEntry>{
         List<I18nBundleEntry> result = new ArrayList<I18nBundleEntry>();
         for (I18nBundleEntry entry : entries) {
             I18nBundleScope i18nBundleScope = entry.getScope();
-            // load from general to the max scope and always if there is only one bundle entry found
+            // load from general to the max scope and always if there is
+            // only one bundle entry found
             if (i18nBundleScope == scope) {
                 result.add(entry);
             }
@@ -121,7 +133,8 @@ public class I18nBundle implements Iterable<I18nBundleEntry>{
     @Override
     public String toString() {
         String s = super.toString();
-        return "<" + s.substring(s.lastIndexOf(".") + 1) + ", bundlePrefix:" + bundlePrefix + ", size:" + size() + ">";
+        return "<" + s.substring(s.lastIndexOf(".") + 1) + ", bundlePrefix:" +
+               bundlePrefix + ", size:" + size() + ">";
     }
 
     protected List<I18nBundleEntry> getEntries() {

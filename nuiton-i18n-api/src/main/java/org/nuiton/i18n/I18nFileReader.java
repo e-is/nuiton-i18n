@@ -31,40 +31,48 @@
 
 package org.nuiton.i18n;
 
-import java.io.BufferedReader;
-import java.io.ByteArrayInputStream;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
+import java.io.*;
 import java.nio.charset.Charset;
 import java.util.Properties;
 import java.util.regex.Pattern;
 
-/** Classe assurant la lecture et les possibles traitement nécessaires à I18n. */
+/**
+ * Classe assurant la lecture et les possibles traitement nécessaires à I18n.
+ *
+ * @author tchemit <chemit@codelutin.com>
+ * @deprecated since 1.1, no more use of this class.
+ */
+@Deprecated
 public class I18nFileReader extends Properties {
 
     protected static final Pattern commentPattern = Pattern.compile("[^\\\\]#");
 
     protected static final Pattern splitPattern = Pattern.compile("[^\\\\]=");
+
     private static final long serialVersionUID = 3611718334066783394L;
 
     public void load(InputStream inStream, String encodingTo) throws IOException {
         Charset charsetTo = Charset.forName(encodingTo);
-        BufferedReader readerFile;
-        readerFile = new BufferedReader(new InputStreamReader(inStream, charsetTo));
-        String lineFile;
-        StringBuilder builderFile;
-        builderFile = new StringBuilder();
-        while ((lineFile = readerFile.readLine()) != null) {
-            builderFile.append(lineFile).append('\n');
+        BufferedReader readerFile =
+                new BufferedReader(new InputStreamReader(inStream, charsetTo));
+        try {
+            String lineFile;
+            StringBuilder builderFile;
+            builderFile = new StringBuilder();
+            while ((lineFile = readerFile.readLine()) != null) {
+                builderFile.append(lineFile).append('\n');
+            }
+            load(new ByteArrayInputStream(builderFile.toString().getBytes()));
+        } finally {
+            readerFile.close();
         }
-        readerFile.close();
-        super.load(new ByteArrayInputStream(builderFile.toString().getBytes()));
+//        super.load(new ByteArrayInputStream(builderFile.toString().getBytes()));
     }
 
     protected String interpretBackslashes(String message) {
         int backslashIndex = -1;
-        while ((backslashIndex = message.indexOf("\\", backslashIndex + 1)) != -1) {
+        while ((backslashIndex =
+                message.indexOf("\\", backslashIndex + 1)) != -1) {
             if (message.length() >= backslashIndex + 1) {
                 char charNextToBackslash = message.charAt(backslashIndex + 1);
                 char replacementChar;
@@ -91,7 +99,9 @@ public class I18nFileReader extends Properties {
                         replacementChar = '\\';
                         break;
                 }
-                message = message.substring(0, backslashIndex) + replacementChar + message.substring(backslashIndex + 2);
+                message = message.substring(0, backslashIndex) +
+                          replacementChar +
+                          message.substring(backslashIndex + 2);
             }
         }
         return message;
@@ -124,7 +134,8 @@ public class I18nFileReader extends Properties {
                         replacementString = "\\:";
                         break;
                 }
-                message = message.substring(0, charIndex) + replacementString + message.substring(charIndex + 1);
+                message = message.substring(0, charIndex) + replacementString +
+                          message.substring(charIndex + 1);
             }
         }
         return message;

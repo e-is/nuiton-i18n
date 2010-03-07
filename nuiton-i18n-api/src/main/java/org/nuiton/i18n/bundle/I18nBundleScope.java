@@ -1,5 +1,5 @@
 /* 
-* *##% 
+ * *##% 
  * I18n :: Api
  * Copyright (C) 2004 - 2009 CodeLutin
  *
@@ -16,45 +16,49 @@
  * You should have received a copy of the GNU General Lesser Public
  * License along with this program.  If not, see
  * <http://www.gnu.org/licenses/lgpl-3.0.html>.
- * ##%* */
+ * ##%*
+ */
 package org.nuiton.i18n.bundle;
+
+import org.nuiton.i18n.I18nUtil;
 
 import java.util.Locale;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import org.nuiton.i18n.I18nUtil;
 
 /**
  * The enumaration defines the scope of a bundle entry.
  * <p/>
- * There is three scope possible:
- * <ul>
- * <li>{@link #GENERAL} : for a bundle entry with no locale specialized information, eg : <code>bundle.properties</code></li>
- * <li>{@link #LANGUAGE} : for a bundle entry with language locale specialized information, eg : <code>bundle-en.properties</code></li>
- * <li>{@link #FULL} : for a bundle entry with full locale specialized information, eg : <code>bundle-en_GB.properties</code></li>
- * </ul>
+ * There is three scope possible: <ul> <li>{@link #GENERAL} : for a bundle entry
+ * with no locale specialized information, eg : <code>bundle.properties</code></li>
+ * <li>{@link #LANGUAGE} : for a bundle entry with language locale specialized
+ * information, eg : <code>bundle-en.properties</code></li> <li>{@link #FULL} :
+ * for a bundle entry with full locale specialized information, eg :
+ * <code>bundle-en_GB.properties</code></li> </ul>
  * <p/>
  * We define a order relation, from general to full scope :
  * <p/>
  * {@link #GENERAL} &lt; {@link #LANGUAGE}  &lt; {@link #FULL}
  * <p/>
- * Scopes are inclusives, in a search of entries, eg the search of <code>en_GB</code> will include <code>en</code> scope...
+ * Scopes are inclusives, in a search of entries, eg the search of
+ * <code>en_GB</code> will include <code>en</code> scope...
  * <p/>
  * The {@link #patternAll} is the searching pattern of bundle of the scope.
  * <p/>
- * The method {@link #getMatcher(String)}  obtain from the {@link #patternAll} the matcher for a bundle path.
+ * The method {@link #getMatcher(String)}  obtain from the {@link #patternAll}
+ * the matcher for a bundle path.
  * <p/>
- * The method {@link #getLocale(Matcher)} obtain from the {@link #patternAll} matched in a bundle path, the
- * corresponding locale.
+ * The method {@link #getLocale(Matcher)} obtain from the {@link #patternAll}
+ * matched in a bundle path, the corresponding locale.
  * <p/>
- * The class offer also a static method {@link #valueOf(java.util.Locale)}  to obtain the scope of a locale.
+ * The class offer also a static method {@link #valueOf(Locale)}  to obtain the
+ * scope of a locale.
  *
- * @author chemit
+ * @author tchemit <chemit@codelutin.com>
  */
 public enum I18nBundleScope {
 
     /** default scope (with no language, nor country information) */
-//    GENERAL("(.*18n/.+)\\.properties") {
     GENERAL("(.*/.+)\\.properties") {
         @Override
         public Locale getLocale(Matcher matcher) {
@@ -64,7 +68,6 @@ public enum I18nBundleScope {
     },
 
     /** language scope (no country information) */
-//    LANGUAGE("(.*18n/.+)-(\\w\\w)\\.properties") {
     LANGUAGE("(.*/.+)-(\\w\\w)\\.properties") {
         @Override
         public Locale getLocale(Matcher matcher) {
@@ -77,7 +80,6 @@ public enum I18nBundleScope {
     },
 
     /** full scope : language + country */
-//    FULL("(.*18n/.+)-(\\w\\w_\\w\\w)\\.properties") {
     FULL("(.*/.+)-(\\w\\w_\\w\\w)\\.properties") {
         @Override
         public Locale getLocale(Matcher matcher) {
@@ -95,13 +97,15 @@ public enum I18nBundleScope {
     /**
      * Obtain the scope of a given <code>locale</code>.
      * <p/>
-     * The given locale can be null, which means {@link I18nBundleScope#GENERAL} scope.
+     * The given locale can be null, which means {@link I18nBundleScope#GENERAL}
+     * scope.
      *
      * @param locale given locale to convert
      * @return the scope of given locale
      */
     public static I18nBundleScope valueOf(Locale locale) {
-        if (locale == null || locale.getLanguage() == null || locale.getLanguage().length() == 0) {
+        if (locale == null || locale.getLanguage() == null ||
+            locale.getLanguage().length() == 0) {
             return GENERAL;
         }
         if (locale.getCountry() == null || locale.getCountry().length() == 0) {
@@ -140,7 +144,7 @@ public enum I18nBundleScope {
         return result;
     }
 
-    private I18nBundleScope(String patternAll) {
+    I18nBundleScope(String patternAll) {
         this.patternAll = Pattern.compile(patternAll);
     }
 }
