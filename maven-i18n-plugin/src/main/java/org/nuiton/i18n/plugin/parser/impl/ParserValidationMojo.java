@@ -19,8 +19,8 @@
  * ##%* */
 package org.nuiton.i18n.plugin.parser.impl;
 
-import org.nuiton.i18n.plugin.SourceEntry;
 import org.nuiton.i18n.plugin.parser.I18nSourceEntry;
+import org.nuiton.i18n.plugin.parser.SourceEntry;
 import org.nuiton.io.FileUpdater;
 import org.nuiton.io.MirroredFileUpdater;
 import org.xml.sax.EntityResolver;
@@ -36,8 +36,9 @@ import java.net.URLConnection;
 /**
  * Récupération des chaine à traduire depuis les fichiers xml de validation.
  * <p/>
- * Le goal doit etre execute avant que les resources soient copiees dans target/classes
- * pour rendre operatne le file updater (sinon lesfichiers sont toujours a jour...)
+ * Le goal doit etre execute avant que les resources soient copiees dans
+ * target/classes pour rendre operatne le file updater (sinon lesfichiers sont
+ * toujours a jour...)
  *
  * @author chemit
  * @goal parserValidation
@@ -161,6 +162,7 @@ public class ParserValidationMojo extends ParserXmlMojo {
 
             public static final String XWORK_PUBLIC_ID =
                     "-//OpenSymphony Group//XWork Validator 1.0.2//EN";
+
             boolean useLocal = useLocalResolver;
 
             @Override

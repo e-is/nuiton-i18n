@@ -48,8 +48,8 @@ public class GenerateMojo extends AbstractI18nMojo {
     protected boolean checkBundle;
 
     /**
-     * Un drapeau pour afficher les entrées vides. (nécessite
-     * {@link #checkBundle} activé).
+     * Un drapeau pour afficher les entrées vides. (nécessite {@link
+     * #checkBundle} activé).
      *
      * @parameter expression="${i18n.showEmpty}" default-value="false"
      * @required

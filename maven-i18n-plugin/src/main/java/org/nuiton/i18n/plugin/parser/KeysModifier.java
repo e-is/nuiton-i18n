@@ -47,6 +47,7 @@ public class KeysModifier extends JFrame implements ParserEvent {
     private static final long serialVersionUID = 1L;
 
     // Modification des clés dans le fichier
+
     protected List<String> newKeys;
 
     protected boolean needModifiedFile;
@@ -58,6 +59,7 @@ public class KeysModifier extends JFrame implements ParserEvent {
     protected String encoding;
 
     // Interface
+
     protected JLabel name = new JLabel();
 
     protected JLabel path = new JLabel();
@@ -205,7 +207,7 @@ public class KeysModifier extends JFrame implements ParserEvent {
         return key.getText();
     }
 
-    /** Action sur le boutton pour passer � la cl� suivante */
+    /** Action sur le boutton pour passer a la cle suivante */
     class EventNextKey implements ActionListener {
         @Override
         public void actionPerformed(ActionEvent e) {

@@ -18,35 +18,30 @@
  * <http://www.gnu.org/licenses/lgpl-3.0.html>.
  * ##%*
  */
-package org.nuiton.i18n.plugin;
+package org.nuiton.i18n.plugin.parser;
 
 import org.apache.maven.plugin.logging.SystemStreamLog;
+import org.nuiton.i18n.plugin.AbstractI18nMojo;
 import org.nuiton.plugin.PluginHelper;
 
 import java.beans.Introspector;
 import java.io.File;
 
 /**
- * Le logger utilisé par les mojo.
+ * Le logger utilisé par les mojo de parsing.
  *
  * @author tchemit <chemit@codelutin.com>
  * @since 0.9
  */
 public class I18nLogger extends SystemStreamLog {
 
-    /**
-     * l'entrée en cours de traitement (pour les parseurs)
-     */
+    /** l'entrée en cours de traitement (pour les parseurs) */
     private SourceEntry entry;
 
-    /**
-     * le fichier en cours de traitement (pour les parseurs)
-     */
+    /** le fichier en cours de traitement (pour les parseurs) */
     protected File file;
 
-    /**
-     * le prefix du mojo courant a ajouter dans les logs.
-     */
+    /** le prefix du mojo courant a ajouter dans les logs. */
     protected String parser;
 
     public I18nLogger(AbstractI18nMojo parser) {

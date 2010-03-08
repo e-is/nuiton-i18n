@@ -20,8 +20,6 @@
  */
 package org.nuiton.i18n.plugin.parser;
 
-import org.nuiton.i18n.plugin.SourceEntry;
-
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;

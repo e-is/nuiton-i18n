@@ -44,10 +44,9 @@ import java.io.*;
  */
 public abstract class ParserXmlMojo extends AbstractI18nParserMojo {
 
-    /**
-     * Taille du buffer pour les lectures/écritures
-     */
+    /** Taille du buffer pour les lectures/écritures */
     protected static final int BUFFER_SIZE = 8 * 1024;
+
     /**
      * default src for an entry.
      *
@@ -72,14 +71,10 @@ public abstract class ParserXmlMojo extends AbstractI18nParserMojo {
      */
     public abstract String extract(String i18nString);
 
-    /**
-     * @return le fichier des rules
-     */
+    /** @return le fichier des rules */
     protected abstract String getFileRules();
 
-    /**
-     * @return le fichier des rules de base à toujours charger
-     */
+    /** @return le fichier des rules de base à toujours charger */
     protected abstract String getCoreFileRules();
 
     @Override

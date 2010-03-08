@@ -20,11 +20,7 @@
 
 package org.nuiton.i18n.plugin.parser.impl;
 
-import org.nuiton.i18n.plugin.SourceEntry;
-import org.nuiton.i18n.plugin.parser.AbstractI18nParserMojo;
-import org.nuiton.i18n.plugin.parser.I18nSourceEntry;
-import org.nuiton.i18n.plugin.parser.ParserEvent;
-import org.nuiton.i18n.plugin.parser.ParserException;
+import org.nuiton.i18n.plugin.parser.*;
 import org.nuiton.io.FileUpdater;
 import org.nuiton.io.FileUpdaterHelper;
 import org.nuiton.processor.filters.I18nFilter;

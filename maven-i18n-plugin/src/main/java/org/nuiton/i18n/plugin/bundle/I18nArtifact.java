@@ -18,7 +18,7 @@
  * <http://www.gnu.org/licenses/lgpl-3.0.html>.
  * ##%*
  */
-package org.nuiton.i18n.plugin;
+package org.nuiton.i18n.plugin.bundle;
 
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;

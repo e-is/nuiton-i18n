@@ -32,16 +32,14 @@ import java.util.Properties;
 import java.util.SortedSet;
 
 /**
- * Classe permettant d'obenir les parametres pendant les différentes phases
- * du plugin.
+ * Classe permettant d'obenir les parametres pendant les différentes phases du
+ * plugin.
  *
  * @author julien
  */
 public abstract class AbstractI18nMojo extends AbstractPlugin {
 
-    /**
-     * Le nombre de getters détectés pendant le cycle de vie du build.
-     */
+    /** Le nombre de getters détectés pendant le cycle de vie du build. */
     private static int NB_GETTER_FILES;
 
     /**
@@ -97,7 +95,8 @@ public abstract class AbstractI18nMojo extends AbstractPlugin {
     /**
      * Met les fichiers generes dans le repertoire des sources i18n.
      * <p/>
-     * Note: Par défaut active, pour pouvoir paquager avec les bundles mis a jour.
+     * Note: Par défaut active, pour pouvoir paquager avec les bundles mis a
+     * jour.
      *
      * @parameter expression="${i18n.genSrc}" default-value="true"
      */
@@ -124,22 +123,15 @@ public abstract class AbstractI18nMojo extends AbstractPlugin {
      * ne conserve que les clef scannees (et donc traite tous les fichiers)
      * <p/>
      * <p/>
-     * Note : par default, on ne l'active car rescanne tous les fichiers.
-     * s
+     * Note : par default, on ne l'active car rescanne tous les fichiers. s
      *
      * @parameter expression="${i18n.strictMode}" default-value="false"
      */
     protected boolean strictMode;
 
-    /**
-     * les locales a traiter
-     */
+    /** les locales a traiter */
     protected Locale[] locales;
 
-    /**
-     * logger verbeux
-     */
-    protected I18nLogger verboseLog;
 
     @Override
     protected boolean checkPackaging() {
@@ -148,8 +140,6 @@ public abstract class AbstractI18nMojo extends AbstractPlugin {
     }
 
     public void init() throws Exception {
-
-        verboseLog = new I18nLogger(this);
 
         if (verbose) {
             getLog().info("config - verbose mode is on");
@@ -167,8 +157,8 @@ public abstract class AbstractI18nMojo extends AbstractPlugin {
     }
 
     /**
-     * @return <code>true</code> si des getters ont etes enregistres pendant
-     *         le cycle de vie, <code>false</code> sinon.
+     * @return <code>true</code> si des getters ont etes enregistres pendant le
+     *         cycle de vie, <code>false</code> sinon.
      */
     protected boolean needGeneration() {
         boolean needGeneration = NB_GETTER_FILES > 0;
@@ -178,15 +168,11 @@ public abstract class AbstractI18nMojo extends AbstractPlugin {
     /**
      * Prend en compte qu'un getter a été détecté.
      * <p/>
-     * Cela veut dire qu'un goal de parser a détecté des clefs. Il
-     * faudra donc activer les goal get et gen.
+     * Cela veut dire qu'un goal de parser a détecté des clefs. Il faudra donc
+     * activer les goal get et gen.
      */
     protected void addGetter() {
         NB_GETTER_FILES++;
-    }
-
-    protected I18nLogger getVerboseLog() {
-        return verboseLog;
     }
 
     /**

@@ -21,8 +21,6 @@
 package org.nuiton.i18n.plugin.parser;
 
 import org.nuiton.i18n.plugin.AbstractI18nMojo;
-import org.nuiton.i18n.plugin.I18nLogger;
-import org.nuiton.i18n.plugin.SourceEntry;
 import org.nuiton.io.FileUpdater;
 import org.nuiton.io.SortedProperties;
 
@@ -103,16 +101,15 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
     /**
      * flag to save previous getter in a backup before doing parsing.
      * <p/>
-     * Note: by default, do not perform backup (but it was here originaly so let it possible...)
+     * Note: by default, do not perform backup (but it was here originaly so let
+     * it possible...)
      *
      * @parameter expression="${i18n.backupGetter}" default-value="false"
      * @since 1.0.2
      */
     protected boolean backupGetter;
 
-    /**
-     * Liste des évènements
-     */
+    /** Liste des évènements */
     protected List<ParserEvent> events = new ArrayList<ParserEvent>();
 
     protected SortedProperties result;
@@ -129,8 +126,15 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
 
     protected List<File> treadedFiles;
 
+    /** logger verbeux */
+    protected I18nLogger verboseLog = new I18nLogger(this);
+
     public boolean isStrictMode() {
         return strictMode;
+    }
+
+    protected I18nLogger getVerboseLog() {
+        return verboseLog;
     }
 
     @Override
@@ -141,7 +145,6 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
         oldParser = new SortedProperties(encoding);
         oldLanguage = new SortedProperties(encoding);
         createDirectoryIfNecessary(out);
-//        out.mkdirs();
         // evenements
         if (keysModifier) {
             addParserEvent(KeysModifier.getInstance(
@@ -161,7 +164,7 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
 
                 getLog().info("detected entries : " + entries.length);
                 for (SourceEntry e : entries) {
-                    getLog().info(e.toString()+", specific goal ? " +
+                    getLog().info(e.toString() + ", specific goal ? " +
                                   e.getSpecificGoal());
                 }
             }
@@ -186,12 +189,10 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
         // Reprise sur un ancien parsing
         File oldParserFile = getGetterFile(out, getOutGetter(), true);
         File saveFile = getBackupFile(oldParserFile);
-//        File saveFile = getGetterFileBackup(out, getOutGetter());
 
         oldParser.load(oldParserFile);
         if (backupGetter) {
             backupFile(oldParserFile);
-//            copyFile(oldParserFile, saveFile);
         }
 
         // Anciennes cles disponnibles

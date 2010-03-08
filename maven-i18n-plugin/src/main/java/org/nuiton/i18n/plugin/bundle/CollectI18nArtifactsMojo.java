@@ -18,7 +18,7 @@
  * <http://www.gnu.org/licenses/lgpl-3.0.html>.
  * ##%*
  */
-package org.nuiton.i18n.plugin;
+package org.nuiton.i18n.plugin.bundle;
 
 import org.apache.maven.artifact.Artifact;
 import org.apache.maven.artifact.factory.ArtifactFactory;
@@ -37,11 +37,7 @@ import org.nuiton.plugin.PluginHelper;
 import java.io.File;
 import java.io.IOException;
 import java.net.URL;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Locale;
-import java.util.Map;
+import java.util.*;
 
 /**
  * Detects any i18n artifacts and store the result as a file.
@@ -51,8 +47,8 @@ import java.util.Map;
  * @author tchemit <chemit@codelutin.com>
  * @version $Revision$
  *          <p/>
- *          Mise a jour: $Date$ par :
- *          $Author: tchemit $
+ *          Mise a jour: $Date$
+ *          par : $Author: tchemit $
  * @goal collect-i18n-artifacts
  * @phase generate-resources
  * @requiresProject true
@@ -190,8 +186,9 @@ public class CollectI18nArtifactsMojo extends AbstractI18nBundleMojo {
      * artifacts.
      *
      * @return les artifacts  i18nables triés par leur ordre de chargement dans
-     *                        le système i18n.
-     * @throws IOException while detecting bundles from artifacts
+     *         le système i18n.
+     * @throws IOException                    while detecting bundles from
+     *                                        artifacts
      * @throws DependencyTreeBuilderException if any error while building the
      *                                        depencendy tree
      */

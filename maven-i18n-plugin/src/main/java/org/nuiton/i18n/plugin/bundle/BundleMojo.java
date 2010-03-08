@@ -18,7 +18,7 @@
  * <http://www.gnu.org/licenses/lgpl-3.0.html>.
  * ##%*
  */
-package org.nuiton.i18n.plugin;
+package org.nuiton.i18n.plugin.bundle;
 
 import org.nuiton.i18n.bundle.I18nBundleEntry;
 import org.nuiton.i18n.bundle.I18nBundleUtil;

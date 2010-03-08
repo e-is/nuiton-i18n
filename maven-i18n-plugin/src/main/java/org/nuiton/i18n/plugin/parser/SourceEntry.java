@@ -18,7 +18,7 @@
  * <http://www.gnu.org/licenses/lgpl-3.0.html>.
  * ##%*
  */
-package org.nuiton.i18n.plugin;
+package org.nuiton.i18n.plugin.parser;
 
 import org.apache.maven.plugin.logging.Log;
 import org.codehaus.plexus.util.DirectoryScanner;
@@ -32,27 +32,26 @@ import java.util.Arrays;
 import java.util.List;
 
 /**
- * A simple model for a sourceEntry represents by a basedir and includes
- *  and/or exlucdes pattern.
+ * A simple model for a sourceEntry represents by a basedir and includes and/or
+ * exlucdes pattern.
  * <p/>
- * The class offers the usefull method :
- * {@link #getIncludedFiles(File, String[], String[])}
+ * The class offers the usefull method : {@link #getIncludedFiles(File,
+ * String[], String[])}
  * <p/>
- * to obtain the list of files from
- * the {@link #basedir} directory which respects the {@link #includes} and/or
- * {@link #excludes} patterns using an internal  {@link DirectoryScanner}
- * object.
+ * to obtain the list of files from the {@link #basedir} directory which
+ * respects the {@link #includes} and/or {@link #excludes} patterns using an
+ * internal  {@link DirectoryScanner} object.
  * <p/>
- * Note : <b>The class does not extends <code>DirectoryScanner</code> since
- * we DO not want to expose his methods.</b>
+ * Note : <b>The class does not extends <code>DirectoryScanner</code> since we
+ * DO not want to expose his methods.</b>
  *
  * @author tchemit <chemit@codelutin.com>
  */
 public class SourceEntry {
 
     /**
-     * If you want to restrict use of the entry, set the class name goal to
-     * this property via {@link #setSpecificGoal(String)}.
+     * If you want to restrict use of the entry, set the class name goal to this
+     * property via {@link #setSpecificGoal(String)}.
      * <p/>
      * If let to <code>null</code>, all goals can use this entry.
      */
@@ -64,9 +63,7 @@ public class SourceEntry {
 
     protected String[] excludes;
 
-    /**
-     * Files to be find
-     */
+    /** Files to be find */
     protected String[] files;
 
     protected String[] skipFiles;

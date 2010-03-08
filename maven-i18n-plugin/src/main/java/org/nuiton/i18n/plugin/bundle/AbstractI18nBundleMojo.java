@@ -18,7 +18,9 @@
  * <http://www.gnu.org/licenses/lgpl-3.0.html>.
  * ##%*
  */
-package org.nuiton.i18n.plugin;
+package org.nuiton.i18n.plugin.bundle;
+
+import org.nuiton.i18n.plugin.AbstractI18nMojo;
 
 import java.io.File;
 import java.io.IOException;
@@ -31,8 +33,8 @@ import java.util.Locale;
  * @author tchemit <chemit@codelutin.com>
  * @version $Revision$
  *          <p/>
- *          Mise a jour: $Date$ par :
- *          $Author: tchemit $
+ *          Mise a jour: $Date$
+ *          par : $Author: tchemit $
  */
 public abstract class AbstractI18nBundleMojo extends AbstractI18nMojo {
 
@@ -48,15 +50,16 @@ public abstract class AbstractI18nBundleMojo extends AbstractI18nMojo {
     /**
      * Nom de base des fichiers qui contient les localisations des bundles.
      *
-     * @parameter expression="${i18n.collectOutputName}" default-value="collect-${project.artifactId}-i18n"
+     * @parameter expression="${i18n.collectOutputName}"
+     * default-value="collect-${project.artifactId}-i18n"
      * @required
      * @since 1.0.2
      */
     protected String collectOutputName;
 
     /**
-     * Pour obtenir les urls des fichiers i18n d'un projet (avec recherche
-     * dans ses dépendances).
+     * Pour obtenir les urls des fichiers i18n d'un projet (avec recherche dans
+     * ses dépendances).
      * <p/>
      * <b>Note:</b> L'ordre des urls reflète l'ordre des dépendances.
      *
@@ -72,10 +75,10 @@ public abstract class AbstractI18nBundleMojo extends AbstractI18nMojo {
      * projet pour une {@code locale} donnée.
      *
      * @param locale la locale
-     * @param create un drapeau pour forcer la création du fichier
-     *               s'il n'existe pas
-     * @return le fichier qui contient les urls des bundles i18n pour la
-     *         locale donnée.
+     * @param create un drapeau pour forcer la création du fichier s'il n'existe
+     *               pas
+     * @return le fichier qui contient les urls des bundles i18n pour la locale
+     *         donnée.
      * @throws IOException pour tout pb
      */
     protected File getCollectOutputFile(Locale locale, boolean create)
