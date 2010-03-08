@@ -56,7 +56,7 @@ public class SourceEntry {
      * <p/>
      * If let to <code>null</code>, all goals can use this entry.
      */
-    protected String specificGoal = null;
+    protected String specificGoal;
 
     protected File basedir;
 

@@ -16,7 +16,8 @@
  * You should have received a copy of the GNU General Lesser Public
  * License along with this program.  If not, see
  * <http://www.gnu.org/licenses/lgpl-3.0.html>.
- * ##%* */
+ * ##%*
+ */
 package org.nuiton.i18n.plugin.parser;
 
 import org.nuiton.i18n.plugin.AbstractI18nMojo;
@@ -37,34 +38,22 @@ import java.util.List;
  */
 public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements Parser {
 
-    /**
-     * @return the outGetter to use for the instance (java.getter,...)
-     */
+    /** @return the outGetter to use for the instance (java.getter,...) */
     protected abstract String getOutGetter();
 
-    /**
-     * @return the starting regex expression to catch keys in key modifier
-     */
+    /** @return the starting regex expression to catch keys in key modifier */
     protected abstract String getKeyModifierStart();
 
-    /**
-     * @return the ending regex expression to catch keys in key modifier
-     */
+    /** @return the ending regex expression to catch keys in key modifier */
     protected abstract String getKeyModifierEnd();
 
-    /**
-     * @return the default includes to add to directory scanner
-     */
+    /** @return the default includes to add to directory scanner */
     protected abstract String[] getDefaultIncludes();
 
-    /**
-     * @return the default excludes to add to directory scanner
-     */
+    /** @return the default excludes to add to directory scanner */
     protected abstract String[] getDefaultExcludes();
 
-    /**
-     * @return the default src directory to use in directory scanner
-     */
+    /** @return the default src directory to use in directory scanner */
     protected abstract File getDefaultBasedir();
 
     public abstract FileUpdater newFileUpdater(SourceEntry entry);
@@ -95,8 +84,8 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
     /**
      * flag to display touched files while parsing.
      * <p/>
-     * Note: the value will be always <code>true</code> if {@link #verbose} is set
-     * at <code>true</code>.
+     * Note: the value will be always <code>true</code> if {@link #verbose} is
+     * set at <code>true</code>.
      *
      * @parameter expression="${i18n.showTouchedFiles}" default-value="${maven.verbose}"
      * @since 0.9
@@ -132,7 +121,7 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
 
     protected SortedProperties oldLanguage;
 
-    protected int fileTreated = 0;
+    protected int fileTreated;
 
     protected long t0;
 
@@ -160,11 +149,22 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
         }
 
         // check there is something to treate
-        if (entries == null || entries.length == 0 && !treateDefaultEntry) {
+        if ((entries == null || entries.length == 0) && !treateDefaultEntry) {
             // nothing to do
             throw new IllegalStateException(
                     "No entry defined and treateDefaultEntry is false, " +
                     "will skip the goal.");
+        }
+
+        if (verbose && entries != null && entries.length > 0) {
+            if (getLog().isInfoEnabled()) {
+
+                getLog().info("detected entries : " + entries.length);
+                for (SourceEntry e : entries) {
+                    getLog().info(e.toString()+", specific goal ? " +
+                                  e.getSpecificGoal());
+                }
+            }
         }
 
         treadedFiles = new ArrayList<File>();
@@ -225,76 +225,16 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
         }
     }
 
-//    @Override
-//    public void execute() throws MojoExecutionException, MojoFailureException {
-//
-//        try {
-//            init();
-//        } catch (Exception e) {
-//            throw new MojoExecutionException("could not init goal for reason " + e.getMessage(), e);
-//        }
-//
-//        if (entries == null || entries.length == 0 && !treateDefaultEntry) {
-//            // nothing to do
-//            return;
-//        }
-//
-//        if (!silent && safeMode) {
-//            getLog().info("config - safeMode is on (could be slower).");
-//        }
-//        if (!silent && strictMode) {
-//            getLog().info("config - strictMode is on (all files will be parsed).");
-//        }
-//
-//        try {
-//            // Reprise sur un ancien parsing
-//            File oldParserFile = getGetterFile(out, getOutGetter(), true);
-//            File saveFile = getGetterFileBackup(out, getOutGetter());
-//
-//            oldParser.load(oldParserFile);
-//            copyFile(oldParserFile, saveFile);
-//
-//            // Anciennes cles disponnibles
-//            //fixme : pourquoi on utilise un bundle precis ? le premier ici, je ne comprends pas
-//            File oldLanguageFile = getI18nFile(src, artifactId, locales[0], true);
-//
-//            oldLanguage.load(oldLanguageFile);
-//
-//            // Parsing
-//            parse();
-//
-//            // Suppression du fichier sauvegarder
-//            boolean b = saveFile.delete();
-//            if (!b) {
-//                throw new IOException("could not delete file " + saveFile);
-//            }
-//
-//            int i = treadedFiles.size();
-//            if (fileTreated == 0) {
-//                if (!silent) {
-//                    getLog().info("Nothing to generate - all files are up to date.");
-//                }
-//            } else {
-//                if (!silent) {
-//                    getLog().info(getVerboseLog().getLogEntry("parsing is done. [treated file(s) : " + i + '/' + fileTreated + "]", fileTreated, 0, t0));
-//                }
-//                addGetter();
-//            }
-//
-//        } catch (Exception e) {
-//            getLog().error("Error code parsing ", e);
-//            throw new MojoFailureException("Error code parsing");
-//        }
-//
-//    }
-
     @Override
     public void parse() throws IOException {
         if (treateDefaultEntry) {
+            if (verbose && getLog().isInfoEnabled()) {
+                getLog().info("add default entry");
+            }
             addDefaultEntry();
         }
         long t00 = System.nanoTime();
-        for (I18nSourceEntry entry : this.entries) {
+        for (I18nSourceEntry entry : entries) {
             I18nLogger vLog = getVerboseLog();
 
             vLog.setEntry(entry);
@@ -342,7 +282,6 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
      * This is a convinient method to simplify the configuration of the plugin.
      */
     protected void addDefaultEntry() {
-//        List<MySourceEntry> list;
         if (verbose) {
             getLog().info("add default entry");
         }
@@ -431,7 +370,7 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
      * @param parserEvent l'évènement d'ajout
      */
     protected void addParserEvent(ParserEvent parserEvent) {
-        this.events.add(parserEvent);
+        events.add(parserEvent);
     }
 
     /**
@@ -440,7 +379,7 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
      * @param parserEvent l'évènement de suppression
      */
     protected void removeParserEvent(ParserEvent parserEvent) {
-        this.events.remove(parserEvent);
+        events.remove(parserEvent);
     }
 
 }

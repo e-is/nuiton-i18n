@@ -16,7 +16,8 @@
  * You should have received a copy of the GNU General Lesser Public
  * License along with this program.  If not, see
  * <http://www.gnu.org/licenses/lgpl-3.0.html>.
- * ##%* */
+ * ##%*
+ */
 package org.nuiton.i18n.plugin;
 
 import org.apache.maven.project.MavenProject;
@@ -41,7 +42,7 @@ public abstract class AbstractI18nMojo extends AbstractPlugin {
     /**
      * Le nombre de getters détectés pendant le cycle de vie du build.
      */
-    private static int NB_GETTER_FILES = 0;
+    private static int NB_GETTER_FILES;
 
     /**
      * Dependance du projet.
@@ -147,7 +148,6 @@ public abstract class AbstractI18nMojo extends AbstractPlugin {
     }
 
     public void init() throws Exception {
-//    public boolean init() throws Exception {
 
         verboseLog = new I18nLogger(this);
 
@@ -160,7 +160,6 @@ public abstract class AbstractI18nMojo extends AbstractPlugin {
                     "Il faut au moins une locale declaree (utiliser " +
                     "la propriete 'bundles')");
         }
-//        return true;
     }
 
     public String getArtifactId() {
@@ -225,26 +224,6 @@ public abstract class AbstractI18nMojo extends AbstractPlugin {
         }
         return file;
     }
-
-
-//    /**
-//     * @param root   le repertoire ou sont stockes les fichiers getter
-//     * @param getter le nom du getter
-//     * @return le fichier i18n
-//     */
-//    public File getGetterFileBackup(File root, String getter) {
-//        return new File(root.getAbsolutePath() + File.separatorChar + getter + '~');
-//    }
-
-//    /**
-//     * @param root       le reertoire ou sont stockes les fichiers i18n
-//     * @param artifactId le nom de l'artifact
-//     * @param bundle     le nom du bundle
-//     * @return le fichier i18n de backup
-//     */
-//    public File getI18nFileBackup(File root, String artifactId, Locale bundle) {
-//        return new File(root.getAbsolutePath() + File.separatorChar + artifactId + "-" + bundle.toString() + ".properties~");
-//    }
 
     protected void checkBundle(Locale locale, Properties propertiesOut,
                                boolean showEmpty) {

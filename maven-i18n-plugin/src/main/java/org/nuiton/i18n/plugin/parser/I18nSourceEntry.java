@@ -36,7 +36,11 @@ public class I18nSourceEntry extends SourceEntry {
     public static final String[] EMPTY_STRING_ARRAY = new String[0];
 
     public boolean init(AbstractI18nParserMojo mojo) {
-        if (!useForGoal(mojo.getClass().getSimpleName())) {
+        String mojoName = mojo.getClass().getSimpleName();
+        if (mojoName.endsWith("Mojo")) {
+            mojoName = mojoName.substring(0, mojoName.length() - 4);
+        }
+        if (!useForGoal(mojoName)) {
             // skip not for this goal
             skipMessage = "exclude for this goal.";
             return true;

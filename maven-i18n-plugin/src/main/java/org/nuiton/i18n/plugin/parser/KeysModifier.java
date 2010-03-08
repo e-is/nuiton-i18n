@@ -163,9 +163,9 @@ public class KeysModifier extends JFrame implements ParserEvent {
                  iterator.hasNext();) {
                 String oldKey = iterator.next();
                 String realKey = iterator.next();
-                Pattern p = Pattern.compile("(" + patternLeft +
+                Pattern p = Pattern.compile('(' + patternLeft +
                                             ")(" + Pattern.quote(oldKey) +
-                                            ")(" + patternRight + ")");
+                                            ")(" + patternRight + ')');
                 Matcher matcher = p.matcher(content);
                 matcher.region(region, content.length());
                 matcher.find();
