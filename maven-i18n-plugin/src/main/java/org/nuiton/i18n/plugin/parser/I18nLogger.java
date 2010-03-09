@@ -104,10 +104,10 @@ public class I18nLogger extends SystemStreamLog {
      * @return la chaine de log formatée
      */
     public String getLogEntry(String msg, int nbFiles, long time, long all) {
-        long now = System.nanoTime();
+        long now = System.nanoTime() ;
         long delta = now - time;
         String s = msg;
-        if (time > 0) {
+        if (time > 0 && all == 0) {
             s += " (" + PluginHelper.convertTime(delta) + ")";
         }
         if (all > 0) {

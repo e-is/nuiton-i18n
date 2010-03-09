@@ -25,10 +25,7 @@ import org.nuiton.io.FileUpdater;
 import org.nuiton.io.FileUpdaterHelper;
 import org.nuiton.processor.filters.I18nFilter;
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.InputStreamReader;
-import java.io.LineNumberReader;
+import java.io.*;
 
 /**
  * Récupération des chaine a traduire depuis les fichiers java.
@@ -105,23 +102,28 @@ public class ParserJavaMojo extends AbstractI18nParserMojo {
     }
 
     @Override
-    public void parseFile(File srcFile) {
-        LineNumberReader lnr;
+    public void parseFile(File srcFile) throws IOException {
         String line = null;
+        LineNumberReader lnr = new LineNumberReader(new InputStreamReader(
+                new FileInputStream(srcFile)));
         try {
-            lnr = new LineNumberReader(new InputStreamReader(
-                    new FileInputStream(srcFile)));
-
-            while (lnr.ready()) {
-                line = lnr.readLine();
+            while ((line = lnr.readLine())!=null) {
                 parseLine(srcFile, line);
             }
+//            while (lnr.ready()) {
+//                line = lnr.readLine();
+//                parseLine(srcFile, line);
+//            }
 
         } catch (Exception e) {
             if (line != null) {
-                getLog().error("could not parse line " + line);
+                getLog().error(
+                        "could not parse line (" + lnr.getLineNumber() + ") '"
+                        + line + "' of file " + srcFile);
             }
             throw new ParserException(e);
+        } finally {
+            lnr.close();
         }
     }
 
@@ -130,6 +132,7 @@ public class ParserJavaMojo extends AbstractI18nParserMojo {
         String keysSet = filter.parse(line);
 
         if (!keysSet.equals(I18nFilter.EMPTY_STRING)) {
+            // au moins une clef i18n a ete detectee dans le fichier
             touchFile = true;
             // Found a set of i18n Strings, split it.
             String[] keys = keysSet.split("=");
@@ -139,11 +142,17 @@ public class ParserJavaMojo extends AbstractI18nParserMojo {
                     event.eventChangeKey(key, !oldLanguage.containsKey(key));
                     keyModified = event.eventGetRealKey();
                 }
-                if (oldParser.containsKey(key)) {
-                    result.put(keyModified, oldParser.get(key));
-                } else {
-                    result.put(keyModified, key);
+                Object value = oldParser.get(key);
+                if (value == null) {
+                    // nouvelle clef du parser, on utilise la clef comme valeur
+                    value = key;
                 }
+                result.put(keyModified,value);
+//                if (oldParser.containsKey(key)) {
+//                    result.put(keyModified, oldParser.get(key));
+//                } else {
+//                    result.put(keyModified, key);
+//                }
             }
         }
     }

@@ -38,6 +38,15 @@ import java.util.Locale;
  */
 public class GetterMojo extends AbstractI18nMojo {
 
+    /**
+     * Conserve les fichiers de getters.
+     * 
+     * @parameter expression="${i18n.keepGetters}" default-value="false"
+     */
+    protected boolean keepGetters;
+
+    protected static final String FROM_GETTERS = "-fromGetters";
+
     @Override
     protected boolean checkSkip() {
 
@@ -58,10 +67,14 @@ public class GetterMojo extends AbstractI18nMojo {
             getLog().info("config - locales     : " + Arrays.toString(locales));
         }
 
-        File bundleGetters = new File(out.getAbsolutePath() +
-                                      File.separatorChar + artifactId +
-                                      ".properties");
-        createNewFile(bundleGetters);
+        File bundleGetters = new File(out.getAbsoluteFile(),
+                                      artifactId + ".properties");
+
+        createDirectoryIfNecessary(bundleGetters.getParentFile());
+//        createNewFile(bundleGetters);
+
+        SortedProperties propertiesOut = new SortedProperties(getEncoding());
+
         DirectoryScanner ds = new DirectoryScanner();
         ds.setBasedir(out);
         ds.setIncludes(new String[]{"*.getter"});
@@ -72,8 +85,17 @@ public class GetterMojo extends AbstractI18nMojo {
         for (String file : files) {
             long t0 = System.nanoTime();
             File bundleGetter = getGetterFile(out, file, false);
-            concactProperties(bundleGetter, bundleGetters);
-            if (genSrc) {
+
+            // chargement du getter
+            SortedProperties propertiesIn =
+                new SortedProperties(getEncoding()).load(bundleGetter);
+
+            // ajout des entrées dans le bundle
+            propertiesOut.putAll(propertiesIn);
+//            concactProperties(bundleGetter, bundleGetters);
+
+            if (!keepGetters) {
+//            if (genSrc) {
                 deleteFile(bundleGetter);
             }
             if (!silent) {
@@ -83,18 +105,24 @@ public class GetterMojo extends AbstractI18nMojo {
             }
         }
 
+        // sauvegarde du fichier des getters
+        propertiesOut.store(bundleGetters);
+
         // Création des bundles
         for (Locale locale : locales) {
             if (getLog().isDebugEnabled()) {
                 getLog().debug("generate bundle for locale " + locale);
             }
-            File bundleOut = getI18nFile(out, artifactId, locale, false);
+            File bundleOut = getI18nFile(out, artifactId + FROM_GETTERS, locale, false);
+//            File bundleOut = getI18nFile(out, artifactId, locale, false);
             copyFile(bundleGetters, bundleOut);
             if (!silent && verbose) {
                 getLog().info("generate bundle " + locale);
             }
         }
-        deleteFile(bundleGetters);
+        if (!keepGetters) {
+            deleteFile(bundleGetters);
+        }
     }
 
     /**
@@ -104,7 +132,9 @@ public class GetterMojo extends AbstractI18nMojo {
      * @param out le fichier sortant
      * @throws IOException si problème pendant la sauvegarde ou fichier non
      *                     trouvé.
+     * @deprecated since 1.1, this is no more used
      */
+    @Deprecated
     protected void concactProperties(File in, File out) throws IOException {
         SortedProperties propertiesIn = new SortedProperties(encoding).load(in);
         SortedProperties propertiesOut =

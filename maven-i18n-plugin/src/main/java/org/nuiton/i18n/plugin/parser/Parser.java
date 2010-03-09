@@ -44,15 +44,17 @@ public interface Parser {
      * Parse sur un fichier
      *
      * @param file le fichier à parser
+     * @throws IOException if any pb 
      */
-    void parseFile(File file);
+    void parseFile(File file)throws IOException;
 
     /**
      * Parse une partie du fichier
      *
      * @param file le fichier à parser
      * @param line la ligne à parser
+     * @throws IOException if any pb
      */
-    void parseLine(File file, String line);
+    void parseLine(File file, String line)throws IOException;
 
 }

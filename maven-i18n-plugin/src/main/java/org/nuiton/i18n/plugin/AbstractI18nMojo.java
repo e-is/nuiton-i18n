@@ -142,6 +142,8 @@ public abstract class AbstractI18nMojo extends AbstractPlugin {
     public void init() throws Exception {
 
         if (verbose) {
+            // in verbose mode, no silent
+            silent = false;
             getLog().info("config - verbose mode is on");
         }
         locales = I18nUtil.parseLocales(bundles);

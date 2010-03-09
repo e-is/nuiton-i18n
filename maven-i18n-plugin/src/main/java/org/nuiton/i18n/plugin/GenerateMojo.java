@@ -66,6 +66,14 @@ public class GenerateMojo extends AbstractI18nMojo {
      */
     protected boolean keepBackup;
 
+    /**
+     * Conserve les fichiers de getters.
+     *
+     * @parameter expression="${i18n.keepGetters}" default-value="false"
+     */
+    protected boolean keepGetters;
+
+
     @Override
     protected boolean checkSkip() {
         if (!needGeneration()) {
@@ -89,6 +97,8 @@ public class GenerateMojo extends AbstractI18nMojo {
             // Merge
             File bundleSrc = getI18nFile(src, artifactId, locale, false);
             File bundleOut = getI18nFile(out, artifactId, locale, false);
+            File bundleGetterOut = getI18nFile(
+                    out, artifactId + GetterMojo.FROM_GETTERS, locale, false);
 
             SortedProperties propertiesSrc = new SortedProperties(encoding);
 
@@ -103,7 +113,8 @@ public class GenerateMojo extends AbstractI18nMojo {
                 //  bundle out, all the bundle src keys
                 propertiesOut.putAll(propertiesSrc);
             }
-            propertiesOut.load(bundleOut);
+            propertiesOut.load(bundleGetterOut);
+//            propertiesOut.load(bundleOut);
 
             // Parcours des clés
             for (Object key : propertiesOut.keySet()) {
@@ -149,6 +160,10 @@ public class GenerateMojo extends AbstractI18nMojo {
                 if (!silent) {
                     getLog().info("copy bundle " + locale + " to src");
                 }
+            }
+
+            if (!keepGetters) {
+                deleteFile(bundleGetterOut);
             }
         }
     }

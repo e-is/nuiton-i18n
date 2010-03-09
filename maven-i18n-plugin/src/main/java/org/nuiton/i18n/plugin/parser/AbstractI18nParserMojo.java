@@ -127,7 +127,7 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
     protected List<File> treadedFiles;
 
     /** logger verbeux */
-    protected I18nLogger verboseLog = new I18nLogger(this);
+    protected I18nLogger verboseLog;
 
     public boolean isStrictMode() {
         return strictMode;
@@ -139,6 +139,7 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
 
     @Override
     public void init() throws Exception {
+        verboseLog = new I18nLogger(this);
         super.init();
         t0 = System.nanoTime();
         result = new SortedProperties(encoding);
@@ -171,9 +172,9 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
         }
 
         treadedFiles = new ArrayList<File>();
-        if (!silent && verbose) {
-            showTouchedFiles = true;
-        }
+//        if (!silent && verbose) {
+//            showTouchedFiles = true;
+//        }
     }
 
     @Override
@@ -229,9 +230,6 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
     @Override
     public void parse() throws IOException {
         if (treateDefaultEntry) {
-            if (verbose && getLog().isInfoEnabled()) {
-                getLog().info("add default entry");
-            }
             addDefaultEntry();
         }
         long t00 = System.nanoTime();
@@ -251,11 +249,13 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
 
             long t000 = System.nanoTime();
             int nbFiles = entry.getFiles().length;
-            if (!silent && verbose) {
+            if (!silent) {
+//            if (!silent && verbose) {
                 vLog.infoEntry("start", vLog.getLogEntry(
                         "[incoming file(s) : " + entry.getFoudFiles() + "]",
                         0, 0, 0));
             }
+            int nbTreatedFilesBefore = treadedFiles.size();
 
             // launch parser for found files
             parseEntry(entry);
@@ -268,10 +268,16 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
                 }
             }
             fileTreated += nbFiles;
-            if (!silent && verbose) {
-                vLog.infoEntry("end", vLog.getLogEntry(
-                        "[treated file(s)  : " + nbFiles + "]", nbFiles, t000,
-                        t00));
+            if (!silent) {
+//            if (!silent && verbose) {
+                int nbTreatedFilesAfter = treadedFiles.size() -
+                                          nbTreatedFilesBefore;
+                vLog.infoEntry(
+                        "end",
+                        vLog.getLogEntry(
+                                "[treated file(s)  : " + nbTreatedFilesAfter +
+                                "/" + nbFiles + "]", nbFiles, t000,
+                                t00));
             }
             t00 = System.nanoTime();
         }
