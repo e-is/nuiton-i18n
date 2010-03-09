@@ -1,5 +1,5 @@
 /*
- * *##%
+ * *##% 
  * I18n :: Api
  * Copyright (C) 2004 - 2010 CodeLutin
  *
