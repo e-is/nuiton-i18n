@@ -18,6 +18,7 @@
     <modules>
         <module>nuiton-i18n</module>
         <module>maven-i18n-plugin</module>
+        <module>ant-i18n-task</module>
         <!--module>nuiton-i18n-editor</module-->
     </modules>
 
@@ -194,6 +195,13 @@
                 <version>1.2.14</version>
             </dependency>
 
+            <dependency>
+                <groupId>org.apache.ant</groupId>
+                <artifactId>ant</artifactId>
+                <version>1.7.1</version>
+                <scope>compile</scope>
+            </dependency>
+
         </dependencies>
     </dependencyManagement>
 
@@ -215,17 +223,9 @@
         <!-- pour un muli module on doit fixer le projectId -->
         <projectId>i18n</projectId>
 
-        <processor.version>1.0.1</processor.version>
+        <processor.version>1.0.3-SNAPSHOT</processor.version>
         
-        <maven.compile.source>1.5</maven.compile.source>
-        <maven.compile.target>1.5</maven.compile.target>
     </properties>
-
-    <build>
-
-        <defaultGoal>install</defaultGoal>
-
-    </build>
 
     <!-- ************************************************************* -->
     <!-- *** Build Environment  ************************************** -->

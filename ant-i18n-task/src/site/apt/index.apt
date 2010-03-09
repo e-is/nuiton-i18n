@@ -1,0 +1,12 @@
+----
+Ant-i18n-task
+----
+----
+2010-03-09
+----
+
+
+Présentation
+
+  Le module <ant-i18n-task> permet l'utilisation depuis ant de
+  l'extracteur de clef i18n. Pour plus de détails sur Nuiton I18nExtractor.

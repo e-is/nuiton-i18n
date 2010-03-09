@@ -1,0 +1,1 @@
+No more used, we will soon make optional multi-module childs changelog.txt (mavenpom>1.0.0) 
