@@ -223,7 +223,7 @@
         <!-- pour un muli module on doit fixer le projectId -->
         <projectId>i18n</projectId>
 
-        <processor.version>1.0.3-SNAPSHOT</processor.version>
+        <processor.version>1.0.3</processor.version>
         
     </properties>
 
