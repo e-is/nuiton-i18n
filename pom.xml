@@ -13,7 +13,7 @@
     </parent>
 
     <artifactId>i18n</artifactId>
-    <version>1.1-SNAPSHOT</version>
+    <version>1.1</version>
 
     <modules>
         <module>nuiton-i18n</module>
@@ -233,9 +233,9 @@
 
     <!-- Source control management. -->
     <scm>
-        <connection>scm:svn:http://svn.nuiton.org/svn/i18n/trunk</connection>
-        <developerConnection>scm:svn:http://svn.nuiton.org/svn/i18n/trunk</developerConnection>
-        <url>http://www.nuiton.org/repositories/browse/i18n/trunk</url>
+        <connection>scm:svn:http://svn.nuiton.org/svn/i18n/tags/i18n-1.1</connection>
+        <developerConnection>scm:svn:http://svn.nuiton.org/svn/i18n/tags/i18n-1.1</developerConnection>
+        <url>http://www.nuiton.org/repositories/browse/i18n/tags/i18n-1.1</url>
     </scm>
 
 </project>
