@@ -74,7 +74,7 @@
         <maven.jar.main.class>org.nuiton.i18n.editor.I18nEditor</maven.jar.main.class>
 
         <jaxx.version>2.0.0-beta-6</jaxx.version>
-        <lutinutil.version>1.2-SNAPSHOT</lutinutil.version>
+        <lutinutil.version>1.2</lutinutil.version>
         
         <!-- default license to use  -->
         <license.licenseName>gpl_v3</license.licenseName>
