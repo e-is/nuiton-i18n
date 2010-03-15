@@ -30,7 +30,10 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.net.URL;
-import java.util.*;
+import java.util.Arrays;
+import java.util.LinkedHashMap;
+import java.util.Locale;
+import java.util.Map;
 import java.util.Map.Entry;
 
 /**
@@ -225,22 +228,5 @@ public class BundleMojo extends AbstractI18nBundleMojo {
         }
         URL[] urls = getLinesAsURL(file);
         return urls;
-    }
-
-    /**
-     * TODO Move this in PluginHelper.
-     *
-     * @param src the source file to read
-     * @return the url instanciated from lines of the source file.
-     * @throws IOException if any pb while reading file
-     */
-    public static URL[] getLinesAsURL(File src) throws IOException {
-        List<URL> result = new ArrayList<URL>();
-        for (String line : PluginHelper.getLines(src)) {
-            if (!line.isEmpty()) {
-                result.add(new URL(line));
-            }
-        }
-        return result.toArray(new URL[result.size()]);
     }
 }

@@ -21,10 +21,13 @@
 package org.nuiton.i18n.plugin.bundle;
 
 import org.nuiton.i18n.plugin.AbstractI18nMojo;
+import org.nuiton.plugin.PluginHelper;
 
 import java.io.File;
 import java.io.IOException;
 import java.net.URL;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 
 /**
@@ -50,8 +53,7 @@ public abstract class AbstractI18nBundleMojo extends AbstractI18nMojo {
     /**
      * Nom de base des fichiers qui contient les localisations des bundles.
      *
-     * @parameter expression="${i18n.collectOutputName}"
-     * default-value="collect-${project.artifactId}-i18n"
+     * @parameter expression="${i18n.collectOutputName}" default-value="collect-${project.artifactId}-i18n"
      * @required
      * @since 1.0.2
      */
@@ -86,6 +88,23 @@ public abstract class AbstractI18nBundleMojo extends AbstractI18nMojo {
         File bundleOut = getI18nFile(collectOutputDir, collectOutputName,
                                      locale, create);
         return bundleOut;
+    }
+
+    /**
+     * TODO Move this in PluginHelper.
+     *
+     * @param src the source file to read
+     * @return the url instanciated from lines of the source file.
+     * @throws IOException if any pb while reading file
+     */
+    public static URL[] getLinesAsURL(File src) throws IOException {
+        List<URL> result = new ArrayList<URL>();
+        for (String line : PluginHelper.getLines(src)) {
+            if (!line.isEmpty()) {
+                result.add(new URL(line));
+            }
+        }
+        return result.toArray(new URL[result.size()]);
     }
 
 }
