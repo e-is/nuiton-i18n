@@ -11,7 +11,7 @@
     <parent>
         <groupId>org.nuiton</groupId>
         <artifactId>i18n</artifactId>
-        <version>1.1-SNAPSHOT</version>
+        <version>1.1.1-SNAPSHOT</version>
     </parent>
 
     <groupId>org.nuiton.i18n</groupId>
@@ -21,7 +21,7 @@
 
         <dependency>
             <groupId>${project.groupId}</groupId>
-            <artifactId>nuiton-i18n-api</artifactId>
+            <artifactId>nuiton-i18n</artifactId>
             <version>${project.version}</version>
         </dependency>
         
@@ -73,7 +73,7 @@
         <!-- main class in jar -->
         <maven.jar.main.class>org.nuiton.i18n.editor.I18nEditor</maven.jar.main.class>
 
-        <jaxx.version>2.0.0-beta-6</jaxx.version>
+        <jaxx.version>2.0</jaxx.version>
         <lutinutil.version>1.2</lutinutil.version>
         
         <!-- default license to use  -->
