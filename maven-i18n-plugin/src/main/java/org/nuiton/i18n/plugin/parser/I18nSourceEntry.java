@@ -53,8 +53,8 @@ public class I18nSourceEntry extends SourceEntry {
         }
         setUpdater(mojo.newFileUpdater(this));
 
-        if (mojo.isStrictMode() || updater == null) {
-            // mojo strict mode or not updater, so force all files
+        if (mojo.isStrictMode() || updater == null || mojo.isForce()) {
+            // mojo strict/force mode or not updater, so force all files
             skipFiles = EMPTY_STRING_ARRAY;
             files = filesForEntry;
             return false;

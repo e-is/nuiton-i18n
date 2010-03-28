@@ -23,7 +23,9 @@ package org.nuiton.i18n.plugin.parser;
 import org.nuiton.i18n.plugin.AbstractI18nMojo;
 import org.nuiton.io.FileUpdater;
 import org.nuiton.io.SortedProperties;
+import org.nuiton.plugin.PluginHelper;
 
+import java.beans.Introspector;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -109,6 +111,15 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
      */
     protected boolean backupGetter;
 
+
+    /**
+     * To force reparse of all sources.
+     *
+     * @parameter expression="${i18n.force}" default-value="false"
+     * @since 1.1.1
+     */
+    protected boolean force;
+
     /** Liste des évènements */
     protected List<ParserEvent> events = new ArrayList<ParserEvent>();
 
@@ -126,20 +137,16 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
 
     protected List<File> treadedFiles;
 
-    /** logger verbeux */
-    protected I18nLogger verboseLog;
-
     public boolean isStrictMode() {
         return strictMode;
     }
 
-    protected I18nLogger getVerboseLog() {
-        return verboseLog;
+    public boolean isForce() {
+        return force;
     }
 
     @Override
     public void init() throws Exception {
-        verboseLog = new I18nLogger(this);
         super.init();
         t0 = System.nanoTime();
         result = new SortedProperties(encoding);
@@ -172,9 +179,6 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
         }
 
         treadedFiles = new ArrayList<File>();
-//        if (!silent && verbose) {
-//            showTouchedFiles = true;
-//        }
     }
 
     @Override
@@ -184,6 +188,10 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
         }
         if (!silent && strictMode) {
             getLog().info("config - strictMode is on (all files will be" +
+                          " parsed).");
+        }
+        if (!silent && force) {
+            getLog().info("config - force is on (all files will be" +
                           " parsed).");
         }
 
@@ -219,7 +227,7 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
             }
         } else {
             if (!silent) {
-                getLog().info(getVerboseLog().getLogEntry(
+                getLog().info(getLogEntry(
                         "Parsing is done. [treated file(s) : " + i + '/' +
                         fileTreated + "]", fileTreated, 0, t0));
             }
@@ -234,9 +242,6 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
         }
         long t00 = System.nanoTime();
         for (I18nSourceEntry entry : entries) {
-            I18nLogger vLog = getVerboseLog();
-
-            vLog.setEntry(entry);
 
             boolean skip = entry.init(this);
 
@@ -250,34 +255,30 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
             long t000 = System.nanoTime();
             int nbFiles = entry.getFiles().length;
             if (!silent) {
-//            if (!silent && verbose) {
-                vLog.infoEntry("start", vLog.getLogEntry(
-                        "[incoming file(s) : " + entry.getFoudFiles() + "]",
-                        0, 0, 0));
+                getLog().info("start entry " + entry.toString());
+                getLog().info("incoming file(s) : " + entry.getFoudFiles());
             }
             int nbTreatedFilesBefore = treadedFiles.size();
 
             // launch parser for found files
             parseEntry(entry);
 
+
             if (!silent && verbose) {
                 // log skipped files
                 for (String skipFile : entry.getSkipFiles()) {
-                    vLog.setFile(new File(entry.getBasedir(), skipFile));
-                    vLog.infoFile("skip", null);
+                    getLog().info("skip file " + skipFile);
                 }
             }
             fileTreated += nbFiles;
             if (!silent) {
-//            if (!silent && verbose) {
                 int nbTreatedFilesAfter = treadedFiles.size() -
                                           nbTreatedFilesBefore;
-                vLog.infoEntry(
-                        "end",
-                        vLog.getLogEntry(
-                                "[treated file(s)  : " + nbTreatedFilesAfter +
-                                "/" + nbFiles + "]", nbFiles, t000,
-                                t00));
+
+                getLog().info(getLogEntry(
+                        "treated file(s)  : " + nbTreatedFilesAfter +
+                        "/" + nbFiles + " ", nbFiles, t000,
+                        t00));
             }
             t00 = System.nanoTime();
         }
@@ -321,13 +322,14 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
             for (ParserEvent event : events) {
                 event.eventChangeFile(file);
             }
-            I18nLogger vLog = getVerboseLog();
-            vLog.setFile(file);
+//            I18nLogger vLog = getVerboseLog();
+//            vLog.setFile(file);
 
             touchFile = false;
             int size = result.size();
             if (!silent && verbose) {
-                vLog.infoFile("parse", null);
+                getLog().info(print(getParser(this), 0, "parse", null, file.toString()));
+//                vLog.infoFile("parse", null);
             }
             parseFile(file);
 
@@ -343,11 +345,13 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
             }
             if (touchFile) {
                 if (showTouchedFiles) {
-                    vLog.infoFile("touch", null);
+                    getLog().info(print(getParser(this), 0, "touch", null, file.toString()));
+//                    vLog.infoFile("touch", null);
                 }
                 treadedFiles.add(file);
                 if (getLog().isDebugEnabled()) {
-                    vLog.debug(vLog.getLogEntry(fileName, i, t000, t00));
+                    getLog().debug(print(getParser(this), 0, "touch", null, file.toString() + " - " + getLogEntry(fileName, i, t000, t00)));
+//                    vLog.debug(I18nLogger.getLogEntry(fileName, i, t000, t00));
                 }
             }
             for (ParserEvent event : events) {
@@ -389,4 +393,50 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
         events.remove(parserEvent);
     }
 
+    public static String getParser(AbstractI18nMojo parser) {
+        return "i18n:" + Introspector.decapitalize(
+                parser.getClass().getSimpleName()) + " on " +
+               parser.getArtifactId();
+    }
+
+    public static String print(String parser, int start, String prefix, String context,
+                               String content) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("[").append(prefix).append("] [").append(parser).append("] ");
+
+        for (int i = 0; i < start; i++) {
+            sb.append(' ');
+        }
+        if (context != null) {
+            sb.append("<").append(context).append("> ");
+        }
+        sb.append(content);
+        return sb.toString();
+    }
+
+    /**
+     * Construit une chaine de log formatée.
+     *
+     * @param msg     le prefix du message
+     * @param nbFiles le nombre de fichiers actuellement traités
+     * @param time    le time de traitement de ce fichier
+     * @param all     le temps de traitement de tous les fichiers
+     * @return la chaine de log formatée
+     */
+    public static String getLogEntry(String msg, int nbFiles, long time, long all) {
+        long now = System.nanoTime();
+        long delta = now - time;
+        String s = msg;
+        if (time > 0 && all == 0) {
+            s += " (" + PluginHelper.convertTime(delta) + ")";
+        }
+        if (all > 0) {
+            s += "(total time:" + PluginHelper.convertTime(now - all) + ")";
+        }
+        if (nbFiles > 0) {
+            s += " ( ~ " +
+                 PluginHelper.convertTime((now - all) / nbFiles) + " / file)";
+        }
+        return s;
+    }
 }

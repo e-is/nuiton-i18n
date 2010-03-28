@@ -30,10 +30,7 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.net.URL;
-import java.util.Arrays;
-import java.util.LinkedHashMap;
-import java.util.Locale;
-import java.util.Map;
+import java.util.*;
 import java.util.Map.Entry;
 
 /**
@@ -155,6 +152,7 @@ public class BundleMojo extends AbstractI18nBundleMojo {
                 continue;
             }
 
+            List<String> bundlesUrls = new ArrayList<String>();
             for (URL url : urls) {
                 long t000 = System.nanoTime();
                 I18nBundleEntry bundleEntry =
@@ -163,7 +161,9 @@ public class BundleMojo extends AbstractI18nBundleMojo {
                 String strPath = bundleEntry.getPath().toString();
                 int index = strPath.indexOf("i18n/");
 
-                buffer.append(',').append(strPath.substring(index));
+                String str = strPath.substring(index);
+                bundlesUrls.add(str);
+                buffer.append(',').append(str);
                 if (verbose) {
                     getLog().info(
                             "loaded " + bundleEntry.getPath() + " in " +
@@ -171,11 +171,13 @@ public class BundleMojo extends AbstractI18nBundleMojo {
                 }
             }
 
-            if (buffer.length() > 0) {
+            if (!bundlesUrls.isEmpty()) {
                 bundleDico.put(locale, buffer.substring(1));
                 if (!silent) {
-                    getLog().info(
-                            "bundles for locale : " + bundleDico.get(locale));
+                    getLog().info(bundlesUrls.size() + " i18n resource(s) detected");
+                    for (String u : bundlesUrls) {
+                        getLog().info(" - " + u);
+                    }
                 }
             }
             propertiesOut.store(bundleOut);
