@@ -25,7 +25,6 @@ import org.nuiton.io.FileUpdater;
 import org.nuiton.io.SortedProperties;
 import org.nuiton.plugin.PluginHelper;
 
-import java.beans.Introspector;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -322,14 +321,12 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
             for (ParserEvent event : events) {
                 event.eventChangeFile(file);
             }
-//            I18nLogger vLog = getVerboseLog();
-//            vLog.setFile(file);
 
             touchFile = false;
             int size = result.size();
             if (!silent && verbose) {
-                getLog().info(print(getParser(this), 0, "parse", null, file.toString()));
-//                vLog.infoFile("parse", null);
+                getLog().info(print(0, "parse", null,
+                                    file.toString()));
             }
             parseFile(file);
 
@@ -345,13 +342,14 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
             }
             if (touchFile) {
                 if (showTouchedFiles) {
-                    getLog().info(print(getParser(this), 0, "touch", null, file.toString()));
-//                    vLog.infoFile("touch", null);
+                    getLog().info(print(0, "touch", null,
+                                        file.toString()));
                 }
                 treadedFiles.add(file);
                 if (getLog().isDebugEnabled()) {
-                    getLog().debug(print(getParser(this), 0, "touch", null, file.toString() + " - " + getLogEntry(fileName, i, t000, t00)));
-//                    vLog.debug(I18nLogger.getLogEntry(fileName, i, t000, t00));
+                    String time = getLogEntry(fileName, i, t000, t00);
+                    getLog().debug(print(0, "touch", null,
+                                         file.toString() + " - " + time));
                 }
             }
             for (ParserEvent event : events) {
@@ -393,16 +391,10 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
         events.remove(parserEvent);
     }
 
-    public static String getParser(AbstractI18nMojo parser) {
-        return "i18n:" + Introspector.decapitalize(
-                parser.getClass().getSimpleName()) + " on " +
-               parser.getArtifactId();
-    }
-
-    public static String print(String parser, int start, String prefix, String context,
+    public static String print(int start, String prefix, String context,
                                String content) {
         StringBuilder sb = new StringBuilder();
-        sb.append("[").append(prefix).append("] [").append(parser).append("] ");
+        sb.append("[").append(prefix).append("] ");
 
         for (int i = 0; i < start; i++) {
             sb.append(' ');
