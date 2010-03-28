@@ -278,8 +278,8 @@ public class ParserThread extends Thread {
             log.info("will waits until ends of all " + nbFiles + " runner(s)!");
         }
 
-//        // waits end of service
-//
+        // waits end of service
+
         while (true) {
 
             if (service.isTerminated()) {

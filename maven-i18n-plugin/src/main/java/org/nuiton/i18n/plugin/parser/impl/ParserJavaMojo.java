@@ -80,15 +80,17 @@ public class ParserJavaMojo extends AbstractI18nParserMojo {
         return FileUpdaterHelper.newJavaFileUpdater(entry.getBasedir(), cp);
     }
 
-//    @Override
-//    protected String getKeyModifierStart() {
-//        return "_\\(\\s*\"";
-//    }
-//
-//    @Override
-//    protected String getKeyModifierEnd() {
-//        return "\"\\s*(\\)|,|\\+|$)";
-//    }
+    @Override
+    @Deprecated
+    protected String getKeyModifierStart() {
+        return "_\\(\\s*\"";
+    }
+
+    @Override
+    @Deprecated
+    protected String getKeyModifierEnd() {
+        return "\"\\s*(\\)|,|\\+|$)";
+    }
 
     @Override
     protected String getOutGetter() {
@@ -156,68 +158,4 @@ public class ParserJavaMojo extends AbstractI18nParserMojo {
             }
         }
     }
-
-//    protected I18nFilter filter;
-
-//    @Override
-//    public void init() throws Exception {
-//        super.init();
-//        filter = new I18nFilter();
-//    }
-
-//    @Override
-//    public void parseFile(File srcFile) throws IOException {
-//        String line = null;
-//        LineNumberReader lnr = new LineNumberReader(new InputStreamReader(
-//                new FileInputStream(srcFile)));
-//        try {
-//            while ((line = lnr.readLine()) != null) {
-//                parseLine(srcFile, line);
-//            }
-////            while (lnr.ready()) {
-////                line = lnr.readLine();
-////                parseLine(srcFile, line);
-////            }
-//
-//        } catch (Exception e) {
-//            if (line != null) {
-//                getLog().error(
-//                        "could not parse line (" + lnr.getLineNumber() + ") '"
-//                        + line + "' of file " + srcFile);
-//            }
-//            throw new ParserException(e);
-//        } finally {
-//            lnr.close();
-//        }
-//    }
-
-//    @Override
-//    public void parseLine(File srcFile, String line) {
-//        String keysSet = filter.parse(line);
-//
-//        if (!keysSet.equals(I18nFilter.EMPTY_STRING)) {
-//            // au moins une clef i18n a ete detectee dans le fichier
-//            touchFile = true;
-//            // Found a set of i18n Strings, split it.
-//            String[] keys = keysSet.split("=");
-//            for (String key : keys) {
-//                String keyModified = key;
-//                for (ParserEvent event : events) {
-//                    event.eventChangeKey(key, !oldLanguage.containsKey(key));
-//                    keyModified = event.eventGetRealKey();
-//                }
-//                Object value = oldParser.get(key);
-//                if (value == null) {
-//                    // nouvelle clef du parser, on utilise la clef comme valeur
-//                    value = key;
-//                }
-//                getResult().put(keyModified, value);
-////                if (oldParser.containsKey(key)) {
-////                    result.put(keyModified, oldParser.get(key));
-////                } else {
-////                    result.put(keyModified, key);
-////                }
-//            }
-//        }
-//    }
 }

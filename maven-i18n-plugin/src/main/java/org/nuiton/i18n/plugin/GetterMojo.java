@@ -90,7 +90,6 @@ public class GetterMojo extends AbstractI18nMojo {
             propertiesOut.putAll(propertiesIn);
 
             if (!keepGetters) {
-//            if (genSrc) {
                 deleteFile(bundleGetter);
             }
             if (!silent) {
@@ -109,7 +108,6 @@ public class GetterMojo extends AbstractI18nMojo {
                 getLog().debug("generate bundle for locale " + locale);
             }
             File bundleOut = getI18nFile(out, artifactId + FROM_GETTERS, locale, false);
-//            File bundleOut = getI18nFile(out, artifactId, locale, false);
             copyFile(bundleGetters, bundleOut);
             if (!silent && verbose) {
                 getLog().info("generate bundle " + locale);

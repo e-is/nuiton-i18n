@@ -105,7 +105,7 @@ public class CollectI18nArtifactsMojo extends AbstractI18nBundleMojo {
     public void init() throws Exception {
         super.init();
 
-        PluginHelper.createDirectoryIfNecessary(collectOutputDir);
+        createDirectoryIfNecessary(collectOutputDir);
     }
 
     @Override

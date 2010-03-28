@@ -35,16 +35,25 @@ import java.util.List;
  * @author tony
  */
 public abstract class AbstractI18nParserMojo extends AbstractI18nMojo {
-// implements Parser {
 
     /** @return the outGetter to use for the instance (java.getter,...) */
     protected abstract String getOutGetter();
 
-//    /** @return the starting regex expression to catch keys in key modifier */
-//    protected abstract String getKeyModifierStart();
-//
-//    /** @return the ending regex expression to catch keys in key modifier */
-//    protected abstract String getKeyModifierEnd();
+    /**
+     * @return the starting regex expression to catch keys in key modifier
+     * @deprecated since 1.2, no more used, incompatible with multi-threading
+     *             parsing
+     */
+    @Deprecated
+    protected abstract String getKeyModifierStart();
+
+    /**
+     * @return the ending regex expression to catch keys in key modifier
+     * @deprecated since 1.2, no more used, incompatible with multi-threading
+     *             parsing
+     */
+    @Deprecated
+    protected abstract String getKeyModifierEnd();
 
     /** @return the default includes to add to directory scanner */
     protected abstract String[] getDefaultIncludes();
@@ -68,7 +77,7 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo {
      * disponible et sera remplacé par un autre goal.
      *
      * @parameter expression="${i18n.keysModifier}" default-value="false"
-     * @deprecated since 1.1.1, will no more used
+     * @deprecated since 1.2, will no more used
      */
     @Deprecated
     protected boolean keysModifier;
@@ -103,7 +112,7 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo {
      *
      * @parameter expression="${i18n.safeMode}" default-value="false"
      * @since 0.9
-     * @deprecated since 1.1.1, no more used
+     * @deprecated since 1.2, no more used
      */
     @Deprecated
     protected boolean safeMode;
@@ -119,7 +128,6 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo {
      */
     protected boolean backupGetter;
 
-
     /**
      * To force reparse of all sources.
      *
@@ -128,22 +136,13 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo {
      */
     protected boolean force;
 
-    /** Liste des évènements */
-//    protected List<ParserEvent> events = new ArrayList<ParserEvent>();
-
     private SortedProperties result;
 
     protected SortedProperties oldParser;
 
     protected SortedProperties oldLanguage;
 
-//    protected int fileTreated;
-
     protected long t0;
-
-//    protected boolean touchFile;
-
-//    protected List<File> treadedFiles;
 
     ParserThread thread;
 
@@ -153,10 +152,6 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo {
 
     public boolean isForce() {
         return force;
-    }
-
-    public SortedProperties getResult() {
-        return result;
     }
 
     @Override
@@ -192,15 +187,20 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo {
             }
         }
 
-//        treadedFiles = new ArrayList<File>();
-
         thread = new ParserThread(result);
     }
 
     @Override
     protected void doAction() throws Exception {
-        if (!silent && safeMode) {
-            getLog().info("config - safeMode is on (could be slower).");
+        if (safeMode) {
+            getLog().warn("\n" +
+                          "\nWarning : safeMode is deprecated and has no more effect." +
+                          "\n");
+        }
+        if (keysModifier) {
+            getLog().warn("\n" +
+                          "\nWarning : keysModifier is deprecated and has no more effect." +
+                          "\n");
         }
         if (!silent && strictMode) {
             getLog().info("config - strictMode is on (all files will be" +
@@ -292,46 +292,14 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo {
                         "Parsing is done. [treated file(s) : " + i + '/' +
                         max + "]", max, 0, t0));
             }
+            // save getter
             saveGetterFile();
+            // add getter
             addGetter();
         }
 
         thread.clear();
     }
-
-//    @Override
-//    public void parse() throws IOException {
-//        if (treateDefaultEntry) {
-//            addDefaultEntry();
-//        }
-//
-//        for (I18nSourceEntry entry : entries) {
-//
-//            boolean skip = entry.init(this);
-//
-//            if (skip) {
-//                if (!silent && verbose) {
-//                    getLog().info("skip - " + entry.getSkipMessage());
-//                }
-//                continue;
-//            }
-//
-//            if (!silent) {
-//                getLog().info("start entry " + entry.toString());
-//                getLog().info("incoming file(s) : " + entry.getFoudFiles());
-//            }
-//
-//            // launch parser for found files
-//            String[] files = entry.getFiles();
-//            for (int i = 0, max = files.length; i < max; i++) {
-//                String file1 = files[i];
-//                String fileName = entry.getBasedir().getAbsolutePath() +
-//                                  File.separator + file1;
-//                File file = new File(fileName);
-//                thread.addFile(newFileParser(), file);
-//            }
-//        }
-//    }
 
     /**
      * Add the default entry to entries given in configuration.
@@ -361,24 +329,6 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo {
         File getterFile = getGetterFile(out, getOutGetter(), false);
         result.store(getterFile);
     }
-
-//    /**
-//     * Ajoute un évènement
-//     *
-//     * @param parserEvent l'évènement d'ajout
-//     */
-//    protected void addParserEvent(ParserEvent parserEvent) {
-//        events.add(parserEvent);
-//    }
-//
-//    /**
-//     * Supprime un évènement
-//     *
-//     * @param parserEvent l'évènement de suppression
-//     */
-//    protected void removeParserEvent(ParserEvent parserEvent) {
-//        events.remove(parserEvent);
-//    }
 
     /**
      * Construit une chaine de log formatée.

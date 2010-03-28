@@ -70,39 +70,13 @@ public class ParserJavaActionConfigMojo extends ParserJavaMojo {
         };
     }
 
-//    @Override
-//    protected String getKeyModifierStart() {
-//        return "[\\w|\\.]+\\s*=\\s*\"";
-//    }
-//
-//    @Override
-//    protected String getKeyModifierEnd() {
-//        return "\"\\s*(\\)|,|\\+|$)";
-//    }
-//    public String extract(String i18nString) {
-//        Matcher matcher = MATCH_PATTERN.matcher(i18nString.trim());
-//        if (matcher.matches()) {
-//            return matcher.group(2);
-//        }
-//        return null;
-//    }
-//
-//    @Override
-//    public void parseLine(File srcFile, String line) {
-//        String key = extract(line);
-//        if (key != null) {
-//            touchFile = true;
-//            String keyModified = key;
-//            for (ParserEvent event : events) {
-//                event.eventChangeKey(key, !oldLanguage.containsKey(key));
-//                keyModified = event.eventGetRealKey();
-//            }
-//            if (oldParser.containsKey(key)) {
-//                result.put(keyModified, oldParser.get(key));
-//            } else {
-//                result.put(keyModified, key);
-//            }
-//        }
-//    }
+    @Override
+    protected String getKeyModifierStart() {
+        return "[\\w|\\.]+\\s*=\\s*\"";
+    }
 
+    @Override
+    protected String getKeyModifierEnd() {
+        return "\"\\s*(\\)|,|\\+|$)";
+    }
 }

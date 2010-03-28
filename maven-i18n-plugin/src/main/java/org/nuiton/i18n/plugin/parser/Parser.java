@@ -30,7 +30,7 @@ import java.io.IOException;
  * Une implantation abstraite est proposée : {@link AbstractI18nParserMojo}.
  *
  * @author julien
- * @deprecated since 1.1.1, use now {@link FileParser} api, which is
+ * @deprecated since 1.2, use now {@link FileParser} api, which is
  *             multi-thread
  */
 @Deprecated

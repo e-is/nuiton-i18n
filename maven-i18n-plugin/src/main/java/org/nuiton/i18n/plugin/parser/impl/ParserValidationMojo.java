@@ -209,30 +209,15 @@ public class ParserValidationMojo extends ParserXmlMojo {
         };
     }
 
-//    @Override
-//    protected String getKeyModifierStart() {
-//        return "=\\s*[\"\']";
-//    }
-//
-//    @Override
-//    protected String getKeyModifierEnd() {
-//        return "[\"\']";
-//    }
-//    
-//    @Override
-//    public String extract(String i18nString) {
-//        String s = null;
-//        if (!i18nString.trim().isEmpty()) {
-//            s = i18nString.trim();
-//            int end = s.indexOf("##");
-//            if (end > 0) {
-//                // remove params from key
-//                s = s.substring(0, end);
-//            }
-//        }
-//        if (getLog().isDebugEnabled()) {
-//            getLog().debug(i18nString + " = " + s);
-//        }
-//        return s;
-//    }
+    @Override
+    @Deprecated
+    protected String getKeyModifierStart() {
+        return "=\\s*[\"\']";
+    }
+
+    @Override
+    @Deprecated
+    protected String getKeyModifierEnd() {
+        return "[\"\']";
+    }
 }

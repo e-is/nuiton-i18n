@@ -92,60 +92,6 @@ public abstract class ParserXmlMojo extends AbstractI18nParserMojo {
         return newXmlFileParser(xpath, builder);
     }
 
-
-//    @Override
-//    public void parseFile(File file) {
-//        NodeList list;
-//
-//        try {
-//            int size = result.size();
-//
-//            // Recherche des clés à partir d'un xpath
-//
-//            Document doc = builder.parse(file.getAbsolutePath());
-//            XPathExpression expression = xpath.compile(rules);
-//            list = (NodeList) expression.evaluate(doc, XPathConstants.NODESET);
-//
-//            for (int index = 0; index < list.getLength(); index++) {
-//                Node node = list.item(index);
-//                parseLine(file, node.getTextContent());
-//            }
-//            if (safeMode) {
-//                // Détection de nouvelles clés, sauvegarde du fichier pour
-//                // pouvoir le restaurer en cas de plantage
-//                if (size != result.size()) {
-//                    saveGetterFile();
-//                }
-//            }
-//        } catch (Exception e) {
-//            throw new ParserException(e);
-//        }
-//    }
-
-//    @Override
-//    public void parseLine(File file, String key) {
-//        key = extract(key);
-//        if (key != null) {
-//            touchFile = true;
-//            String keyModified = key;
-//            for (ParserEvent event : events) {
-//                event.eventChangeKey(key, !oldLanguage.containsKey(key));
-//                keyModified = event.eventGetRealKey();
-//            }
-//
-//            if (oldParser.containsKey(key)) {
-//                result.put(keyModified, oldParser.get(key));
-//            } else {
-//                result.put(keyModified, key);
-//            }
-//        }
-//    }
-//
-//    @Override
-//    public File getDefaultBasedir() {
-//        return defaultBasedir;
-//    }
-
     /**
      * Récupère le xpath à partir d'un fichier
      *
@@ -299,18 +245,7 @@ public abstract class ParserXmlMojo extends AbstractI18nParserMojo {
             if (key != null) {
                 setTouched(true);
                 registerKey(key);
-               String keyModified = key;
-//            for (ParserEvent event : events) {
-//                event.eventChangeKey(key, !oldLanguage.containsKey(key));
-//                keyModified = event.eventGetRealKey();
-//            }
-//            if (oldParser.containsKey(key)) {
-//                result.put(keyModified, oldParser.get(key));
-//            } else {
-//                result.put(keyModified, key);
-//            }
             }
         }
-
     }
 }

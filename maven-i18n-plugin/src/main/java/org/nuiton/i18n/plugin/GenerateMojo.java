@@ -114,7 +114,6 @@ public class GenerateMojo extends AbstractI18nMojo {
                 propertiesOut.putAll(propertiesSrc);
             }
             propertiesOut.load(bundleGetterOut);
-//            propertiesOut.load(bundleOut);
 
             // Parcours des clés
             for (Object key : propertiesOut.keySet()) {
@@ -134,7 +133,6 @@ public class GenerateMojo extends AbstractI18nMojo {
             }
 
             //fixme : on devrait laisser le fichier en utf8 ?
-            //propertiesOut.store(bundleOut);
             FileOutputStream outStream = new FileOutputStream(bundleOut);
             try {
                 propertiesOut.store(outStream);
