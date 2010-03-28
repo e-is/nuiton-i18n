@@ -138,10 +138,6 @@ public class BundleMojo extends AbstractI18nBundleMojo {
             File bundleOut = getI18nFile(bundleOutputDir, bundleOutputName,
                                          locale, false);
 
-            if (!silent) {
-                getLog().info("generate bundle for locale " + locale);
-            }
-
             SortedProperties propertiesOut =
                     new SortedProperties(encoding, false);
             StringBuilder buffer = new StringBuilder();
@@ -150,6 +146,11 @@ public class BundleMojo extends AbstractI18nBundleMojo {
             if (urls.length == 0) {
                 getLog().warn("no bundle for locale " + locale);
                 continue;
+            }
+
+            if (!silent) {
+                getLog().info("generate bundle for locale " + locale +
+                              " from " + urls.length + " i18n resource(s)");
             }
 
             List<String> bundlesUrls = new ArrayList<String>();
@@ -174,7 +175,10 @@ public class BundleMojo extends AbstractI18nBundleMojo {
             if (!bundlesUrls.isEmpty()) {
                 bundleDico.put(locale, buffer.substring(1));
                 if (!silent) {
-                    getLog().info(bundlesUrls.size() + " i18n resource(s) detected");
+                    if (getLog().isDebugEnabled()) {
+                        getLog().debug(bundlesUrls.size() +
+                                       " i18n resource(s) detected");
+                    }
                     for (String u : bundlesUrls) {
                         getLog().info(u);
                     }
