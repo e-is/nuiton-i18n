@@ -25,7 +25,6 @@ import org.nuiton.io.SortedProperties;
 import org.nuiton.plugin.PluginHelper;
 
 import java.io.File;
-import java.io.IOException;
 import java.util.Arrays;
 import java.util.Locale;
 
@@ -40,7 +39,7 @@ public class GetterMojo extends AbstractI18nMojo {
 
     /**
      * Conserve les fichiers de getters.
-     * 
+     *
      * @parameter expression="${i18n.keepGetters}" default-value="false"
      */
     protected boolean keepGetters;
@@ -51,9 +50,7 @@ public class GetterMojo extends AbstractI18nMojo {
     protected boolean checkSkip() {
 
         if (!needGeneration()) {
-//            if (verbose) {
             getLog().info("No getter detected - all files are up to date.");
-//            }
             return false;
         }
         return true;
@@ -71,7 +68,6 @@ public class GetterMojo extends AbstractI18nMojo {
                                       artifactId + ".properties");
 
         createDirectoryIfNecessary(bundleGetters.getParentFile());
-//        createNewFile(bundleGetters);
 
         SortedProperties propertiesOut = new SortedProperties(getEncoding());
 
@@ -88,11 +84,10 @@ public class GetterMojo extends AbstractI18nMojo {
 
             // chargement du getter
             SortedProperties propertiesIn =
-                new SortedProperties(getEncoding()).load(bundleGetter);
+                    new SortedProperties(getEncoding()).load(bundleGetter);
 
             // ajout des entrées dans le bundle
             propertiesOut.putAll(propertiesIn);
-//            concactProperties(bundleGetter, bundleGetters);
 
             if (!keepGetters) {
 //            if (genSrc) {
@@ -125,21 +120,4 @@ public class GetterMojo extends AbstractI18nMojo {
         }
     }
 
-    /**
-     * Concatene deux fichiers de proprietes
-     *
-     * @param in  le fichier entrant
-     * @param out le fichier sortant
-     * @throws IOException si problème pendant la sauvegarde ou fichier non
-     *                     trouvé.
-     * @deprecated since 1.1, this is no more used
-     */
-    @Deprecated
-    protected void concactProperties(File in, File out) throws IOException {
-        SortedProperties propertiesIn = new SortedProperties(encoding).load(in);
-        SortedProperties propertiesOut =
-                new SortedProperties(encoding).load(out);
-        propertiesOut.putAll(propertiesIn);
-        propertiesOut.store(out);
-    }
 }

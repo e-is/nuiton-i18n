@@ -27,7 +27,11 @@ import java.io.File;
  * Permet d'ajouter des évènements sur les parsers
  *
  * @author julien
+ * @deprecated since 1.1.1, no more used actually, since we are using
+ *             multi-thread parsing which is not compatible with a sequential
+ *             parsing.
  */
+@Deprecated
 public interface ParserEvent {
 
     /**

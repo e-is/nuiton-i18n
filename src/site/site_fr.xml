@@ -13,7 +13,7 @@
     <body>
 
         <breadcrumbs>
-            <item name="${project.name}" href="${project.url}"/>
+            <item name="${project.name}" href="index.html"/>
         </breadcrumbs>
 
         <menu name="Utilisateur">

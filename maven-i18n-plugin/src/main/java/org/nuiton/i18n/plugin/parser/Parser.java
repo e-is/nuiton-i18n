@@ -30,7 +30,10 @@ import java.io.IOException;
  * Une implantation abstraite est proposée : {@link AbstractI18nParserMojo}.
  *
  * @author julien
+ * @deprecated since 1.1.1, use now {@link FileParser} api, which is
+ *             multi-thread
  */
+@Deprecated
 public interface Parser {
 
     /**
@@ -44,9 +47,9 @@ public interface Parser {
      * Parse sur un fichier
      *
      * @param file le fichier à parser
-     * @throws IOException if any pb 
+     * @throws IOException if any pb
      */
-    void parseFile(File file)throws IOException;
+    void parseFile(File file) throws IOException;
 
     /**
      * Parse une partie du fichier
@@ -55,6 +58,6 @@ public interface Parser {
      * @param line la ligne à parser
      * @throws IOException if any pb
      */
-    void parseLine(File file, String line)throws IOException;
+    void parseLine(File file, String line) throws IOException;
 
 }

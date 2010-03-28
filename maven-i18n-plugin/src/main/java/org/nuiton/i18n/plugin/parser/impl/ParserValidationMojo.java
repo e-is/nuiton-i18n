@@ -27,6 +27,8 @@ import org.xml.sax.EntityResolver;
 import org.xml.sax.InputSource;
 import org.xml.sax.SAXException;
 
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.xpath.XPath;
 import java.io.File;
 import java.io.IOException;
 import java.net.SocketTimeoutException;
@@ -119,16 +121,6 @@ public class ParserValidationMojo extends ParserXmlMojo {
     }
 
     @Override
-    protected String getKeyModifierStart() {
-        return "=\\s*[\"\']";
-    }
-
-    @Override
-    protected String getKeyModifierEnd() {
-        return "[\"\']";
-    }
-
-    @Override
     protected String getFileRules() {
         return rulesValidation;
     }
@@ -138,25 +130,39 @@ public class ParserValidationMojo extends ParserXmlMojo {
         return "validation.rules";
     }
 
-    @Override
-    public String extract(String i18nString) {
-        String s = null;
-        if (!i18nString.trim().isEmpty()) {
-            s = i18nString.trim();
-            int end = s.indexOf("##");
-            if (end > 0) {
-                // remove params from key
-                s = s.substring(0, end);
+    protected XmlFileParser newXmlFileParser(final XPath xpath,
+                                             final DocumentBuilder builder) {
+
+        // add cached entity resolver
+        builder.setEntityResolver(getEntityResolver());
+
+        return new XmlFileParser(getLog(),
+                                 encoding,
+                                 oldParser,
+                                 showTouchedFiles,
+                                 rules,
+                                 xpath,
+                                 builder) {
+            @Override
+            public String extract(String i18nString) {
+                String s = null;
+                if (!i18nString.trim().isEmpty()) {
+                    s = i18nString.trim();
+                    int end = s.indexOf("##");
+                    if (end > 0) {
+                        // remove params from key
+                        s = s.substring(0, end);
+                    }
+                }
+                if (getLog().isDebugEnabled()) {
+                    getLog().debug(i18nString + " = " + s);
+                }
+                return s;
             }
-        }
-        if (getLog().isDebugEnabled()) {
-            getLog().debug(i18nString + " = " + s);
-        }
-        return s;
+        };
     }
 
-    @Override
-    public EntityResolver getEntityResolver() {
+    protected EntityResolver getEntityResolver() {
 
         return new EntityResolver() {
 
@@ -202,4 +208,31 @@ public class ParserValidationMojo extends ParserXmlMojo {
             }
         };
     }
+
+//    @Override
+//    protected String getKeyModifierStart() {
+//        return "=\\s*[\"\']";
+//    }
+//
+//    @Override
+//    protected String getKeyModifierEnd() {
+//        return "[\"\']";
+//    }
+//    
+//    @Override
+//    public String extract(String i18nString) {
+//        String s = null;
+//        if (!i18nString.trim().isEmpty()) {
+//            s = i18nString.trim();
+//            int end = s.indexOf("##");
+//            if (end > 0) {
+//                // remove params from key
+//                s = s.substring(0, end);
+//            }
+//        }
+//        if (getLog().isDebugEnabled()) {
+//            getLog().debug(i18nString + " = " + s);
+//        }
+//        return s;
+//    }
 }

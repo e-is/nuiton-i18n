@@ -41,7 +41,11 @@ import java.util.regex.Pattern;
  * parsés et les fichiers de propriétés.
  *
  * @author julien
+ * @deprecated since 1.1.1, no more used actually, since we are using
+ *             multi-thread parsing which is not compatible with a sequential
+ *             parsing.
  */
+@Deprecated
 public class KeysModifier extends JFrame implements ParserEvent {
 
     private static final long serialVersionUID = 1L;

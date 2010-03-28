@@ -41,7 +41,7 @@ import java.util.Map;
  * @execute goal=collect-i18n-artifacts
  * @requiresProject true
  * @requiresDependencyResolution runtime
- * @since 1.1.1
+ * @since 1.2
  */
 public class TapestryBundleMojo extends AbstractI18nBundleMojo {
 
@@ -88,11 +88,6 @@ public class TapestryBundleMojo extends AbstractI18nBundleMojo {
         super.init();
 
         createDirectoryIfNecessary(bundleOutputDir);
-
-        // ajout de repertoire de generation (le parent en fait)
-        // dans les resources du projet
-
-//        addResourceDir(bundleOutputDir.getParentFile(), "**/*.properties");
     }
 
     @Override
@@ -183,8 +178,10 @@ public class TapestryBundleMojo extends AbstractI18nBundleMojo {
      * @return le fichier i18n
      * @throws IOException si probleme lors de la creation du fichier
      */
-    public File getTapestryI18nFile(File root, String artifactId,
-                                    Locale locale, boolean create) throws IOException {
+    public File getTapestryI18nFile(File root,
+                                    String artifactId,
+                                    Locale locale,
+                                    boolean create) throws IOException {
         File file = new File(
                 root.getAbsolutePath() + File.separatorChar + artifactId +
                 "_" + locale.getLanguage() + ".properties");

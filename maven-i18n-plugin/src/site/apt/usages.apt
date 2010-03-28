@@ -50,10 +50,6 @@ mymodule/
 
   * parserJava : parse some java source files to detect <I18n._> and <I18n.n_> invocations in code
 
-  * parserJaxx : parse some {{{http://maven-site.nuiton.org/jaxx}jaxx}} files. This goal is deprecated
-
-  * parserSwixat : parse some swixat files
-
   * parserValidation : parse some xWorks validation files
 
   Each parser goal has some default values, if you respect the plugin conventions,
@@ -216,4 +212,4 @@ And there is more for you!
   possible to translate the new i18n key detected while parsing via a swing ui.
 
   To see all the features of the plugin, consult the
-  {{{plugin-info.html}goals details}} page.
+  {{{./plugin-info.html}goals details}} page.

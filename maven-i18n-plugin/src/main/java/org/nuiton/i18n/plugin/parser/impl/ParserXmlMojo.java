@@ -19,14 +19,15 @@
  * ##%* */
 package org.nuiton.i18n.plugin.parser.impl;
 
+import org.apache.maven.plugin.logging.Log;
+import org.nuiton.i18n.plugin.parser.AbstractFileParser;
 import org.nuiton.i18n.plugin.parser.AbstractI18nParserMojo;
-import org.nuiton.i18n.plugin.parser.ParserEvent;
+import org.nuiton.i18n.plugin.parser.FileParser;
 import org.nuiton.i18n.plugin.parser.ParserException;
+import org.nuiton.io.SortedProperties;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
-import org.xml.sax.EntityResolver;
-import org.xml.sax.InputSource;
 
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -47,29 +48,11 @@ public abstract class ParserXmlMojo extends AbstractI18nParserMojo {
     /** Taille du buffer pour les lectures/écritures */
     protected static final int BUFFER_SIZE = 8 * 1024;
 
-    /**
-     * default src for an entry.
-     *
-     * @parameter expression="${i18n.defaultBasedir}" default-value="${basedir}/src/main/uimodel"
-     * @required
-     */
-    protected File defaultBasedir;
-
     protected String rules;
 
     protected XPathFactory factory;
 
-    protected XPath xpath;
-
-    protected DocumentBuilder builder;
-
-    /**
-     * Fonction d'extraction de la chaine
-     *
-     * @param i18nString le clef i18n
-     * @return la chaine
-     */
-    public abstract String extract(String i18nString);
+    protected DocumentBuilderFactory documentBuilderFactory;
 
     /** @return le fichier des rules */
     protected abstract String getFileRules();
@@ -77,93 +60,91 @@ public abstract class ParserXmlMojo extends AbstractI18nParserMojo {
     /** @return le fichier des rules de base à toujours charger */
     protected abstract String getCoreFileRules();
 
+    protected abstract XmlFileParser newXmlFileParser(XPath xpath,
+                                                      DocumentBuilder builder);
+
     @Override
     public void init() throws Exception {
         super.init();
         factory = XPathFactory.newInstance();
         rules = getRules(getFileRules());
-        xpath = factory.newXPath();
-        DocumentBuilderFactory documentBuilderFactory =
-                DocumentBuilderFactory.newInstance();
-        documentBuilderFactory.setNamespaceAware(true); // never forget this!
 
+        documentBuilderFactory = DocumentBuilderFactory.newInstance();
+        documentBuilderFactory.setNamespaceAware(true);
+    }
+
+    @Override
+    public final FileParser newFileParser() {
+
+        DocumentBuilder builder;
         try {
             // never forget this!
             builder = documentBuilderFactory.newDocumentBuilder();
-
-            EntityResolver resolver = getEntityResolver();
-
-            if (resolver != null) {
-                builder.setEntityResolver(resolver);
-            }
 
         } catch (ParserConfigurationException ex) {
             throw new IllegalStateException(
                     "could not load DocumentBuilder for reason " +
                     ex.getMessage(), ex);
         }
+
+        XPath xpath = factory.newXPath();
+
+        return newXmlFileParser(xpath, builder);
     }
 
-    public EntityResolver getEntityResolver() {
-        return null;
-    }
 
-    public InputSource getSystemId(String publicId) {
-        return null;
-    }
+//    @Override
+//    public void parseFile(File file) {
+//        NodeList list;
+//
+//        try {
+//            int size = result.size();
+//
+//            // Recherche des clés à partir d'un xpath
+//
+//            Document doc = builder.parse(file.getAbsolutePath());
+//            XPathExpression expression = xpath.compile(rules);
+//            list = (NodeList) expression.evaluate(doc, XPathConstants.NODESET);
+//
+//            for (int index = 0; index < list.getLength(); index++) {
+//                Node node = list.item(index);
+//                parseLine(file, node.getTextContent());
+//            }
+//            if (safeMode) {
+//                // Détection de nouvelles clés, sauvegarde du fichier pour
+//                // pouvoir le restaurer en cas de plantage
+//                if (size != result.size()) {
+//                    saveGetterFile();
+//                }
+//            }
+//        } catch (Exception e) {
+//            throw new ParserException(e);
+//        }
+//    }
 
-    @Override
-    public void parseFile(File file) {
-        NodeList list;
-
-        try {
-            int size = result.size();
-
-            // Recherche des clés à partir d'un xpath
-
-            Document doc = builder.parse(file.getAbsolutePath());
-            XPathExpression expression = xpath.compile(rules);
-            list = (NodeList) expression.evaluate(doc, XPathConstants.NODESET);
-
-            for (int index = 0; index < list.getLength(); index++) {
-                Node node = list.item(index);
-                parseLine(file, node.getTextContent());
-            }
-            if (safeMode) {
-                // Détection de nouvelles clés, sauvegarde du fichier pour
-                // pouvoir le restaurer en cas de plantage
-                if (size != result.size()) {
-                    saveGetterFile();
-                }
-            }
-        } catch (Exception e) {
-            throw new ParserException(e);
-        }
-    }
-
-    @Override
-    public void parseLine(File file, String key) {
-        key = extract(key);
-        if (key != null) {
-            touchFile = true;
-            String keyModified = key;
-            for (ParserEvent event : events) {
-                event.eventChangeKey(key, !oldLanguage.containsKey(key));
-                keyModified = event.eventGetRealKey();
-            }
-
-            if (oldParser.containsKey(key)) {
-                result.put(keyModified, oldParser.get(key));
-            } else {
-                result.put(keyModified, key);
-            }
-        }
-    }
-
-    @Override
-    public File getDefaultBasedir() {
-        return defaultBasedir;
-    }
+//    @Override
+//    public void parseLine(File file, String key) {
+//        key = extract(key);
+//        if (key != null) {
+//            touchFile = true;
+//            String keyModified = key;
+//            for (ParserEvent event : events) {
+//                event.eventChangeKey(key, !oldLanguage.containsKey(key));
+//                keyModified = event.eventGetRealKey();
+//            }
+//
+//            if (oldParser.containsKey(key)) {
+//                result.put(keyModified, oldParser.get(key));
+//            } else {
+//                result.put(keyModified, key);
+//            }
+//        }
+//    }
+//
+//    @Override
+//    public File getDefaultBasedir() {
+//        return defaultBasedir;
+//    }
 
     /**
      * Récupère le xpath à partir d'un fichier
@@ -258,5 +239,78 @@ public abstract class ParserXmlMojo extends AbstractI18nParserMojo {
         // suppression des ou de début ee fin
         txt = txt.replaceAll("(^ \\| )|( \\| $)", "");
         return txt;
+    }
+
+    public static abstract class XmlFileParser extends AbstractFileParser {
+
+        private final XPath xpath;
+
+        private final String rules;
+
+        private final DocumentBuilder builder;
+
+        /**
+         * Fonction d'extraction de la chaine
+         *
+         * @param i18nString le clef i18n
+         * @return la chaine
+         */
+        public abstract String extract(String i18nString);
+
+        public XmlFileParser(Log log,
+                             String encoding,
+                             SortedProperties oldParser,
+                             boolean showTouchedFiles,
+                             String rules,
+                             XPath xpath,
+                             DocumentBuilder builder) {
+            super(log, encoding, oldParser, showTouchedFiles);
+            this.xpath = xpath;
+            this.rules = rules;
+            this.builder = builder;
+
+        }
+
+        @Override
+        public void parseFile(File file) throws IOException {
+
+            try {
+
+                // Recherche des clés à partir d'un xpath
+
+                Document doc = builder.parse(file.getAbsolutePath());
+                XPathExpression expression = xpath.compile(rules);
+                NodeList list = (NodeList)
+                        expression.evaluate(doc, XPathConstants.NODESET);
+
+                for (int index = 0; index < list.getLength(); index++) {
+                    Node node = list.item(index);
+                    parseLine(file, node.getTextContent());
+                }
+            } catch (Exception e) {
+                throw new ParserException(e);
+            }
+        }
+
+        @Override
+        public void parseLine(File file, String key) throws IOException {
+
+            key = extract(key);
+            if (key != null) {
+                setTouched(true);
+                registerKey(key);
+               String keyModified = key;
+//            for (ParserEvent event : events) {
+//                event.eventChangeKey(key, !oldLanguage.containsKey(key));
+//                keyModified = event.eventGetRealKey();
+//            }
+//            if (oldParser.containsKey(key)) {
+//                result.put(keyModified, oldParser.get(key));
+//            } else {
+//                result.put(keyModified, key);
+//            }
+            }
+        }
+
     }
 }

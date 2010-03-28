@@ -27,7 +27,6 @@ import org.nuiton.plugin.PluginHelper;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -35,16 +34,17 @@ import java.util.List;
  *
  * @author tony
  */
-public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements Parser {
+public abstract class AbstractI18nParserMojo extends AbstractI18nMojo {
+// implements Parser {
 
     /** @return the outGetter to use for the instance (java.getter,...) */
     protected abstract String getOutGetter();
 
-    /** @return the starting regex expression to catch keys in key modifier */
-    protected abstract String getKeyModifierStart();
-
-    /** @return the ending regex expression to catch keys in key modifier */
-    protected abstract String getKeyModifierEnd();
+//    /** @return the starting regex expression to catch keys in key modifier */
+//    protected abstract String getKeyModifierStart();
+//
+//    /** @return the ending regex expression to catch keys in key modifier */
+//    protected abstract String getKeyModifierEnd();
 
     /** @return the default includes to add to directory scanner */
     protected abstract String[] getDefaultIncludes();
@@ -55,15 +55,22 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
     /** @return the default src directory to use in directory scanner */
     protected abstract File getDefaultBasedir();
 
+    public abstract FileParser newFileParser();
+
     public abstract FileUpdater newFileUpdater(SourceEntry entry);
 
     /**
      * Active la modification de cle.
      * <p/>
      * Note: par defaut, on ne l'active pas (build sur serveur non ui).
+     * <p/>
+     * Note: Ce paramètre n'est plus actif, la fonctionnalité n'est plus
+     * disponible et sera remplacé par un autre goal.
      *
      * @parameter expression="${i18n.keysModifier}" default-value="false"
+     * @deprecated since 1.1.1, will no more used
      */
+    @Deprecated
     protected boolean keysModifier;
 
     /**
@@ -96,7 +103,9 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
      *
      * @parameter expression="${i18n.safeMode}" default-value="false"
      * @since 0.9
+     * @deprecated since 1.1.1, no more used
      */
+    @Deprecated
     protected boolean safeMode;
 
     /**
@@ -115,26 +124,28 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
      * To force reparse of all sources.
      *
      * @parameter expression="${i18n.force}" default-value="false"
-     * @since 1.1.1
+     * @since 1.2
      */
     protected boolean force;
 
     /** Liste des évènements */
-    protected List<ParserEvent> events = new ArrayList<ParserEvent>();
+//    protected List<ParserEvent> events = new ArrayList<ParserEvent>();
 
-    protected SortedProperties result;
+    private SortedProperties result;
 
     protected SortedProperties oldParser;
 
     protected SortedProperties oldLanguage;
 
-    protected int fileTreated;
+//    protected int fileTreated;
 
     protected long t0;
 
-    protected boolean touchFile;
+//    protected boolean touchFile;
 
-    protected List<File> treadedFiles;
+//    protected List<File> treadedFiles;
+
+    ParserThread thread;
 
     public boolean isStrictMode() {
         return strictMode;
@@ -142,6 +153,10 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
 
     public boolean isForce() {
         return force;
+    }
+
+    public SortedProperties getResult() {
+        return result;
     }
 
     @Override
@@ -152,11 +167,11 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
         oldParser = new SortedProperties(encoding);
         oldLanguage = new SortedProperties(encoding);
         createDirectoryIfNecessary(out);
-        // evenements
-        if (keysModifier) {
-            addParserEvent(KeysModifier.getInstance(
-                    getKeyModifierStart(), getKeyModifierEnd(), encoding));
-        }
+//        // evenements
+//        if (keysModifier) {
+//            addParserEvent(KeysModifier.getInstance(
+//                    getKeyModifierStart(), getKeyModifierEnd(), encoding));
+//        }
 
         // check there is something to treate
         if ((entries == null || entries.length == 0) && !treateDefaultEntry) {
@@ -177,7 +192,9 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
             }
         }
 
-        treadedFiles = new ArrayList<File>();
+//        treadedFiles = new ArrayList<File>();
+
+        thread = new ParserThread(result);
     }
 
     @Override
@@ -210,36 +227,13 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
 
         oldLanguage.load(oldLanguageFile);
 
+        thread.start();
+
         // Parsing
-        parse();
-
-        // Suppression du fichier sauvegarder
-        if (!backupGetter) {
-            deleteFile(saveFile);
-        }
-
-        int i = treadedFiles.size();
-
-        if (fileTreated == 0) {
-            if (!silent) {
-                getLog().info("Nothing was parsed - all files are up to date.");
-            }
-        } else {
-            if (!silent) {
-                getLog().info(getLogEntry(
-                        "Parsing is done. [treated file(s) : " + i + '/' +
-                        fileTreated + "]", fileTreated, 0, t0));
-            }
-            addGetter();
-        }
-    }
-
-    @Override
-    public void parse() throws IOException {
         if (treateDefaultEntry) {
             addDefaultEntry();
         }
-        long t00 = System.nanoTime();
+
         for (I18nSourceEntry entry : entries) {
 
             boolean skip = entry.init(this);
@@ -251,37 +245,93 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
                 continue;
             }
 
-            long t000 = System.nanoTime();
-            int nbFiles = entry.getFiles().length;
             if (!silent) {
                 getLog().info("start entry " + entry.toString());
                 getLog().info("incoming file(s) : " + entry.getFoudFiles());
             }
-            int nbTreatedFilesBefore = treadedFiles.size();
 
             // launch parser for found files
-            parseEntry(entry);
+            String[] files = entry.getFiles();
+            for (int i = 0, max = files.length; i < max; i++) {
+                String file1 = files[i];
+                String fileName = entry.getBasedir().getAbsolutePath() +
+                                  File.separator + file1;
+                File file = new File(fileName);
+                thread.addFile(newFileParser(), file);
+            }
+        }
 
+        if (getLog().isDebugEnabled()) {
+            getLog().debug("ask to terminate " + thread);
+        }
 
-            if (!silent && verbose) {
-                // log skipped files
-                for (String skipFile : entry.getSkipFiles()) {
-                    getLog().info("skip file " + skipFile);
+        thread.terminatesAndWaits();
+
+        List<File> treadedFiles = thread.getTreatedFiles();
+        List<File> touchedFiles = thread.getTouchedFiles();
+
+        // Suppression du fichier sauvegarder
+        if (!backupGetter) {
+            deleteFile(saveFile);
+        }
+
+        if (treadedFiles.isEmpty()) {
+            if (!silent) {
+                getLog().info("Nothing was parsed - all files are up to date.");
+            }
+        } else {
+            if (showTouchedFiles) {
+                for (File f : touchedFiles) {
+                    getLog().info("touch " + f);
                 }
             }
-            fileTreated += nbFiles;
             if (!silent) {
-                int nbTreatedFilesAfter = treadedFiles.size() -
-                                          nbTreatedFilesBefore;
-
+                int i = touchedFiles.size();
+                int max = treadedFiles.size();
                 getLog().info(getLogEntry(
-                        "treated file(s)  : " + nbTreatedFilesAfter +
-                        "/" + nbFiles + " ", nbFiles, t000,
-                        t00));
+                        "Parsing is done. [treated file(s) : " + i + '/' +
+                        max + "]", max, 0, t0));
             }
-            t00 = System.nanoTime();
+            saveGetterFile();
+            addGetter();
         }
+
+        thread.clear();
     }
+
+//    @Override
+//    public void parse() throws IOException {
+//        if (treateDefaultEntry) {
+//            addDefaultEntry();
+//        }
+//
+//        for (I18nSourceEntry entry : entries) {
+//
+//            boolean skip = entry.init(this);
+//
+//            if (skip) {
+//                if (!silent && verbose) {
+//                    getLog().info("skip - " + entry.getSkipMessage());
+//                }
+//                continue;
+//            }
+//
+//            if (!silent) {
+//                getLog().info("start entry " + entry.toString());
+//                getLog().info("incoming file(s) : " + entry.getFoudFiles());
+//            }
+//
+//            // launch parser for found files
+//            String[] files = entry.getFiles();
+//            for (int i = 0, max = files.length; i < max; i++) {
+//                String file1 = files[i];
+//                String fileName = entry.getBasedir().getAbsolutePath() +
+//                                  File.separator + file1;
+//                File file = new File(fileName);
+//                thread.addFile(newFileParser(), file);
+//            }
+//        }
+//    }
 
     /**
      * Add the default entry to entries given in configuration.
@@ -303,67 +353,6 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
     }
 
     /**
-     * launch parsing on a given entry.
-     *
-     * @param entry currentEntry to treate
-     * @throws IOException if any io pb.
-     */
-    protected final void parseEntry(SourceEntry entry) throws IOException {
-        long t00 = System.nanoTime();
-        String[] files = entry.getFiles();
-        int beforeEntryResultSize = result.size();
-        for (int i = 0, max = files.length; i < max; i++) {
-            String file1 = files[i];
-            long t000 = System.nanoTime();
-            String fileName = entry.getBasedir().getAbsolutePath() +
-                              File.separator + file1;
-            File file = new File(fileName);
-            for (ParserEvent event : events) {
-                event.eventChangeFile(file);
-            }
-
-            touchFile = false;
-            int size = result.size();
-            if (!silent && verbose) {
-                getLog().info(print(0, "parse", null,
-                                    file.toString()));
-            }
-            parseFile(file);
-
-            //TC-20090214 pour des questions de performance, on ne sauvegarde
-            // pas a chaque traitement de fichier, les clefs mais une fois pour 
-            // chaque source entry
-            // Detection de nouvelles cles, sauvegarde du fichier pour pouvoir
-            //  le restaurer en cas de plantage
-            if (safeMode) {
-                if (size != result.size()) {
-                    saveGetterFile();
-                }
-            }
-            if (touchFile) {
-                if (showTouchedFiles) {
-                    getLog().info(print(0, "touch", null,
-                                        file.toString()));
-                }
-                treadedFiles.add(file);
-                if (getLog().isDebugEnabled()) {
-                    String time = getLogEntry(fileName, i, t000, t00);
-                    getLog().debug(print(0, "touch", null,
-                                         file.toString() + " - " + time));
-                }
-            }
-            for (ParserEvent event : events) {
-                event.eventNextFile(file);
-            }
-        }
-
-        if (!safeMode && beforeEntryResultSize < result.size()) {
-            // Detection de nouvelles cles, sauvegarde du fichier
-            saveGetterFile();
-        }
-    }
-
-    /**
      * Save the result in the getter file.
      *
      * @throws IOException if any io pb
@@ -373,38 +362,23 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
         result.store(getterFile);
     }
 
-    /**
-     * Ajoute un évènement
-     *
-     * @param parserEvent l'évènement d'ajout
-     */
-    protected void addParserEvent(ParserEvent parserEvent) {
-        events.add(parserEvent);
-    }
-
-    /**
-     * Supprime un évènement
-     *
-     * @param parserEvent l'évènement de suppression
-     */
-    protected void removeParserEvent(ParserEvent parserEvent) {
-        events.remove(parserEvent);
-    }
-
-    public static String print(int start, String prefix, String context,
-                               String content) {
-        StringBuilder sb = new StringBuilder();
-        sb.append("[").append(prefix).append("] ");
-
-        for (int i = 0; i < start; i++) {
-            sb.append(' ');
-        }
-        if (context != null) {
-            sb.append("<").append(context).append("> ");
-        }
-        sb.append(content);
-        return sb.toString();
-    }
+//    /**
+//     * Ajoute un évènement
+//     *
+//     * @param parserEvent l'évènement d'ajout
+//     */
+//    protected void addParserEvent(ParserEvent parserEvent) {
+//        events.add(parserEvent);
+//    }
+//
+//    /**
+//     * Supprime un évènement
+//     *
+//     * @param parserEvent l'évènement de suppression
+//     */
+//    protected void removeParserEvent(ParserEvent parserEvent) {
+//        events.remove(parserEvent);
+//    }
 
     /**
      * Construit une chaine de log formatée.
@@ -415,7 +389,10 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
      * @param all     le temps de traitement de tous les fichiers
      * @return la chaine de log formatée
      */
-    public static String getLogEntry(String msg, int nbFiles, long time, long all) {
+    public static String getLogEntry(String msg,
+                                     int nbFiles,
+                                     long time,
+                                     long all) {
         long now = System.nanoTime();
         long delta = now - time;
         String s = msg;

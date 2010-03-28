@@ -19,7 +19,7 @@
  * ##%* */
 package org.nuiton.i18n.plugin.parser.impl;
 
-import org.nuiton.i18n.plugin.parser.ParserEvent;
+import org.nuiton.i18n.plugin.parser.FileParser;
 
 import java.io.File;
 import java.util.regex.Matcher;
@@ -37,44 +37,72 @@ public class ParserJavaActionConfigMojo extends ParserJavaMojo {
     protected static final Pattern MATCH_PATTERN = Pattern.compile("(name|shortDescription|longDescription|name2|shortDescription2|longDescription2)\\s*=\\s*\"([\\w|\\.]+)\"(|\\s*|\\s*,\\s*$)");
 
     @Override
-    protected String getKeyModifierStart() {
-        return "[\\w|\\.]+\\s*=\\s*\"";
-    }
-
-    @Override
-    protected String getKeyModifierEnd() {
-        return "\"\\s*(\\)|,|\\+|$)";
-    }
-
-    @Override
     protected String getOutGetter() {
         return "java-action-config.getter";
     }
 
-    public String extract(String i18nString) {
-        Matcher matcher = MATCH_PATTERN.matcher(i18nString.trim());
-        if (matcher.matches()) {
-            return matcher.group(2);
-        }
-        return null;
+    @Override
+    public FileParser newFileParser() {
+
+        return new JavaFileParser(
+                getLog(),
+                encoding,
+                oldParser,
+                showTouchedFiles) {
+
+            @Override
+            public void parseLine(File srcFile, String line) {
+                String key = extract(line);
+                if (key != null) {
+                    setTouched(true);
+                    registerKey(key);
+
+                }
+            }
+
+            String extract(String i18nString) {
+                Matcher matcher = MATCH_PATTERN.matcher(i18nString.trim());
+                if (matcher.matches()) {
+                    return matcher.group(2);
+                }
+                return null;
+            }
+        };
     }
 
-    @Override
-    public void parseLine(File srcFile, String line) {
-        String key = extract(line);
-        if (key != null) {
-            touchFile = true;
-            String keyModified = key;
-            for (ParserEvent event : events) {
-                event.eventChangeKey(key, !oldLanguage.containsKey(key));
-                keyModified = event.eventGetRealKey();
-            }
-            if (oldParser.containsKey(key)) {
-                result.put(keyModified, oldParser.get(key));
-            } else {
-                result.put(keyModified, key);
-            }
-        }
-    }
+//    @Override
+//    protected String getKeyModifierStart() {
+//        return "[\\w|\\.]+\\s*=\\s*\"";
+//    }
+//
+//    @Override
+//    protected String getKeyModifierEnd() {
+//        return "\"\\s*(\\)|,|\\+|$)";
+//    }
+//    public String extract(String i18nString) {
+//        Matcher matcher = MATCH_PATTERN.matcher(i18nString.trim());
+//        if (matcher.matches()) {
+//            return matcher.group(2);
+//        }
+//        return null;
+//    }
+//
+//    @Override
+//    public void parseLine(File srcFile, String line) {
+//        String key = extract(line);
+//        if (key != null) {
+//            touchFile = true;
+//            String keyModified = key;
+//            for (ParserEvent event : events) {
+//                event.eventChangeKey(key, !oldLanguage.containsKey(key));
+//                keyModified = event.eventGetRealKey();
+//            }
+//            if (oldParser.containsKey(key)) {
+//                result.put(keyModified, oldParser.get(key));
+//            } else {
+//                result.put(keyModified, key);
+//            }
+//        }
+//    }
 
 }

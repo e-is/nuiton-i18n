@@ -10,7 +10,7 @@
     <parent>
         <groupId>org.nuiton</groupId>
         <artifactId>i18n</artifactId>
-        <version>1.1.1-SNAPSHOT</version>
+        <version>1.2-SNAPSHOT</version>
     </parent>
 
     <groupId>org.nuiton.i18n</groupId>
@@ -68,12 +68,6 @@
 
     </properties>
     
-    <build>
-
-        <defaultGoal>install</defaultGoal>
-
-    </build>
-
     <!-- ************************************************************* -->
     <!-- *** Build Environment  ************************************** -->
     <!-- ************************************************************* -->
