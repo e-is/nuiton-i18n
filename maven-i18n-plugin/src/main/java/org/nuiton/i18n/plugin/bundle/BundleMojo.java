@@ -176,7 +176,7 @@ public class BundleMojo extends AbstractI18nBundleMojo {
                 if (!silent) {
                     getLog().info(bundlesUrls.size() + " i18n resource(s) detected");
                     for (String u : bundlesUrls) {
-                        getLog().info(" - " + u);
+                        getLog().info(u);
                     }
                 }
             }
