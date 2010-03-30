@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- ************************************************************* -->
+    <!-- *** POM Relationships *************************************** -->
+    <!-- ************************************************************* -->
+
+    <parent>
+        <groupId>org.nuiton</groupId>
+        <artifactId>i18n</artifactId>
+        <version>@pom.version@</version>
+    </parent>
+
+    <artifactId>parsers-newProject</artifactId>
+
+    <!-- ************************************************************* -->
+    <!-- *** Project Information ************************************* -->
+    <!-- ************************************************************* -->
+
+    <name>I18n Test :: parsers-new</name>
+
+    <!-- ************************************************************* -->
+    <!-- *** Build Settings ****************************************** -->
+    <!-- ************************************************************* -->
+
+    <packaging>jar</packaging>
+
+    <properties>
+
+        <i18nVersion>@pom.version@</i18nVersion>
+
+        <!-- default encoding -->
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+    </properties>
+
+    <build>
+
+        <plugins>
+
+            <plugin>
+                <groupId>org.nuiton.i18n</groupId>
+                <artifactId>maven-i18n-plugin</artifactId>
+                <version>${i18nVersion}</version>
+
+                <!--configuration>
+                    <treateDefaultEntry>false</treateDefaultEntry>
+                    <entries>
+                        <entry>
+                            <specificGoal>parserValidation</specificGoal>
+                            <basedir>${maven.src.dir}/main/java/</basedir>
+                            <includes>
+                                <param>**/**-validation.xml</param>
+                            </includes>
+                        </entry>
+                    </entries>
+                </configuration-->
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>parserJava</goal>
+                            <goal>parserValidation</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>
+
+

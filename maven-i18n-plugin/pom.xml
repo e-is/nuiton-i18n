@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
 
     <modelVersion>4.0.0</modelVersion>
 
@@ -11,7 +13,7 @@
         <artifactId>i18n</artifactId>
         <version>1.2.1-SNAPSHOT</version>
     </parent>
-    
+
     <groupId>org.nuiton.i18n</groupId>
     <artifactId>maven-i18n-plugin</artifactId>
 
@@ -78,7 +80,7 @@
             <artifactId>plexus-utils</artifactId>
         </dependency>
 
-         <dependency>
+        <dependency>
             <groupId>log4j</groupId>
             <artifactId>log4j</artifactId>
             <scope>runtime</scope>
@@ -91,11 +93,12 @@
     <!-- ************************************************************* -->
     <name>I18n :: Maven Plugin</name>
     <description>
-        Plugin pour maven 2 de génération des bundles pour l'internationalisation (i18n) des applications java
+        Plugin pour maven 2 de génération des bundles pour
+        l'internationalisation (i18n) des applications java
         basé sur nuiton-i18n-api.
     </description>
     <inceptionYear>2007</inceptionYear>
-    
+
     <!-- ************************************************************* -->
     <!-- *** Build Settings ****************************************** -->
     <!-- ************************************************************* -->
@@ -103,7 +106,6 @@
     <packaging>maven-plugin</packaging>
 
     <build>
-        <defaultGoal>install</defaultGoal>
 
         <plugins>
 
@@ -118,7 +120,7 @@
                     </execution>
                 </executions>
             </plugin>
-            
+
         </plugins>
 
     </build>
@@ -127,8 +129,48 @@
         <plugins>
             <plugin>
                 <artifactId>maven-plugin-plugin</artifactId>
-            </plugin>      
+            </plugin>
         </plugins>
     </reporting>
+
+    <profiles>
+        <profile>
+            <id>run-its</id>
+            <activation>
+                <property>
+                    <name>performRelease</name>
+                    <value>true</value>
+                </property>
+            </activation>
+            <build>
+                <defaultGoal>verify</defaultGoal>
+                <plugins>
+                    <plugin>
+                        <artifactId>maven-invoker-plugin</artifactId>
+                        <configuration>
+                            <pomIncludes>
+                                <pomInclude>**/pom.xml</pomInclude>
+                            </pomIncludes>
+                            <postBuildHookScript>verify</postBuildHookScript>
+                            <localRepositoryPath>${basedir}/target/local-repo</localRepositoryPath>
+                            <settingsFile>src/it/settings.xml</settingsFile>
+                            <cloneProjectsTo>${project.build.directory}/its</cloneProjectsTo>
+                            <!--<debug>true</debug>-->
+                        </configuration>
+                        <executions>
+                            <execution>
+                                <id>integration-test</id>
+                                <goals>
+                                    <goal>install</goal>
+                                    <goal>run</goal>
+                                </goals>
+                                <phase>integration-test</phase>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
 
 </project>

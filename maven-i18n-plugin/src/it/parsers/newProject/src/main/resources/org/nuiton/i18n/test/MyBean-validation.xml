@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE validators PUBLIC
+        "-//OpenSymphony Group//XWork Validator 1.0.2//EN"
+        "http://www.opensymphony.com/xwork/xwork-validator-1.0.2.dtd">
+<validators>
+
+    <field name="field1">
+
+        <field-validator type="required">
+            <message>validationGetter.key1</message>
+        </field-validator>
+
+    </field>
+
+    <field name="field2">
+
+        <field-validator type="required">
+            <message>validationGetter.key2##${parm1}</message>
+        </field-validator>
+
+    </field>
+
+</validators>
