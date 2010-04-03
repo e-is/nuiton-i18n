@@ -63,6 +63,11 @@ public abstract class AbstractFileParser implements FileParser {
         return log;
     }
 
+    /**
+     * Method to invoke when a i18n key was detected .
+     *
+     * @param key the i18n key to register
+     */
     protected void registerKey(String key) {
         Object value = oldParser.get(key);
         if (value == null) {

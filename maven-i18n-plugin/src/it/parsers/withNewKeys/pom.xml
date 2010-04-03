@@ -15,6 +15,7 @@
         <version>@pom.version@</version>
     </parent>
 
+    <groupId>org.nuiton.i18n</groupId>
     <artifactId>parsers-withNewKeys</artifactId>
 
     <!-- ************************************************************* -->
@@ -29,14 +30,15 @@
 
     <packaging>jar</packaging>
 
-    <properties>
+    <dependencies>
 
-        <i18nVersion>@pom.version@</i18nVersion>
+        <dependency>
+            <groupId>${project.groupId}</groupId>
+            <artifactId>nuiton-i18n</artifactId>
+            <version>${project.version}</version>
+        </dependency>
 
-        <!-- default encoding -->
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-
-    </properties>
+    </dependencies>
 
     <build>
 
@@ -45,29 +47,29 @@
             <plugin>
                 <groupId>org.nuiton.i18n</groupId>
                 <artifactId>maven-i18n-plugin</artifactId>
-                <version>${i18nVersion}</version>
+                <version>@pom.version@</version>
                 <configuration>
                     <keepGetters>true</keepGetters>
+                    <verbose>true</verbose>
                 </configuration>
-                <!--configuration>
-                    <treateDefaultEntry>false</treateDefaultEntry>
-                    <entries>
-                        <entry>
-                            <specificGoal>parserValidation</specificGoal>
-                            <basedir>${maven.src.dir}/main/java/</basedir>
-                            <includes>
-                                <param>**/**-validation.xml</param>
-                            </includes>
-                        </entry>
-                    </entries>
-                </configuration-->
                 <executions>
                     <execution>
+                        <id>first</id>
                         <goals>
                             <goal>parserJava</goal>
                             <goal>parserValidation</goal>
                             <goal>gen</goal>
                         </goals>
+                    </execution>
+                    <execution>
+                        <!-- this execution is to test thread with no files -->
+                        <id>second</id>
+                        <goals>
+                            <goal>parserJava</goal>
+                            <goal>parserValidation</goal>
+                            <goal>gen</goal>
+                        </goals>
+                        <phase>compile</phase>
                     </execution>
                 </executions>
             </plugin>

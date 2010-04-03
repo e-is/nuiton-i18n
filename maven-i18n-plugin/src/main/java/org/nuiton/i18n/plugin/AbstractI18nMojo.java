@@ -139,6 +139,7 @@ public abstract class AbstractI18nMojo extends AbstractPlugin {
         return !acceptPackaging(Packaging.pom);
     }
 
+    @Override
     public void init() throws Exception {
 
         if (verbose) {
@@ -251,10 +252,12 @@ public abstract class AbstractI18nMojo extends AbstractPlugin {
     }
 
 
+    @Override
     public File getBackupFile(File file) {
         return new File(file.getAbsolutePath() + "~");
     }
 
+    @Override
     protected void backupFile(File f) throws IOException {
         File dst = getBackupFile(f);
         copyFile(f, dst);
@@ -268,19 +271,31 @@ public abstract class AbstractI18nMojo extends AbstractPlugin {
         this.encoding = encoding;
     }
 
+    @Override
     public MavenProject getProject() {
         return project;
     }
 
+    @Override
     public void setProject(MavenProject project) {
         this.project = project;
     }
 
+    @Override
     public boolean isVerbose() {
         return verbose;
     }
 
+    @Override
     public void setVerbose(boolean verbose) {
         this.verbose = verbose;
+    }
+
+    public boolean isSilent() {
+        return silent;
+    }
+
+    public boolean isStrictMode() {
+        return strictMode;
     }
 }

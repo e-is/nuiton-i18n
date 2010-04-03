@@ -34,7 +34,7 @@ import java.util.List;
  *
  * @author tony
  */
-public abstract class AbstractI18nParserMojo extends AbstractI18nMojo {
+public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements I18nParserConfiguration {
 
     /** @return the outGetter to use for the instance (java.getter,...) */
     protected abstract String getOutGetter();
@@ -64,8 +64,16 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo {
     /** @return the default src directory to use in directory scanner */
     protected abstract File getDefaultBasedir();
 
+    /**
+     * @return a new file parser to be used in the parser consumer thread
+     * @since 1.2
+     */
     public abstract FileParser newFileParser();
 
+    /**
+     * @param entry the incoming source entry to attach to the file updater
+     * @return a new file updater to detects files to treate
+     */
     public abstract FileUpdater newFileUpdater(SourceEntry entry);
 
     /**
@@ -146,6 +154,7 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo {
 
     ParserThread thread;
 
+    @Override
     public boolean isStrictMode() {
         return strictMode;
     }
@@ -187,7 +196,7 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo {
             }
         }
 
-        thread = new ParserThread(result);
+        thread = new ParserThread(this);
     }
 
     @Override
@@ -245,13 +254,15 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo {
                 continue;
             }
 
-            if (!silent) {
-                getLog().info("start entry " + entry.toString());
-                getLog().info("incoming file(s) : " + entry.getFoudFiles());
-            }
-
             // launch parser for found files
             String[] files = entry.getFiles();
+
+            if (!silent) {
+                getLog().info("start entry " + entry.toString());
+                getLog().info(files.length + " file(s) to treate (amoung " +
+                              entry.getFoudFiles() + " files)");
+            }
+
             for (int i = 0, max = files.length; i < max; i++) {
                 String file1 = files[i];
                 String fileName = entry.getBasedir().getAbsolutePath() +
@@ -299,6 +310,16 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo {
         }
 
         thread.clear();
+    }
+
+    @Override
+    public boolean isShowTouchedFiles() {
+        return showTouchedFiles;
+    }
+
+    @Override
+    public SortedProperties getResult() {
+        return result;
     }
 
     /**

@@ -1,6 +1,5 @@
 package org.nuiton.i18n.plugin.parser;
 
-import org.apache.maven.plugin.logging.Log;
 import org.nuiton.io.SortedProperties;
 
 import java.io.File;
@@ -16,24 +15,15 @@ import java.io.IOException;
 public interface FileParser {
 
     /**
-     * maven logger to use.
-     *
-     * @return the logger
-     */
-    Log getLog();
-
-    /** @return {@code true} if should print on logger when file is touched */
-    boolean isShowTouchedFiles();
-
-    /**
      * @return {@code true} if file was touched (says contains at least one i18n
      *         key)
      */
     boolean isTouched();
 
     /**
-     * TODO As we do not used anylonger old language, we should directly TODO
-     * use only a set of keys, no need to keep i18n value...
+     * TODO As we do not used anylonger old language, we should directly
+     * <p/>
+     * TODO use only a set of keys, no need to keep i18n value...
      *
      * @return the results of i18n keys found for the given file
      */

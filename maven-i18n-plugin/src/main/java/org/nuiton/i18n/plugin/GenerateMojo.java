@@ -73,7 +73,6 @@ public class GenerateMojo extends AbstractI18nMojo {
      */
     protected boolean keepGetters;
 
-
     @Override
     protected boolean checkSkip() {
         if (!needGeneration()) {
