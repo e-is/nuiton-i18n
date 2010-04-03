@@ -154,6 +154,9 @@ public class ParserJavaMojo extends AbstractI18nParserMojo {
             // Found a set of i18n Strings, split it.
             String[] keys = keysSet.split("=");
             for (String key : keys) {
+                if (getLog().isDebugEnabled()) {
+                    getLog().debug(file.getName()+" detected key = " + key);
+                }
                 registerKey(key);
             }
         }
