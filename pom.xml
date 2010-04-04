@@ -224,7 +224,7 @@
         <projectId>i18n</projectId>
 
         <processor.version>1.0.3</processor.version>
-        
+        <helper.version>1.2.3-SNAPSHOT</helper.version>
     </properties>
 
     <!-- ************************************************************* -->

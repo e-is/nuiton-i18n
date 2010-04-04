@@ -232,7 +232,7 @@ public class BundleMojo extends AbstractI18nBundleMojo {
         if (!file.exists()) {
             return I18nBundleUtil.EMPTY_URL_ARRAY;
         }
-        URL[] urls = getLinesAsURL(file);
+        URL[] urls = PluginHelper.getLinesAsURL(file);
         return urls;
     }
 }
