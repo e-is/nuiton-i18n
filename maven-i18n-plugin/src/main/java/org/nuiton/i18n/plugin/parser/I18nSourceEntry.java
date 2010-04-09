@@ -27,7 +27,7 @@ import java.util.List;
 /**
  * Customized {@link SourceEntry} for parsers goals.
  *
- * @author chemit
+ * @author tchemit <chemit@codelutin.com>
  */
 public class I18nSourceEntry extends SourceEntry {
 

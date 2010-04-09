@@ -28,7 +28,7 @@ import java.util.regex.Pattern;
 /**
  * Un parseur java pour scanner les annotations ActionConfig
  *
- * @author chemit
+ * @author tchemit <chemit@codelutin.com>
  * @goal parserJavaActionConfig
  * @phase generate-resources
  */

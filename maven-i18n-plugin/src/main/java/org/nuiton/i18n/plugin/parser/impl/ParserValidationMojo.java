@@ -42,7 +42,7 @@ import java.net.URLConnection;
  * target/classes pour rendre operatne le file updater (sinon lesfichiers sont
  * toujours a jour...)
  *
- * @author chemit
+ * @author tchemit <chemit@codelutin.com>
  * @goal parserValidation
  * @phase generate-resources
  */

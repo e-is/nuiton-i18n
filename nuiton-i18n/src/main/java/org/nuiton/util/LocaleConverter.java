@@ -35,7 +35,7 @@ import java.util.regex.Pattern;
 /**
  * classe pour convertir une chaine en un objet {@link Locale}.
  *
- * @author chemit <chemit@codelutin.com>
+ * @author tchemit <chemit@codelutin.com>
  */
 public class LocaleConverter implements Converter {
 

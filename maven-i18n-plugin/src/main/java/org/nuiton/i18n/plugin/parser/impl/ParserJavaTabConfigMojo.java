@@ -23,7 +23,7 @@ package org.nuiton.i18n.plugin.parser.impl;
 /**
  * Un parseur java pour scanner les annotations TabContentConfig.
  *
- * @author chemit
+ * @author tchemit <chemit@codelutin.com>
  * @goal parserJavaTabConfig
  * @phase generate-resources
  */
