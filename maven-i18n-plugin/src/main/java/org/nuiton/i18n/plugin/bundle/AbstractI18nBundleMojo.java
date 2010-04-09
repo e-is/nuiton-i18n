@@ -35,7 +35,7 @@ import java.util.Locale;
  * @version $Revision$
  *          <p/>
  *          Mise a jour: $Date$
- *          par : $Author: tchemit $
+ *          par : $Author$
  */
 public abstract class AbstractI18nBundleMojo extends AbstractI18nMojo {
 

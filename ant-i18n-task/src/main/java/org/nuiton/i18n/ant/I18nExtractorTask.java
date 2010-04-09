@@ -41,7 +41,7 @@ import org.nuiton.processor.I18nExtractor;
  * @version $Revision$
  *
  * Last update : $Date$
- * by : $Author: tchemit $
+ * by : $Author$
  */
 public class I18nExtractorTask extends MatchingTask {
 

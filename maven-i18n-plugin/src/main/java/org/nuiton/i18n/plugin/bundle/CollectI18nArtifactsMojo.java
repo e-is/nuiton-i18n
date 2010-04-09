@@ -48,7 +48,7 @@ import java.util.*;
  * @version $Revision$
  *          <p/>
  *          Mise a jour: $Date$
- *          par : $Author: tchemit $
+ *          par : $Author$
  * @goal collect-i18n-artifacts
  * @phase generate-resources
  * @requiresProject true

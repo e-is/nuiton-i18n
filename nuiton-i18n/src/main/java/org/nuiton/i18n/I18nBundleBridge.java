@@ -28,7 +28,7 @@
 * @version $Revision$
 *
 * Mise a jour: $Date$
-* par : $Author: tchemit $
+* par : $Author$
 */
 
 package org.nuiton.i18n;
