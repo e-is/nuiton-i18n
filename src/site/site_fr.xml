@@ -18,6 +18,18 @@
 
         <menu name="Utilisateur">
             <item name="Accueil" href="index.html"/>
+            <item name="Présentation" href="presentation.html"/>
+            <item name="Best Practices" href="bestPractices.html"/>
+        </menu>
+
+        <menu name="Tutoriaux">
+            <item name="Hello World" href="helloWorld.html"/>
+            <item name="Librairie" href="library.html"/>
+            <item name="Application finale" href="application.html"/>
+        </menu>
+
+        <menu name="Développeur">
+            <item name="Etendre Initializer" href="extendInitializer.html"/>
         </menu>
 
         <menu ref="modules"/>
