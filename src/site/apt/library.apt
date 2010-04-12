@@ -38,7 +38,7 @@ finale ?
 
   Dans la configuration du plugin, nous spécifions les goals à effectuer. Le
   goal parserJava extrait toutes les chaînes de charactère à traduire du code
-  java. Le goal gen récupère le fichier de resource contenant les chaînes déjà
+  java. Le goal gen récupère le fichier de ressources contenant les chaînes déjà
   traduites et y ajoute les chaînes extraites par le goal parserJava qui ne sont
   pas déjà présentes. Vous pouvez ensuite traduire les chaînes.
 
