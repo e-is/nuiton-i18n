@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<project xmlns="http://maven-site.nuiton.org/maven-license-plugin/1.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven-site.nuiton.org/maven-license-plugin/1.0.0 http://maven-site.nuiton.org/maven-license-plugin/licenseProjectDescriptor-1.0.0.xsd">
+  <mainLicense>lgpl_v3</mainLicense>
+
+  <headers>
+
+    <header>
+      <commentStyle>java</commentStyle>
+      <fileSets>
+        <fileSet>
+          <basedir>src/main/java</basedir>
+          <include>**/*.java</include>
+        </fileSet>
+        <fileSet>
+          <basedir>src/test/java</basedir>
+          <include>**/*.java</include>
+        </fileSet>
+      </fileSets>
+    </header>
+
+    <header>
+      <commentStyle>apt</commentStyle>
+        <fileSet>
+          <basedir>src/site</basedir>
+          <include>**/*.apt</include>
+        </fileSet>
+    </header>
+
+    <header>
+      <commentStyle>xml</commentStyle>
+        <fileSet>
+          <basedir>src/site</basedir>
+          <include>**/*.xml</include>
+        </fileSet>
+    </header>
+
+  </headers>
+
+</project>
