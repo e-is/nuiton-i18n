@@ -26,22 +26,19 @@
 ~~ #L%
 ~~~
 
-----
-I18n Best pratices
-----
+Bonnes pratiques Nuiton I18n
 
-Nuiton I18n Best Practices
+* Choisissez un pattern et suivez le.
 
-* Choose a pattern and follow it
+  Dans une application ou une librairie, vous devriez choisir un pattern pour
+  les clés i18n. Vous pouvez choisir d'utiliser des clés comme
+  myapplication.key1 ou des phrases comme 'My application string'. Une fois que
+  vous avez fait votre choix, suivez-le afin de conserver de la consistance
+  dans votre application. Nottez que dans une application, vous pouvez utiliser
+  un pattern différent de celui utilisé dans ses dépendances.
 
-  In an application or a library, you should choose a pattern for the i18n keys.
-  You can either choose to use keys like myapplication.key1 or sentences like
-  'My application string'. Once you made your choice, stick to it to keep a
-  consistency in your application. Note that in an application, you can choose a
-  different pattern than the one used in the dependencies.
+* Toujours utiliser DefaultI18nInitializer dans une application finale.
 
-* Always use DefaultI18nInitializer in final applications
-
-  This is not an obligation, but as it makes you gain time at your application
-  initialisation, it is really advised to use DefaultI18nInitializer for all
-  your final applications.
+  Ce n'est pas une obligation, mais comme cela vous fait gagner un temps
+  considérable à l'initialisation, il est fortement conseillé d'utiliser
+  DefaultI18nInitializer pour toutes vos applications finales.

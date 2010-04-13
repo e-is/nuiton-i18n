@@ -220,11 +220,16 @@
     <packaging>pom</packaging>
 
     <properties>
+        
         <!-- pour un muli module on doit fixer le projectId -->
         <projectId>i18n</projectId>
 
         <processor.version>1.0.3</processor.version>
         <helper.version>1.2.3</helper.version>
+
+        <!--Multilanguage maven-site -->
+        <siteLocales>fr,en</siteLocales>
+        
     </properties>
 
     <!-- ************************************************************* -->

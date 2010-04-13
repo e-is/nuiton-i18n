@@ -26,10 +26,6 @@
 ~~ #L%
 ~~~
 
-----
-Tutoriel Librarie
-----
-
 Tutoriel de librairie utilisant Nuiton I18n (utilisation de Maven)
 
 * Pourquoi un tutoriel différent pour une librairie et pour une application
@@ -45,7 +41,7 @@ finale ?
 * Le tutoriel
 
   Dans ce tutoriel nous allons créer une librairie avec une classe unique qui va
-  juste afficher  un message dans les logs. C'est ce message qui sera traduit.
+  juste afficher un message. C'est ce message qui sera traduit.
 
 * Créons le projet Maven et configurons le plugin Nuiton I18n
 

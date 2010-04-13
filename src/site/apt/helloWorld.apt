@@ -26,10 +26,6 @@
 ~~ #L%
 ~~~
 
-----
-Tutoriel Hello World
-----
-
 Nuiton I18n Hello World
 
   Ce premier tutorial a pour objectif de vous montrer comment se servir de la
@@ -116,11 +112,9 @@ Goodbye World
 
 Félicitation, vous venez de traduire votre première application avec Nuiton I18n
 
+Sources du tutoriel
+
   Les sources de ce tutoriel sont téléchargeables
   {{{./helloworld.zip}ici}}. Elles sont packagées
   avec les librairies nécessaires à la compilation et l'exécution de cet
   exemple.
-
-Sources du tutoriel
-
-  {{{./helloworld.zip}Sources du tutoriel}}
