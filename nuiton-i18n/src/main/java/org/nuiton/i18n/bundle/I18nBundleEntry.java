@@ -2,7 +2,6 @@
  * #%L
  * I18n :: Api
  * 
- * $Author$
  * $Id$
  * $HeadURL$
  * %%

@@ -1,0 +1,67 @@
+~~~
+~~ #%L
+~~ I18n :: Maven Plugin
+~~ 
+~~ $Id$
+~~ $HeadURL$
+~~ %%
+~~ Copyright (C) 2007 - 2010 CodeLutin
+~~ %%
+~~ This program is free software: you can redistribute it and/or modify
+~~ it under the terms of the GNU Lesser General Public License as 
+~~ published by the Free Software Foundation, either version 3 of the 
+~~ License, or (at your option) any later version.
+~~ 
+~~ This program is distributed in the hope that it will be useful,
+~~ but WITHOUT ANY WARRANTY; without even the implied warranty of
+~~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+~~ GNU General Lesser Public License for more details.
+~~ 
+~~ You should have received a copy of the GNU General Lesser Public 
+~~ License along with this program.  If not, see
+~~ <http://www.gnu.org/licenses/lgpl-3.0.html>.
+~~ #L%
+~~~
+
+----
+Introduction
+----
+----
+2009-08-22
+----
+
+Maven I18n Plugin
+
+  The Maven I18n Plugin is used to compute i18n bundles for a given maven module.
+
+Goals Overview
+
+  The I18n plugin has the following goals:
+
+  * {{{./parserJava-mojo.html} i18n:parserJava}} parse Java sources.
+
+  * {{{./parserValidation-mojo.html} i18n:parserValidation}} parse XWorks validation sources.
+
+  * {{{./parserJavaActionConfig-mojo.html} i18n:parserJavaActionConfig}} parse actions jaxx.
+
+  * {{{./parserJavaTabConfig-mojo.html} i18n:parserJavaTabConfig}} parse tabs jaxx.
+
+  * {{{./get-mojo.html} i18n:get}} assembly getter computed by parser-like goals.
+
+  * {{{./gen-mojo.html} i18n:gen}} generate i18n bundle from getters.
+
+  * {{{./collect-i18n-artifacts-mojo.html} i18n:collect-i18n-artifacts}} collects all i18n resources throught project dependencies and store the location of resources in a file.
+
+  * {{{./bundle-mojo.html} i18n:bundle}} generate unique i18n bundle for final application.
+
+  * {{{./tapestry-bundle-mojo.html} i18n:tapestry-bundle}} generate unique i18n bundle for tapestry application.
+
+  * {{{./help-mojo.html} i18n:help}} display help.
+
+Usage
+
+  Instructions on how to use the Help Plugin can be found in {{{./usages.html} usages}} page.
+
+Examples
+
+  <to be done.>

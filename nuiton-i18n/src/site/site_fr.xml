@@ -3,7 +3,6 @@
   #%L
   I18n :: Api
   
-  $Author$
   $Id$
   $HeadURL$
   %%
@@ -37,6 +36,11 @@
     <breadcrumbs>
       <item name="${project.name}" href="index.html"/>
     </breadcrumbs>
+
+    <links>
+      <item name="[fr" href="index.html"/>
+      <item name="en]" href="en/index.html"/>
+    </links>
 
     <menu ref="parent"/>
 

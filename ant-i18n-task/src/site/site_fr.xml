@@ -3,7 +3,6 @@
   #%L
   I18n :: Ant task
   
-  $Author$
   $Id$
   $HeadURL$
   %%
@@ -34,7 +33,8 @@
 
   <body>
     <links>
-      <item name="Nuiton I18n" href="../nuiton-processor"/>
+      <item name="[fr" href="index.html"/>
+      <item name="en]" href="en/index.html"/>
     </links>
 
     <breadcrumbs>

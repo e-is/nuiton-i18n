@@ -1,8 +1,7 @@
 ~~~
 ~~ #%L
 ~~ I18n
-~~ ~~
-~~ $Author$
+~~ 
 ~~ $Id$
 ~~ $HeadURL$
 ~~ %%
@@ -23,7 +22,6 @@
 ~~ <http://www.gnu.org/licenses/lgpl-3.0.html>.
 ~~ #L%
 ~~~
-
 Nuiton I18n Hello World
 
   Ce premier tutorial a pour objectif de vous montrer comment se servir de la

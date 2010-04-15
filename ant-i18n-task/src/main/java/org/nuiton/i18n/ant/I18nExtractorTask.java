@@ -2,7 +2,6 @@
  * #%L
  * I18n :: Ant task
  * 
- * $Author$
  * $Id$
  * $HeadURL$
  * %%
@@ -46,8 +45,7 @@ import org.nuiton.processor.I18nExtractor;
  * @version $Revision$
  *
  * Last update : $Date$
- * by : $Author$
- */
+ * by : */
 public class I18nExtractorTask extends MatchingTask {
 
     public static final int MSG_VERBOSE = Project.MSG_VERBOSE;

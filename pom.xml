@@ -1,246 +1,273 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<!--
+  #%L
+  I18n
 
-    <modelVersion>4.0.0</modelVersion>
+  $Id$
+  $HeadURL$
+  %%
+  Copyright (C) 2008 - 2010 CodeLutin
+  %%
+  This program is free software: you can redistribute it and/or modify
+  it under the terms of the GNU Lesser General Public License as
+  published by the Free Software Foundation, either version 3 of the
+  License, or (at your option) any later version.
 
-    <!-- ************************************************************* -->
-    <!-- *** POM Relationships *************************************** -->
-    <!-- ************************************************************* -->
-    <parent>
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Lesser Public License for more details.
+
+  You should have received a copy of the GNU General Lesser Public
+  License along with this program.  If not, see
+  <http://www.gnu.org/licenses/lgpl-3.0.html>.
+  #L%
+  -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+  <modelVersion>4.0.0</modelVersion>
+
+  <!-- ************************************************************* -->
+  <!-- *** POM Relationships *************************************** -->
+  <!-- ************************************************************* -->
+  <parent>
+    <groupId>org.nuiton</groupId>
+    <artifactId>mavenpom4redmine</artifactId>
+    <version>2.1.1-SNAPSHOT</version>
+  </parent>
+
+  <artifactId>i18n</artifactId>
+  <version>1.2.2-SNAPSHOT</version>
+
+  <modules>
+    <module>nuiton-i18n</module>
+    <module>maven-i18n-plugin</module>
+    <module>ant-i18n-task</module>
+    <!--module>nuiton-i18n-editor</module-->
+  </modules>
+
+  <dependencyManagement>
+    <dependencies>
+
+      <dependency>
+        <groupId>commons-logging</groupId>
+        <artifactId>commons-logging</artifactId>
+        <version>1.1.1</version>
+      </dependency>
+
+      <dependency>
+        <groupId>commons-beanutils</groupId>
+        <artifactId>commons-beanutils</artifactId>
+        <version>1.8.0</version>
+      </dependency>
+
+      <dependency>
+        <groupId>commons-io</groupId>
+        <artifactId>commons-io</artifactId>
+        <version>1.4</version>
+        <scope>compile</scope>
+      </dependency>
+
+      <dependency>
+        <groupId>org.nuiton.processor</groupId>
+        <artifactId>nuiton-processor</artifactId>
+        <version>${processor.version}</version>
+      </dependency>
+
+      <dependency>
         <groupId>org.nuiton</groupId>
-        <artifactId>mavenpom4redmine</artifactId>
-        <version>2.1.1-SNAPSHOT</version>
-    </parent>
+        <artifactId>maven-helper-plugin</artifactId>
+        <version>${helper.version}</version>
+        <exclusions>
+          <exclusion>
+            <groupId>org.apache.maven</groupId>
+            <artifactId>maven-artifact</artifactId>
+          </exclusion>
 
-    <artifactId>i18n</artifactId>
-    <version>1.2.2-SNAPSHOT</version>
+          <exclusion>
+            <groupId>org.apache.maven</groupId>
+            <artifactId>maven-artifact-manager</artifactId>
+          </exclusion>
 
-    <modules>
-        <module>nuiton-i18n</module>
-        <module>maven-i18n-plugin</module>
-        <module>ant-i18n-task</module>
-        <!--module>nuiton-i18n-editor</module-->
-    </modules>
+          <exclusion>
+            <groupId>org.apache.maven.shared</groupId>
+            <artifactId>maven-dependency-tree</artifactId>
+          </exclusion>
 
-    <dependencyManagement>
-        <dependencies>
+          <exclusion>
+            <groupId>org.apache.maven</groupId>
+            <artifactId>maven-model</artifactId>
+          </exclusion>
 
-            <dependency>
-                <groupId>commons-logging</groupId>
-                <artifactId>commons-logging</artifactId>
-                <version>1.1.1</version>
-            </dependency>
+          <exclusion>
+            <groupId>org.apache.maven</groupId>
+            <artifactId>maven-profile</artifactId>
+          </exclusion>
 
-            <dependency>
-                <groupId>commons-beanutils</groupId>
-                <artifactId>commons-beanutils</artifactId>
-                <version>1.8.0</version>
-            </dependency>
+          <exclusion>
+            <groupId>org.apache.maven</groupId>
+            <artifactId>maven-settings</artifactId>
+          </exclusion>
+          <exclusion>
+            <groupId>commons-httpclient</groupId>
+            <artifactId>commons-httpclient</artifactId>
+          </exclusion>
 
-            <dependency>
-                <groupId>commons-io</groupId>
-                <artifactId>commons-io</artifactId>
-                <version>1.4</version>
-                <scope>compile</scope>
-            </dependency>
+          <exclusion>
+            <groupId>plexus</groupId>
+            <artifactId>plexus-mail-sender-simple</artifactId>
+          </exclusion>
 
-            <dependency>
-                <groupId>org.nuiton.processor</groupId>
-                <artifactId>nuiton-processor</artifactId>
-                <version>${processor.version}</version>
-            </dependency>
+          <exclusion>
+            <groupId>plexus</groupId>
+            <artifactId>plexus-mail-sender-api</artifactId>
+          </exclusion>
 
-            <dependency>
-                <groupId>org.nuiton</groupId>
-                <artifactId>maven-helper-plugin</artifactId>
-                <version>${helper.version}</version>
-                <exclusions>
-                    <exclusion>
-                        <groupId>org.apache.maven</groupId>
-                        <artifactId>maven-artifact</artifactId>
-                    </exclusion>
+          <exclusion>
+            <groupId>plexus</groupId>
+            <artifactId>plexus-mail-sender-javamail</artifactId>
+          </exclusion>
 
-                    <exclusion>
-                        <groupId>org.apache.maven</groupId>
-                        <artifactId>maven-artifact-manager</artifactId>
-                    </exclusion>
+          <exclusion>
+            <groupId>javax.mail</groupId>
+            <artifactId>mail</artifactId>
+          </exclusion>
 
-                    <exclusion>
-                        <groupId>org.apache.maven.shared</groupId>
-                        <artifactId>maven-dependency-tree</artifactId>
-                    </exclusion>
+          <exclusion>
+            <groupId>org.sonatype.plexus</groupId>
+            <artifactId>plexus-cipher</artifactId>
+          </exclusion>
 
-                    <exclusion>
-                        <groupId>org.apache.maven</groupId>
-                        <artifactId>maven-model</artifactId>
-                    </exclusion>
+          <exclusion>
+            <groupId>org.sonatype.plexus</groupId>
+            <artifactId>plexus-sec-dispatcher</artifactId>
+          </exclusion>
 
-                    <exclusion>
-                        <groupId>org.apache.maven</groupId>
-                        <artifactId>maven-profile</artifactId>
-                    </exclusion>
+          <exclusion>
+            <groupId>org.codehaus.plexus</groupId>
+            <artifactId>plexus-container-default</artifactId>
+          </exclusion>
 
-                    <exclusion>
-                        <groupId>org.apache.maven</groupId>
-                        <artifactId>maven-settings</artifactId>
-                    </exclusion>
-                    <exclusion>
-                        <groupId>commons-httpclient</groupId>
-                        <artifactId>commons-httpclient</artifactId>
-                    </exclusion>
+          <exclusion>
+            <groupId>org.apache.velocity</groupId>
+            <artifactId>velocity</artifactId>
+          </exclusion>
 
-                    <exclusion>
-                        <groupId>plexus</groupId>
-                        <artifactId>plexus-mail-sender-simple</artifactId>
-                    </exclusion>
+        </exclusions>
+      </dependency>
 
-                    <exclusion>
-                        <groupId>plexus</groupId>
-                        <artifactId>plexus-mail-sender-api</artifactId>
-                    </exclusion>
+      <dependency>
+        <groupId>org.apache.maven.shared</groupId>
+        <artifactId>maven-dependency-tree</artifactId>
+        <version>1.2</version>
+      </dependency>
+      <dependency>
+        <groupId>xalan</groupId>
+        <artifactId>xalan</artifactId>
+        <version>2.7.1</version>
+      </dependency>
 
-                    <exclusion>
-                        <groupId>plexus</groupId>
-                        <artifactId>plexus-mail-sender-javamail</artifactId>
-                    </exclusion>
+      <dependency>
+        <groupId>commons-collections</groupId>
+        <artifactId>commons-collections</artifactId>
+        <version>3.1</version>
+      </dependency>
 
-                    <exclusion>
-                        <groupId>javax.mail</groupId>
-                        <artifactId>mail</artifactId>
-                    </exclusion>
+      <!-- tests dependencies -->
 
-                    <exclusion>
-                        <groupId>org.sonatype.plexus</groupId>
-                        <artifactId>plexus-cipher</artifactId>
-                    </exclusion>
+      <dependency>
+        <groupId>junit</groupId>
+        <artifactId>junit</artifactId>
+        <version>4.8.1</version>
+        <scope>test</scope>
+      </dependency>
 
-                    <exclusion>
-                        <groupId>org.sonatype.plexus</groupId>
-                        <artifactId>plexus-sec-dispatcher</artifactId>
-                    </exclusion>
+      <!--dependency>
+          <groupId>org.nuiton</groupId>
+          <artifactId>maven-helper-plugin</artifactId>
+          <version>${helper.version}</version>
+          <scope>test</scope>
+          <classifier>tests</classifier>
+      </dependency-->
 
-                    <exclusion>
-                        <groupId>org.codehaus.plexus</groupId>
-                        <artifactId>plexus-container-default</artifactId>
-                    </exclusion>
+      <!-- provided dependencies -->
+      <dependency>
+        <groupId>org.apache.maven</groupId>
+        <artifactId>maven-project</artifactId>
+        <version>${maven.version}</version>
+        <scope>provided</scope>
+      </dependency>
 
-                    <exclusion>
-                        <groupId>org.apache.velocity</groupId>
-                        <artifactId>velocity</artifactId>
-                    </exclusion>
+      <dependency>
+        <groupId>org.apache.maven</groupId>
+        <artifactId>maven-plugin-api</artifactId>
+        <version>${maven.version}</version>
+        <scope>provided</scope>
+      </dependency>
 
-                </exclusions>
-            </dependency>
+      <!-- FIXME si on ne le rajoute pas, on se retrouve avec la version 1.1 qui ne convient pas -->
+      <dependency>
+        <groupId>org.codehaus.plexus</groupId>
+        <artifactId>plexus-utils</artifactId>
+        <version>1.5.15</version>
+        <scope>compile</scope>
+      </dependency>
 
-            <dependency>
-                <groupId>org.apache.maven.shared</groupId>
-                <artifactId>maven-dependency-tree</artifactId>
-                <version>1.2</version>
-            </dependency>
-            <dependency>
-                <groupId>xalan</groupId>
-                <artifactId>xalan</artifactId>
-                <version>2.7.1</version>
-            </dependency>
+      <dependency>
+        <groupId>log4j</groupId>
+        <artifactId>log4j</artifactId>
+        <version>1.2.14</version>
+      </dependency>
 
-            <dependency>
-                <groupId>commons-collections</groupId>
-                <artifactId>commons-collections</artifactId>
-                <version>3.1</version>
-            </dependency>
+      <dependency>
+        <groupId>org.apache.ant</groupId>
+        <artifactId>ant</artifactId>
+        <version>1.7.1</version>
+        <scope>compile</scope>
+      </dependency>
 
-            <!-- tests dependencies -->
+    </dependencies>
+  </dependencyManagement>
 
-            <dependency>
-                <groupId>junit</groupId>
-                <artifactId>junit</artifactId>
-                <version>4.7</version>
-                <scope>test</scope>
-            </dependency>
+  <!-- ************************************************************* -->
+  <!-- *** Project Information ************************************* -->
+  <!-- ************************************************************* -->
+  <name>I18n</name>
+  <description>Nuiton i18n tools</description>
+  <inceptionYear>2008</inceptionYear>
+  <url>http://maven-site.nuiton.org/i18n</url>
 
-            <!--dependency>
-                <groupId>org.nuiton</groupId>
-                <artifactId>maven-helper-plugin</artifactId>
-                <version>${helper.version}</version>
-                <scope>test</scope>
-                <classifier>tests</classifier>
-            </dependency-->
+  <!-- ************************************************************* -->
+  <!-- *** Build Settings ****************************************** -->
+  <!-- ************************************************************* -->
 
-            <!-- provided dependencies -->
-            <dependency>
-                <groupId>org.apache.maven</groupId>
-                <artifactId>maven-project</artifactId>
-                <version>${maven.version}</version>
-                <scope>provided</scope>
-            </dependency>
+  <packaging>pom</packaging>
 
-            <dependency>
-                <groupId>org.apache.maven</groupId>
-                <artifactId>maven-plugin-api</artifactId>
-                <version>${maven.version}</version>
-                <scope>provided</scope>
-            </dependency>
+  <properties>
 
-            <!-- FIXME si on ne le rajoute pas, on se retrouve avec la version 1.1 qui ne convient pas -->
-            <dependency>
-                <groupId>org.codehaus.plexus</groupId>
-                <artifactId>plexus-utils</artifactId>
-                <version>1.5.15</version>
-                <scope>compile</scope>
-            </dependency>
+    <!-- pour un muli module on doit fixer le projectId -->
+    <projectId>i18n</projectId>
 
-            <dependency>
-                <groupId>log4j</groupId>
-                <artifactId>log4j</artifactId>
-                <version>1.2.14</version>
-            </dependency>
+    <processor.version>1.0.3</processor.version>
+    <helper.version>1.2.3</helper.version>
 
-            <dependency>
-                <groupId>org.apache.ant</groupId>
-                <artifactId>ant</artifactId>
-                <version>1.7.1</version>
-                <scope>compile</scope>
-            </dependency>
+    <!--Multilanguage maven-site -->
+    <siteLocales>fr,en</siteLocales>
 
-        </dependencies>
-    </dependencyManagement>
+  </properties>
 
-    <!-- ************************************************************* -->
-    <!-- *** Project Information ************************************* -->
-    <!-- ************************************************************* -->
-    <name>I18n</name>
-    <description>Nuiton i18n tools</description>
-    <inceptionYear>2008</inceptionYear>
-    <url>http://maven-site.nuiton.org/i18n</url>
+  <!-- ************************************************************* -->
+  <!-- *** Build Environment  ************************************** -->
+  <!-- ************************************************************* -->
 
-    <!-- ************************************************************* -->
-    <!-- *** Build Settings ****************************************** -->
-    <!-- ************************************************************* -->
-
-    <packaging>pom</packaging>
-
-    <properties>
-        
-        <!-- pour un muli module on doit fixer le projectId -->
-        <projectId>i18n</projectId>
-
-        <processor.version>1.0.3</processor.version>
-        <helper.version>1.2.3</helper.version>
-
-        <!--Multilanguage maven-site -->
-        <siteLocales>fr,en</siteLocales>
-        
-    </properties>
-
-    <!-- ************************************************************* -->
-    <!-- *** Build Environment  ************************************** -->
-    <!-- ************************************************************* -->
-
-    <!-- Source control management. -->
-    <scm>
-        <connection>scm:svn:http://svn.nuiton.org/svn/i18n/trunk</connection>
-        <developerConnection>scm:svn:http://svn.nuiton.org/svn/i18n/trunk</developerConnection>
-        <url>http://www.nuiton.org/repositories/browse/i18n/trunk</url>
-    </scm>
+  <!-- Source control management. -->
+  <scm>
+    <connection>scm:svn:http://svn.nuiton.org/svn/i18n/trunk</connection>
+    <developerConnection>scm:svn:http://svn.nuiton.org/svn/i18n/trunk
+    </developerConnection>
+    <url>http://www.nuiton.org/repositories/browse/i18n/trunk</url>
+  </scm>
 
 </project>

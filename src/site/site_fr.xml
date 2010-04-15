@@ -1,45 +1,76 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+  #%L
+  I18n
+  
+  $Id$
+  $HeadURL$
+  %%
+  Copyright (C) 2008 - 2010 CodeLutin
+  %%
+  This program is free software: you can redistribute it and/or modify
+  it under the terms of the GNU Lesser General Public License as 
+  published by the Free Software Foundation, either version 3 of the 
+  License, or (at your option) any later version.
+  
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Lesser Public License for more details.
+  
+  You should have received a copy of the GNU General Lesser Public 
+  License along with this program.  If not, see
+  <http://www.gnu.org/licenses/lgpl-3.0.html>.
+  #L%
+  -->
+
 <project name="${project.name}">
 
-    <bannerLeft>
-        <name>${project.name}</name>
-        <href>index.html</href>
-    </bannerLeft>
+  <bannerLeft>
+    <name>${project.name}</name>
+    <href>index.html</href>
+  </bannerLeft>
 
-    <poweredBy>
-        <logo href="http://maven.apache.org" name="Maven" img="${project.url}/images/logos/maven-feather.png"/>
-    </poweredBy>
+  <poweredBy>
+    <logo href="http://maven.apache.org" name="Maven"
+          img="${project.url}/images/logos/maven-feather.png"/>
+  </poweredBy>
 
-    <body>
+  <body>
 
-        <breadcrumbs>
-            <item name="${project.name}" href="index.html"/>
-        </breadcrumbs>
+    <breadcrumbs>
+      <item name="${project.name}" href="index.html"/>
+    </breadcrumbs>
 
-        <links>
-            <item name="Libre-Entreprise" href="http://www.libre-entreprise.org/" />
-            <item name="[fr" href="index.html" />
-            <item name="en]" href="en/index.html" />
-        </links>
+    <links>
+      <item name="Libre-Entreprise" href="http://www.libre-entreprise.org/"/>
+      <!--item name="[fr" href="index.html" />
+      <item name="en]" href="en/index.html" /-->
+    </links>
 
-        <menu name="Utilisateur">
-            <item name="Accueil" href="index.html"/>
-            <item name="Présentation" href="presentation.html"/>
-            <item name="Best Practices" href="bestPractices.html"/>
-        </menu>
+    <menu name="Langue">
+      <item name="French" href="index.html"/>
+      <item name="English" href="./en/index.html"/>
+    </menu>
 
-        <menu name="Tutoriaux">
-            <item name="Hello World" href="helloWorld.html"/>
-            <item name="Librairie" href="library.html"/>
-            <item name="Application finale" href="application.html"/>
-        </menu>
+    <menu name="Utilisateur">
+      <item name="Accueil" href="index.html"/>
+      <item name="Présentation" href="presentation.html"/>
+      <item name="Best Practices" href="bestPractices.html"/>
+    </menu>
 
-        <menu name="Développeur">
-            <item name="Etendre Initializer" href="extendInitializer.html"/>
-        </menu>
+    <menu name="Tutoriaux">
+      <item name="Hello World" href="helloWorld.html"/>
+      <item name="Librairie" href="library.html"/>
+      <item name="Application finale" href="application.html"/>
+    </menu>
 
-        <menu ref="modules"/>
+    <menu name="Développeur">
+      <item name="Etendre Initializer" href="extendInitializer.html"/>
+    </menu>
 
-        <menu ref="reports"/>
-    </body>
+    <menu ref="modules"/>
+
+    <menu ref="reports"/>
+  </body>
 </project>

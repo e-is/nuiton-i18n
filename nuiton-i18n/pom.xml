@@ -1,114 +1,140 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<!--
+  #%L
+  I18n :: Api
 
-    <modelVersion>4.0.0</modelVersion>
+  $Id$
+  $HeadURL$
+  %%
+  Copyright (C) 2004 - 2010 CodeLutin
+  %%
+  This program is free software: you can redistribute it and/or modify
+  it under the terms of the GNU Lesser General Public License as
+  published by the Free Software Foundation, either version 3 of the
+  License, or (at your option) any later version.
 
-    <!-- ************************************************************* -->
-    <!-- *** POM Relationships *************************************** -->
-    <!-- ************************************************************* -->
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Lesser Public License for more details.
 
-    <parent>
-        <groupId>org.nuiton</groupId>
-        <artifactId>i18n</artifactId>
-        <version>1.2.2-SNAPSHOT</version>
-    </parent>
+  You should have received a copy of the GNU General Lesser Public
+  License along with this program.  If not, see
+  <http://www.gnu.org/licenses/lgpl-3.0.html>.
+  #L%
+  -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
 
-    <groupId>org.nuiton.i18n</groupId>
-    <artifactId>nuiton-i18n</artifactId>
+  <modelVersion>4.0.0</modelVersion>
 
-    <dependencies>
+  <!-- ************************************************************* -->
+  <!-- *** POM Relationships *************************************** -->
+  <!-- ************************************************************* -->
 
-        <dependency>
-            <groupId>commons-logging</groupId>
-            <artifactId>commons-logging</artifactId>
-        </dependency>
+  <parent>
+    <groupId>org.nuiton</groupId>
+    <artifactId>i18n</artifactId>
+    <version>1.2.2-SNAPSHOT</version>
+  </parent>
 
-        <dependency>
-            <groupId>commons-beanutils</groupId>
-            <artifactId>commons-beanutils</artifactId>
-        </dependency>
+  <groupId>org.nuiton.i18n</groupId>
+  <artifactId>nuiton-i18n</artifactId>
 
-        <dependency>
-            <groupId>commons-io</groupId>
-            <artifactId>commons-io</artifactId>
-        </dependency>
+  <dependencies>
 
-        <dependency>
-            <groupId>junit</groupId>
-            <artifactId>junit</artifactId>
-        </dependency>
+    <dependency>
+      <groupId>commons-logging</groupId>
+      <artifactId>commons-logging</artifactId>
+    </dependency>
 
-         <dependency>
-            <groupId>log4j</groupId>
-            <artifactId>log4j</artifactId>
-            <scope>test</scope>
-        </dependency>
+    <dependency>
+      <groupId>commons-beanutils</groupId>
+      <artifactId>commons-beanutils</artifactId>
+    </dependency>
 
-    </dependencies>
+    <dependency>
+      <groupId>commons-io</groupId>
+      <artifactId>commons-io</artifactId>
+    </dependency>
+
+    <dependency>
+      <groupId>junit</groupId>
+      <artifactId>junit</artifactId>
+    </dependency>
+
+    <dependency>
+      <groupId>log4j</groupId>
+      <artifactId>log4j</artifactId>
+      <scope>test</scope>
+    </dependency>
+
+  </dependencies>
 
 
-    <!-- ************************************************************* -->
-    <!-- *** Project Information ************************************* -->
-    <!-- ************************************************************* -->
+  <!-- ************************************************************* -->
+  <!-- *** Project Information ************************************* -->
+  <!-- ************************************************************* -->
 
-    <name>I18n :: Api</name>
-    <description>Api of i18n system</description>
-    <inceptionYear>2004</inceptionYear>
-    
-    <!-- ************************************************************* -->
-    <!-- *** Build Settings ****************************************** -->
-    <!-- ************************************************************* -->
+  <name>I18n :: Api</name>
+  <description>Api of i18n system</description>
+  <inceptionYear>2004</inceptionYear>
 
-    <packaging>jar</packaging>
+  <!-- ************************************************************* -->
+  <!-- *** Build Settings ****************************************** -->
+  <!-- ************************************************************* -->
 
-    <properties>
+  <packaging>jar</packaging>
 
-        <!-- extra files to include in release -->
-        <redmine.releaseFiles>${redmine.libReleaseFiles}</redmine.releaseFiles>
+  <properties>
 
-    </properties>
-    
-    <!-- ************************************************************* -->
-    <!-- *** Build Environment  ************************************** -->
-    <!-- ************************************************************* -->
+    <!-- extra files to include in release -->
+    <redmine.releaseFiles>${redmine.libReleaseFiles}</redmine.releaseFiles>
 
-    <profiles>
-        <profile>
-            <id>release-profile</id>
-            <activation>
-                <property>
-                    <name>performRelease</name>
-                    <value>true</value>
-                </property>
-            </activation>
-            <build>
-                <plugins>
+  </properties>
 
-                    <!-- launch in a release the assembly automaticly -->
-                    <plugin>
-                        <artifactId>maven-assembly-plugin</artifactId>
-                        <executions>
-                            <execution>
-                                <id>create-assemblies</id>
-                                <phase>verify</phase>
-                                <goals>
-                                    <goal>single</goal>
-                                </goals>
-                            </execution>
-                        </executions>
-                        <configuration>
-                            <attach>false</attach>
-                            <descriptorRefs>
-                                <descriptorRef>deps</descriptorRef>
-                                <descriptorRef>full</descriptorRef>
-                            </descriptorRefs>
-                        </configuration>
-                    </plugin>
+  <!-- ************************************************************* -->
+  <!-- *** Build Environment  ************************************** -->
+  <!-- ************************************************************* -->
 
-                </plugins>
+  <profiles>
+    <profile>
+      <id>release-profile</id>
+      <activation>
+        <property>
+          <name>performRelease</name>
+          <value>true</value>
+        </property>
+      </activation>
+      <build>
+        <plugins>
 
-            </build>
-        </profile>
-    </profiles>
+          <!-- launch in a release the assembly automaticly -->
+          <plugin>
+            <artifactId>maven-assembly-plugin</artifactId>
+            <executions>
+              <execution>
+                <id>create-assemblies</id>
+                <phase>verify</phase>
+                <goals>
+                  <goal>single</goal>
+                </goals>
+              </execution>
+            </executions>
+            <configuration>
+              <attach>false</attach>
+              <descriptorRefs>
+                <descriptorRef>deps</descriptorRef>
+                <descriptorRef>full</descriptorRef>
+              </descriptorRefs>
+            </configuration>
+          </plugin>
+
+        </plugins>
+
+      </build>
+    </profile>
+  </profiles>
 
 </project>

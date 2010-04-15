@@ -2,7 +2,6 @@
  * #%L
  * I18n :: Maven Plugin
  * 
- * $Author$
  * $Id$
  * $HeadURL$
  * %%
@@ -41,8 +40,7 @@ import java.util.Locale;
  * @version $Revision$
  *          <p/>
  *          Mise a jour: $Date$
- *          par : $Author$
- */
+ *          par : */
 public abstract class AbstractI18nBundleMojo extends AbstractI18nMojo {
 
     /**

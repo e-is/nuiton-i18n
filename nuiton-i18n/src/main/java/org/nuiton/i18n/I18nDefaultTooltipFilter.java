@@ -2,7 +2,6 @@
  * #%L
  * I18n :: Api
  * 
- * $Author$
  * $Id$
  * $HeadURL$
  * %%
@@ -34,8 +33,7 @@
  * @version $Revision$
  *
  * Mise a jour: $Date$
- * par : $Author$
- */
+ * par : */
 
 package org.nuiton.i18n;
 

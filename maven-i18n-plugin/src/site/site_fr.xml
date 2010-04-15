@@ -3,7 +3,6 @@
   #%L
   I18n :: Maven Plugin
   
-  $Author$
   $Id$
   $HeadURL$
   %%
@@ -38,6 +37,11 @@
       <item name="${project.name}" href="index.html"/>
     </breadcrumbs>
 
+    <links>
+      <item name="[fr" href="index.html"/>
+      <item name="en]" href="en/index.html"/>
+    </links>
+
     <menu ref="parent"/>
 
     <menu name="Utilisateur">
@@ -47,14 +51,16 @@
         <item name="parserJava" href="parserJava-mojo.html"/>
         <item name="parserJaxx" href="parserJaxx-mojo.html"/>
         <item name="parserSwixat" href="parserSwixat-mojo.html"/>
-        <item name="parserJavaActionConfig" href="parserJavaActionConfig-mojo.html"/>
+        <item name="parserJavaActionConfig"
+              href="parserJavaActionConfig-mojo.html"/>
         <item name="parserJavaTabConfig" href="parserJavaTabConfig-mojo.html"/>
         <item name="parserValidation" href="parserValidation-mojo.html"/>
         <item name="get" href="get-mojo.html"/>
         <item name="gen" href="gen-mojo.html"/>
       </item>
       <item name="Bundle Goals" href="plugin-info.html">
-        <item name="collect-i18n-artifacts" href="collect-i18n-artifacts-mojo.html"/>
+        <item name="collect-i18n-artifacts"
+              href="collect-i18n-artifacts-mojo.html"/>
         <item name="bundle" href="bundle-mojo.html"/>
         <item name="tapestry-bundle" href="tapestry-bundle-mojo.html"/>
       </item>

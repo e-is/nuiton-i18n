@@ -3,345 +3,348 @@
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
 
-    <modelVersion>4.0.0</modelVersion>
+  <modelVersion>4.0.0</modelVersion>
 
-    <!-- ************************************************************* -->
-    <!-- *** POM Relationships *************************************** -->
-    <!-- ************************************************************* -->
-    <parent>
+  <!-- ************************************************************* -->
+  <!-- *** POM Relationships *************************************** -->
+  <!-- ************************************************************* -->
+  <parent>
+    <groupId>org.nuiton</groupId>
+    <artifactId>i18n</artifactId>
+    <version>1.2.2-SNAPSHOT</version>
+  </parent>
+
+  <groupId>org.nuiton.i18n</groupId>
+  <artifactId>nuiton-i18n-editor</artifactId>
+
+  <dependencies>
+
+    <dependency>
+      <groupId>${project.groupId}</groupId>
+      <artifactId>nuiton-i18n</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+
+    <dependency>
+      <groupId>org.nuiton</groupId>
+      <artifactId>nuiton-utils</artifactId>
+      <version>${lutinutil.version}</version>
+    </dependency>
+
+    <!--Jaxx-->
+    <dependency>
+      <groupId>org.nuiton.jaxx</groupId>
+      <artifactId>jaxx-runtime</artifactId>
+      <version>${jaxx.version}</version>
+    </dependency>
+
+    <dependency>
+      <groupId>org.nuiton.jaxx</groupId>
+      <artifactId>jaxx-widgets</artifactId>
+      <version>${jaxx.version}</version>
+    </dependency>
+
+  </dependencies>
+
+  <!-- ************************************************************* -->
+  <!-- *** Project Information ************************************* -->
+  <!-- ************************************************************* -->
+
+  <name>Nuiton I18n Editor</name>
+
+  <description>Editeur de fichier i18n</description>
+  <inceptionYear>2008</inceptionYear>
+
+  <licenses>
+    <license>
+      <name>GPL</name>
+      <url>${maven.license.file}</url>
+      <distribution>local</distribution>
+    </license>
+  </licenses>
+
+  <!-- ************************************************************* -->
+  <!-- *** Build Settings ****************************************** -->
+  <!-- ************************************************************* -->
+  <packaging>jar</packaging>
+
+  <properties>
+
+    <!-- main class in jar -->
+    <maven.jar.main.class>org.nuiton.i18n.editor.I18nEditor
+    </maven.jar.main.class>
+
+    <jaxx.version>2.0</jaxx.version>
+    <lutinutil.version>1.2</lutinutil.version>
+
+    <!-- default license to use  -->
+    <license.licenseName>gpl_v3</license.licenseName>
+
+    <!-- jnlp -->
+    <!--keystorepath>${codelutin.keystorepath}</keystorepath>
+    <keystorealias>CodeLutin</keystorealias>
+    <keystorepass>codelutin</keystorepass>
+    <jnlp.build.directory>${project.build.directory}/jnlp</jnlp.build.directory>
+    <jnlpCodebase>${project.url}</jnlpCodebase-->
+    <!-- to test jnlp file locally -->
+    <!--jnlpCodebase>file://${jnlp.build.directory}</jnlpCodebase-->
+
+    <!-- jaxx -->
+    <jaxx.useUIManagerForIcon>true</jaxx.useUIManagerForIcon>
+    <jaxx.addProjectClassPath>true</jaxx.addProjectClassPath>
+    <jaxx.addSourcesToClassPath>true</jaxx.addSourcesToClassPath>
+  </properties>
+
+  <build>
+
+    <resources>
+      <resource>
+        <directory>src/main/filters</directory>
+        <filtering>true</filtering>
+        <includes>
+          <include>nuiton-i18n-editor.properties</include>
+        </includes>
+      </resource>
+      <resource>
+        <directory>src/main/resources</directory>
+        <includes>
+          <include>**/*</include>
+        </includes>
+      </resource>
+      <!--resource>
+          <directory>${jaxx.helpTarget}</directory>
+          <includes>
+              <include>**/*</include>
+          </includes>
+      </resource-->
+    </resources>
+
+    <plugins>
+
+      <plugin>
+        <groupId>org.nuiton.jaxx</groupId>
+        <artifactId>maven-jaxx-plugin</artifactId>
+        <version>${jaxx.version}</version>
+        <executions>
+          <execution>
+            <goals>
+              <goal>generate</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+
+      <plugin>
         <groupId>org.nuiton</groupId>
-        <artifactId>i18n</artifactId>
-        <version>1.2-SNAPSHOT</version>
-    </parent>
+        <artifactId>maven-license-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>attach-licenses</id>
+            <goals>
+              <goal>update-project-license</goal>
+              <goal>add-third-party</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
 
-    <groupId>org.nuiton.i18n</groupId>
-    <artifactId>nuiton-i18n-editor</artifactId>
+      <!-- plugin i18n -->
+      <plugin>
+        <groupId>${project.groupId}</groupId>
+        <artifactId>maven-i18n-plugin</artifactId>
+        <version>${project.version}</version>
+        <configuration>
+          <silent>true</silent>
+          <entries>
+            <entry>
+              <basedir>${maven.gen.dir}/java/</basedir>
+            </entry>
+          </entries>
+        </configuration>
+        <executions>
+          <execution>
+            <goals>
+              <goal>parserJava</goal>
+              <goal>gen</goal>
+              <goal>bundle</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
 
-    <dependencies>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-dependency-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>copy-deps</id>
+            <goals>
+              <goal>copy-dependencies</goal>
+            </goals>
+            <configuration>
+              <silent>true</silent>
+              <overWriteReleases>false</overWriteReleases>
+              <overWriteSnapshots>false</overWriteSnapshots>
+              <overWriteIfNewer>true</overWriteIfNewer>
+              <outputDirectory>${project.build.directory}/lib</outputDirectory>
+            </configuration>
+          </execution>
+        </executions>
 
-        <dependency>
-            <groupId>${project.groupId}</groupId>
-            <artifactId>nuiton-i18n</artifactId>
-            <version>${project.version}</version>
-        </dependency>
-        
-        <dependency>
+      </plugin>
+
+    </plugins>
+
+    <pluginManagement>
+      <plugins>
+
+        <plugin>
+          <groupId>org.nuiton.thirdparty</groupId>
+          <artifactId>webstart-maven-plugin</artifactId>
+          <configuration>
+            <jnlpExtensions>
+              <jnlpExtension>
+                <name>sun</name>
+                <title>Sun MicroSystems</title>
+                <vendor>Sun MicroSystems, Inc.</vendor>
+                <includes>
+                  <include>javax.help:javahelp</include>
+                </includes>
+              </jnlpExtension>
+              <jnlpExtension>
+                <name>jxlayer</name>
+                <title>Swing labs JXLayer</title>
+                <vendor>Swing Labs</vendor>
+                <includes>
+                  <include>org.swinglabs:jxlayer</include>
+                </includes>
+              </jnlpExtension>
+            </jnlpExtensions>
+          </configuration>
+        </plugin>
+
+        <plugin>
+          <groupId>org.nuiton</groupId>
+          <artifactId>maven-license-plugin</artifactId>
+          <configuration>
+            <copyToMETA_INF>true</copyToMETA_INF>
+            <generateBundle>true</generateBundle>
+          </configuration>
+        </plugin>
+
+        <plugin>
+          <artifactId>maven-jar-plugin</artifactId>
+          <configuration>
+            <archive>
+              <manifest>
+                <addClasspath>true</addClasspath>
+                <classpathPrefix>./lib/</classpathPrefix>
+              </manifest>
+            </archive>
+          </configuration>
+        </plugin>
+
+        <!-- plugin site -->
+        <plugin>
+          <artifactId>maven-site-plugin</artifactId>
+          <version>2.0.1</version>
+          <dependencies>
+            <dependency>
+              <groupId>org.nuiton</groupId>
+              <artifactId>doxia-module-jrst</artifactId>
+              <version>${jrst.version}</version>
+            </dependency>
+          </dependencies>
+        </plugin>
+
+      </plugins>
+    </pluginManagement>
+  </build>
+
+  <reporting>
+    <plugins>
+      <plugin>
+        <groupId>org.nuiton.thirdparty</groupId>
+        <artifactId>webstart-maven-plugin</artifactId>
+        <version>1.0-alpha-2-cl_20091001</version>
+      </plugin>
+    </plugins>
+  </reporting>
+
+  <!-- ************************************************************* -->
+  <!-- *** Build Environment  ************************************** -->
+  <!-- ************************************************************* -->
+
+  <profiles>
+    <profile>
+      <id>release-profile</id>
+      <activation>
+        <property>
+          <name>performRelease</name>
+          <value>true</value>
+        </property>
+      </activation>
+      <build>
+        <plugins>
+
+          <!-- key store secrets availables -->
+          <plugin>
             <groupId>org.nuiton</groupId>
-            <artifactId>nuiton-utils</artifactId>
-            <version>${lutinutil.version}</version>
-        </dependency>
-
-        <!--Jaxx-->
-        <dependency>
-            <groupId>org.nuiton.jaxx</groupId>
-            <artifactId>jaxx-runtime</artifactId>
-            <version>${jaxx.version}</version>
-        </dependency>
-
-        <dependency>
-            <groupId>org.nuiton.jaxx</groupId>
-            <artifactId>jaxx-widgets</artifactId>
-            <version>${jaxx.version}</version>
-        </dependency>
-
-    </dependencies>
-
-    <!-- ************************************************************* -->
-    <!-- *** Project Information ************************************* -->
-    <!-- ************************************************************* -->
-
-    <name>Nuiton I18n Editor</name>
-
-    <description>Editeur de fichier i18n</description>
-    <inceptionYear>2008</inceptionYear>
-
-    <licenses>
-        <license>
-            <name>GPL</name>
-            <url>${maven.license.file}</url>
-            <distribution>local</distribution>
-        </license>
-    </licenses>
-    
-    <!-- ************************************************************* -->
-    <!-- *** Build Settings ****************************************** -->
-    <!-- ************************************************************* -->
-    <packaging>jar</packaging>
-
-    <properties>
-
-        <!-- main class in jar -->
-        <maven.jar.main.class>org.nuiton.i18n.editor.I18nEditor</maven.jar.main.class>
-
-        <jaxx.version>2.0</jaxx.version>
-        <lutinutil.version>1.2</lutinutil.version>
-        
-        <!-- default license to use  -->
-        <license.licenseName>gpl_v3</license.licenseName>
-        
-        <!-- jnlp -->
-        <!--keystorepath>${codelutin.keystorepath}</keystorepath>
-        <keystorealias>CodeLutin</keystorealias>
-        <keystorepass>codelutin</keystorepass>
-        <jnlp.build.directory>${project.build.directory}/jnlp</jnlp.build.directory>
-        <jnlpCodebase>${project.url}</jnlpCodebase-->
-        <!-- to test jnlp file locally -->
-        <!--jnlpCodebase>file://${jnlp.build.directory}</jnlpCodebase-->
-
-        <!-- jaxx -->
-        <jaxx.useUIManagerForIcon>true</jaxx.useUIManagerForIcon>
-        <jaxx.addProjectClassPath>true</jaxx.addProjectClassPath>
-        <jaxx.addSourcesToClassPath>true</jaxx.addSourcesToClassPath>
-    </properties>
-
-    <build>
-
-        <resources>
-            <resource>
-                <directory>src/main/filters</directory>
-                <filtering>true</filtering>
-                <includes>
-                    <include>nuiton-i18n-editor.properties</include>
-                </includes>
-            </resource>
-            <resource>
-                <directory>src/main/resources</directory>
-                <includes>
-                    <include>**/*</include>
-                </includes>
-            </resource>
-            <!--resource>
-                <directory>${jaxx.helpTarget}</directory>
-                <includes>
-                    <include>**/*</include>
-                </includes>
-            </resource-->
-        </resources>
-
-        <plugins>
-
-            <plugin>
-                <groupId>org.nuiton.jaxx</groupId>
-                <artifactId>maven-jaxx-plugin</artifactId>
-                <version>${jaxx.version}</version>
-                <executions>
-                    <execution>
-                        <goals>
-                            <goal>generate</goal>
-                        </goals>
-                    </execution>
-                </executions>
-            </plugin>
-
-            <plugin>
-                <groupId>org.nuiton</groupId>
-                <artifactId>maven-license-plugin</artifactId>
-                <executions>
-                    <execution>
-                        <id>attach-licenses</id>
-                        <goals>
-                            <goal>add-license</goal>
-                            <goal>add-third-party</goal>
-                        </goals>
-                    </execution>
-                </executions>
-            </plugin>
-
-            <!-- plugin i18n -->
-            <plugin>
-                <groupId>${project.groupId}</groupId>
-                <artifactId>maven-i18n-plugin</artifactId>
-                <version>${project.version}</version>
+            <artifactId>maven-helper-plugin</artifactId>
+            <executions>
+              <execution>
+                <id>get-keystore</id>
+                <goals>
+                  <goal>share-server-secret</goal>
+                </goals>
+                <phase>package</phase>
                 <configuration>
-                    <silent>true</silent>
-                    <entries>
-                        <entry>
-                            <basedir>${maven.gen.dir}/java/</basedir>
-                        </entry>
-                    </entries>
+                  <serverId>codelutin-keystore</serverId>
+                  <privateKeyOut>keystorepath</privateKeyOut>
+                  <passwordOut>keystorepass</passwordOut>
+                  <usernameOut>keyalias</usernameOut>
+                  <passphraseOut>keypass</passphraseOut>
                 </configuration>
-                <executions>
-                    <execution>
-                        <goals>
-                            <goal>parserJava</goal>
-                            <goal>bundle</goal>
-                        </goals>
-                    </execution>
-                </executions>
-            </plugin>
+              </execution>
+            </executions>
+          </plugin>
 
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-dependency-plugin</artifactId>
-                <executions>
-                    <execution>
-                        <id>copy-deps</id>
-                        <goals>
-                            <goal>copy-dependencies</goal>
-                        </goals>
-                        <configuration>
-                            <silent>true</silent>
-                            <overWriteReleases>false</overWriteReleases>
-                            <overWriteSnapshots>false</overWriteSnapshots>
-                            <overWriteIfNewer>true</overWriteIfNewer>
-                            <outputDirectory>${project.build.directory}/lib</outputDirectory>
-                        </configuration>
-                    </execution>
-                </executions>
-                
-            </plugin>
-           
+          <!-- make webstart  -->
+          <plugin>
+            <groupId>org.nuiton.thirdparty</groupId>
+            <artifactId>webstart-maven-plugin</artifactId>
+            <executions>
+              <execution>
+                <id>generate-jnlp</id>
+                <phase>package</phase>
+                <goals>
+                  <goal>jnlp-inline</goal>
+                </goals>
+              </execution>
+            </executions>
+          </plugin>
+
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-assembly-plugin</artifactId>
+            <configuration>
+              <descriptors>
+                <descriptor>src/main/assembly/bin.xml</descriptor>
+              </descriptors>
+            </configuration>
+            <executions>
+              <execution>
+                <phase>verify</phase>
+                <goals>
+                  <goal>attached</goal>
+                </goals>
+              </execution>
+            </executions>
+          </plugin>
+
         </plugins>
-
-        <pluginManagement>
-            <plugins>
-
-                <plugin>
-                    <groupId>org.nuiton.thirdparty</groupId>
-                    <artifactId>webstart-maven-plugin</artifactId>
-                    <configuration>
-                        <jnlpExtensions>
-                            <jnlpExtension>
-                                <name>sun</name>
-                                <title>Sun MicroSystems</title>
-                                <vendor>Sun MicroSystems, Inc.</vendor>
-                                <includes>
-                                    <include>javax.help:javahelp</include>
-                                </includes>
-                            </jnlpExtension>
-                            <jnlpExtension>
-                                <name>jxlayer</name>
-                                <title>Swing labs JXLayer </title>
-                                <vendor>Swing Labs</vendor>
-                                <includes>
-                                    <include>org.swinglabs:jxlayer</include>
-                                </includes>
-                            </jnlpExtension>
-                        </jnlpExtensions>
-                    </configuration>
-                </plugin>
-
-                <plugin>
-                    <groupId>org.nuiton</groupId>
-                    <artifactId>maven-license-plugin</artifactId>
-                    <configuration>
-                        <copyToMETA_INF>true</copyToMETA_INF>
-                    </configuration>
-                </plugin>
-
-                <plugin>
-                    <artifactId>maven-jar-plugin</artifactId>
-                    <configuration>
-                        <archive>
-                            <manifest>
-                                <addClasspath>true</addClasspath>
-                                <classpathPrefix>./lib/</classpathPrefix>
-                            </manifest>
-                        </archive>
-                    </configuration>
-                </plugin>
-
-                <!-- plugin site -->
-                <plugin>
-                    <artifactId>maven-site-plugin</artifactId>
-                    <version>2.0.1</version>
-                    <dependencies>
-                        <dependency>
-                            <groupId>org.nuiton</groupId>
-                            <artifactId>doxia-module-jrst</artifactId>
-                            <version>${jrst.version}</version>
-                        </dependency>
-                    </dependencies>
-                </plugin>
-                
-            </plugins>
-        </pluginManagement>
-    </build>
-
-    <reporting>
-        <plugins>
-            <plugin>
-                <groupId>org.nuiton.thirdparty</groupId>
-                <artifactId>webstart-maven-plugin</artifactId>
-                <version>1.0-alpha-2-cl_20091001</version>
-            </plugin>
-        </plugins>
-    </reporting>
-    
-    <!-- ************************************************************* -->
-    <!-- *** Build Environment  ************************************** -->
-    <!-- ************************************************************* -->
-    
-    <profiles>
-        <profile>
-            <id>release-profile</id>
-            <activation>
-                <property>
-                    <name>performRelease</name>
-                    <value>true</value>
-                </property>
-            </activation>
-            <build>
-                <plugins>
-
-                    <!-- key store secrets availables -->
-                    <plugin>
-                        <groupId>org.nuiton</groupId>
-                        <artifactId>maven-helper-plugin</artifactId>
-                        <executions>
-                            <execution>
-                                <id>get-keystore</id>
-                                <goals>
-                                    <goal>share-server-secret</goal>
-                                </goals>
-                                <phase>package</phase>
-                                <configuration>
-                                    <serverId>codelutin-keystore</serverId>
-                                    <privateKeyOut>keystorepath</privateKeyOut>
-                                    <passwordOut>keystorepass</passwordOut>
-                                    <usernameOut>keyalias</usernameOut>
-                                    <passphraseOut>keypass</passphraseOut>
-                                </configuration>
-                            </execution>
-                        </executions>
-                    </plugin>
-
-                    <!-- make webstart  -->
-                    <plugin>
-                        <groupId>org.nuiton.thirdparty</groupId>
-                        <artifactId>webstart-maven-plugin</artifactId>
-                        <executions>
-                            <execution>
-                                <id>generate-jnlp</id>
-                                <phase>package</phase>
-                                <goals>
-                                    <goal>jnlp-inline</goal>
-                                </goals>
-                            </execution>
-                        </executions>
-                    </plugin>
-
-                    <plugin>
-                        <groupId>org.apache.maven.plugins</groupId>
-                        <artifactId>maven-assembly-plugin</artifactId>
-                        <configuration>
-                            <descriptors>
-                                <descriptor>src/main/assembly/bin.xml</descriptor>
-                            </descriptors>
-                        </configuration>
-                        <executions>
-                            <execution>
-                                <phase>verify</phase>
-                                <goals>
-                                    <goal>attached</goal>
-                                </goals>
-                            </execution>
-                        </executions>
-                    </plugin>
-
-                </plugins>
-            </build>
-        </profile>
-    </profiles>
+      </build>
+    </profile>
+  </profiles>
 
 </project>

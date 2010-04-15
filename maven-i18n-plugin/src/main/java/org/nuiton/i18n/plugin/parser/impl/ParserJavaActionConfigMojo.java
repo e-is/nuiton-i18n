@@ -2,7 +2,6 @@
  * #%L
  * I18n :: Maven Plugin
  * 
- * $Author$
  * $Id$
  * $HeadURL$
  * %%
