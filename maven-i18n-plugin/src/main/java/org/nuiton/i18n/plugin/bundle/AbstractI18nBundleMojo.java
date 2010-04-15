@@ -37,10 +37,8 @@ import java.util.Locale;
  * Created: 26 déc. 2009
  *
  * @author tchemit <chemit@codelutin.com>
- * @version $Revision$
- *          <p/>
- *          Mise a jour: $Date$
- *          par : */
+ * @since 1.0
+ */
 public abstract class AbstractI18nBundleMojo extends AbstractI18nMojo {
 
     /**

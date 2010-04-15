@@ -49,10 +49,7 @@ import java.util.*;
  * Created: 24 déc. 2009
  *
  * @author tchemit <chemit@codelutin.com>
- * @version $Revision$
- *          <p/>
- *          Mise a jour: $Date$
- *          par : * @goal collect-i18n-artifacts
+ * @goal collect-i18n-artifacts
  * @phase generate-resources
  * @requiresProject true
  * @requiresDependencyResolution runtime
