@@ -43,11 +43,11 @@
     </links>
 
     <menu name="Project Parent">
-        <item name="I18n" href="../en/index.html"/>
+        <item name="I18n" href="../../en/index.html"/>
     </menu>
 
     <menu name="User">
-      <item name="Accueil" href="index.html"/>
+      <item name="Home" href="index.html"/>
     </menu>
 
     <menu name="Downloads">

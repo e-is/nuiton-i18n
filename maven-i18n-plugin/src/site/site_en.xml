@@ -43,11 +43,11 @@
     </links>
 
     <menu name="Project Parent">
-        <item name="I18n" href="../en/index.html"/>
+        <item name="I18n" href="../../en/index.html"/>
     </menu>
     
     <menu name="User">
-      <item name="Introduction" href="index.html"/>
+      <item name="Home" href="index.html"/>
       <item name="Usages" href="usages.html"/>
       <item name="Parser Goals" href="plugin-info.html">
         <item name="parserJava" href="parserJava-mojo.html"/>

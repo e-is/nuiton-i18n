@@ -42,11 +42,11 @@
     </breadcrumbs>
 
    <menu name="Project Parent">
-        <item name="I18n" href="../en/index.html"/>
+        <item name="I18n" href="../../en/index.html"/>
     </menu>
 
     <menu name="User">
-      <item href="index.html" name="Accueil"/>
+      <item href="index.html" name="Home"/>
     </menu>
 
     <menu name="Downloads">
