@@ -25,7 +25,7 @@ import org.nuiton.i18n.editor.project.I18nProject;
 
 /**
  *
- * @author chemit
+ * @author tchemit <chemit@codelutin.com>
  */
 public class DirectoryI18nProject extends AbstractI18nProject {
 

@@ -33,7 +33,7 @@ import org.nuiton.i18n.editor.ui.project.ProjectUIModel;
 /**
  * L'usine de projets.
  *
- * @author chemit
+ * @author tchemit <chemit@codelutin.com>
  * @see I18nProject
  * @see I18nProjectProvider
  */

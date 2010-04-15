@@ -41,7 +41,7 @@ import org.nuiton.i18n.bundle.I18nBundleUtil;
 
 /**
  *
- * @author chemit
+ * @author tchemit <chemit@codelutin.com>
  */
 public class AbstractI18nProject implements I18nProject {
 

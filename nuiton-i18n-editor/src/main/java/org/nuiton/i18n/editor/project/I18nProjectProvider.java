@@ -29,7 +29,7 @@ import org.nuiton.i18n.editor.ui.project.ProjectUIModel;
  * Le contrat d'un provider du projet.
  * 
  * @param <P> le type de projet connu par le provider.
- * @author chemit
+ * @author tchemit <chemit@codelutin.com>
  */
 public interface I18nProjectProvider<P extends I18nProject> {
 

@@ -48,7 +48,7 @@ import org.nuiton.util.VersionUtil;
  * TODO ajouter d'autres propriete pour controler quel storage est utilise
  * et quel est son type (local ou pas).
  * 
- * @author chemit
+ * @author tchemit <chemit@codelutin.com>
  * @see DefaultApplicationContext.AutoLoad
  */
 @DefaultApplicationContext.AutoLoad

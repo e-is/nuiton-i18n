@@ -67,7 +67,7 @@ import static org.nuiton.i18n.editor.I18nEditorConfig.Option;
 
 /**
  *
- * @author chemit
+ * @author tchemit <chemit@codelutin.com>
  */
 @AutoLoad
 public class I18nEditorUIHandler {

@@ -29,7 +29,7 @@ import java.util.Properties;
 
 /**
  *
- * @author chemit
+ * @author tchemit <chemit@codelutin.com>
  */
 public interface I18nProject {
 

@@ -37,7 +37,7 @@ import static org.nuiton.i18n.I18n._;
 /**
  * L'application.
  *
- * @author chemit
+ * @author tchemit <chemit@codelutin.com>
  */
 public class I18nEditor {
 

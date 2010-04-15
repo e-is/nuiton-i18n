@@ -40,7 +40,7 @@ import org.nuiton.util.Resource;
 
 /**
  *
- * @author chemit
+ * @author tchemit <chemit@codelutin.com>
  */
 public class JarI18nProjectProvider extends AbstractI18nProjectProvider<JarI18nProject> {
 

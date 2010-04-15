@@ -3,8 +3,6 @@
  * I18n :: Ant task
  * 
  * $Author$
- * $LastChangedDate$
- * $LastChangedRevision$
  * $Id$
  * $HeadURL$
  * %%

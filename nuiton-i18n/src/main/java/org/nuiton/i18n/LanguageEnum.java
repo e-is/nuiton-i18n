@@ -3,8 +3,6 @@
  * I18n :: Api
  * 
  * $Author$
- * $LastChangedDate$
- * $LastChangedRevision$
  * $Id$
  * $HeadURL$
  * %%

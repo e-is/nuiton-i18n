@@ -26,7 +26,7 @@ import jaxx.runtime.JAXXObject;
  *
  * @param <P> le type de projet
  * 
- * @author chemit
+ * @author tchemit <chemit@codelutin.com>
  */
 public interface I18nProjectConfigurePanelUI<P extends I18nProject> extends JAXXObject {
 

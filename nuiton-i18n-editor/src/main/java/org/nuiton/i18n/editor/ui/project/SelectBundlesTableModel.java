@@ -30,7 +30,7 @@ import org.nuiton.i18n.I18n;
  * Le modèle pour la tableau dans l'import GPS qui contient les activités et
  * les points gps calculés via le fichier gps importé.
  * 
- * @author chemit
+ * @author tchemit <chemit@codelutin.com>
  */
 public class SelectBundlesTableModel extends AbstractTableModel {
 

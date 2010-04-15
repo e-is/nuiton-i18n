@@ -38,7 +38,7 @@ import org.nuiton.i18n.editor.ui.I18nEditorUI;
  * <p/>
  * Note : cette classe possède une instance partagée accéssible via la méthode {@link #get()}.
  *
- * @author chemit
+ * @author tchemit <chemit@codelutin.com>
  */
 public class I18nEditorContext extends DefaultApplicationContext {
 
