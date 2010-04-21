@@ -95,8 +95,10 @@
   <!-- ************************************************************* -->
 
   <profiles>
+
+    <!-- make assemblies at release time -->
     <profile>
-      <id>release-profile</id>
+      <id>release-assembly-profile</id>
       <activation>
         <property>
           <name>performRelease</name>

@@ -153,6 +153,11 @@
             <artifactId>velocity</artifactId>
           </exclusion>
 
+          <exclusion>
+            <groupId>org.codehaus.plexus</groupId>
+            <artifactId>plexus-velocity</artifactId>
+          </exclusion>
+
         </exclusions>
       </dependency>
 
