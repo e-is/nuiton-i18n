@@ -201,6 +201,7 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
             }
         }
 
+        // thread is started when we add the first file
         thread = new ParserThread(this);
     }
 
@@ -241,8 +242,6 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
 
         oldLanguage.load(oldLanguageFile);
 
-        thread.start();
-
         // Parsing
         if (treateDefaultEntry) {
             addDefaultEntry();
@@ -281,6 +280,8 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
             getLog().debug("ask to terminate " + thread);
         }
 
+        // all files are send to thread, we ask termination of thread.
+        // this termination treat all sending file before really stop
         thread.terminatesAndWaits();
 
         List<File> treadedFiles = thread.getTreatedFiles();
