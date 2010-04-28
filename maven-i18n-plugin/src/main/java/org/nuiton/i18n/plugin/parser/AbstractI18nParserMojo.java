@@ -70,7 +70,7 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
     protected abstract File getDefaultBasedir();
 
     /**
-     * @return a new file parser to be used in the parser consumer thread
+     * @return a new file parser to be used in the parser consumer parserExecutor
      * @since 1.2
      */
     public abstract FileParser newFileParser();
@@ -157,7 +157,7 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
 
     protected long t0;
 
-    ParserThread thread;
+    ParserExecutor parserExecutor;
 
     @Override
     public boolean isStrictMode() {
@@ -201,8 +201,7 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
             }
         }
 
-        // thread is started when we add the first file
-        thread = new ParserThread(this);
+        parserExecutor = new ParserExecutor(this);
     }
 
     @Override
@@ -272,20 +271,20 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
                 String fileName = entry.getBasedir().getAbsolutePath() +
                                   File.separator + file1;
                 File file = new File(fileName);
-                thread.addFile(newFileParser(), file);
+                parserExecutor.addFile(newFileParser(), file);
             }
         }
 
         if (getLog().isDebugEnabled()) {
-            getLog().debug("ask to terminate " + thread);
+            getLog().debug("ask to terminate " + parserExecutor);
         }
 
-        // all files are send to thread, we ask termination of thread.
+        // all files are send to parserExecutor, we ask termination of parserExecutor.
         // this termination treat all sending file before really stop
-        thread.terminatesAndWaits();
+        parserExecutor.terminatesAndWaits();
 
-        List<File> treadedFiles = thread.getTreatedFiles();
-        List<File> touchedFiles = thread.getTouchedFiles();
+        List<File> treadedFiles = parserExecutor.getTreatedFiles();
+        List<File> touchedFiles = parserExecutor.getTouchedFiles();
 
         // Suppression du fichier sauvegarder
         if (!backupGetter) {
@@ -315,7 +314,7 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
             addGetter();
         }
 
-        thread.clear();
+        parserExecutor.clear();
     }
 
     @Override
