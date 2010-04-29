@@ -23,9 +23,7 @@
   <http://www.gnu.org/licenses/lgpl-3.0.html>.
   #L%
   -->
-<project xmlns="http://maven.apache.org/POM/4.0.0"
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
 
   <modelVersion>4.0.0</modelVersion>
 
@@ -39,7 +37,7 @@
   </parent>
 
   <artifactId>i18n</artifactId>
-  <version>1.2.2-SNAPSHOT</version>
+  <version>1.2.2</version>
 
   <modules>
     <module>nuiton-i18n</module>
@@ -269,10 +267,10 @@
 
   <!-- Source control management. -->
   <scm>
-    <connection>scm:svn:http://svn.nuiton.org/svn/i18n/trunk</connection>
-    <developerConnection>scm:svn:http://svn.nuiton.org/svn/i18n/trunk
+    <connection>scm:svn:http://svn.nuiton.org/svn/i18n/tags/i18n-1.2.2</connection>
+    <developerConnection>scm:svn:http://svn.nuiton.org/svn/i18n/tags/i18n-1.2.2
     </developerConnection>
-    <url>http://www.nuiton.org/repositories/browse/i18n/trunk</url>
+    <url>http://www.nuiton.org/repositories/browse/i18n/tags/i18n-1.2.2</url>
   </scm>
 
 </project>
