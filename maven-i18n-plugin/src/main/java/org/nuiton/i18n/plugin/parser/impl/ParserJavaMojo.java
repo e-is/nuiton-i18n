@@ -26,13 +26,22 @@
 package org.nuiton.i18n.plugin.parser.impl;
 
 import org.apache.maven.plugin.logging.Log;
-import org.nuiton.i18n.plugin.parser.*;
+import org.nuiton.i18n.plugin.parser.AbstractFileParser;
+import org.nuiton.i18n.plugin.parser.AbstractI18nParserMojo;
+import org.nuiton.i18n.plugin.parser.FileParser;
+import org.nuiton.i18n.plugin.parser.I18nSourceEntry;
+import org.nuiton.i18n.plugin.parser.ParserException;
+import org.nuiton.i18n.plugin.parser.SourceEntry;
 import org.nuiton.io.FileUpdater;
 import org.nuiton.io.FileUpdaterHelper;
 import org.nuiton.io.SortedProperties;
 import org.nuiton.processor.filters.I18nFilter;
 
-import java.io.*;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.LineNumberReader;
 
 /**
  * Récupération des chaine a traduire depuis les fichiers java.
@@ -106,9 +115,9 @@ public class ParserJavaMojo extends AbstractI18nParserMojo {
     public FileParser newFileParser() {
 
         return new JavaFileParser(getLog(),
-                                  encoding,
+                                  getEncoding(),
                                   oldParser,
-                                  showTouchedFiles
+                                  isShowTouchedFiles()
         );
     }
 
@@ -127,7 +136,7 @@ public class ParserJavaMojo extends AbstractI18nParserMojo {
         public void parseFile(File file) throws IOException {
             String line = null;
             LineNumberReader lnr = new LineNumberReader(new InputStreamReader(
-                    new FileInputStream(file)));
+                    new FileInputStream(file), getEncoding()));
             try {
                 while ((line = lnr.readLine()) != null) {
                     parseLine(file, line);
@@ -160,7 +169,7 @@ public class ParserJavaMojo extends AbstractI18nParserMojo {
             String[] keys = keysSet.split("=");
             for (String key : keys) {
                 if (getLog().isDebugEnabled()) {
-                    getLog().debug(file.getName()+" detected key = " + key);
+                    getLog().debug(file.getName() + " detected key = " + key);
                 }
                 registerKey(key);
             }

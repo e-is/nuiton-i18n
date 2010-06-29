@@ -31,7 +31,6 @@ import org.nuiton.io.FileUpdater;
 import org.nuiton.io.MirroredFileUpdater;
 import org.xml.sax.EntityResolver;
 import org.xml.sax.InputSource;
-import org.xml.sax.SAXException;
 
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.xpath.XPath;
@@ -143,7 +142,7 @@ public class ParserValidationMojo extends ParserXmlMojo {
         builder.setEntityResolver(getEntityResolver());
 
         return new XmlFileParser(getLog(),
-                                 encoding,
+                                 getEncoding(),
                                  oldParser,
                                  showTouchedFiles,
                                  rules,
@@ -178,8 +177,8 @@ public class ParserValidationMojo extends ParserXmlMojo {
             boolean useLocal = useLocalResolver;
 
             @Override
-            public InputSource resolveEntity(String publicId, String systemId)
-                    throws SAXException, IOException {
+            public InputSource resolveEntity(String publicId,
+                                             String systemId) throws IOException {
                 if (getLog().isDebugEnabled()) {
                     getLog().debug("publicID:" + publicId + ", systemId:" +
                                    systemId);

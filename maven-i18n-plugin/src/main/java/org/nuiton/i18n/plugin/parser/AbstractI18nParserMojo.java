@@ -121,16 +121,6 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
     protected boolean showTouchedFiles;
 
     /**
-     * flag to save at eachfile treated the getter file
-     *
-     * @parameter expression="${i18n.safeMode}" default-value="false"
-     * @since 0.9
-     * @deprecated since 1.2, no more used
-     */
-    @Deprecated
-    protected boolean safeMode;
-
-    /**
      * flag to save previous getter in a backup before doing parsing.
      * <p/>
      * Note: by default, do not perform backup (but it was here originaly so let
@@ -206,11 +196,6 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
 
     @Override
     protected void doAction() throws Exception {
-        if (safeMode) {
-            getLog().warn("\n" +
-                          "\nWarning : safeMode is deprecated and has no more effect." +
-                          "\n");
-        }
         if (keysModifier) {
             getLog().warn("\n" +
                           "\nWarning : keysModifier is deprecated and has no more effect." +

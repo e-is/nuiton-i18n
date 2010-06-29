@@ -52,7 +52,7 @@ public class ParserJavaActionConfigMojo extends ParserJavaMojo {
 
         return new JavaFileParser(
                 getLog(),
-                encoding,
+                getEncoding(),
                 oldParser,
                 showTouchedFiles) {
 

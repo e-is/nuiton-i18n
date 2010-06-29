@@ -29,6 +29,7 @@ import org.apache.maven.project.MavenProject;
 import org.nuiton.i18n.I18nUtil;
 import org.nuiton.plugin.AbstractPlugin;
 import org.nuiton.plugin.PluginHelper;
+import org.nuiton.plugin.PluginWithEncoding;
 
 import java.io.File;
 import java.io.IOException;
@@ -42,7 +43,7 @@ import java.util.SortedSet;
  *
  * @author julien
  */
-public abstract class AbstractI18nMojo extends AbstractPlugin {
+public abstract class AbstractI18nMojo extends AbstractPlugin implements PluginWithEncoding {
 
     /** Le nombre de getters détectés pendant le cycle de vie du build. */
     private static int NB_GETTER_FILES;
@@ -91,6 +92,9 @@ public abstract class AbstractI18nMojo extends AbstractPlugin {
 
     /**
      * encoding a utiliser pour charger et sauver les bundles
+     * <p/>
+     * <b>Note:</b> If nothing is filled here, we will use the system
+     * property {@code file.encoding}.
      *
      * @parameter expression="${i18n.encoding}" default-value="${project.build.sourceEncoding}"
      * @required
@@ -268,10 +272,12 @@ public abstract class AbstractI18nMojo extends AbstractPlugin {
         copyFile(f, dst);
     }
 
+    @Override
     public String getEncoding() {
         return encoding;
     }
 
+    @Override
     public void setEncoding(String encoding) {
         this.encoding = encoding;
     }

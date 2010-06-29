@@ -48,6 +48,8 @@ public abstract class AbstractFileParser implements FileParser {
 
     private boolean touched;
 
+    private final String encoding;
+
     protected AbstractFileParser(Log log,
                                  String encoding,
                                  SortedProperties oldParser,
@@ -55,6 +57,7 @@ public abstract class AbstractFileParser implements FileParser {
         this.log = log;
         this.oldParser = oldParser;
         this.showTouchedFiles = showTouchedFiles;
+        this.encoding = encoding;
         result = new SortedProperties(encoding);
     }
 
@@ -70,6 +73,10 @@ public abstract class AbstractFileParser implements FileParser {
     @Override
     public SortedProperties getResult() {
         return result;
+    }
+
+    public String getEncoding() {
+        return encoding;
     }
 
     @Override

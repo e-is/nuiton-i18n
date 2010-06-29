@@ -26,6 +26,10 @@
 package org.nuiton.i18n.plugin.parser;
 
 
+import org.apache.maven.plugin.logging.Log;
+import org.nuiton.io.SortedProperties;
+import org.nuiton.plugin.PluginHelper;
+
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -33,12 +37,8 @@ import java.util.List;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
-import org.apache.maven.plugin.logging.Log;
-import org.nuiton.io.SortedProperties;
-import org.nuiton.plugin.PluginHelper;
 
 /**
- *
  * @author poussin
  * @since 1.2.2
  */
@@ -140,7 +140,8 @@ public class ParserExecutor extends ThreadPoolExecutor
      * <p/>
      * <b>Note:</b> The method does not return until all files are not
      * consumed.
-     * @throws InterruptedException if something wrong while waiting end of 
+     *
+     * @throws InterruptedException if something wrong while waiting end of
      *                              executor
      */
     public void terminatesAndWaits() throws InterruptedException {
@@ -153,8 +154,8 @@ public class ParserExecutor extends ThreadPoolExecutor
                 getLog().info("No file consumed.");
             } else {
                 getLog().info("Will waits until all files (" + nbFiles +
-                        ") are consumed (still " + getNbFilesToTreate() +
-                        " file(s) to consume)");
+                              ") are consumed (still " + getNbFilesToTreate() +
+                              " file(s) to consume)");
             }
         }
 
@@ -168,7 +169,7 @@ public class ParserExecutor extends ThreadPoolExecutor
 
         if (getLog().isDebugEnabled()) {
             getLog().debug("A task was consumed, still " + getNbFilesToTreate() +
-                    " file(s) to treate.");
+                           " file(s) to treate.");
         }
 
         if (isVerbose()) {

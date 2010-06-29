@@ -171,7 +171,7 @@ public class SourceEntry {
         if (includes != null) {
             sb.append(", includes:").append(Arrays.toString(includes));
         }
-        if (excludes != null && excludes.length>0) {
+        if (excludes != null && excludes.length > 0) {
             sb.append(", excludes:").append(Arrays.toString(excludes));
         }
         return sb.toString();

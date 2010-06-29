@@ -40,6 +40,13 @@ import java.io.IOException;
 public interface FileParser {
 
     /**
+     * Gets encoding used to read and write files.
+     *
+     * @return the encoding
+     */
+    String getEncoding();
+
+    /**
      * @return {@code true} if file was touched (says contains at least one i18n
      *         key)
      */

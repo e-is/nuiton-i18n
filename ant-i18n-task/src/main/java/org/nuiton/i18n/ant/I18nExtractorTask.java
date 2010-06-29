@@ -25,27 +25,29 @@
 
 package org.nuiton.i18n.ant;
 
-import java.io.File;
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
-
 import org.apache.tools.ant.BuildException;
 import org.apache.tools.ant.DirectoryScanner;
 import org.apache.tools.ant.Project;
 import org.apache.tools.ant.taskdefs.MatchingTask;
 import org.nuiton.processor.I18nExtractor;
+import org.nuiton.processor.ProcessorUtil;
+
+import java.io.File;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * I18nExtractorTask.
- *
+ * <p/>
  * Created: Aug 16, 2004
  *
  * @author Cédric Pineau <pineau@codelutin.com>
  * @version $Revision$
- *
- * Last update : $Date$
- * by : */
+ *          <p/>
+ *          Last update : $Date$
+ *          by :
+ */
 public class I18nExtractorTask extends MatchingTask {
 
     public static final int MSG_VERBOSE = Project.MSG_VERBOSE;
@@ -60,7 +62,9 @@ public class I18nExtractorTask extends MatchingTask {
 
     protected String[] srcFileNames;
 
-    private static final String[] EMPTY_STRING_ARRAY = new String[] {};
+    protected String encoding;
+
+    private static final String[] EMPTY_STRING_ARRAY = new String[]{};
 
     public I18nExtractorTask() {
 
@@ -80,9 +84,12 @@ public class I18nExtractorTask extends MatchingTask {
         for (String srcFileName : srcFileNames) {
             fileList.add(new File(srcFileName));
         }
+        if (encoding == null || encoding.trim().isEmpty()) {
+            encoding = ProcessorUtil.DEFAULT_ENCODING;
+        }
         try {
             new I18nExtractor().extract(
-                    fileList.toArray(new File[fileList.size()]), destFile);
+                    fileList.toArray(new File[fileList.size()]), destFile, encoding);
         } catch (IOException eee) {
             throw new BuildException(eee);
         }
@@ -96,21 +103,25 @@ public class I18nExtractorTask extends MatchingTask {
         this.destFile = destFile;
     }
 
+    public void setEncoding(String encoding) {
+        this.encoding = encoding;
+    }
+
     @Override
     public void execute() throws BuildException {
         // first of all, make sure that we've got a srcdir
         if (srcDir == null) {
             throw new BuildException("srcdir attribute must be set!",
-                    getLocation());
+                                     getLocation());
         }
         if (!srcDir.exists()) {
             throw new BuildException("srcdir \"" + srcDir.getPath()
-                    + "\" does not exist!", getLocation());
+                                     + "\" does not exist!", getLocation());
         }
 
         if (destFile == null) {
             throw new BuildException("destFile attribute must be set!",
-                    getLocation());
+                                     getLocation());
         }
 
         // Build the list of files to compute
