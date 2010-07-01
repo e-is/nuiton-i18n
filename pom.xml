@@ -258,6 +258,14 @@
     <!--Multilanguage maven-site -->
     <locales>fr,en</locales>
 
+    <!-- release config  -->
+
+    <!-- activate this profile while doing release:prepare -->
+    <arguments>-DperformRelease -Pcentral-safe</arguments>
+
+    <!-- activate this profile while doing release:perform -->
+    <releaseProfiles>central-safe</releaseProfiles>
+
   </properties>
 
   <!-- ************************************************************* -->
@@ -271,51 +279,4 @@
     <url>http://www.nuiton.org/repositories/browse/i18n/trunk</url>
   </scm>
 
-  <profiles>
-        <profile>
-      <id>central-safe</id>
-      <activation>
-        <property>
-          <name>performRelease</name>
-          <value>true</value>
-        </property>
-      </activation>
-
-      <properties>
-
-        <!-- deploy releases on nuiton-central-releases repository -->
-        <release.repository>${nuiton.central.release.repository}</release.repository>
-
-      </properties>
-
-      <build>
-        <defaultGoal>validate</defaultGoal>
-        <plugins>
-          <plugin>
-            <groupId>org.nuiton</groupId>
-            <artifactId>maven-helper-plugin</artifactId>
-            <executions>
-              <execution>
-                <id>check-central-safe</id>
-                <inherited>true</inherited>
-                <goals>
-                  <goal>check-auto-container</goal>
-                </goals>
-                <configuration>
-                  <addMavenCentral>true</addMavenCentral>
-                  <failIfNotSafe>true</failIfNotSafe>
-                  <repositories>
-                    <nuiton-central-releases>
-                      http://nexus.nuiton.org/nexus/content/repositories/nuiton-central-releases
-                    </nuiton-central-releases>
-                  </repositories>
-                </configuration>
-              </execution>
-            </executions>
-          </plugin>
-        </plugins>
-      </build>
-    </profile>
-    
-  </profiles>
 </project>
