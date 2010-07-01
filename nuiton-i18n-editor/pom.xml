@@ -226,11 +226,16 @@
         <plugin>
           <groupId>org.nuiton</groupId>
           <artifactId>maven-license-plugin</artifactId>
+          <version>${license.version}</version>
           <configuration>
+            <licenseMerges>
+              <licenseMerge>The Apache Software License, Version 2.0|Apache License, Version 2.0</licenseMerge>
+              <licenseMerge>BSD License|BSD</licenseMerge>
+            </licenseMerges>
             <generateBundle>true</generateBundle>
           </configuration>
         </plugin>
-
+        
         <plugin>
           <artifactId>maven-jar-plugin</artifactId>
           <configuration>
