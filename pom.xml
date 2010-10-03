@@ -32,8 +32,8 @@
   <!-- ************************************************************* -->
   <parent>
     <groupId>org.nuiton</groupId>
-    <artifactId>mavenpom4redmine</artifactId>
-    <version>2.2.6</version>
+    <artifactId>mavenpom4redmineAndCentral</artifactId>
+    <version>2.3</version>
   </parent>
 
   <artifactId>i18n</artifactId>
@@ -257,14 +257,6 @@
 
     <!--Multilanguage maven-site -->
     <locales>fr,en</locales>
-
-    <!-- release config  -->
-
-    <!-- activate this profile while doing release:prepare -->
-    <arguments>-DperformRelease -Pcentral-safe</arguments>
-
-    <!-- activate this profile while doing release:perform -->
-    <releaseProfiles>central-safe</releaseProfiles>
 
   </properties>
 
