@@ -83,8 +83,6 @@
   <!-- *** Build Settings ****************************************** -->
   <!-- ************************************************************* -->
 
-  <packaging>jar</packaging>
-
   <properties>
 
     <!-- extra files to include in release -->

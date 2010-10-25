@@ -226,7 +226,7 @@
         <plugin>
           <groupId>org.nuiton</groupId>
           <artifactId>maven-license-plugin</artifactId>
-          <version>${license.version}</version>
+          <version>${licensePluginVersion}</version>
           <configuration>
             <licenseMerges>
               <licenseMerge>The Apache Software License, Version 2.0|Apache License, Version 2.0</licenseMerge>
@@ -256,7 +256,7 @@
             <dependency>
               <groupId>org.nuiton</groupId>
               <artifactId>doxia-module-jrst</artifactId>
-              <version>${jrst.version}</version>
+              <version>${jrstPluginVersion}</version>
             </dependency>
           </dependencies>
         </plugin>
