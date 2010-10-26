@@ -49,7 +49,7 @@
   <dependencyManagement>
     <dependencies>
 
-      <dependency>
+      <!--dependency>
         <groupId>commons-logging</groupId>
         <artifactId>commons-logging</artifactId>
       </dependency>
@@ -62,7 +62,7 @@
       <dependency>
         <groupId>commons-io</groupId>
         <artifactId>commons-io</artifactId>
-      </dependency>
+      </dependency-->
 
       <dependency>
         <groupId>org.nuiton.processor</groupId>
@@ -157,11 +157,11 @@
 
       <!-- tests dependencies -->
 
-      <dependency>
+      <!--dependency>
         <groupId>junit</groupId>
         <artifactId>junit</artifactId>
         <scope>test</scope>
-      </dependency>
+      </dependency-->
 
       <!-- provided dependencies -->
       <dependency>
@@ -193,10 +193,10 @@
         <scope>compile</scope>
       </dependency>
 
-      <dependency>
+      <!--dependency>
         <groupId>log4j</groupId>
         <artifactId>log4j</artifactId>
-      </dependency>
+      </dependency-->
 
       <dependency>
         <groupId>org.apache.ant</groupId>
