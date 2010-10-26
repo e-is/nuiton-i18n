@@ -28,20 +28,20 @@
     <dependency>
       <groupId>org.nuiton</groupId>
       <artifactId>nuiton-utils</artifactId>
-      <version>${lutinutil.version}</version>
+      <version>${nuitonUtilsVersion}</version>
     </dependency>
 
     <!--Jaxx-->
     <dependency>
       <groupId>org.nuiton.jaxx</groupId>
       <artifactId>jaxx-runtime</artifactId>
-      <version>${jaxx.version}</version>
+      <version>${jaxxVersion}</version>
     </dependency>
 
     <dependency>
       <groupId>org.nuiton.jaxx</groupId>
       <artifactId>jaxx-widgets</artifactId>
-      <version>${jaxx.version}</version>
+      <version>${jaxxVersion}</version>
     </dependency>
 
   </dependencies>
@@ -71,11 +71,10 @@
   <properties>
 
     <!-- main class in jar -->
-    <maven.jar.main.class>org.nuiton.i18n.editor.I18nEditor
-    </maven.jar.main.class>
+    <maven.jar.main.class>org.nuiton.i18n.editor.I18nEditor</maven.jar.main.class>
 
-    <jaxx.version>2.0</jaxx.version>
-    <lutinutil.version>1.2</lutinutil.version>
+    <jaxxVersion>2.0</jaxxVersion>
+    <nuitonUtilsVersion>1.2</nuitonUtilsVersion>
 
     <!-- default license to use  -->
     <license.licenseName>gpl_v3</license.licenseName>
@@ -124,7 +123,7 @@
       <plugin>
         <groupId>org.nuiton.jaxx</groupId>
         <artifactId>maven-jaxx-plugin</artifactId>
-        <version>${jaxx.version}</version>
+        <version>${jaxxVersion}</version>
         <executions>
           <execution>
             <goals>
@@ -251,7 +250,7 @@
         <!-- plugin site -->
         <plugin>
           <artifactId>maven-site-plugin</artifactId>
-          <version>2.0.1</version>
+          <version>2.1.1</version>
           <dependencies>
             <dependency>
               <groupId>org.nuiton</groupId>
@@ -270,7 +269,7 @@
       <plugin>
         <groupId>org.nuiton.thirdparty</groupId>
         <artifactId>webstart-maven-plugin</artifactId>
-        <version>1.0-alpha-2-cl_20091001</version>
+        <version>${webstartPluginVersion}</version>
       </plugin>
     </plugins>
   </reporting>
@@ -329,7 +328,6 @@
           </plugin>
 
           <plugin>
-            <groupId>org.apache.maven.plugins</groupId>
             <artifactId>maven-assembly-plugin</artifactId>
             <configuration>
               <descriptors>
