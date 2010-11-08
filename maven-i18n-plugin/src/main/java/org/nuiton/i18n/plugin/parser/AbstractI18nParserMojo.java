@@ -247,7 +247,7 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
 
             if (!silent) {
                 getLog().info("start entry " + entry.toString());
-                getLog().info(files.length + " file(s) to treate (amoung " +
+                getLog().info(files.length + " file(s) to process (among " +
                               entry.getFoudFiles() + " files)");
             }
 
