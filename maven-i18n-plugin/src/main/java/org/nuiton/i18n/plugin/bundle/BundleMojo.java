@@ -97,7 +97,6 @@ public class BundleMojo extends AbstractI18nBundleMojo {
      * vides.
      *
      * @parameter expression="${i18n.checkBundle}" default-value="true"
-     * @required
      * @since 1.0.0
      */
     protected boolean checkBundle;
@@ -107,10 +106,32 @@ public class BundleMojo extends AbstractI18nBundleMojo {
      * #checkBundle} activé).
      *
      * @parameter expression="${i18n.showEmpty}" default-value="false"
-     * @required
      * @since 1.0.0
      */
     protected boolean showEmpty;
+
+    /**
+     * Un drapeau pour utiliser le répertoire parent du {@link #bundleOutputDir}
+     * comme répertoire de ressources à ajouter ua build.
+     * <p/>
+     * Si ce drapeau n'est pas activé, alors on utilise directement le répertoire donné.
+     *
+     * @parameter expression="${i18n.addBundleOuputDirParent}" default-value="true"
+     * @since 2.0
+     */
+    protected boolean addBundleOuputDirParent;
+
+    /**
+     * Un drapeau pour générer le fichier de définition i18n.
+     * <p/>
+     * Ce fichier permet d'avoir les locales utilisables par I18n ainsi que les
+     * chemins (dans le classpath) des resources i18n utilisées pour construire
+     * le bundle final.
+     *
+     * @parameter expression="${i18n.generateDefinitionFile}" default-value="true"
+     * @since 2.0
+     */
+    protected boolean generateDefinitionFile;
 
     @Override
     public void init() throws Exception {
@@ -121,7 +142,12 @@ public class BundleMojo extends AbstractI18nBundleMojo {
         // ajout de repertoire de generation (le parent en fait)
         // dans les resources du projet
 
-        addResourceDir(bundleOutputDir.getParentFile(), "**/*.properties");
+        File ressourceDir = bundleOutputDir;
+
+        if (addBundleOuputDirParent) {
+            ressourceDir = ressourceDir.getParentFile();
+        }
+        addResourceDir(ressourceDir, "**/*.properties");
     }
 
     @Override
@@ -206,30 +232,33 @@ public class BundleMojo extends AbstractI18nBundleMojo {
             }
         }
 
-        // ecriture du ficher des definitions i18n (permet de faire une
-        // recherche extact sur un fichier puis d'en deduire les bundles a
-        // charger
-        String f = String.format(DefaultI18nInitializer.UNIQUE_BUNDLE_DEF,
-                                 bundleOutputName);
-        File defOut = new File(bundleOutputDir, f);
-        if (!silent) {
-            getLog().info("prepare i18n definition " +
-                          defOut.getAbsolutePath());
-        }
-        SortedProperties p = new SortedProperties(encoding, false);
-        p.setProperty(DefaultI18nInitializer.BUNDLE_DEF_LOCALES, bundles);
-        p.setProperty(DefaultI18nInitializer.BUNDLE_DEF_VERSION, version);
-        for (Entry<Locale, String> e : bundleDico.entrySet()) {
-            p.setProperty(DefaultI18nInitializer.BUNDLES_FOR_LOCALE +
-                          e.getKey().toString(), e.getValue());
-        }
-        FileOutputStream out = new FileOutputStream(defOut);
-        try {
-            p.store(out, null);
-        } finally {
-            out.close();
-        }
+        if (generateDefinitionFile) {
+            
+            // ecriture du ficher des definitions i18n (permet de faire une
+            // recherche extact sur un fichier puis d'en deduire les bundles a
+            // charger
+            String f = String.format(DefaultI18nInitializer.UNIQUE_BUNDLE_DEF,
+                                     bundleOutputName);
+            File defOut = new File(bundleOutputDir, f);
+            if (!silent) {
+                getLog().info("prepare i18n definition " +
+                              defOut.getAbsolutePath());
+            }
+            SortedProperties p = new SortedProperties(encoding, false);
+            p.setProperty(DefaultI18nInitializer.BUNDLE_DEF_LOCALES, bundles);
+            p.setProperty(DefaultI18nInitializer.BUNDLE_DEF_VERSION, version);
+            for (Entry<Locale, String> e : bundleDico.entrySet()) {
+                p.setProperty(DefaultI18nInitializer.BUNDLES_FOR_LOCALE +
+                              e.getKey().toString(), e.getValue());
+            }
+            FileOutputStream out = new FileOutputStream(defOut);
+            try {
+                p.store(out, null);
+            } finally {
+                out.close();
+            }
 
+        }
         if (!silent && verbose) {
             getLog().info("done in " +
                           PluginHelper.convertTime(t00, System.nanoTime()));
