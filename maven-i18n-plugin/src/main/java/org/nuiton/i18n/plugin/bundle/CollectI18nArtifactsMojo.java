@@ -205,16 +205,7 @@ public class CollectI18nArtifactsMojo extends AbstractI18nBundleMojo {
         I18nArtifact i18nArtifact;
         for (Object o : project.getArtifacts()) {
             i18nArtifact = new I18nArtifact((Artifact) o);
-            if (i18nArtifact.detectBundles()) {
-                if (!silent) {
-                    getLog().info("detected i18n artifact " + i18nArtifact);
-                }
-                dico.put(i18nArtifact.getArtifact(), i18nArtifact);
-            } else {
-                if (getLog().isDebugEnabled()) {
-                    getLog().debug("reject artifact " + i18nArtifact);
-                }
-            }
+            detectBundles(i18nArtifact, null, dico);
         }
 
         ArtifactFilter artifactFilter
@@ -233,19 +224,10 @@ public class CollectI18nArtifactsMojo extends AbstractI18nBundleMojo {
         // bundles alors ils doivent etre charge en dernier
 
         Artifact projectArtifact = project.getArtifact();
-        i18nArtifact = new I18nArtifact(projectArtifact, src.getParentFile());
 
-        if (i18nArtifact.detectBundles()) {
-            if (!silent) {
-                getLog().info("detected i18n artifact " + i18nArtifact);
-            }
-            artifacts.add(i18nArtifact.getArtifact());
-            dico.put(i18nArtifact.getArtifact(), i18nArtifact);
-        } else {
-            if (getLog().isDebugEnabled()) {
-                getLog().debug("reject artifact " + i18nArtifact);
-            }
-        }
+
+        i18nArtifact = new I18nArtifact(projectArtifact, src.getParentFile());
+        detectBundles(i18nArtifact, artifacts, dico);
 
         I18nArtifact[] result = new I18nArtifact[artifacts.size()];
         int i = 0;
@@ -253,5 +235,23 @@ public class CollectI18nArtifactsMojo extends AbstractI18nBundleMojo {
             result[i++] = dico.get(artifact);
         }
         return result;
+    }
+
+    protected void detectBundles(I18nArtifact i18nArtifact,
+                                 List<Artifact> artifacts,
+                                 Map<Artifact, I18nArtifact> dico) throws IOException {
+        if (i18nArtifact.detectBundles()) {
+            if (!silent) {
+                getLog().info("detected i18n artifact " + i18nArtifact);
+            }
+            if (artifacts != null) {
+                artifacts.add(i18nArtifact.getArtifact());
+            }
+            dico.put(i18nArtifact.getArtifact(), i18nArtifact);
+        } else {
+            if (getLog().isDebugEnabled()) {
+                getLog().debug("reject artifact " + i18nArtifact);
+            }
+        }
     }
 }

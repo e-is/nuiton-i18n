@@ -80,6 +80,13 @@ public class I18nArtifact {
         return I18nBundleUtil.getBundleEntries(l, defaultLocale, bundles);
     }
 
+    /**
+     * Detects the i18n bundles for this artifacts, says in i18n directory.
+     *
+     * @return {@code true} if artifact has some i18n bunbles, {@code false}
+     *         otherwise.
+     * @throws IOException if any IO error.
+     */
     public boolean detectBundles() throws IOException {
 
         URL[] i18nUrls = I18nBundleUtil.getURLs(url);
