@@ -73,7 +73,7 @@ public enum I18nBundleScope {
     },
 
     /** language scope (no country information) */
-    LANGUAGE("(.*/.+)-(\\w\\w)\\.properties") {
+    LANGUAGE("(.*/.+)_(\\w\\w)\\.properties") {
         @Override
         public Locale getLocale(Matcher matcher) {
             Locale result = null;
@@ -85,7 +85,7 @@ public enum I18nBundleScope {
     },
 
     /** full scope : language + country */
-    FULL("(.*/.+)-(\\w\\w_\\w\\w)\\.properties") {
+    FULL("(.*/.+)_(\\w\\w_\\w\\w)\\.properties") {
         @Override
         public Locale getLocale(Matcher matcher) {
             Locale result = null;

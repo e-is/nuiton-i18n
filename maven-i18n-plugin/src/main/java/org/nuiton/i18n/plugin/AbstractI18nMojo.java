@@ -199,7 +199,7 @@ public abstract class AbstractI18nMojo extends AbstractPlugin implements PluginW
                             Locale locale, boolean create) throws IOException {
         File file = new File(
                 root.getAbsolutePath() + File.separatorChar + artifactId +
-                "-" + locale.toString() + ".properties");
+                "_" + locale.toString() + ".properties");
         if (create && !file.exists()) {
             createNewFile(file);
         }
