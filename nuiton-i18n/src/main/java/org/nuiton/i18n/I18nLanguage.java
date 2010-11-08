@@ -146,10 +146,14 @@ public class I18nLanguage {
             recordNotFound(sentence);
             return sentence;
         } catch (MissingResourceException eee) {
-            log.warn("Resource " + sentence + " unavailable", eee);
+            if (log.isWarnEnabled()) {
+                log.warn("Resource " + sentence + " unavailable", eee);
+            }
             return sentence;
         } catch (Exception eee) {
-            log.error("Unexpected error while translating : ", eee);
+            if (log.isErrorEnabled()) {
+                log.error("Unexpected error while translating : ", eee);
+            }
             return sentence;
         }
     }

@@ -180,9 +180,11 @@ public class I18n {
             try {
                 return applyFilter(String.format(message, args));
             } catch (Exception zzz) {
-                log.warn(
-                        _("nuitonutil.error.i18n.untranslated.message", message),
-                        zzz);
+                if (log.isWarnEnabled()) {
+                    log.warn(
+                            _("nuitonutil.error.i18n.untranslated.message", message),
+                            zzz);
+                }
                 return applyFilter(message);
             }
         }
@@ -213,9 +215,11 @@ public class I18n {
         try {
             return String.format(message, args);
         } catch (Exception eee) {
-            log.warn(
-                    _("nuitonutil.error.i18n.unformated.message", message, Arrays.toString(args)),
-                    eee);
+            if (log.isWarnEnabled()) {
+                log.warn(
+                        _("nuitonutil.error.i18n.unformated.message", message, Arrays.toString(args)),
+                        eee);
+            }
             return message;
         }
     }
@@ -267,7 +271,7 @@ public class I18n {
      *
      * @return the instanciated i18n store
      */
-    public static synchronized I18nStore getStore() {
+    public static I18nStore getStore() {
 
         if (store == null) {
             store = new I18nStore(DEFAULT_LOCALE, initializer);

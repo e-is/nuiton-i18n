@@ -49,7 +49,7 @@ public class DefaultI18nInitializer extends I18nInitializer {
 
     public static String UNIQUE_BUNDLE_DEF = "%1$s-definition.properties";
 
-    public static String UNIQUE_BUNDLE_ENTRY = "%1$s-%2$s.properties";
+    public static String UNIQUE_BUNDLE_ENTRY = "%1$s_%2$s.properties";
 
     public static String BUNDLE_DEF_LOCALES = "locales";
 

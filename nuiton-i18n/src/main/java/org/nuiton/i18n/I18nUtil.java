@@ -56,6 +56,8 @@ public class I18nUtil {
 
     public static final Locale DEFAULT_LOCALE = Locale.UK;
 
+    public static final String[] EMPTY_STRING_ARRAY = new String[0];
+
     /**
      * Parse a list of {@link Locale} seperated by comma.
      * <p/>
@@ -92,8 +94,9 @@ public class I18nUtil {
         try {
             return (Locale) new LocaleConverter().convert(Locale.class, str);
         } catch (Exception e) {
-            log.warn("could not load locale '" + str + " for reason : " +
+             if (log.isWarnEnabled()) {log.warn("could not load locale '" + str + " for reason : " +
                      e.getMessage());
+             }
             // use default locale
             return DEFAULT_LOCALE;
         }
@@ -340,7 +343,7 @@ public class I18nUtil {
             if (classPath != null) {
                 paths = classPath.split(" ");
             } else {
-                paths = new String[0];
+                paths = EMPTY_STRING_ARRAY;
             }
             result = new URL[paths.length + 1];
             result[0] = jarURL;

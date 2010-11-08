@@ -165,7 +165,7 @@ public class I18nBundle implements Iterable<I18nBundleEntry> {
             entries = new ArrayList<I18nBundleEntry>();
         }
         boolean b = entries.add(entry);
-        if (log.isDebugEnabled()) {
+        if (log.isInfoEnabled()) {
             log.info(this + "\n\t" + entry);
         }
         return b;

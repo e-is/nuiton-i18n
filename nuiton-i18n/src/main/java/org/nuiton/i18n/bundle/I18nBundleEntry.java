@@ -132,7 +132,8 @@ public class I18nBundleEntry implements Comparable<I18nBundleEntry> {
 
                 private static final long serialVersionUID = 1L;
 
-                public void load(InputStream inStream) throws IOException {
+                @Override
+                public synchronized void load(InputStream inStream) throws IOException {
                     String charset = I18nUtil.ISO_8859_1_ENCONDING;
                     Charset charsetTo = Charset.forName(charset);
 

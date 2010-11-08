@@ -31,11 +31,17 @@ import org.nuiton.i18n.I18nUtil;
 
 import java.io.File;
 import java.io.FileInputStream;
-import java.io.InputStream;
 import java.net.MalformedURLException;
 import java.net.URL;
 import java.net.URLClassLoader;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Locale;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
@@ -265,8 +271,10 @@ public class I18nBundleUtil {
             }
             return listURLs.toArray(new URL[listURLs.size()]);
         } catch (Exception eee) {
-            log.warn("Unable to find urls for urls : " + Arrays.toString(urls) +
-                     " for reason " + eee.getMessage(), eee);
+            if (log.isWarnEnabled()) {
+                log.warn("Unable to find urls for urls : " + Arrays.toString(urls) +
+                         " for reason " + eee.getMessage(), eee);
+            }
             return EMPTY_URL_ARRAY;
         }
     }
@@ -398,15 +406,19 @@ public class I18nBundleUtil {
 
         if (bundle.size() == 0) {
             // there is no entry to take...
-            log.warn("PROMUTE NO ENTRY FOUND");
+            if (log.isWarnEnabled()) {
+                log.warn("PROMUTE NO ENTRY FOUND");
+            }
             return EMPTY_I18N_BUNDLE_ENTRYS_ARRAY;
         }
 
         if (bundle.size() == 1) {
             // there is one entry take it,what ever...
             I18nBundleEntry entry = bundle.getEntries().get(0);
-            log.warn("PROMUTE" + l + " to " + entry.getLocale() +
-                     " [" + bundle.getBundlePrefix() + ']');
+            if (log.isWarnEnabled()) {
+                log.warn("PROMUTE" + l + " to " + entry.getLocale() +
+                         " [" + bundle.getBundlePrefix() + ']');
+            }
             return new I18nBundleEntry[]{entry};
         }
 
@@ -446,8 +458,10 @@ public class I18nBundleUtil {
             if (i18nBundleScope == I18nBundleScope.FULL &&
                 !locale1.getCountry().equals(locale.getCountry()) &&
                 locale1.getLanguage().equals(locale.getLanguage())) {
-                log.warn(locale + " to " + locale1 +
-                         " [" + bundle.getBundlePrefix() + ']');
+                if (log.isWarnEnabled()) {
+                    log.warn(locale + " to " + locale1 +
+                             " [" + bundle.getBundlePrefix() + ']');
+                }
                 result.add(entry);
                 // we take the first one, this is a resuce!!!
                 break;
@@ -477,8 +491,10 @@ public class I18nBundleUtil {
             if (i18nBundleScope == I18nBundleScope.FULL &&
                 locale1.getLanguage().equals(locale.getLanguage())) {
                 result.add(entry);
-                log.warn(locale + " to " + locale1 + " [" +
-                         bundle.getBundlePrefix() + ']');
+                if (log.isWarnEnabled()) {
+                    log.warn(locale + " to " + locale1 + " [" +
+                             bundle.getBundlePrefix() + ']');
+                }
                 // we take the first one, this is a resuce!!!
                 break;
             }
@@ -500,16 +516,20 @@ public class I18nBundleUtil {
             // there is one entry take it,what ever...
             I18nBundleEntry entry = bundle.getEntries().get(0);
             result.add(entry);
-            log.warn(locale + " to " + entry.getLocale() + " [" +
-                     bundle.getBundlePrefix() + ']');
+            if (log.isWarnEnabled()) {
+                log.warn(locale + " to " + entry.getLocale() + " [" +
+                         bundle.getBundlePrefix() + ']');
+            }
             return;
         }
         I18nBundleScope scope = I18nBundleScope.valueOf(defaultLocale);
         for (I18nBundleEntry entry : bundle.getEntries(scope)) {
             if (entry.getLocale().equals(defaultLocale)) {
                 // default locale found
-                log.warn(locale + " to " + entry.getLocale() + " [" +
-                         bundle.getBundlePrefix() + ']');
+                if (log.isWarnEnabled()) {
+                    log.warn(locale + " to " + entry.getLocale() + " [" +
+                             bundle.getBundlePrefix() + ']');
+                }
                 result.add(entry);
                 return;
             }
@@ -518,8 +538,10 @@ public class I18nBundleUtil {
         // default locale not found, take the first one ?
         I18nBundleEntry entry = bundle.getEntries().get(0);
         result.add(entry);
-        log.warn(locale + " to " + entry.getLocale() + " [" +
-                 bundle.getBundlePrefix() + ']');
+        if (log.isWarnEnabled()) {
+            log.warn(locale + " to " + entry.getLocale() + " [" +
+                     bundle.getBundlePrefix() + ']');
+        }
         //TODO Should try to load default en_GB from I18nLoader ?
         //I18n.DEFAULT_LOCALE.getCountry()
     }
@@ -528,36 +550,38 @@ public class I18nBundleUtil {
 
         String pattern = SEARCH_BUNDLE_PATTERN;
         try {
+            ZipInputStream zis = new ZipInputStream(new FileInputStream(jarfile));
+            try {
+                List<URL> result = new ArrayList<URL>();
+                ClassLoader cl = new URLClassLoader(
+                        new URL[]{incomingURL},
+                        I18nBundleUtil.class.getClassLoader());
+                while (zis.available() != 0) {
+                    ZipEntry entry = zis.getNextEntry();
 
-            List<URL> result = new ArrayList<URL>();
-            InputStream in = new FileInputStream(jarfile);
-            ZipInputStream zis = new ZipInputStream(in);
-            ClassLoader cl = new URLClassLoader(
-                    new URL[]{incomingURL},
-                    I18nBundleUtil.class.getClassLoader());
-            while (zis.available() != 0) {
-                ZipEntry entry = zis.getNextEntry();
-
-                if (entry == null) {
-                    break;
-                }
-
-                String name = entry.getName();
-
-                if (name.matches(pattern)) {
-                    // on recupere le fichier correspondant au pattern dans le
-                    // classloader
-                    if (log.isDebugEnabled()) {
-                        log.debug(name + " accepted for pattern " + pattern);
+                    if (entry == null) {
+                        break;
                     }
-                    URL url = cl.getResource(name);
-                    // on ajoute le fichier correspondant au pattern dans la
-                    // liste
-                    result.add(url);
-                }
-            }
 
-            return result;
+                    String name = entry.getName();
+
+                    if (name.matches(pattern)) {
+                        // on recupere le fichier correspondant au pattern dans le
+                        // classloader
+                        if (log.isDebugEnabled()) {
+                            log.debug(name + " accepted for pattern " + pattern);
+                        }
+                        URL url = cl.getResource(name);
+                        // on ajoute le fichier correspondant au pattern dans la
+                        // liste
+                        result.add(url);
+                    }
+                }
+
+                return result;
+            } finally {
+                zis.close();
+            }
         } catch (Exception eee) {
             throw new RuntimeException(
                     "n'a pas pu trouve la resource dans le jar " +

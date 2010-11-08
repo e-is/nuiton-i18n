@@ -151,7 +151,7 @@ public class I18nStore {
      *
      * @param locale la locale du language requis
      */
-    protected synchronized void setLanguage(Locale locale) {
+    protected void setLanguage(Locale locale) {
         init();
         if (log.isDebugEnabled()) {
             log.debug("locale: " + locale);
