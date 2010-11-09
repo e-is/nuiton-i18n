@@ -28,78 +28,78 @@
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
 
-    <modelVersion>4.0.0</modelVersion>
+  <modelVersion>4.0.0</modelVersion>
 
-    <!-- ************************************************************* -->
-    <!-- *** POM Relationships *************************************** -->
-    <!-- ************************************************************* -->
+  <!-- ************************************************************* -->
+  <!-- *** POM Relationships *************************************** -->
+  <!-- ************************************************************* -->
 
-    <parent>
-        <groupId>org.nuiton</groupId>
-        <artifactId>i18n</artifactId>
+  <parent>
+    <groupId>org.nuiton</groupId>
+    <artifactId>i18n</artifactId>
+    <version>@pom.version@</version>
+  </parent>
+
+  <groupId>org.nuiton.i18n</groupId>
+  <artifactId>parsers-withNewKeys</artifactId>
+
+  <!-- ************************************************************* -->
+  <!-- *** Project Information ************************************* -->
+  <!-- ************************************************************* -->
+
+  <name>I18n Test :: parsers-new</name>
+
+  <!-- ************************************************************* -->
+  <!-- *** Build Settings ****************************************** -->
+  <!-- ************************************************************* -->
+
+  <packaging>jar</packaging>
+
+  <dependencies>
+
+    <dependency>
+      <groupId>${project.groupId}</groupId>
+      <artifactId>nuiton-i18n</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+
+  </dependencies>
+
+  <build>
+
+    <plugins>
+
+      <plugin>
+        <groupId>org.nuiton.i18n</groupId>
+        <artifactId>maven-i18n-plugin</artifactId>
         <version>@pom.version@</version>
-    </parent>
-
-    <groupId>org.nuiton.i18n</groupId>
-    <artifactId>parsers-withNewKeys</artifactId>
-
-    <!-- ************************************************************* -->
-    <!-- *** Project Information ************************************* -->
-    <!-- ************************************************************* -->
-
-    <name>I18n Test :: parsers-new</name>
-
-    <!-- ************************************************************* -->
-    <!-- *** Build Settings ****************************************** -->
-    <!-- ************************************************************* -->
-
-    <packaging>jar</packaging>
-
-    <dependencies>
-
-        <dependency>
-            <groupId>${project.groupId}</groupId>
-            <artifactId>nuiton-i18n</artifactId>
-            <version>${project.version}</version>
-        </dependency>
-
-    </dependencies>
-
-    <build>
-
-        <plugins>
-
-            <plugin>
-                <groupId>org.nuiton.i18n</groupId>
-                <artifactId>maven-i18n-plugin</artifactId>
-                <version>@pom.version@</version>
-                <configuration>
-                    <keepGetters>true</keepGetters>
-                    <verbose>true</verbose>
-                </configuration>
-                <executions>
-                    <execution>
-                        <id>first</id>
-                        <goals>
-                            <goal>parserJava</goal>
-                            <goal>parserValidation</goal>
-                            <goal>gen</goal>
-                        </goals>
-                    </execution>
-                    <execution>
-                        <!-- this execution is to test thread with no files -->
-                        <id>second</id>
-                        <goals>
-                            <goal>parserJava</goal>
-                            <goal>parserValidation</goal>
-                            <goal>gen</goal>
-                        </goals>
-                        <phase>compile</phase>
-                    </execution>
-                </executions>
-            </plugin>
-        </plugins>
-    </build>
+        <configuration>
+          <keepGetters>true</keepGetters>
+          <verbose>true</verbose>
+        </configuration>
+        <executions>
+          <execution>
+            <id>first</id>
+            <goals>
+              <goal>parserJava</goal>
+              <goal>parserValidation</goal>
+              <goal>gen</goal>
+            </goals>
+          </execution>
+          <execution>
+            <!-- this execution is to test thread with no files -->
+            <id>second</id>
+            <goals>
+              <goal>parserJava</goal>
+              <goal>parserValidation</goal>
+              <goal>gen</goal>
+            </goals>
+            <phase>compile</phase>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
 
 </project>
 

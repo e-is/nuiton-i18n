@@ -39,7 +39,7 @@ content = file.text;
 assert content.contains( 'validationGetter.key1=' );
 assert content.contains( 'validationGetter.key2=' );
 
-file = new File(basedir, 'src/main/resources/i18n/parsers-withNewKeys-fr_FR.properties');
+file = new File(basedir, 'src/main/resources/i18n/parsers-withNewKeys_fr_FR.properties');
 assert file.exists();
 
 content = file.text;
