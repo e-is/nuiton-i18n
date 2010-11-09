@@ -112,7 +112,7 @@ public class BundleMojo extends AbstractI18nBundleMojo {
 
     /**
      * Un drapeau pour utiliser le répertoire parent du {@link #bundleOutputDir}
-     * comme répertoire de ressources à ajouter ua build.
+     * comme répertoire de ressources à ajouter au build.
      * <p/>
      * Si ce drapeau n'est pas activé, alors on utilise directement le répertoire donné.
      *
@@ -235,7 +235,7 @@ public class BundleMojo extends AbstractI18nBundleMojo {
         if (generateDefinitionFile) {
             
             // ecriture du ficher des definitions i18n (permet de faire une
-            // recherche extact sur un fichier puis d'en deduire les bundles a
+            // recherche exacte sur un fichier puis d'en deduire les bundles a
             // charger
             String f = String.format(DefaultI18nInitializer.UNIQUE_BUNDLE_DEF,
                                      bundleOutputName);
