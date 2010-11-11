@@ -101,8 +101,8 @@ public interface I18nProjectProvider<P extends I18nProject> {
      * ce type de projet.
      *
      * @param model le model a valider
-     * @return <code>true</code> si la partie specifique a ce type de projet
-     * est valide, <code>false</code> autrement.
+     * @return {@code true} si la partie specifique a ce type de projet
+     * est valide, {@code false} autrement.
      */
     boolean validateUIModel(ProjectUIModel model);
 
@@ -114,7 +114,7 @@ public interface I18nProjectProvider<P extends I18nProject> {
      * afin de verifier la coherence du projet.
      *
      * @param properties les proprietes  de la definition du projet
-     * @return <code>true</code> si le projet est valide.
+     * @return {@code true} si le projet est valide.
      */
     boolean validateDefinition(Properties properties);
 }

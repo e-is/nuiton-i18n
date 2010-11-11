@@ -268,7 +268,7 @@ public class I18nEditorUIHandler {
     /**
      * Méthode pour changer de mode d'affichage.
      * <p/>
-     * Si <code>fullscreen</code> est à <code>true</code> alors on passe en
+     * Si <code>fullscreen</code> est à {@code true} alors on passe en
      * mode console (c'est à dire en mode plein écran exclusif), sinon on
      * passe en mode fenetré normal.
      *
@@ -938,7 +938,7 @@ public class I18nEditorUIHandler {
      * Test if there is some modification on screen,
      *
      * @param rootContext the context
-     * @return <code>true</code> if no more modification is detected
+     * @return {@code true} if no more modification is detected
      * @throws IllegalArgumentException if rootContext is null
      */
     protected boolean ensureModification(JAXXContext rootContext) throws IllegalArgumentException {

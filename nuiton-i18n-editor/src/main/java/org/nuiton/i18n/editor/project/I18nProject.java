@@ -48,7 +48,7 @@ public interface I18nProject {
 
     /**
      *
-     * @return <code>true</code> si la definition du projet est persiste
+     * @return {@code true} si la definition du projet est persiste
      */
     boolean isStoreProject();
 
