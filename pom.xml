@@ -58,6 +58,12 @@
       </dependency>
 
       <dependency>
+        <groupId>commons-lang</groupId>
+        <artifactId>commons-lang</artifactId>
+        <version>2.5</version>
+      </dependency>
+
+      <dependency>
         <groupId>commons-beanutils</groupId>
         <artifactId>commons-beanutils</artifactId>
         <version>1.8.2</version>
@@ -199,10 +205,11 @@
         <scope>compile</scope>
       </dependency>
 
-      <!--dependency>
+      <dependency>
         <groupId>log4j</groupId>
         <artifactId>log4j</artifactId>
-      </dependency-->
+        <version>1.2.16</version>
+      </dependency>
 
       <dependency>
         <groupId>org.apache.ant</groupId>
