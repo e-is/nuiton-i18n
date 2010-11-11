@@ -241,7 +241,7 @@
     <projectId>i18n</projectId>
 
     <!-- remove this when using mavenpom > 2.4 -->
-    <helperPluginVersion>1.2.9-SNAPSHOT</helperPluginVersion>
+    <helperPluginVersion>1.2.9</helperPluginVersion>
 
     <processorVersion>1.0.4-SNAPSHOT</processorVersion>
     
