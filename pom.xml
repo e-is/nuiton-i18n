@@ -51,20 +51,23 @@
   <dependencyManagement>
     <dependencies>
 
-      <!--dependency>
+      <dependency>
         <groupId>commons-logging</groupId>
         <artifactId>commons-logging</artifactId>
+        <version>1.1.1</version>
       </dependency>
 
       <dependency>
         <groupId>commons-beanutils</groupId>
         <artifactId>commons-beanutils</artifactId>
+        <version>1.8.2</version>
       </dependency>
 
       <dependency>
         <groupId>commons-io</groupId>
         <artifactId>commons-io</artifactId>
-      </dependency-->
+        <version>1.4</version>
+      </dependency>
 
       <dependency>
         <groupId>org.nuiton.processor</groupId>
@@ -159,11 +162,12 @@
 
       <!-- tests dependencies -->
 
-      <!--dependency>
+      <dependency>
         <groupId>junit</groupId>
         <artifactId>junit</artifactId>
+        <version>4.8.2</version>
         <scope>test</scope>
-      </dependency-->
+      </dependency>
 
       <!-- provided dependencies -->
       <dependency>
@@ -203,7 +207,7 @@
       <dependency>
         <groupId>org.apache.ant</groupId>
         <artifactId>ant</artifactId>
-        <version>1.7.1</version>
+        <version>1.8.0</version>
         <scope>compile</scope>
       </dependency>
 
@@ -230,9 +234,11 @@
     <projectId>i18n</projectId>
 
     <!-- remove this when using mavenpom > 2.4 -->
-    <helperPluginVersion>1.3-SNAPSHOT</helperPluginVersion>
+    <helperPluginVersion>1.2.9-SNAPSHOT</helperPluginVersion>
 
     <processorVersion>1.0.4-SNAPSHOT</processorVersion>
+    
+    <mavenVersion>2.2.1</mavenVersion>
 
     <!--Multilanguage maven-site -->
     <locales>fr,en</locales>
