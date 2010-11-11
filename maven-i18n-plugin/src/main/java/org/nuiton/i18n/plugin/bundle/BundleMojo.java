@@ -25,7 +25,6 @@
 
 package org.nuiton.i18n.plugin.bundle;
 
-import org.apache.maven.plugin.MojoFailureException;
 import org.nuiton.i18n.bundle.I18nBundleEntry;
 import org.nuiton.i18n.bundle.I18nBundleUtil;
 import org.nuiton.i18n.init.DefaultI18nInitializer;
@@ -45,25 +44,18 @@ import java.util.Map;
 import java.util.Map.Entry;
 
 /**
- * Créer un bundle pour une application finale.
+ * Generate an aggregate i18n bundle for all dependencies of the project.
  * <p/>
- * Cela génère un merge de tous les fichiers i18n utilisés en un seul.
+ * The main idea is to have a final unique i18n bundle for a application to
+ * launch, this really improve i18n loading time to have a unique named bundle,
+ * no need to seek in all dependencies...
  * <p/>
- * On utilise la dépendance sur les artifacts pour connaitre l'ordre le
- * chargement des bundles.
+ * Moreover, this permits also to deal with order of i18n keys, more precisly,
+ * we want to use the higher level i18n key for an application. If the i18n
+ * key is present on a library, we want to be able to override it in
+ * application (or user wants it:)).
  * <p/>
- * Si dans un bundle childs, la valeur de la clef est vide, on conserve alors
- * celui du parent,
- * <p/>
- * Ainsi on obtient un bundle dont toutes les clefs sont traduites.
- * <p/>
- * Le but aussi d'utiliser un unique bundle est de gagner du temps au runtime
- * car la recherche des bundles devient trop couteuse en temps lorsque l'on a de
- * nombreuses dépendances (au dessus de 100 deps cela peut prendre plusieurs
- * secondes, ce qui 'est pas acceptable).
- * <p/>
- * On a ajoute un second mode d'initialisation dans la clesse I18n pour
- * n'utiliser qu'un seul bundle et courcircuiter le chargement couteux...
+ * This goal permits this using the dependencies graph order of artifacts.
  *
  * @author tchemit <chemit@codelutin.com>
  * @goal bundle
@@ -73,49 +65,17 @@ import java.util.Map.Entry;
  * @requiresDependencyResolution runtime
  * @since 0.12
  */
-public class BundleMojo extends AbstractI18nBundleMojo {
+public class BundleMojo extends AbstractMakeI18nBundleMojo {
 
     /**
-     * Repertoire ou generer les bundles.
-     *
-     * @parameter expression="${i18n.bundleOutputDir}" default-value="${basedir}/target/generated-sources/resources/META-INF"
-     * @required
-     * @since 1.0.0
-     */
-    protected File bundleOutputDir;
-
-    /**
-     * Nom du bundle a generer.
-     *
-     * @parameter expression="${i18n.bundleOutputName}" default-value="${project.artifactId}-i18n"
-     * @required
-     * @since 1.0.2
-     */
-    protected String bundleOutputName;
-
-    /**
-     * Un drapeau pour vérifier que les bundles ne contiennent pas d'entrées
-     * vides.
-     *
-     * @parameter expression="${i18n.checkBundle}" default-value="true"
-     * @since 1.0.0
-     */
-    protected boolean checkBundle;
-
-    /**
-     * Un drapeau pour afficher les entrées vides. (nécessite {@link
-     * #checkBundle} activé).
-     *
-     * @parameter expression="${i18n.showEmpty}" default-value="false"
-     * @since 1.0.0
-     */
-    protected boolean showEmpty;
-
-    /**
-     * Un drapeau pour utiliser le répertoire parent du {@link #bundleOutputDir}
-     * comme répertoire de ressources à ajouter au build.
+     * A flag to use the parent of directory {@link #bundleOutputDir}
+     * as directory to add in build ressources.
      * <p/>
-     * Si ce drapeau n'est pas activé, alors on utilise directement le répertoire donné.
+     * If the flag is not activated, the, we use directly the given
+     * {@link #bundleOutputDir} directory.
+     * <p/>
+     * <b>Note :</b> By default we use the parent directory, since this is more
+     * natural, only special cases should desactivate this parameter.
      *
      * @parameter expression="${i18n.addBundleOuputDirParent}" default-value="true"
      * @since 2.0
@@ -123,34 +83,19 @@ public class BundleMojo extends AbstractI18nBundleMojo {
     protected boolean addBundleOuputDirParent;
 
     /**
-     * Un drapeau pour générer le fichier de définition i18n.
+     * A flag to generate the i18n definition file.
      * <p/>
-     * Ce fichier permet d'avoir les locales utilisables par I18n ainsi que les
-     * chemins (dans le classpath) des resources i18n utilisées pour construire
-     * le bundle final.
+     * This file contains all generated bundles and the paths of all i18n
+     * artifacts used to make it.
      *
      * @parameter expression="${i18n.generateDefinitionFile}" default-value="true"
      * @since 2.0
      */
     protected boolean generateDefinitionFile;
 
-    /**
-     * A flag to make the build fails if there is some warnings while generating
-     * bundle, says when it misses some translations.
-     * <p/>
-     * <b>Note :</b> This parameter should be used in a release profile to
-     * ensure bundles are complete.
-     *
-     * @parameter expression="${i18n.failsIfWarning}" default-value="false"
-     * @since 2.0
-     */
-    protected boolean failsIfWarning;
-
     @Override
     public void init() throws Exception {
         super.init();
-
-        createDirectoryIfNecessary(bundleOutputDir);
 
         // ajout de repertoire de generation (le parent en fait)
         // dans les resources du projet
@@ -180,13 +125,15 @@ public class BundleMojo extends AbstractI18nBundleMojo {
         Map<Locale, String> bundleDico =
                 new LinkedHashMap<Locale, String>(locales.length);
 
-        List<Locale> unsafeLocales = new ArrayList<Locale>();
         for (Locale locale : locales) {
 
             long t0 = System.nanoTime();
 
-            File bundleOut = getI18nFile(bundleOutputDir, bundleOutputName,
-                                         locale, false);
+            File bundleOut = getI18nFile(bundleOutputDir,
+                                         bundleOutputName,
+                                         locale,
+                                         false
+            );
 
             SortedProperties propertiesOut =
                     new SortedProperties(encoding, false);
@@ -241,51 +188,48 @@ public class BundleMojo extends AbstractI18nBundleMojo {
                         PluginHelper.convertTime(t0, System.nanoTime()) +
                         " (detected sentences : " + propertiesOut.size() + ")");
             }
-            if (checkBundle || failsIfWarning) {
-                boolean localSafe =
-                        checkBundle(locale, propertiesOut, showEmpty);
-                if (!localSafe) {
-                    unsafeLocales.add(locale);
-                }
+            if (checkBundle) {
+                checkBundle(locale, propertiesOut, showEmpty, unsafeMapping);
             }
         }
 
-        if (failsIfWarning && !unsafeLocales.isEmpty()) {
+        failsIfWarning();
 
-            // there is at least one not complete bundle, faisl the build
-            throw new MojoFailureException("Bundles for locale(s) " + unsafeLocales + " are not complete");
-        }
-        
         if (generateDefinitionFile) {
 
-            // ecriture du ficher des definitions i18n (permet de faire une
-            // recherche exacte sur un fichier puis d'en deduire les bundles a
-            // charger
-            String f = String.format(DefaultI18nInitializer.UNIQUE_BUNDLE_DEF,
-                                     bundleOutputName);
-            File defOut = new File(bundleOutputDir, f);
-            if (!silent) {
-                getLog().info("prepare i18n definition " +
-                              defOut.getAbsolutePath());
-            }
-            SortedProperties p = new SortedProperties(encoding, false);
-            p.setProperty(DefaultI18nInitializer.BUNDLE_DEF_LOCALES, bundles);
-            p.setProperty(DefaultI18nInitializer.BUNDLE_DEF_VERSION, version);
-            for (Entry<Locale, String> e : bundleDico.entrySet()) {
-                p.setProperty(DefaultI18nInitializer.BUNDLES_FOR_LOCALE +
-                              e.getKey().toString(), e.getValue());
-            }
-            FileOutputStream out = new FileOutputStream(defOut);
-            try {
-                p.store(out, null);
-            } finally {
-                out.close();
-            }
-
+            generateDefinitionFile(version, bundleDico);
         }
         if (!silent && verbose) {
             getLog().info("done in " +
                           PluginHelper.convertTime(t00, System.nanoTime()));
+        }
+    }
+
+    protected void generateDefinitionFile(String version,
+                                          Map<Locale, String> bundleDico) throws IOException {
+
+        // ecriture du ficher des definitions i18n (permet de faire une
+        // recherche exacte sur un fichier puis d'en deduire les bundles a
+        // charger
+        String f = String.format(DefaultI18nInitializer.UNIQUE_BUNDLE_DEF,
+                                 bundleOutputName);
+        File defOut = new File(bundleOutputDir, f);
+        if (!silent) {
+            getLog().info("prepare i18n definition file in " +
+                          defOut.getAbsolutePath());
+        }
+        SortedProperties p = new SortedProperties(encoding, false);
+        p.setProperty(DefaultI18nInitializer.BUNDLE_DEF_LOCALES, bundles);
+        p.setProperty(DefaultI18nInitializer.BUNDLE_DEF_VERSION, version);
+        for (Entry<Locale, String> e : bundleDico.entrySet()) {
+            p.setProperty(DefaultI18nInitializer.BUNDLES_FOR_LOCALE +
+                          e.getKey().toString(), e.getValue());
+        }
+        FileOutputStream out = new FileOutputStream(defOut);
+        try {
+            p.store(out, null);
+        } finally {
+            out.close();
         }
     }
 

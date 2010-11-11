@@ -76,17 +76,6 @@ public class ParserXmlUserMojo extends AbstractParserXmlMojo {
     protected String coreRuleFile;
 
     /**
-     * Defines where included files will be copied.
-     * <p/>
-     * Knowing this permits us to parse included xml files only if they were
-     * modified from a previous build.
-     *
-     * @parameter expression="${i18n.cp}" default-value="${basedir}/target/classes"
-     * @since 2.0
-     */
-    protected File cp;
-
-    /**
      * Defines the file name of the getter where to put detected i18n keys while getter phase.
      *
      * @parameter expression="${i18n.outputGetter}" default-value="xmlUser.getter"

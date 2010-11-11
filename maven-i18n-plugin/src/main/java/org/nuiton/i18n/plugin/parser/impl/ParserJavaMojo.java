@@ -44,35 +44,40 @@ import java.io.InputStreamReader;
 import java.io.LineNumberReader;
 
 /**
- * Récupération des chaine a traduire depuis les fichiers java.
+ * To parse java files to detect new i18n keys.
  *
- * @author julien
+ * <b>Note: </b> this goal must always be invoked before the {@code process-resources}
+ * phase, otherwise all files will be considered as uptodate.
+ * 
+ * @author jruchaud <ruchaud@codelutin.com>
+ * @author tchemit <tchemit@codelutin.com>
  * @goal parserJava
  * @phase generate-resources
  */
 public class ParserJavaMojo extends AbstractI18nParserMojo {
 
     /**
-     * Source entries (src+includes+excludes) .
-     *
-     * @parameter expression="${i18n.defaultIncludes}" default-value="**\/*.java"
-     */
-    protected String defaultIncludes;
-
-    /**
-     * default src for an entry.
+     * Root directory of the default entry.
      *
      * @parameter expression="${i18n.defaultBasedir}" default-value="${basedir}/src/main/java"
      */
     protected File defaultBasedir;
 
     /**
-     * Repertoire sources des fichiers i18n.
+     * Default included files to process (ant-like expression).
      *
-     * @parameter expression="${i18n.cp}" default-value="${basedir}/target/classes"
-     * @required
+     * @parameter expression="${i18n.defaultIncludes}" default-value="**\/*.java"
      */
-    protected File cp;
+    protected String defaultIncludes;
+
+    /**
+     * Defines the file name of the getter where to put detected i18n keys
+     * while getter phase.
+     *
+     * @parameter expression="${i18n.outputGetter}" default-value="java.getter"
+     * @since 2.0
+     */
+    protected String outputGetter;
 
     @Override
     public String[] getDefaultIncludes() {
@@ -108,7 +113,7 @@ public class ParserJavaMojo extends AbstractI18nParserMojo {
 
     @Override
     protected String getOutGetter() {
-        return "java.getter";
+        return outputGetter;
     }
 
     @Override

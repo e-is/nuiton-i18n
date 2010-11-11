@@ -40,25 +40,10 @@ import java.util.Map;
 
 
 /**
- * Créer un bundle pour une application finale.
+ * Generates a unique bundle for a tapestry application.
  * <p/>
- * Cela génère un merge de tous les fichiers i18n utilisés en un seul.
- * <p/>
- * On utilise la dépendance sur les artifacts pour connaitre l'ordre le
- * chargement des bundles.
- * <p/>
- * Si dans un bundle childs, la valeur de la clef est vide, on conserve alors
- * celui du parent,
- * <p/>
- * Ainsi on obtient un bundle dont toutes les clefs sont traduites.
- * <p/>
- * Le but aussi d'utiliser un unique bundle est de gagner du temps au runtime
- * car la recherche des bundles devient trop couteuse en temps lorsque l'on a de
- * nombreuses dépendances (au dessus de 100 deps cela peut prendre plusieurs
- * secondes, ce qui 'est pas acceptable).
- * <p/>
- * On a ajoute un second mode d'initialisation dans la clesse I18n pour
- * n'utiliser qu'un seul bundle et courcircuiter le chargement couteux...
+ * <b>Note :</b> The mojo has nothing specific to tapestry and should be renamed
+ * (or removed since the {@code bundle} mojo do the same with more options)...
  *
  * @author tchemit <chemit@codelutin.com>
  * @goal tapestry-bundle
@@ -68,52 +53,7 @@ import java.util.Map;
  * @requiresDependencyResolution runtime
  * @since 1.2
  */
-public class TapestryBundleMojo extends AbstractI18nBundleMojo {
-
-    /**
-     * Repertoire ou generer les bundles.
-     *
-     * @parameter expression="${i18n.bundleOutputDir}" default-value="${basedir}/src/main/webapp/WEB-INF"
-     * @required
-     * @since 1.0.0
-     */
-    protected File bundleOutputDir;
-
-    /**
-     * Nom du bundle a generer.
-     *
-     * @parameter expression="${i18n.bundleOutputName}" default-value="app"
-     * @required
-     * @since 1.0.2
-     */
-    protected String bundleOutputName;
-
-    /**
-     * Un drapeau pour vérifier que les bundles ne contiennent pas d'entrées
-     * vides.
-     *
-     * @parameter expression="${i18n.checkBundle}" default-value="true"
-     * @required
-     * @since 1.0.0
-     */
-    protected boolean checkBundle;
-
-    /**
-     * Un drapeau pour afficher les entrées vides. (nécessite {@link
-     * #checkBundle} activé).
-     *
-     * @parameter expression="${i18n.showEmpty}" default-value="false"
-     * @required
-     * @since 1.0.0
-     */
-    protected boolean showEmpty;
-
-    @Override
-    public void init() throws Exception {
-        super.init();
-
-        createDirectoryIfNecessary(bundleOutputDir);
-    }
+public class TapestryBundleMojo extends AbstractMakeI18nBundleMojo {
 
     @Override
     protected void doAction() throws Exception {
@@ -185,9 +125,11 @@ public class TapestryBundleMojo extends AbstractI18nBundleMojo {
                         " (detected sentences : " + propertiesOut.size() + ")");
             }
             if (checkBundle) {
-                checkBundle(locale, propertiesOut, showEmpty);
+                checkBundle(locale, propertiesOut, showEmpty, unsafeMapping);
             }
         }
+
+        failsIfWarning();
 
         if (!silent && verbose) {
             getLog().info("done in " +
@@ -195,11 +137,12 @@ public class TapestryBundleMojo extends AbstractI18nBundleMojo {
         }
     }
 
+
     /**
      * @param root       le repertoire ou sont stockes les fichiers i18n
      * @param artifactId le nom de l'artifact
      * @param locale     le nom du bundle
-     * @param create     <code>true</code> pour creer le fichier si non present
+     * @param create     {@code true} pour creer le fichier si non present
      * @return le fichier i18n
      * @throws IOException si probleme lors de la creation du fichier
      */

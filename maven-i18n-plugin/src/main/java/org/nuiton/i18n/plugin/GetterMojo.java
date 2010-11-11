@@ -43,7 +43,9 @@ import java.util.Locale;
 public class GetterMojo extends AbstractI18nMojo {
 
     /**
-     * Conserve les fichiers de getters.
+     * To keep generated getter files.
+     * <p/>
+     * <b>Note: </b> By default, this property is not active.
      *
      * @parameter expression="${i18n.keepGetters}" default-value="false"
      */

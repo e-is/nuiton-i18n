@@ -82,12 +82,20 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
     public abstract FileUpdater newFileUpdater(SourceEntry entry);
 
     /**
-     * Active la modification de cle.
+     * Build directory (used to know if files in sources are up-to-date).
+     *
+     * @parameter expression="${i18n.cp}" default-value="${basedir}/target/classes"
+     */
+    protected File cp;
+    
+    /**
+     * To activate the modification of keys
      * <p/>
-     * Note: par defaut, on ne l'active pas (build sur serveur non ui).
+     * <b>Note :</b> By default not active, since it requires to have UI available
+     * and this is not acceptable for server build.
      * <p/>
-     * Note: Ce paramètre n'est plus actif, la fonctionnalité n'est plus
-     * disponible et sera remplacé par un autre goal.
+     * <b>Note :</b> At the moment the fully fonctionnality is no more available
+     * and will be recode in a separated goal (one day...)
      *
      * @parameter expression="${i18n.keysModifier}" default-value="false"
      * @deprecated since 1.2, will no more used
@@ -96,24 +104,24 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
     protected boolean keysModifier;
 
     /**
-     * treate default entry
+     * To treate default entry offered by the mojo.
      *
      * @parameter expression="${i18n.treateDefaultEntry}" default-value="true"
      */
     protected boolean treateDefaultEntry;
 
     /**
-     * Source entries (src+includes+excludes) .
+     * Source entries (src+includes+excludes) to process.
      *
      * @parameter expression="${i18n.entries}"
      */
     protected I18nSourceEntry[] entries;
 
     /**
-     * flag to display touched files while parsing.
+     * Flag to display touched files while parsing.
      * <p/>
-     * Note: the value will be always <code>true</code> if {@link #verbose} is
-     * set at <code>true</code>.
+     * Note: the value will be always {@code true} if {@link #verbose} is
+     * set at {@code true}.
      *
      * @parameter expression="${i18n.showTouchedFiles}" default-value="${maven.verbose}"
      * @since 0.9
@@ -121,7 +129,7 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
     protected boolean showTouchedFiles;
 
     /**
-     * flag to save previous getter in a backup before doing parsing.
+     * Flag to save previous getter in a backup before doing parsing.
      * <p/>
      * Note: by default, do not perform backup (but it was here originaly so let
      * it possible...)

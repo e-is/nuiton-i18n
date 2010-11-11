@@ -48,9 +48,11 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * Detects any i18n artifacts and store the result as a file.
+ * Detects any i18n artifacts in the dependencies of the project and store
+ * their references in a file.
  * <p/>
- * Created: 24 déc. 2009
+ * The generated file will be used by {@code bundle} mojo to generate the final
+ * aggregated bundle.
  *
  * @author tchemit <chemit@codelutin.com>
  * @goal collect-i18n-artifacts

@@ -34,14 +34,18 @@ import org.nuiton.plugin.PluginWithEncoding;
 import java.io.File;
 import java.io.IOException;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Properties;
 import java.util.SortedSet;
+import java.util.TreeSet;
 
 /**
- * Classe permettant d'obenir les parametres pendant les différentes phases du
- * plugin.
+ * Lower level i18n mojo abstraction.
+ * <p/>
+ * We defines here all commons parameters and shared behaviour.
  *
- * @author julien
+ * @author tchemit <chemit@codelutin.com>
+ * @author jruchaud <ruchaud@codelutin.com>
  */
 public abstract class AbstractI18nMojo extends AbstractPlugin implements PluginWithEncoding {
 
@@ -58,7 +62,9 @@ public abstract class AbstractI18nMojo extends AbstractPlugin implements PluginW
     protected MavenProject project;
 
     /**
-     * Nom du projet.
+     * Name to use as prefix of generated files.
+     * <p/>
+     * <b>Note :</b> By default, use the artifact id.
      *
      * @parameter expression="${i18n.artifactId}" default-value="${project.artifactId}"
      * @readonly
@@ -66,8 +72,10 @@ public abstract class AbstractI18nMojo extends AbstractPlugin implements PluginW
     protected String artifactId;
 
     /**
-     * Langues des bundles generes.
+     * Locales to treate, separated by comma.
      * <p/>
+     * Example :
+     * <pre>fr_FR,en_GB</pre>
      *
      * @parameter expression="${i18n.bundles}" default-value="fr_FR,en_GB"
      * @required
@@ -75,7 +83,7 @@ public abstract class AbstractI18nMojo extends AbstractPlugin implements PluginW
     protected String bundles;
 
     /**
-     * Repertoire sources des fichiers i18n.
+     * Directory where to find project i18n files.
      *
      * @parameter expression="${i18n.src}" default-value="${basedir}/src/main/resources/i18n"
      * @required
@@ -83,7 +91,7 @@ public abstract class AbstractI18nMojo extends AbstractPlugin implements PluginW
     protected File src;
 
     /**
-     * Repertoire des fichiers generes i18n.
+     * Directory where to generate i18n files.
      *
      * @parameter expression="${i18n.out}" default-value="${basedir}/target/generated-sources/i18n"
      * @required
@@ -91,7 +99,7 @@ public abstract class AbstractI18nMojo extends AbstractPlugin implements PluginW
     protected File out;
 
     /**
-     * encoding a utiliser pour charger et sauver les bundles
+     * Encoding used to load and store files.
      * <p/>
      * <b>Note:</b> If nothing is filled here, we will use the system
      * property {@code file.encoding}.
@@ -102,26 +110,26 @@ public abstract class AbstractI18nMojo extends AbstractPlugin implements PluginW
     protected String encoding;
 
     /**
-     * Met les fichiers generes dans le repertoire des sources i18n.
+     * To update generated files to user i18n files.
      * <p/>
-     * Note: Par défaut active, pour pouvoir paquager avec les bundles mis a
-     * jour.
+     * <b>Note :</b> By default, this is active, in order to have a project uptodate
+     * with last i18n bundles detected.
      *
      * @parameter expression="${i18n.genSrc}" default-value="true"
      */
     protected boolean genSrc;
 
     /**
-     * verbose flag
+     * Verbose flag.
      * <p/>
-     * Note: si non renseigne, on utilise la propiété <code>maven.verbose</code>.
+     * <b>Note :</b> if not setted, we used the {@code maven.verbose} property.
      *
      * @parameter expression="${i18n.verbose}" default-value="${maven.verbose}"
      */
     protected boolean verbose;
 
     /**
-     * silent flag
+     * Silent flag to see only errors in console.
      *
      * @parameter expression="${i18n.silent}" default-value="false"
      * @since 1.0.0-rc-5
@@ -129,21 +137,22 @@ public abstract class AbstractI18nMojo extends AbstractPlugin implements PluginW
     protected boolean silent;
 
     /**
-     * ne conserve que les clef scannees (et donc traite tous les fichiers)
+     * Strict mode to only keep in user i18n detected i18n keys and remove obsolete keys.
      * <p/>
-     * <p/>
-     * Note : par default, on ne l'active car rescanne tous les fichiers. s
+     * <b>Note :</b> By default not active. Use this with care since it can
+     * delete keys. Moreover if this flag is activated, then all files will be parsed.
      *
      * @parameter expression="${i18n.strictMode}" default-value="false"
      */
     protected boolean strictMode;
 
-    /** les locales a traiter */
+    /** locales to process */
     protected Locale[] locales;
 
 
     @Override
     protected boolean checkPackaging() {
+
         // nothing to do on a pom module
         return !acceptPackaging(Packaging.pom);
     }
@@ -169,8 +178,8 @@ public abstract class AbstractI18nMojo extends AbstractPlugin implements PluginW
     }
 
     /**
-     * @return <code>true</code> si des getters ont etes enregistres pendant le
-     *         cycle de vie, <code>false</code> sinon.
+     * @return {@code true} si des getters ont etes enregistres pendant le
+     *         cycle de vie, {@code false} sinon.
      */
     protected boolean needGeneration() {
         boolean needGeneration = NB_GETTER_FILES > 0;
@@ -191,7 +200,7 @@ public abstract class AbstractI18nMojo extends AbstractPlugin implements PluginW
      * @param root       le repertoire ou sont stockes les fichiers i18n
      * @param artifactId le nom de l'artifact
      * @param locale     le nom du bundle
-     * @param create     <code>true</code> pour creer le fichier si non present
+     * @param create     {@code true} pour creer le fichier si non present
      * @return le fichier i18n
      * @throws IOException si probleme lors de la creation du fichier
      */
@@ -209,7 +218,7 @@ public abstract class AbstractI18nMojo extends AbstractPlugin implements PluginW
     /**
      * @param root   le repertoire ou sont stockes les fichiers getter
      * @param getter le nom du getter
-     * @param create <code>true</code> pour creer le fichier si non present
+     * @param create {@code true} pour creer le fichier si non present
      * @return le fichier i18n
      * @throws IOException si probleme lors de la creation du fichier
      */
@@ -223,14 +232,24 @@ public abstract class AbstractI18nMojo extends AbstractPlugin implements PluginW
         return file;
     }
 
-    protected boolean checkBundle(Locale locale, Properties propertiesOut,
-                               boolean showEmpty) {
+    protected void checkBundle(Locale locale,
+                               Properties propertiesOut,
+                               boolean showEmpty,
+                               Map<Locale, SortedSet<String>> unsafeHolder) {
 
-        boolean safe = true;
         // on verifie qu'il n'y a pas de traduction vide
         SortedSet<String> emptyEntries = PluginHelper.getEmptyKeys(propertiesOut);
         if (!emptyEntries.isEmpty()) {
-            safe=false;
+            if (unsafeHolder != null) {
+
+                // push empties i18n keys in the holder
+                SortedSet<String> empties = unsafeHolder.get(locale);
+                if (empties == null) {
+                    empties = new TreeSet<String>();
+                    unsafeHolder.put(locale, empties);
+                }
+                empties.addAll(emptyEntries);
+            }
             StringBuilder buffer = new StringBuilder();
             int size = emptyEntries.size();
             buffer.append("bundle ");
@@ -261,7 +280,6 @@ public abstract class AbstractI18nMojo extends AbstractPlugin implements PluginW
                               " entries).");
             }
         }
-        return safe;
     }
 
 

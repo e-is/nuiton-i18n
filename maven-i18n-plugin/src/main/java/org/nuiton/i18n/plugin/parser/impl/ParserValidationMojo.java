@@ -42,9 +42,9 @@ import java.net.URLConnection;
 
 /**
  * Find i18n keys from xworks xml validation files.
- *
+ * <p/>
  * <b>Note: </b> this goal must always be invoked before the {@code process-resources}
- * phase, otherwise all files will be considered as uptodate. 
+ * phase, otherwise all files will be considered as uptodate.
  *
  * @author tchemit <chemit@codelutin.com>
  * @goal parserValidation
@@ -55,18 +55,19 @@ public class ParserValidationMojo extends AbstractParserXmlMojo {
     final URL xworksResource = getClass().getResource("/xwork-validator-1.0.2.dtd");
 
     /**
-     * Source entries (src+includes+excludes) .
+     * Root directory of the default entry.
+     *
+     * @parameter expression="${i18n.defaultBasedir}" default-value="${basedir}/src/main/resources"
+     * @required
+     */
+    protected File defaultBasedir;
+
+    /**
+     * Default included files to process (ant-like expression).
      *
      * @parameter expression="${i18n.defaultIncludes}" default-value="**\/**-validation.xml"
      */
     protected String defaultIncludes;
-
-    /**
-     * Where jaxx files should have been generated.
-     *
-     * @parameter expression="${i18n.cp}" default-value="${basedir}/target/classes"
-     */
-    protected File cp;
 
     /**
      * Defines the core rules file used to detect i18n keys in xml validation
@@ -81,14 +82,6 @@ public class ParserValidationMojo extends AbstractParserXmlMojo {
     protected String coreRuleFile;
 
     /**
-     * default src for an entry.
-     *
-     * @parameter expression="${i18n.defaultBasedir}" default-value="${basedir}/src/main/resources"
-     * @required
-     */
-    protected File defaultBasedir;
-
-    /**
      * Always use the local xowrks dtd to increase performance.
      *
      * @parameter expression="${i18n.useLocalResolver}" default-value="true"
@@ -97,7 +90,8 @@ public class ParserValidationMojo extends AbstractParserXmlMojo {
     protected boolean useLocalResolver;
 
     /**
-     * Defines the file name of the getter where to put detected i18n keys while getter phase.
+     * Defines the file name of the getter where to put detected i18n keys
+     * while getter phase.
      *
      * @parameter expression="${i18n.outputGetter}" default-value="validation.getter"
      * @since 2.0

@@ -33,9 +33,10 @@ import java.util.Arrays;
 import java.util.Locale;
 
 /**
- * Merge des fichiers de propriétés avec les anciens.
+ * Merge new generated i18n bundles with older existing ones.
  *
- * @author julien
+ * @author jruchaud <ruchaud@codelutin.com>
+ * @author chemit <chemit@codelutin.com>
  * @goal gen
  * @phase generate-resources
  * @execute goal=get
@@ -43,8 +44,7 @@ import java.util.Locale;
 public class GenerateMojo extends AbstractI18nMojo {
 
     /**
-     * Un drapeau pour vérifier que les bundles ne contiennent pas d'entrées
-     * vides.
+     * A flag to check that bundles are complete (no missing i18n translations).
      *
      * @parameter expression="${i18n.checkBundle}" default-value="true"
      * @required
@@ -53,8 +53,9 @@ public class GenerateMojo extends AbstractI18nMojo {
     protected boolean checkBundle;
 
     /**
-     * Un drapeau pour afficher les entrées vides. (nécessite {@link
-     * #checkBundle} activé).
+     * A flag to show missing i18n translation.
+     * <p/>
+     * <b>Note :</b> Need the {@link #checkBundle} to be activated).
      *
      * @parameter expression="${i18n.showEmpty}" default-value="false"
      * @required
@@ -63,16 +64,18 @@ public class GenerateMojo extends AbstractI18nMojo {
     protected boolean showEmpty;
 
     /**
-     * conserve les anciens fichiers de traduction avec un suffix ~
+     * To keep a backup of old i18n bundles (suffiex by a {@code ~}).
      * <p/>
-     * Note: par defaut, on ne l'active pas.
+     * <b>Note: </b> By default, this property is not active.
      *
      * @parameter expression="${i18n.keepBackup}" default-value="false"
      */
     protected boolean keepBackup;
 
     /**
-     * Conserve les fichiers de getters.
+     * To keep generated getter files.
+     * <p/>
+     * <b>Note: </b> By default, this property is not active.
      *
      * @parameter expression="${i18n.keepGetters}" default-value="false"
      */
@@ -153,7 +156,7 @@ public class GenerateMojo extends AbstractI18nMojo {
             }
 
             if (checkBundle) {
-                checkBundle(locale, propertiesOut, showEmpty);
+                checkBundle(locale, propertiesOut, showEmpty, null);
             }
 
             if (genSrc) {
