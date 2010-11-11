@@ -25,6 +25,7 @@
 
 package org.nuiton.i18n.plugin.bundle;
 
+import org.apache.maven.plugin.MojoFailureException;
 import org.nuiton.i18n.bundle.I18nBundleEntry;
 import org.nuiton.i18n.bundle.I18nBundleUtil;
 import org.nuiton.i18n.init.DefaultI18nInitializer;
@@ -133,6 +134,18 @@ public class BundleMojo extends AbstractI18nBundleMojo {
      */
     protected boolean generateDefinitionFile;
 
+    /**
+     * A flag to make the build fails if there is some warnings while generating
+     * bundle, says when it misses some translations.
+     * <p/>
+     * <b>Note :</b> This parameter should be used in a release profile to
+     * ensure bundles are complete.
+     *
+     * @parameter expression="${i18n.failsIfWarning}" default-value="false"
+     * @since 2.0
+     */
+    protected boolean failsIfWarning;
+
     @Override
     public void init() throws Exception {
         super.init();
@@ -167,6 +180,7 @@ public class BundleMojo extends AbstractI18nBundleMojo {
         Map<Locale, String> bundleDico =
                 new LinkedHashMap<Locale, String>(locales.length);
 
+        List<Locale> unsafeLocales = new ArrayList<Locale>();
         for (Locale locale : locales) {
 
             long t0 = System.nanoTime();
@@ -227,13 +241,23 @@ public class BundleMojo extends AbstractI18nBundleMojo {
                         PluginHelper.convertTime(t0, System.nanoTime()) +
                         " (detected sentences : " + propertiesOut.size() + ")");
             }
-            if (checkBundle) {
-                checkBundle(locale, propertiesOut, showEmpty);
+            if (checkBundle || failsIfWarning) {
+                boolean localSafe =
+                        checkBundle(locale, propertiesOut, showEmpty);
+                if (!localSafe) {
+                    unsafeLocales.add(locale);
+                }
             }
         }
 
+        if (failsIfWarning && !unsafeLocales.isEmpty()) {
+
+            // there is at least one not complete bundle, faisl the build
+            throw new MojoFailureException("Bundles for locale(s) " + unsafeLocales + " are not complete");
+        }
+        
         if (generateDefinitionFile) {
-            
+
             // ecriture du ficher des definitions i18n (permet de faire une
             // recherche exacte sur un fichier puis d'en deduire les bundles a
             // charger

@@ -223,11 +223,14 @@ public abstract class AbstractI18nMojo extends AbstractPlugin implements PluginW
         return file;
     }
 
-    protected void checkBundle(Locale locale, Properties propertiesOut,
+    protected boolean checkBundle(Locale locale, Properties propertiesOut,
                                boolean showEmpty) {
+
+        boolean safe = true;
         // on verifie qu'il n'y a pas de traduction vide
         SortedSet<String> emptyEntries = PluginHelper.getEmptyKeys(propertiesOut);
         if (!emptyEntries.isEmpty()) {
+            safe=false;
             StringBuilder buffer = new StringBuilder();
             int size = emptyEntries.size();
             buffer.append("bundle ");
@@ -258,6 +261,7 @@ public abstract class AbstractI18nMojo extends AbstractPlugin implements PluginW
                               " entries).");
             }
         }
+        return safe;
     }
 
 
