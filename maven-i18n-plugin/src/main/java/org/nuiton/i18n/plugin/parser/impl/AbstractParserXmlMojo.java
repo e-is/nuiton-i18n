@@ -1,0 +1,370 @@
+/*
+ * #%L
+ * I18n :: Maven Plugin
+ * 
+ * $Id$
+ * $HeadURL$
+ * %%
+ * Copyright (C) 2007 - 2010 CodeLutin
+ * %%
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Lesser General Public License as 
+ * published by the Free Software Foundation, either version 3 of the 
+ * License, or (at your option) any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Lesser Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Lesser Public 
+ * License along with this program.  If not, see
+ * <http://www.gnu.org/licenses/lgpl-3.0.html>.
+ * #L%
+ */
+
+package org.nuiton.i18n.plugin.parser.impl;
+
+import org.apache.commons.lang.StringUtils;
+import org.apache.maven.plugin.MojoFailureException;
+import org.apache.maven.plugin.logging.Log;
+import org.nuiton.i18n.plugin.parser.AbstractFileParser;
+import org.nuiton.i18n.plugin.parser.AbstractI18nParserMojo;
+import org.nuiton.i18n.plugin.parser.FileParser;
+import org.nuiton.i18n.plugin.parser.ParserException;
+import org.nuiton.io.SortedProperties;
+import org.w3c.dom.Document;
+import org.w3c.dom.Node;
+import org.w3c.dom.NodeList;
+
+import javax.xml.namespace.NamespaceContext;
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.parsers.ParserConfigurationException;
+import javax.xml.xpath.XPath;
+import javax.xml.xpath.XPathConstants;
+import javax.xml.xpath.XPathExpression;
+import javax.xml.xpath.XPathFactory;
+import java.io.BufferedInputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+
+/**
+ * Abstract xml parser mojo.
+ *
+ * @author tchemit <chemit@codelutin.com>
+ * @author jruchaud <ruchaud@codelutin.com>
+ * @since 2.0
+ */
+public abstract class AbstractParserXmlMojo extends AbstractI18nParserMojo {
+
+    /** Taille du buffer pour les lectures/écritures */
+    protected static final int BUFFER_SIZE = 8 * 1024;
+
+    /** available rules to detect i18n keys in xml files. */
+    protected String rules;
+
+    /** XPath factory used to detect i18n keys in xml files. */
+    protected XPathFactory factory;
+
+    /** Document builder factory to load xml files. */
+    protected DocumentBuilderFactory documentBuilderFactory;
+
+    /**
+     * Extra rules files to use for detecting i18n keys in xml validation files.
+     * <p/>
+     * <b>Note : </b> If the {@code coreRulesFile} is not defined, then you must
+     * fill this parameter.
+     *
+     * @parameter
+     * @since 2.0
+     */
+    protected String[] userRulesFiles;
+
+    /**
+     * Defines namespaces mapping if needed.
+     * <p/>
+     * Example :
+     * <pre>
+     * &lt;namespaces&gt;
+     * &lt;s&gt;http://java.sun.com/xml/ns/j2ee/web-jsptaglibrary_2_0.xsd&lt;/s&gt;
+     * &lt;/namespaces&gt;
+     * </pre>
+     *
+     * @parameter
+     * @since 2.0
+     */
+    protected Map<String, String> namespaces;
+
+    protected abstract String getCoreRuleFile();
+
+    protected abstract XmlFileParser newXmlFileParser(XPath xpath,
+                                                      DocumentBuilder builder);
+
+    /**
+     * Obtain the list of files which define rules to apply.
+     *
+     * @return the list of path to rule files to used.
+     */
+    protected List<String> getRulefiles() {
+        List<String> result = new ArrayList<String>();
+
+        // load optional core rule file
+        String s = getCoreRuleFile();
+        if (!StringUtils.isEmpty(s)) {
+            result.add(s);
+        }
+
+        // load user rile files
+        String[] userFiles = getUserRuleFiles();
+        if (userFiles != null) {
+            for (String f : userFiles) {
+                if (!StringUtils.isEmpty(f)) {
+                    result.add(f);
+                }
+            }
+        }
+        return result;
+    }
+
+    @Override
+    public void init() throws Exception {
+        super.init();
+        factory = XPathFactory.newInstance();
+
+        List<String> files = getRulefiles();
+
+        if (files.isEmpty()) {
+
+            // no rules file defined
+            throw new MojoFailureException("No rules files defined, fill the coreRulesFile or userRulesFiles parameters");
+        }
+
+        rules = loadRules(files);
+
+        documentBuilderFactory = DocumentBuilderFactory.newInstance();
+        documentBuilderFactory.setNamespaceAware(true);
+        documentBuilderFactory.setValidating(false);
+        documentBuilderFactory.setCoalescing(false);
+        documentBuilderFactory.setIgnoringComments(true);
+    }
+
+    public final String[] getUserRuleFiles() {
+        return userRulesFiles;
+    }
+
+    @Override
+    public final FileParser newFileParser() {
+
+        DocumentBuilder builder;
+        try {
+            // never forget this!
+            builder = documentBuilderFactory.newDocumentBuilder();
+
+        } catch (ParserConfigurationException ex) {
+            throw new IllegalStateException(
+                    "could not load DocumentBuilder for reason " +
+                    ex.getMessage(), ex);
+        }
+        XPath xpath = factory.newXPath();
+
+        return newXmlFileParser(xpath, builder);
+    }
+
+    protected String loadRules(List<String> files) {
+
+        List<String> rules = new ArrayList<String>();
+
+        boolean verbose = !isSilent() && isVerbose();
+
+        for (String file : files) {
+
+            getLog().info("Load rules file " + file);
+
+            try {
+                String fileRules = loadRulesFile(file);
+                rules.add(fileRules);
+
+                if (verbose) {
+                    getLog().info("Rules for file [" + file + "] : " + fileRules);
+                }
+
+            } catch (IOException e) {
+                throw new ParserException(e);
+            }
+        }
+
+        String result = StringUtils.join(rules, " | ");
+        if (verbose) {
+            getLog().info("Loaded rules : " + result);
+        }
+        return result;
+    }
+
+    protected String loadRulesFile(String fileRules) throws IOException {
+        File f = new File(fileRules);
+
+        InputStream inputStream;
+        if (f.exists()) {
+
+            // load from a file
+            try {
+                inputStream = new FileInputStream(f);
+            } catch (FileNotFoundException e) {
+                throw new ParserException(e);
+            }
+        } else {
+
+            // load from classpath
+            ClassLoader classLoader = getClass().getClassLoader();
+            inputStream = classLoader.getResourceAsStream(fileRules);
+        }
+        if (inputStream == null) {
+            throw new ParserException(
+                    "could not found file of rules : " + fileRules);
+        }
+
+        inputStream = new BufferedInputStream(inputStream);
+
+        try {
+            // Lecture
+            String readInputStream;
+            readInputStream = readInputStream(inputStream);
+            return readInputStream;
+        } catch (IOException e) {
+            throw new ParserException(e);
+        } finally {
+            inputStream.close();
+        }
+    }
+
+    /**
+     * Permet la lecture d'un InputStream et Suppressions.
+     *
+     * @param in le flux entrant
+     * @return le contenu du flux
+     * @throws IOException si problème de lecture dans flux entrant
+     */
+    private String readInputStream(InputStream in) throws IOException {
+        StringBuilder sb = new StringBuilder();
+        byte[] buffer = new byte[BUFFER_SIZE];
+        while (in.read(buffer, 0, BUFFER_SIZE) != -1) {
+            String tmp = new String(buffer);
+            sb.append(tmp);
+        }
+        in.close();
+        // Suppression
+        String txt = sb.toString().trim();
+
+        // suppression des commentaires
+        txt = txt.replaceAll("#.*\n", "");
+
+        // contruction du xpath avec des ou
+        txt = txt.replaceAll("\\s+", " | ");
+
+        // suppression des ou de début et de fin
+        txt = txt.replaceAll("(^ \\| )|( \\| $)", "");
+        return txt;
+    }
+
+    public static abstract class XmlFileParser extends AbstractFileParser {
+
+        private final XPath xpath;
+
+        private final String rules;
+
+        private final DocumentBuilder builder;
+
+        private final Map<String, String> namespaces;
+
+        private final Map<String, String> namespaces2;
+
+        /**
+         * Fonction d'extraction de la chaine
+         *
+         * @param i18nString le clef i18n
+         * @return la chaine
+         */
+        public abstract String extract(String i18nString);
+
+        public XmlFileParser(Log log,
+                             String encoding,
+                             SortedProperties oldParser,
+                             boolean showTouchedFiles,
+                             String rules,
+                             XPath xpath,
+                             DocumentBuilder builder, Map<String, String> namespaces) {
+            super(log, encoding, oldParser, showTouchedFiles);
+            this.xpath = xpath;
+            this.rules = rules;
+            this.builder = builder;
+
+            if (namespaces != null && !namespaces.isEmpty()) {
+                this.namespaces = namespaces;
+                namespaces2 = new TreeMap<String, String>();
+                for (Map.Entry<String, String> e : namespaces.entrySet()) {
+                    namespaces2.put(e.getValue(), e.getKey());
+                }
+                NamespaceContext ctx = new NamespaceContext() {
+                    public String getNamespaceURI(String prefix) {
+                        return XmlFileParser.this.namespaces.get(prefix);
+//                        return getNamespaceForPrefix(prefix, doc);
+                    }
+
+                    @Override
+                    public String getPrefix(String namespaceURI) {
+                        return namespaces2.get(namespaceURI);
+                    }
+
+                    @Override
+                    public Iterator<?> getPrefixes(String namespaceURI) {
+                        return null;
+                    }
+                };
+                xpath.setNamespaceContext(ctx);
+            } else {
+                namespaces2 = null;
+                this.namespaces = null;
+            }
+        }
+
+        @Override
+        public void parseFile(File file) throws IOException {
+
+            try {
+
+                // Recherche des clés à partir d'un xpath
+                Document doc = builder.parse(file.getAbsolutePath());
+                XPathExpression expression = xpath.compile(rules);
+                NodeList list = (NodeList)
+                        expression.evaluate(doc, XPathConstants.NODESET);
+                getLog().info("Detected nodes [" + file + "] : " + list.getLength());
+                for (int index = 0; index < list.getLength(); index++) {
+                    Node node = list.item(index);
+
+                    parseLine(file, node.getTextContent());
+                }
+            } catch (Exception e) {
+                throw new ParserException(e);
+            }
+        }
+
+        @Override
+        public void parseLine(File file, String key) throws IOException {
+
+            key = extract(key);
+            if (key != null) {
+                setTouched(true);
+                registerKey(key);
+            }
+        }
+    }
+}

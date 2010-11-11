@@ -37,7 +37,9 @@ import java.util.regex.Pattern;
  * @author tchemit <chemit@codelutin.com>
  * @goal parserJavaActionConfig
  * @phase generate-resources
+ * @deprecated since 2.0, will not be replaced (was used by {@code jaxx-swing-action} project which is dead...)
  */
+@Deprecated
 public class ParserJavaActionConfigMojo extends ParserJavaMojo {
 
     protected static final Pattern MATCH_PATTERN = Pattern.compile("(name|shortDescription|longDescription|name2|shortDescription2|longDescription2)\\s*=\\s*\"([\\w|\\.]+)\"(|\\s*|\\s*,\\s*$)");

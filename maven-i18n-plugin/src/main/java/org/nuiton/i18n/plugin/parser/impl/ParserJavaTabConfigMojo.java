@@ -31,7 +31,9 @@ package org.nuiton.i18n.plugin.parser.impl;
  * @author tchemit <chemit@codelutin.com>
  * @goal parserJavaTabConfig
  * @phase generate-resources
+ * @deprecated since 2.0, will not be replaced (was used by {@code jaxx-swing-action} project which is dead...)
  */
+@Deprecated
 public class ParserJavaTabConfigMojo extends ParserJavaActionConfigMojo {
 
     @Override

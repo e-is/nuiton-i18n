@@ -53,7 +53,9 @@ import java.io.InputStream;
  * Récupération des chaines à traduire depuis les fichiers xml.
  *
  * @author julien
+ * @deprecated since 2.0, prefer use the {@link AbstractParserXmlMojo} instead.
  */
+@Deprecated
 public abstract class ParserXmlMojo extends AbstractI18nParserMojo {
 
     /** Taille du buffer pour les lectures/écritures */
@@ -91,7 +93,6 @@ public abstract class ParserXmlMojo extends AbstractI18nParserMojo {
         try {
             // never forget this!
             builder = documentBuilderFactory.newDocumentBuilder();
-
         } catch (ParserConfigurationException ex) {
             throw new IllegalStateException(
                     "could not load DocumentBuilder for reason " +

@@ -41,17 +41,16 @@ import java.net.URL;
 import java.net.URLConnection;
 
 /**
- * Récupération des chaine à traduire depuis les fichiers xml de validation.
- * <p/>
- * Le goal doit etre execute avant que les resources soient copiees dans
- * target/classes pour rendre operatne le file updater (sinon lesfichiers sont
- * toujours a jour...)
+ * Find i18n keys from xworks xml validation files.
+ *
+ * <b>Note: </b> this goal must always be invoked before the {@code process-resources}
+ * phase, otherwise all files will be considered as uptodate. 
  *
  * @author tchemit <chemit@codelutin.com>
  * @goal parserValidation
  * @phase generate-resources
  */
-public class ParserValidationMojo extends ParserXmlMojo {
+public class ParserValidationMojo extends AbstractParserXmlMojo {
 
     final URL xworksResource = getClass().getResource("/xwork-validator-1.0.2.dtd");
 
@@ -70,11 +69,16 @@ public class ParserValidationMojo extends ParserXmlMojo {
     protected File cp;
 
     /**
-     * Regles xml.
+     * Defines the core rules file used to detect i18n keys in xml validation
+     * files.
+     * <p/>
+     * <b>Note :</b> If you do not want to use it, set it to empty and fill the
+     * {@link #userRulesFiles} parameter.
      *
-     * @parameter expression="${i18n.rulesValidation}" default-value="validation.rules"
+     * @parameter expression="${i18n.coreRuleFile}" default-value="validation.rules"
+     * @since 2.0
      */
-    protected String rulesValidation;
+    protected String coreRuleFile;
 
     /**
      * default src for an entry.
@@ -91,6 +95,15 @@ public class ParserValidationMojo extends ParserXmlMojo {
      * @since 1.6.0
      */
     protected boolean useLocalResolver;
+
+    /**
+     * Defines the file name of the getter where to put detected i18n keys while getter phase.
+     *
+     * @parameter expression="${i18n.outputGetter}" default-value="validation.getter"
+     * @since 2.0
+     */
+    protected String outputGetter;
+
 
     @Override
     public String[] getDefaultIncludes() {
@@ -122,17 +135,12 @@ public class ParserValidationMojo extends ParserXmlMojo {
 
     @Override
     protected String getOutGetter() {
-        return "validation.getter";
+        return outputGetter;
     }
 
     @Override
-    protected String getFileRules() {
-        return rulesValidation;
-    }
-
-    @Override
-    protected String getCoreFileRules() {
-        return "validation.rules";
+    protected String getCoreRuleFile() {
+        return coreRuleFile;
     }
 
     protected XmlFileParser newXmlFileParser(final XPath xpath,
@@ -147,7 +155,7 @@ public class ParserValidationMojo extends ParserXmlMojo {
                                  showTouchedFiles,
                                  rules,
                                  xpath,
-                                 builder) {
+                                 builder, namespaces) {
             @Override
             public String extract(String i18nString) {
                 String s = null;
