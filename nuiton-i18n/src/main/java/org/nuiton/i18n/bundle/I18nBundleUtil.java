@@ -283,7 +283,7 @@ public class I18nBundleUtil {
      * Teste si un ensemble de bundles contient au moins une entrée.
      *
      * @param bundles les bundles a parcourir
-     * @return <code>true</code> si aucune entree trouvee, <code>false</code>
+     * @return {@code true} si aucune entree trouvee, {@code false}
      *         autrement.
      */
     public static boolean isEmpty(I18nBundle... bundles) {

@@ -99,7 +99,7 @@ public class I18nBundleEntry implements Comparable<I18nBundleEntry> {
      *
      * @param locale the locale to match
      * @param scope  the highest scope to match
-     * @return <code>true</code> if the entry match the scope and locale *
+     * @return {@code true} if the entry match the scope and locale *
      */
     public boolean matchLocale(Locale locale, I18nBundleScope scope) {
         if (this.locale == null) {
