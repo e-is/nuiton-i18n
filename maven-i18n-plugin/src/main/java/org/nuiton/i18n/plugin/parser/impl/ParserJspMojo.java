@@ -2,8 +2,8 @@
  * #%L
  * I18n :: Maven Plugin
  * 
- * $Id: ParserValidationMojo.java 1800 2010-11-11 13:02:21Z tchemit $
- * $HeadURL: http://svn.nuiton.org/svn/i18n/trunk/maven-i18n-plugin/src/main/java/org/nuiton/i18n/plugin/parser/impl/ParserValidationMojo.java $
+ * $Id$
+ * $HeadURL$
  * %%
  * Copyright (C) 2007 - 2010 CodeLutin
  * %%
