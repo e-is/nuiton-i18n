@@ -87,7 +87,7 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
      * @parameter expression="${i18n.cp}" default-value="${basedir}/target/classes"
      */
     protected File cp;
-    
+
     /**
      * To activate the modification of keys
      * <p/>
@@ -202,6 +202,11 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
         parserExecutor = new ParserExecutor(this);
     }
 
+    protected boolean onEnterEntry(I18nSourceEntry entry) {
+        boolean skip = entry.init(this);
+        return skip;
+    }
+
     @Override
     protected void doAction() throws Exception {
         if (keysModifier) {
@@ -241,7 +246,7 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
 
         for (I18nSourceEntry entry : entries) {
 
-            boolean skip = entry.init(this);
+            boolean skip = onEnterEntry(entry);
 
             if (skip) {
                 if (!silent && verbose) {
