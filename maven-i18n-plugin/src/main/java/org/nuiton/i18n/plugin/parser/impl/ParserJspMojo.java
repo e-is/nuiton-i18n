@@ -152,7 +152,9 @@ public class ParserJspMojo extends AbstractParserXmlMojo {
                                  showTouchedFiles,
                                  rules,
                                  xpath,
-                                 builder, namespaces) {
+                                 builder,
+                                 namespaces,
+                                 isVerbose()) {
 
             @Override
             public File prepareFile(File file) throws IOException {

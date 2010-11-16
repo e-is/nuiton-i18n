@@ -287,6 +287,7 @@ public abstract class AbstractParserXmlMojo extends AbstractI18nParserMojo {
 
         private final Map<String, String> namespaces2;
 
+        private final boolean verbose;
         /**
          * Fonction d'extraction de la chaine
          *
@@ -301,11 +302,14 @@ public abstract class AbstractParserXmlMojo extends AbstractI18nParserMojo {
                              boolean showTouchedFiles,
                              String rules,
                              XPath xpath,
-                             DocumentBuilder builder, Map<String, String> namespaces) {
+                             DocumentBuilder builder,
+                             Map<String, String> namespaces,
+                             boolean verbose) {
             super(log, encoding, oldParser, showTouchedFiles);
             this.xpath = xpath;
             this.rules = rules;
             this.builder = builder;
+            this.verbose = verbose;
 
             if (namespaces != null && !namespaces.isEmpty()) {
                 this.namespaces = namespaces;
@@ -356,12 +360,15 @@ public abstract class AbstractParserXmlMojo extends AbstractI18nParserMojo {
             try {
 
                 // Recherche des clés à partir d'un xpath
+                if (verbose) {
+                    getLog().info("Start parsing file " + fileToProcess);
+                }
                 Document doc = builder.parse(fileToProcess.getAbsolutePath());
                 XPathExpression expression = xpath.compile(rules);
                 NodeList list = (NodeList)
                         expression.evaluate(doc, XPathConstants.NODESET);
-                if (getLog().isDebugEnabled()) {
-                    getLog().debug("Detected nodes [" + file + "] : " + list.getLength());
+                if (verbose) {
+                    getLog().info("Detected nodes [" + file + "] : " + list.getLength());
                 }
                 for (int index = 0; index < list.getLength(); index++) {
                     Node node = list.item(index);

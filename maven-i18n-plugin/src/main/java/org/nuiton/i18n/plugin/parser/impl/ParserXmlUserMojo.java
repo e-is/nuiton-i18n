@@ -111,7 +111,9 @@ public class ParserXmlUserMojo extends AbstractParserXmlMojo {
                                                      showTouchedFiles,
                                                      rules,
                                                      xpath,
-                                                     builder, namespaces) {
+                                                     builder,
+                                                     namespaces,
+                                                     isVerbose()) {
             @Override
             public String extract(String i18nString) {
                 String s = null;
