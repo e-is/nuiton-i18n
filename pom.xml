@@ -44,7 +44,7 @@
   <modules>
     <module>nuiton-i18n</module>
     <module>maven-i18n-plugin</module>
-    <module>ant-i18n-task</module>
+    <!--<module>ant-i18n-task</module>-->
     <!--module>nuiton-i18n-editor</module-->
   </modules>
 
@@ -282,4 +282,17 @@
     </pluginManagement>
   </build>
 
+
+  <profiles>
+    <!-- to include in the build the ant task -->
+    <profile>
+      <id>ant-task-profile</id>
+
+      <modules>
+        <module>ant-i18n-task</module>
+      </modules>
+    </profile>
+
+
+  </profiles>
 </project>
