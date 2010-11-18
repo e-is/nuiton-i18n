@@ -35,7 +35,7 @@
   <parent>
     <groupId>org.nuiton</groupId>
     <artifactId>mavenpom4redmineAndCentral</artifactId>
-    <version>2.4</version>
+    <version>2.4.1-SNAPSHOT</version>
   </parent>
 
   <artifactId>i18n</artifactId>
@@ -264,24 +264,6 @@
     </developerConnection>
     <url>http://www.nuiton.org/repositories/browse/i18n/trunk</url>
   </scm>
-
-  <build>
-    <pluginManagement>
-      <plugins>
-        <!-- remove this while using mavenpom > 2.4 -->
-        <plugin>
-          <groupId>org.nuiton</groupId>
-          <artifactId>maven-license-plugin</artifactId>
-          <configuration>
-            <excludes>
-              <exclude>**/THIRD-PARTY.properties</exclude>
-            </excludes>
-          </configuration>
-        </plugin>
-      </plugins>
-    </pluginManagement>
-  </build>
-
 
   <profiles>
     <!-- to include in the build the ant task -->
