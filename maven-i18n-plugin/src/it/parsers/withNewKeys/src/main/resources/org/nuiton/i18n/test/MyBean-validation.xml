@@ -25,24 +25,28 @@
   -->
 
 <!DOCTYPE validators PUBLIC
-        "-//OpenSymphony Group//XWork Validator 1.0.2//EN"
-        "http://www.opensymphony.com/xwork/xwork-validator-1.0.2.dtd">
+  "-//OpenSymphony Group//XWork Validator 1.0.2//EN"
+  "http://www.opensymphony.com/xwork/xwork-validator-1.0.2.dtd">
 <validators>
 
-    <field name="field1">
+  <validator type="required">
+    <message>validationGetter.key3</message>
+  </validator>
+  
+  <field name="field1">
 
-        <field-validator type="required">
-            <message>validationGetter.key1</message>
-        </field-validator>
+    <field-validator type="required">
+      <message>validationGetter.key1</message>
+    </field-validator>
 
-    </field>
+  </field>
 
-    <field name="field2">
+  <field name="field2">
 
-        <field-validator type="required">
-            <message>validationGetter.key2##${parm1}</message>
-        </field-validator>
+    <field-validator type="required">
+      <message>validationGetter.key2##${parm1}</message>
+    </field-validator>
 
-    </field>
+  </field>
 
 </validators>
