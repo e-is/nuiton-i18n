@@ -52,30 +52,6 @@
     <dependencies>
 
       <dependency>
-        <groupId>commons-logging</groupId>
-        <artifactId>commons-logging</artifactId>
-        <version>1.1.1</version>
-      </dependency>
-
-      <dependency>
-        <groupId>commons-lang</groupId>
-        <artifactId>commons-lang</artifactId>
-        <version>2.5</version>
-      </dependency>
-
-      <dependency>
-        <groupId>commons-beanutils</groupId>
-        <artifactId>commons-beanutils</artifactId>
-        <version>1.8.2</version>
-      </dependency>
-
-      <dependency>
-        <groupId>commons-io</groupId>
-        <artifactId>commons-io</artifactId>
-        <version>1.4</version>
-      </dependency>
-
-      <dependency>
         <groupId>org.nuiton.processor</groupId>
         <artifactId>nuiton-processor</artifactId>
         <version>${processorVersion}</version>
@@ -154,27 +130,6 @@
         <version>1.2</version>
       </dependency>
 
-      <!--dependency>
-        <groupId>xalan</groupId>
-        <artifactId>xalan</artifactId>
-        <version>2.7.1</version>
-      </dependency>
-
-      <dependency>
-        <groupId>commons-collections</groupId>
-        <artifactId>commons-collections</artifactId>
-        <version>3.2.1</version>
-      </dependency-->
-
-      <!-- tests dependencies -->
-
-      <dependency>
-        <groupId>junit</groupId>
-        <artifactId>junit</artifactId>
-        <version>4.8.2</version>
-        <scope>test</scope>
-      </dependency>
-
       <!-- provided dependencies -->
       <dependency>
         <groupId>org.apache.maven</groupId>
@@ -206,15 +161,9 @@
       </dependency>
 
       <dependency>
-        <groupId>log4j</groupId>
-        <artifactId>log4j</artifactId>
-        <version>1.2.16</version>
-      </dependency>
-
-      <dependency>
         <groupId>org.apache.ant</groupId>
         <artifactId>ant</artifactId>
-        <version>1.8.0</version>
+        <version>${antVersion}</version>
         <scope>compile</scope>
       </dependency>
 
@@ -240,13 +189,8 @@
     <!-- pour un muli module on doit fixer le projectId -->
     <projectId>i18n</projectId>
 
-    <!-- remove this when using mavenpom > 2.4 -->
-    <helperPluginVersion>1.2.9</helperPluginVersion>
-
-    <processorVersion>1.0.4-SNAPSHOT</processorVersion>
+    <processorVersion>1.0.4</processorVersion>
     
-    <mavenVersion>2.2.1</mavenVersion>
-
     <!--Multilanguage maven-site -->
     <locales>fr,en</locales>
 
