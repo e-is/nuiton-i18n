@@ -46,11 +46,13 @@ import javax.xml.xpath.XPathConstants;
 import javax.xml.xpath.XPathExpression;
 import javax.xml.xpath.XPathFactory;
 import java.io.BufferedInputStream;
+import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -255,17 +257,35 @@ public abstract class AbstractParserXmlMojo extends AbstractI18nParserMojo {
      */
     private String readInputStream(InputStream in) throws IOException {
         StringBuilder sb = new StringBuilder();
-        byte[] buffer = new byte[BUFFER_SIZE];
-        while (in.read(buffer, 0, BUFFER_SIZE) != -1) {
-            String tmp = new String(buffer);
-            sb.append(tmp);
+//        byte[] buffer = new byte[BUFFER_SIZE];
+        BufferedReader reader = new BufferedReader(new InputStreamReader(in, getEncoding()));
+
+        try {
+            String line;
+            while ((line = reader.readLine())!=null) {
+                line = line.trim();
+                if (line.startsWith("#")) {
+
+                    // comment line
+                    continue;
+                }
+                sb.append(" ").append(line);
+            }
+//            sb.append(PluginHelper.readAsString(reader));
+        } finally {
+            reader.close();
         }
-        in.close();
+//
+//        while (in.read(buffer, 0, BUFFER_SIZE) != -1) {
+//            String tmp = new String(buffer);
+//            sb.append(tmp);
+//        }
+//        in.close();
         // Suppression
         String txt = sb.toString().trim();
 
         // suppression des commentaires
-        txt = txt.replaceAll("#.*\n", "");
+//        txt = txt.replaceAll("#.*\n", "");
 
         // contruction du xpath avec des ou
         txt = txt.replaceAll("\\s+", " | ");
@@ -288,6 +308,7 @@ public abstract class AbstractParserXmlMojo extends AbstractI18nParserMojo {
         private final Map<String, String> namespaces2;
 
         private final boolean verbose;
+
         /**
          * Fonction d'extraction de la chaine
          *
