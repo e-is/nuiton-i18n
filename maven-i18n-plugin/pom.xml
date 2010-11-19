@@ -186,7 +186,7 @@
               </localRepositoryPath>
               <settingsFile>src/it/settings.xml</settingsFile>
               <cloneProjectsTo>${project.build.directory}/its</cloneProjectsTo>
-              <!--<debug>true</debug>-->
+              <debug>${maven.verbose}</debug>
             </configuration>
             <executions>
               <execution>
