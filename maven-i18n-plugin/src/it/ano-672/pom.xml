@@ -42,6 +42,7 @@
 
   <groupId>org.nuiton.i18n.test</groupId>
   <artifactId>ano-672</artifactId>
+  <version>@pom.version@</version>
 
   <!-- ************************************************************* -->
   <!-- *** Project Information ************************************* -->
@@ -69,6 +70,12 @@
     <dependency>
       <groupId>junit</groupId>
       <artifactId>junit</artifactId>
+    </dependency>
+
+    <dependency>
+      <groupId>log4j</groupId>
+      <artifactId>log4j</artifactId>
+      <scope>test</scope>
     </dependency>
 
 
