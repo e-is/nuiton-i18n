@@ -35,6 +35,7 @@ import org.apache.maven.artifact.resolver.filter.ScopeArtifactFilter;
 import org.apache.maven.shared.dependency.tree.DependencyNode;
 import org.apache.maven.shared.dependency.tree.DependencyTreeBuilder;
 import org.apache.maven.shared.dependency.tree.DependencyTreeBuilderException;
+import org.codehaus.plexus.util.CollectionUtils;
 import org.nuiton.i18n.bundle.I18nBundleEntry;
 import org.nuiton.plugin.DependencyUtil;
 
@@ -42,6 +43,7 @@ import java.io.File;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
@@ -219,8 +221,11 @@ public class CollectI18nArtifactsMojo extends AbstractI18nBundleMojo {
 
         List<Artifact> artifacts = new ArrayList<Artifact>(dico.keySet());
 
-        DependencyUtil.sortArtifacts(rootNode, artifacts,
-                                     getLog().isDebugEnabled());
+        // workaround before using maven-helper-plugin 1.3 see http://nuiton.org/issues/show/1082
+        if (!artifacts.isEmpty()) {
+            DependencyUtil.sortArtifacts(rootNode, artifacts,
+                                         getLog().isDebugEnabled());
+        }
 
         // l'artifact du projet est traite en dernier car s'il possède des
         // bundles alors ils doivent etre charge en dernier
