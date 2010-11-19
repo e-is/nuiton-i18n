@@ -67,8 +67,7 @@ public class I18nUtil {
      * @return list of available locales
      * @throws IllegalArgumentException ia a locale is not valid
      */
-    public static Locale[] parseLocales(String str) throws
-                                                    IllegalArgumentException {
+    public static Locale[] parseLocales(String str) throws IllegalArgumentException {
         List<Locale> result = new ArrayList<Locale>();
         String[] bundlesToUse = str.split(",");
         LocaleConverter converter = new LocaleConverter();
@@ -94,8 +93,8 @@ public class I18nUtil {
         try {
             return (Locale) new LocaleConverter().convert(Locale.class, str);
         } catch (Exception e) {
-             if (log.isWarnEnabled()) {log.warn("could not load locale '" + str + " for reason : " +
-                     e.getMessage());
+             if (log.isWarnEnabled()) {
+                 log.warn("could not load locale '" + str + " for reason : " +  e.getMessage());
              }
             // use default locale
             return DEFAULT_LOCALE;
