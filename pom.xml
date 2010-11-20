@@ -189,6 +189,7 @@
     <!-- pour un muli module on doit fixer le projectId -->
     <projectId>i18n</projectId>
 
+    <helperPluginVersion>1.3-SNAPSHOT</helperPluginVersion>
     <processorVersion>1.0.4</processorVersion>
     
     <!--Multilanguage maven-site -->
