@@ -40,6 +40,13 @@ assert content.contains( 'validationGetter.key1=' );
 assert content.contains( 'validationGetter.key2=' );
 assert content.contains( 'validationGetter.key3=' );
 
+file = new File(basedir, 'target/generated-sources/i18n/jsp.getter');
+assert file.exists();
+
+content = file.text;
+assert content.contains( 'jspGetter.key1=' );
+assert content.contains( 'jspGetter.key2=' );
+
 file = new File(basedir, 'src/main/resources/i18n/parsers-withNewKeys_fr_FR.properties');
 assert file.exists();
 
@@ -51,5 +58,7 @@ assert content.contains( 'javaGetter.key2=' );
 assert content.contains( 'validationGetter.key1=' );
 assert content.contains( 'validationGetter.key2=' );
 assert content.contains( 'validationGetter.key3=' );
+assert content.contains( 'jspGetter.key1=' );
+assert content.contains( 'jspGetter.key2=' );
 
 return true;

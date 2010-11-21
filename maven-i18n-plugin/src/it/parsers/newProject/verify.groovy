@@ -37,4 +37,11 @@ content = file.text;
 assert content.contains( 'validationGetter.key1=' );
 assert content.contains( 'validationGetter.key2=' );
 
+file = new File(basedir, 'target/generated-sources/i18n/jsp.getter');
+assert file.exists();
+
+content = file.text;
+assert content.contains( 'jspGetter.key1=' );
+assert content.contains( 'jspGetter.key2=' );
+
 return true;

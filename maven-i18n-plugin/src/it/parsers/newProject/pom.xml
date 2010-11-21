@@ -43,18 +43,7 @@
   <groupId>org.nuiton.i18n</groupId>
   <artifactId>parsers-newProject</artifactId>
 
-  <!-- ************************************************************* -->
-  <!-- *** Project Information ************************************* -->
-  <!-- ************************************************************* -->
-
   <name>I18n Test :: parsers-new</name>
-
-  <!-- ************************************************************* -->
-  <!-- *** Build Settings ****************************************** -->
-  <!-- ************************************************************* -->
-
-  <packaging>jar</packaging>
-
 
   <dependencies>
 
@@ -83,7 +72,22 @@
             <goals>
               <goal>parserJava</goal>
               <goal>parserValidation</goal>
+            </goals>            
+          </execution>
+          <execution>
+            <id>jsp</id>
+            <goals>
+              <goal>parserJsp</goal>
             </goals>
+            <configuration>
+              <userRulesFiles>
+                <file>${basedir}/src/main/i18n/jsp.rules</file>
+              </userRulesFiles>
+              <namespaces>
+                <s>http://java.sun.com/xml/ns/j2ee/web-jsptaglibrary_2_0.xsd</s>
+                <jsp>http://java.sun.com/JSP/Page</jsp>
+              </namespaces>
+            </configuration>
           </execution>
           <execution>
             <!-- this execution is to test thread with no files -->
