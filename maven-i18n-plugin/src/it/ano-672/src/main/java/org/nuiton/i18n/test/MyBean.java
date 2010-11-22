@@ -2,8 +2,8 @@
  * #%L
  * I18n :: Maven Plugin
  * 
- * $Id: MyBean.java 1782 2010-10-25 07:57:22Z tchemit $
- * $HeadURL: http://svn.nuiton.org/svn/i18n/trunk/maven-i18n-plugin/src/it/parsers/newProject/src/main/java/org/nuiton/i18n/test/MyBean.java $
+ * $Id$
+ * $HeadURL$
  * %%
  * Copyright (C) 2007 - 2010 CodeLutin
  * %%

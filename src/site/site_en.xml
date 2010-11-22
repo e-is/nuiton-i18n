@@ -73,7 +73,6 @@
       <item name="I18n :: Api" href="../nuiton-i18n/en/index.html"/>
       <item name="I18n :: Maven Plugin"
             href="../maven-i18n-plugin/en/index.html"/>
-      <item name="I18n :: Ant task" href="../ant-i18n-task/en/index.html"/>
     </menu>
 
     <menu ref="reports"/>
