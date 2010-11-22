@@ -52,7 +52,7 @@ System.out.println(I18n._("This text will be translated"));
 
 Quoi de nouveau dans la version 2.0
 
-  Depuis la version 2.0, les bundles i18n générés (dans <src/main.resources/i18n>)
+  Depuis la version 2.0, les bundles i18n générés (dans <src/main/resources/i18n>)
   sont compatibles avec l'api java de <ResourceBundle>, à savoir qu'on a
   remplacé les <<->> par des <<_>>.
 
@@ -62,7 +62,7 @@ Quoi de nouveau dans la version 2.0
 malib-fr_FR.properties
 -----------------------------------------------------------------------------
 
-  Et maintentant c'est :
+  Et maintenant c'est :
   
 -----------------------------------------------------------------------------
 malib_fr_FR.properties

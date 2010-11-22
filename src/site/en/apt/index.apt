@@ -45,10 +45,68 @@ System.out.println(I18n._("This text will be translated"));
   Have a look to the tutorials to see how to enrich your application with Nuiton
   I18n.
 
-  The three Nuiton I18n project modules :
+  The two Nuiton I18n project modules :
 
   - {{{./nuiton-i18n/index.html}I18n Api}}
 
   - {{{./maven-i18n-plugin/index.html}I18n Maven Plugin}}
 
-  - {{{./ant-i18n-task/index.html}I18n Ant task}}
+What is new in the 2.0 version
+
+  Since 2.0 version, the generated i18n bundles (in <src/main/resources/i18n>)
+  are compatible with the <ResourceBundle> Java API, meaning that we replaced
+  all <<->> by <<_>>.
+
+  Before we had
+
+-----------------------------------------------------------------------------
+mylib-fr_FR.properties
+-----------------------------------------------------------------------------
+
+  And now it is :
+
+-----------------------------------------------------------------------------
+mylib_fr_FR.properties
+-----------------------------------------------------------------------------
+
+  * Migration to 2.0 version
+
+  To use the 2.0 version, you first need to rename in your project the bundles
+  with the new names (or they will be generated at first execution and you will
+  be good for a copy/paste party. And anyway, it is best to rename existing
+  files to keep the history in your version control system).
+
+  For the <<bundle>> mode (bundle mojo), no modification is necessary and it
+  will be compatible with libraries package with older i18n versions (1.x).
+
+  * Add a JSP parser
+
+  A new JSP parserhas been introduced to integrate the i18n detection system in
+  web developmments (using Struts for example).
+
+  Take a look to the tutorials to see how to enhance your application using
+  Nuiton I18n.
+
+  * Improve XML parsers
+
+  The xml type parsers (at the moment we had only <<parserValidation>>) have
+  seen their design improved. Some parameters have become common to all parsers.
+  See the goal detail page to see what changed.
+
+  We introduced the new <<parserXml>> that contains no key detection rules, the
+  user have to specify them by himself; this new mojo can allow key detection
+  in xml files not managed by the project.
+
+  * Suppression of the <<I18n ant tasks>> module
+
+  This module is not maintained for a long time, so it has been unactivated in
+  the default build. but it is still in the project and can be activated in a
+  profile named <<ant-task-profile>>.
+
+  So to build the I18n project with this module, you just have to launch :
+
+-----------------------------------------------------------------------------
+mvn install -Pant-task-profile
+-----------------------------------------------------------------------------
+
+

@@ -34,7 +34,7 @@ Presentation
   language,...
 
   The string to translate have to be put in a properties file located in your
-  application's classpath, in a i18n file, and named as : xxx-fr_FR.properties
+  application's classpath, in a i18n file, and named as : xxx_fr_FR.properties
   for example.
 
   On initialisation, the library looks in the classpath for all the translation
