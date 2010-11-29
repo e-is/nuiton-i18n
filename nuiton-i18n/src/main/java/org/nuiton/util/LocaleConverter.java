@@ -41,7 +41,9 @@ import java.util.regex.Pattern;
  * classe pour convertir une chaine en un objet {@link Locale}.
  *
  * @author tchemit <chemit@codelutin.com>
+ * @deprecated since 2.0.1, use the {@link org.nuiton.util.converter.LocaleConverter} instead
  */
+@Deprecated
 public class LocaleConverter implements Converter {
 
     private static final Pattern FULL_SCOPE_PATTERN =
