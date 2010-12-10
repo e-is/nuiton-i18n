@@ -27,7 +27,7 @@ package org.nuiton.i18n;
 
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
-import org.nuiton.util.LocaleConverter;
+import org.nuiton.util.converter.LocaleConverter;
 
 import java.io.File;
 import java.io.IOException;
