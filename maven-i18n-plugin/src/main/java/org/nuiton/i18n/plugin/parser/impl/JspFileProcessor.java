@@ -117,7 +117,7 @@ public class JspFileProcessor extends Processor {
 
         @Override
         protected String performInFilter(String ch) {
-            return "";
+            return EMPTY_STRING;
         }
 
         @Override
@@ -148,7 +148,7 @@ public class JspFileProcessor extends Processor {
 
         @Override
         protected String performInFilter(String ch) {
-            return "";
+            return EMPTY_STRING;
         }
 
         @Override

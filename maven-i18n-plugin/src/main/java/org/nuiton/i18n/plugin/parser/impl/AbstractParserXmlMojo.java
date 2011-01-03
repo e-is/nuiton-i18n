@@ -368,6 +368,7 @@ public abstract class AbstractParserXmlMojo extends AbstractI18nParserMojo {
          * @throws IOException if any IO problem while preparing file
          * @since 2.0
          */
+        @Override
         public File prepareFile(File file) throws IOException {
 
             // by default, do nothing

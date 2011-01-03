@@ -28,6 +28,9 @@ package org.nuiton.i18n.plugin.parser;
 import org.apache.maven.plugin.logging.Log;
 import org.nuiton.io.SortedProperties;
 
+import java.io.File;
+import java.io.IOException;
+
 
 /**
  * A abstract implementation of a {@link FileParser} with no logic.
@@ -124,5 +127,19 @@ public abstract class AbstractFileParser implements FileParser {
 
     protected void setTouched(boolean touched) {
         this.touched = touched;
+    }
+
+    /**
+     * To prepare the file (if any thing to be done before scanning it).
+     * <p/>
+     * By default do nothing, use directly the input file.
+     *
+     * @param file the incoming file
+     * @return the real file to process
+     * @throws IOException if any IO problem while preparing file
+     * @since 2.0.2
+     */
+    protected File prepareFile(File file) throws IOException {
+        return file;
     }
 }
