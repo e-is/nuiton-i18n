@@ -51,4 +51,12 @@ content = file.text;
 assert content.contains( 'tmlGetter.key1=' );
 assert content.contains( 'tmlGetter.key2=' );
 
+file = new File(basedir, 'target/generated-sources/i18n/gwt-java.getter');
+assert file.exists();
+
+content = file.text;
+assert content.contains( 'gwtJavaGetter.key1=' );
+assert content.contains( 'gwtJavaGetter.key2=' );
+assert content.contains( 'gwtJavaGetter.key3=' );
+
 return true;

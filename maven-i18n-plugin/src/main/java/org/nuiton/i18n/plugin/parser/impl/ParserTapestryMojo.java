@@ -40,11 +40,13 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.LineNumberReader;
+import java.util.HashSet;
+import java.util.Set;
 
 /**
  * To parse Tapestry templates to detect new I18n keys, says content of patterns :
  * {@code ${message:XXX}} and {@code ${format:XXX=...}}.
- * 
+ * <p/>
  * <p/>
  * <b>Note: </b> this goal must always be invoked before the {@code process-resources}
  * phase, otherwise all files will be considered as uptodate.
@@ -233,4 +235,65 @@ public class ParserTapestryMojo extends AbstractI18nParserMojo {
         }
     }
 
+    /**
+     * To Extract i18n keys from tapestry template files.
+     * <p/>
+     * Says :
+     * <ul>
+     * <li>Remove all xml comments</li>
+     * <li>Keep content of {@code ${message:XXX}}</li>
+     * <li>Keep content of {@code ${format:XXX}}}</li>
+     * </ul>
+     *
+     * @author tchemit <chemit@codelutin.com>
+     * @since 2.1
+     */
+    public static class TapestryFileProcessor extends ProcessorHelper.AbstractParserProcessor {
+
+        protected ProcessorHelper.FragmentRemover remover1 =
+                new ProcessorHelper.FragmentRemover(
+                        "<" + "!" + "-" + "-",
+                        "-" + "-" + ">"
+                );
+
+        protected ProcessorHelper.KeyExtractor extractor1 =
+                new ProcessorHelper.KeyExtractor(
+                        "$" + "{" + "m" + "e" + "s" + "s" + "a" + "g" + "e" + ":",
+                        "}"
+                );
+
+        protected ProcessorHelper.KeyExtractor extractor2 =
+                new ProcessorHelper.KeyExtractor(
+                        "$" + "{" + "f" + "o" + "r" + "m" + "a" + "t" + ":",
+                        "}") {
+
+                    @Override
+                    protected String performInFilter(String ch) {
+                        int i = ch.indexOf('=');
+                        if (verbose) {
+                            log.info("Detected key " + ch);
+                        }
+                        if (i == -1) {
+                            return "";
+                        }
+                        return ch.substring(0, i) + "\n";
+                    }
+                };
+
+
+        public void process(File filein,
+                            File fileout,
+                            String encoding) throws IOException {
+
+            // remove comment fragments
+            File fileTemp = new File(fileout.getAbsolutePath() + "-no-comment");
+            removefragments(remover1, filein, fileTemp, encoding, false);
+
+            Set<String> keys = new HashSet<String>();
+            extractKeys(extractor1, fileTemp, encoding, verbose, keys);
+            extractKeys(extractor2, fileTemp, encoding, verbose, keys);
+            saveKeysToFile(fileout, keys);
+        }
+
+    }
 }

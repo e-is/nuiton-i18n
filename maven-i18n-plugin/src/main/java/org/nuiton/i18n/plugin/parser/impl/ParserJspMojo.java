@@ -29,6 +29,9 @@ import org.nuiton.i18n.plugin.parser.I18nSourceEntry;
 import org.nuiton.i18n.plugin.parser.SourceEntry;
 import org.nuiton.io.FileUpdater;
 import org.nuiton.io.MirroredFileUpdater;
+import org.nuiton.processor.ProcessorUtil;
+import org.nuiton.processor.filters.DefaultFilter;
+import org.nuiton.processor.filters.Filter;
 
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.xpath.XPath;
@@ -194,5 +197,152 @@ public class ParserJspMojo extends AbstractParserXmlMojo {
     @Deprecated
     protected String getKeyModifierEnd() {
         return "[\"\']";
+    }
+
+    /**
+     * To transform jsp files to valid xml files.
+     * <p/>
+     * Says :
+     * <ul>
+     * <li>Remove jsp directive</li>
+     * <li>Remove jsp comment</li>
+     * <li>Remove any tags in attributes (used for example in struts)</li>
+     * <li>? Other thing</li>
+     * </ul>
+     *
+     * @author tchemit <chemit@codelutin.com>
+     * @since 2.0
+     */
+    public static class JspFileProcessor extends ProcessorHelper.AbstractParserProcessor {
+
+        protected ProcessorHelper.FragmentRemover remover1 =
+                new ProcessorHelper.FragmentRemover(
+                        "<" + "%" + "-" + "-",
+                        "-" + "-" + "%" + ">"
+                );
+
+        protected ProcessorHelper.FragmentRemover remover2 =
+                new ProcessorHelper.FragmentRemover(
+                        "<" + "%",
+                        "%" + ">"
+                );
+
+        public JspFileProcessor() {
+            setInputFilter(
+                    new Filter[]{
+                            remover1,
+                            remover2,
+                            new JspAttributeWithTagFilter()
+                    }
+            );
+        }
+
+        /**
+         * @param filein   the source file to process
+         * @param fileout  the output file to generate
+         * @param encoding encoding used to read and write files
+         * @throws IOException if any io problems while processing
+         * @since 1.0.4
+         */
+        @Override
+        public void process(File filein,
+                            File fileout,
+                            String encoding) throws IOException {
+            ProcessorUtil.doProcess(this, filein, fileout, encoding);
+        }
+
+        /**
+         * To remove in attributes any sub tags inside it (used for example in
+         * struts) from jsp files.
+         *
+         * @author tchemit <chemit@codelutin.com>
+         * @since 2.0
+         */
+        public static class JspAttributeWithTagFilter extends DefaultFilter {
+
+            private String header = "=" + "\"" + "<";
+
+            private String footer = "\"" + "/" + ">" + "\"";
+
+            @Override
+            protected String performInFilter(String ch) {
+                return "=\"\"";
+            }
+
+            @Override
+            protected String performOutFilter(String ch) {
+                return ch;
+            }
+
+            protected String getHeader() {
+                return header;
+            }
+
+            protected String getFooter() {
+                return footer;
+            }
+        }
+
+    //    /**
+    //     * To remove jsp comment from files.
+    //     *
+    //     * @author tchemit <chemit@codelutin.com>
+    //     * @since 2.0
+    //     */
+    //    public static class JspCommentFilter extends DefaultFilter {
+    //
+    //        private String header = "<" + "%" + "-" + "-";
+    //
+    //        private String footer = "-" + "-" + "%" + ">";
+    //
+    //        @Override
+    //        protected String performInFilter(String ch) {
+    //            return EMPTY_STRING;
+    //        }
+    //
+    //        @Override
+    //        protected String performOutFilter(String ch) {
+    //            return ch;
+    //        }
+    //
+    //        protected String getHeader() {
+    //            return header;
+    //        }
+    //
+    //        protected String getFooter() {
+    //            return footer;
+    //        }
+    //    }
+    //
+    //    /**
+    //     * To remove jsp directive from files.
+    //     *
+    //     * @author tchemit <chemit@codelutin.com>
+    //     * @since 2.0
+    //     */
+    //    public static class JspDirectiveFilter extends DefaultFilter {
+    //
+    //        private String header = "<" + "%";
+    //
+    //        private String footer = "%" + ">";
+    //
+    //        @Override
+    //        protected String performInFilter(String ch) {
+    //            return EMPTY_STRING;
+    //        }
+    //
+    //        @Override
+    //        protected String performOutFilter(String ch) {
+    //            return ch;
+    //        }
+    //
+    //        protected String getHeader() {
+    //            return header;
+    //        }
+    //
+    //        protected String getFooter() {
+    //            return footer;
+    //        }
+    //    }
     }
 }

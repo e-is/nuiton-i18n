@@ -82,6 +82,7 @@
             <id>first</id>
             <goals>
               <goal>parserJava</goal>
+              <goal>parserGWTJava</goal>
               <goal>parserValidation</goal>
               <goal>parserTapestry</goal>
             </goals>
@@ -112,6 +113,7 @@
             <id>second</id>
             <goals>
               <goal>parserJava</goal>
+              <goal>parserGWTJava</goal>
               <goal>parserValidation</goal>
               <goal>parserTapestry</goal>
               <goal>gen</goal>
