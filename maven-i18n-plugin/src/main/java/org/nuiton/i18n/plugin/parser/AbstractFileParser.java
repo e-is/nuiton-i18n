@@ -137,7 +137,7 @@ public abstract class AbstractFileParser implements FileParser {
      * @param file the incoming file
      * @return the real file to process
      * @throws IOException if any IO problem while preparing file
-     * @since 2.0.2
+     * @since 2.1
      */
     protected File prepareFile(File file) throws IOException {
         return file;

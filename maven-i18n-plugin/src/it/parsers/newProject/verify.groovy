@@ -44,4 +44,11 @@ content = file.text;
 assert content.contains( 'jspGetter.key1=' );
 assert content.contains( 'jspGetter.key2=' );
 
+file = new File(basedir, 'target/generated-sources/i18n/tapestry.getter');
+assert file.exists();
+
+content = file.text;
+assert content.contains( 'tmlGetter.key1=' );
+assert content.contains( 'tmlGetter.key2=' );
+
 return true;

@@ -83,6 +83,7 @@
             <goals>
               <goal>parserJava</goal>
               <goal>parserValidation</goal>
+              <goal>parserTapestry</goal>
             </goals>
           </execution>
           <execution>
@@ -112,6 +113,7 @@
             <goals>
               <goal>parserJava</goal>
               <goal>parserValidation</goal>
+              <goal>parserTapestry</goal>
               <goal>gen</goal>
             </goals>
             <phase>compile</phase>

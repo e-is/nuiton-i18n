@@ -51,11 +51,9 @@
       <item name="Usages" href="usages.html"/>
       <item name="Parser Goals" href="plugin-info.html">
         <item name="parserJava" href="parserJava-mojo.html"/>
-        <item name="parserJaxx" href="parserJaxx-mojo.html"/>
-        <item name="parserSwixat" href="parserSwixat-mojo.html"/>
-        <item name="parserJavaActionConfig"
-              href="parserJavaActionConfig-mojo.html"/>
-        <item name="parserJavaTabConfig" href="parserJavaTabConfig-mojo.html"/>
+        <item name="parserXml" href="parserXml-mojo.html"/>
+        <item name="parserJsp" href="parserJsp-mojo.html"/>
+        <item name="parserTapestry" href="parserTapestry-mojo.html"/>
         <item name="parserValidation" href="parserValidation-mojo.html"/>
         <item name="get" href="get-mojo.html"/>
         <item name="gen" href="gen-mojo.html"/>

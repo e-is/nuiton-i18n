@@ -1,6 +1,29 @@
+/*
+ * #%L
+ * I18n :: Maven Plugin
+ * 
+ * $Id$
+ * $HeadURL$
+ * %%
+ * Copyright (C) 2011 CodeLutin, Tony Chemit
+ * %%
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Lesser General Public License as 
+ * published by the Free Software Foundation, either version 3 of the 
+ * License, or (at your option) any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Lesser Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Lesser Public 
+ * License along with this program.  If not, see
+ * <http://www.gnu.org/licenses/lgpl-3.0.html>.
+ * #L%
+ */
 package org.nuiton.i18n.plugin.parser.impl;
 
-import org.apache.commons.logging.LogFactory;
 import org.apache.maven.plugin.logging.Log;
 import org.nuiton.i18n.plugin.parser.AbstractFileParser;
 import org.nuiton.i18n.plugin.parser.AbstractI18nParserMojo;
@@ -11,10 +34,6 @@ import org.nuiton.i18n.plugin.parser.SourceEntry;
 import org.nuiton.io.FileUpdater;
 import org.nuiton.io.MirroredFileUpdater;
 import org.nuiton.io.SortedProperties;
-import org.nuiton.processor.Processor;
-import org.nuiton.processor.ProcessorUtil;
-import org.nuiton.processor.filters.DefaultFilter;
-import org.nuiton.processor.filters.Filter;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -23,7 +42,9 @@ import java.io.InputStreamReader;
 import java.io.LineNumberReader;
 
 /**
- * To parse Tapestry templates to detect new I18n keys.
+ * To parse Tapestry templates to detect new I18n keys, says content of patterns :
+ * {@code ${message:XXX}} and {@code ${format:XXX=...}}.
+ * 
  * <p/>
  * <b>Note: </b> this goal must always be invoked before the {@code process-resources}
  * phase, otherwise all files will be considered as uptodate.
@@ -31,7 +52,7 @@ import java.io.LineNumberReader;
  * @author tchemit <chemit@codelutin.com>
  * @goal parserTapestry
  * @phase generate-resources
- * @since 2.0.2
+ * @since 2.1
  */
 public class ParserTapestryMojo extends AbstractI18nParserMojo {
 
@@ -160,6 +181,7 @@ public class ParserTapestryMojo extends AbstractI18nParserMojo {
                 // don't care about it...
             }
             TapestryFileProcessor processor = new TapestryFileProcessor();
+            processor.setVerbose(isVerbose());
             processor.process(file, result, getEncoding());
             return result;
         }
@@ -211,133 +233,4 @@ public class ParserTapestryMojo extends AbstractI18nParserMojo {
         }
     }
 
-    /**
-     * To Extract from tapestry template files, i18n keys.
-     * <p/>
-     * Says :
-     * <ul>
-     * <li>Keep content of {@code ${message:XXX}</li>
-     * <li>Keep content of {@code ${format:XXX}</li>
-     * </ul>
-     *
-     * @author tchemit <chemit@codelutin.com>
-     * @since 2.0.2
-     */
-    public static class TapestryFileProcessor extends Processor {
-
-        public TapestryFileProcessor() {
-            setInputFilter(new Filter[]{
-                    new RemoveCommentFilter(),
-                    new ExtractMessageFilter()
-            });
-        }
-
-        public void process(File filein,
-                            File fileout,
-                            String encoding) throws IOException {
-            ProcessorUtil.doProcess(this, filein, fileout, encoding);
-        }
-
-        /**
-         * To remove comments from tapestry template files.
-         *
-         * @author tchemit <chemit@codelutin.com>
-         * @since 2.0.2
-         */
-        public static class RemoveCommentFilter extends DefaultFilter {
-
-            /** to use log facility, just put in your code: log.info(\"...\"); */
-            private static org.apache.commons.logging.Log log = LogFactory.getLog(ExtractMessageFilter.class);
-
-            private String header = "<" + "!" + "-" + "-";
-
-            private String footer = "-" + "-" + ">";
-
-            @Override
-            protected String performInFilter(String ch) {
-                return EMPTY_STRING;
-            }
-
-            @Override
-            protected String performOutFilter(String ch) {
-                return ch;
-            }
-
-            protected String getHeader() {
-                return header;
-            }
-
-            protected String getFooter() {
-                return footer;
-            }
-        }
-
-        /**
-         * To obtain inside of {@code ${message:XXX}} from tapestry template files.
-         *
-         * @author tchemit <chemit@codelutin.com>
-         * @since 2.0.2
-         */
-        public static class ExtractMessageFilter extends DefaultFilter {
-
-            /** to use log facility, just put in your code: log.info(\"...\"); */
-            private static org.apache.commons.logging.Log log = LogFactory.getLog(ExtractMessageFilter.class);
-
-            private String header = "$" + "{" + "m" + "e" + "s" + "s" + "a" + "g" + "e" + ":";
-
-            private String footer = "}";
-
-            @Override
-            protected String performInFilter(String ch) {
-                if (log.isDebugEnabled()) {
-                    log.debug("Detected key " + ch);
-                }
-                return ch + "\n";
-            }
-
-            @Override
-            protected String performOutFilter(String ch) {
-                return EMPTY_STRING;
-            }
-
-            protected String getHeader() {
-                return header;
-            }
-
-            protected String getFooter() {
-                return footer;
-            }
-        }
-
-        /**
-         * To obtain inside of {@code ${format:XXX}} from tapestry template files.
-         *
-         * @author tchemit <chemit@codelutin.com>
-         * @since 2.0.2
-         */
-        public static class ExtractFormatFilter extends DefaultFilter {
-
-            private String header = "$" + "{" + "f" + "o" + "r" + "m" + "a" + "t" + ":";
-
-            private String footer = "}";
-
-            @Override
-            protected String performInFilter(String ch) {
-                return ch + "\n";
-            }
-
-            @Override
-            protected String performOutFilter(String ch) {
-                return "";
-            }
-
-            protected String getHeader() {
-                return header;
-            }
-
-            protected String getFooter() {
-                return footer;
-            }
-        }
-    }
 }

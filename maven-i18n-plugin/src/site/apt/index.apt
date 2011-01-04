@@ -42,9 +42,9 @@ Goals Overview
 
   * {{{./parserValidation-mojo.html} i18n:parserValidation}} parse XWorks validation sources.
 
-  * {{{./parserJavaActionConfig-mojo.html} i18n:parserJavaActionConfig}} parse actions jaxx.
+  * {{{./parserJsp-mojo.html} i18n:parserJsp}} parse JSP sources.
 
-  * {{{./parserJavaTabConfig-mojo.html} i18n:parserJavaTabConfig}} parse tabs jaxx.
+  * {{{./parserTapestry-mojo.html} i18n:parserTapestry}} parse Tapestry templates sources.
 
   * {{{./get-mojo.html} i18n:get}} assembly getter computed by parser-like goals.
 
