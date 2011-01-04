@@ -53,6 +53,7 @@
         <item name="parserJava" href="parserJava-mojo.html"/>
         <item name="parserXml" href="parserXml-mojo.html"/>
         <item name="parserJsp" href="parserJsp-mojo.html"/>
+        <item name="parserGWTJava" href="parserGWTJava-mojo.html"/>
         <item name="parserTapestry" href="parserTapestry-mojo.html"/>
         <item name="parserValidation" href="parserValidation-mojo.html"/>
         <item name="get" href="get-mojo.html"/>

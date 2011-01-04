@@ -1,3 +1,27 @@
+/*
+ * #%L
+ * I18n :: Maven Plugin
+ * 
+ * $Id$
+ * $HeadURL$
+ * %%
+ * Copyright (C) 2011 CodeLutin, Tony Chemit
+ * %%
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Lesser General Public License as 
+ * published by the Free Software Foundation, either version 3 of the 
+ * License, or (at your option) any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Lesser Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Lesser Public 
+ * License along with this program.  If not, see
+ * <http://www.gnu.org/licenses/lgpl-3.0.html>.
+ * #L%
+ */
 package org.nuiton.i18n.plugin.parser.impl;
 
 import org.apache.maven.plugin.logging.Log;
@@ -20,7 +44,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 /**
- * To detect from GWT java files Tapestry templates new I18n keys, says content of patterns :
+ * To detect from GWT java files new I18n keys, says content of patterns :
  * <ul>
  * <li>{@code @Key("XXX")}</li>
  * <li>{@code @LocalizableResource.Key("XXX")}</li>
@@ -130,9 +154,9 @@ public class ParserGWTJavaMojo extends AbstractI18nParserMojo {
     public FileParser newFileParser() {
 
         return new GWTJavaFileParser(getLog(),
-                                      getEncoding(),
-                                      oldParser,
-                                      isShowTouchedFiles()
+                                     getEncoding(),
+                                     oldParser,
+                                     isShowTouchedFiles()
         );
     }
 

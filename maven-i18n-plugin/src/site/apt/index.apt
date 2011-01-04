@@ -44,6 +44,8 @@ Goals Overview
 
   * {{{./parserJsp-mojo.html} i18n:parserJsp}} parse JSP sources.
 
+  * {{{./parserGWTJava-mojo.html} i18n:parserGWTJava}} parse GWT java sources.
+
   * {{{./parserTapestry-mojo.html} i18n:parserTapestry}} parse Tapestry templates sources.
 
   * {{{./get-mojo.html} i18n:get}} assembly getter computed by parser-like goals.
