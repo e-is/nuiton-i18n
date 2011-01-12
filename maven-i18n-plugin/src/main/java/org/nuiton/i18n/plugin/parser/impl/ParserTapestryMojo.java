@@ -294,6 +294,5 @@ public class ParserTapestryMojo extends AbstractI18nParserMojo {
             extractKeys(extractor2, fileTemp, encoding, verbose, keys);
             saveKeysToFile(fileout, keys);
         }
-
     }
 }

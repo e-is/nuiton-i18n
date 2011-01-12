@@ -24,9 +24,11 @@
  */
 package org.nuiton.i18n.plugin.bundle;
 
+import org.apache.commons.io.FileUtils;
 import org.apache.maven.plugin.MojoFailureException;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
@@ -57,6 +59,15 @@ public abstract class AbstractMakeI18nBundleMojo extends AbstractI18nBundleMojo 
      * @since 1.0.2
      */
     protected String bundleOutputName;
+
+    /**
+     * A flag to generate a bundle with the first locale defined as a default
+     * bundle (with no locale specialization).
+     *
+     * @parameter expression="${i18n.generateDefaultLocale}" default-value="false"
+     * @since 2.1
+     */
+    protected boolean generateDefaultLocale;
 
     /**
      * A flag to check that bundles are complete (no missing i18n translations).
@@ -125,6 +136,52 @@ public abstract class AbstractMakeI18nBundleMojo extends AbstractI18nBundleMojo 
                     " are not complete. Use the -Di18n.showEmpty to see " +
                     "missing translations.");
         }
+    }
+
+    /**
+     * Gets the bundle file for the given parameters.
+     *
+     * @param root       the root directory where bundles are stored
+     * @param artifactId the artifactId (says the prefix of bundle)
+     * @param locale     the locale used in bundle ({@code null} means no locale specialized)
+     * @param create     a flag to create the file if none existing
+     * @return the bundle file
+     * @throws IOException if any IO problem while creating it (if needed).
+     * @since 2.1
+     */
+    protected abstract File getBundleFile(File root,
+                                          String artifactId,
+                                          Locale locale,
+                                          boolean create) throws IOException;
+
+    /**
+     * Generates the default bundle, says the bundle with no locale specialized.
+     * <p/>
+     * This bundle is a copy of the bundle of the first locale (which in fact
+     * is considered as the main locale).
+     *
+     * @throws IOException if any IO problem while the copy.
+     * @since 2.1
+     */
+    protected void generateDefaultBundle() throws IOException {
+
+        File bundleFirstLocale = getBundleFile(bundleOutputDir,
+                                               bundleOutputName,
+                                               locales[0],
+                                               false
+        );
+
+        File bundleWithoutLocale = getBundleFile(bundleOutputDir,
+                                                 bundleOutputName,
+                                                 null,
+                                                 false
+        );
+
+        if (!isSilent()) {
+            getLog().info("Generate default bundle at " + bundleWithoutLocale);
+        }
+
+        FileUtils.copyFile(bundleFirstLocale, bundleWithoutLocale);
     }
 
 }

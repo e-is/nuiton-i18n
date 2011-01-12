@@ -199,16 +199,21 @@ public abstract class AbstractI18nMojo extends AbstractPlugin implements PluginW
     /**
      * @param root       le repertoire ou sont stockes les fichiers i18n
      * @param artifactId le nom de l'artifact
-     * @param locale     le nom du bundle
+     * @param locale     le nom de la locale (peut-être nulle)
      * @param create     {@code true} pour creer le fichier si non present
      * @return le fichier i18n
      * @throws IOException si probleme lors de la creation du fichier
      */
-    public File getI18nFile(File root, String artifactId,
-                            Locale locale, boolean create) throws IOException {
-        File file = new File(
-                root.getAbsolutePath() + File.separatorChar + artifactId +
-                "_" + locale.toString() + ".properties");
+    public File getI18nFile(File root,
+                            String artifactId,
+                            Locale locale,
+                            boolean create) throws IOException {
+        String path = root.getAbsolutePath() + File.separatorChar + artifactId;
+        if (locale != null) {
+            path += "_" + locale.toString();
+        }
+        path += ".properties";
+        File file = new File(path);
         if (create && !file.exists()) {
             createNewFile(file);
         }

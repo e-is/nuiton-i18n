@@ -25,6 +25,8 @@
 
 package org.nuiton.i18n.plugin.bundle;
 
+import org.apache.commons.io.FileUtils;
+import org.apache.commons.io.IOUtils;
 import org.nuiton.i18n.bundle.I18nBundleEntry;
 import org.nuiton.i18n.bundle.I18nBundleUtil;
 import org.nuiton.i18n.init.DefaultI18nInitializer;
@@ -195,6 +197,10 @@ public class BundleMojo extends AbstractMakeI18nBundleMojo {
 
         failsIfWarning();
 
+        if (generateDefaultLocale) {
+            generateDefaultBundle();
+        }
+
         if (generateDefinitionFile) {
 
             generateDefinitionFile(version, bundleDico);
@@ -203,6 +209,14 @@ public class BundleMojo extends AbstractMakeI18nBundleMojo {
             getLog().info("done in " +
                           PluginHelper.convertTime(t00, System.nanoTime()));
         }
+    }
+
+    @Override
+    protected File getBundleFile(File root,
+                                 String artifactId,
+                                 Locale locale,
+                                 boolean create) throws IOException {
+        return getI18nFile(root, artifactId, locale, create);
     }
 
     protected void generateDefinitionFile(String version,

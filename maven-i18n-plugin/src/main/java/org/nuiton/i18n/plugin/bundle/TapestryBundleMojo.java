@@ -72,7 +72,7 @@ public class TapestryBundleMojo extends AbstractMakeI18nBundleMojo {
 
             long t0 = System.nanoTime();
 
-            File bundleOut = getTapestryI18nFile(
+            File bundleOut = getBundleFile(
                     bundleOutputDir,
                     bundleOutputName,
                     locale,
@@ -131,12 +131,15 @@ public class TapestryBundleMojo extends AbstractMakeI18nBundleMojo {
 
         failsIfWarning();
 
+        if (generateDefaultLocale) {
+            generateDefaultBundle();
+        }
+
         if (!silent && verbose) {
             getLog().info("done in " +
                           PluginHelper.convertTime(t00, System.nanoTime()));
         }
     }
-
 
     /**
      * @param root       le repertoire ou sont stockes les fichiers i18n
@@ -146,13 +149,18 @@ public class TapestryBundleMojo extends AbstractMakeI18nBundleMojo {
      * @return le fichier i18n
      * @throws IOException si probleme lors de la creation du fichier
      */
-    public File getTapestryI18nFile(File root,
-                                    String artifactId,
-                                    Locale locale,
-                                    boolean create) throws IOException {
+    @Override
+    protected File getBundleFile(File root,
+                                 String artifactId,
+                                 Locale locale,
+                                 boolean create) throws IOException {
+        String path = root.getAbsolutePath() + File.separatorChar + artifactId;
+        if (locale != null) {
+            path += "_" + locale.getLanguage();
+        }
+        path += ".properties";
         File file = new File(
-                root.getAbsolutePath() + File.separatorChar + artifactId +
-                "_" + locale.getLanguage() + ".properties");
+                path);
         if (create && !file.exists()) {
             createNewFile(file);
         }
