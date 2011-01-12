@@ -50,6 +50,16 @@ System.out.println(I18n._("This text will be translated"));
 
   - {{{./ant-i18n-task/index.html}I18n Ant task}} (ce module a été désactivé depuis la version 2.0)
 
+Quoi de neuf dans la version 2.1
+
+  Il est maintenant possible de générer une locale par défaut (par exemple
+  mesTraductions.properties) en utilisant l'option generateDefaultLocale dans
+  votre pom.
+
+  Un <<parserTapestry>> et un <<parserGWTJava>> ont été ajoutés. Le parseur GWT
+  récupère toutes les clés identifiées par l'annotation @Key. En le couplant
+  avec le parseurXML, vous pouvez gérer complètement vos traductions avec nuiton-i18n.
+
 Quoi de nouveau dans la version 2.0
 
   Depuis la version 2.0, les bundles i18n générés (dans <src/main/resources/i18n>)

@@ -51,6 +51,15 @@ System.out.println(I18n._("This text will be translated"));
 
   - {{{./maven-i18n-plugin/index.html}I18n Maven Plugin}}
 
+What's new in 2.1 version
+  It is now possible to generate a default locale (for example
+  myTranslations.properties) using the generateDefaultLocale option in your pom.
+
+  A <<parserTapestry>> and <<parserGWTJava>> have been introduced. The GWT parser gathers
+  all the keys identified by the annotation @Key. Coupling it with the XML Parser
+  for UIBinder screens, you can manage all the translations of your application
+  using nuiton-i18n.
+
 What is new in the 2.0 version
 
   Since 2.0 version, the generated i18n bundles (in <src/main/resources/i18n>)
