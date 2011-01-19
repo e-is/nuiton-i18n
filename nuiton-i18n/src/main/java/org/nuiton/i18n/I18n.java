@@ -118,10 +118,6 @@ public class I18n {
      * @param locale language to use
      */
     public static void init(Locale locale) {
-        if (initializer == null) {
-            initializer = new ClassPathI18nInitializer();
-        }
-
         if (locale == null) {
             // use default locale
             locale = I18nUtil.newLocale(null, null);
@@ -134,18 +130,19 @@ public class I18n {
     /**
      * Retourne la chaine traduite si possible.
      *
+     * @param locale la locale dans lequel on souhaite la traduction
      * @param message la chaine a traduire
      * @return la traduction si possible ou la chaine passee en parametre
      *         sinon.
      */
-    public static String _(String message) {
+    public static String _(Locale locale, String message) {
 
         // if the key to translate is null, just return null
         if (message == null) {
             return null;
         }
 
-        I18nLanguage language = getCurrentLanguage();
+        I18nLanguage language = getStore().getLanguage(locale);
         String result = message;
         if (language != null) {
             result = language.translate(message);
@@ -153,7 +150,7 @@ public class I18n {
         return applyFilter(result);
     }
 
-    /**
+        /**
      * Retourne la chaine traduite si possible.
      *
      * @param message message formate avec la meme syntaxe que {@link
@@ -162,14 +159,14 @@ public class I18n {
      * @return la traduction si possible ou la chaine passee en parametre
      *         sinon.
      */
-    public static String _(String message, Object... args) {
+    public static String _(Locale locale, String message, Object... args) {
 
         // if the key to translate is null, just return null
         if (message == null) {
             return null;
         }
 
-        I18nLanguage language = getCurrentLanguage();
+        I18nLanguage language = getStore().getLanguage(locale);
         String result = message;
         if (language != null) {
             result = language.translate(message);
@@ -188,6 +185,34 @@ public class I18n {
                 return applyFilter(message);
             }
         }
+    }
+
+    /**
+     * Retourne la chaine traduite si possible.
+     *
+     * @param message la chaine a traduire
+     * @return la traduction si possible ou la chaine passee en parametre
+     *         sinon.
+     */
+    public static String _(String message) {
+        Locale locale = getCurrentLanguage().getLocale();
+        String result = _(locale, message);
+        return result;
+    }
+
+    /**
+     * Retourne la chaine traduite si possible.
+     *
+     * @param message message formate avec la meme syntaxe que {@link
+     *                String#format}
+     * @param args    les parametres pour le message.
+     * @return la traduction si possible ou la chaine passee en parametre
+     *         sinon.
+     */
+    public static String _(String message, Object... args) {
+        Locale locale = getCurrentLanguage().getLocale();
+        String result = _(locale, message, args);
+        return result;
     }
 
     /**
@@ -261,6 +286,10 @@ public class I18n {
     }
 
     public static I18nInitializer getInitializer() {
+        if (initializer == null) {
+            initializer = new ClassPathI18nInitializer();
+        }
+
         return initializer;
     }
 
@@ -274,7 +303,7 @@ public class I18n {
     public static I18nStore getStore() {
 
         if (store == null) {
-            store = new I18nStore(DEFAULT_LOCALE, initializer);
+            store = new I18nStore(DEFAULT_LOCALE, getInitializer());
         }
         return store;
     }

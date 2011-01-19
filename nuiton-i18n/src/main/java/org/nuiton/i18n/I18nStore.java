@@ -157,13 +157,6 @@ public class I18nStore {
             log.debug("locale: " + locale);
         }
         I18nLanguage result = getLanguage(locale);
-        if (result == null) {
-            result = addLanguage(locale);
-        } else {
-            if (log.isDebugEnabled()) {
-                log.debug("using cached language : " + result);
-            }
-        }
         language = result;
         //TC-20090702 the selected langue is the default locale, usefull for
         // objects dealing with the default locale (swing widgets,...)
@@ -197,15 +190,26 @@ public class I18nStore {
      * @return le language trouve dans le cache, ou null.
      */
     protected I18nLanguage getLanguage(Locale locale) {
-
+        I18nLanguage result = null;
         if (!(languages == null || languages.isEmpty())) {
             for (I18nLanguage l : languages) {
                 if (locale.equals(l.getLocale())) {
-                    return l;
+                    result = l;
+                    break;
                 }
             }
         }
-        return null;
+
+        if (result == null) {
+            result = addLanguage(locale);
+        } else {
+            if (log.isDebugEnabled()) {
+                log.debug("using cached language : " + result);
+            }
+        }
+
+
+        return result;
     }
 
     protected I18nLanguage addLanguage(Locale locale) {
