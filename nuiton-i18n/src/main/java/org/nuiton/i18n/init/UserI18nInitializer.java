@@ -158,20 +158,16 @@ public class UserI18nInitializer extends DefaultI18nInitializer {
         }
 
         // detect bundles urls
-
         URL[] urls = resolvURLs(prefixURL, definition);
 
         // detect bundles
-
         I18nBundle[] bundles = resolvBundles(urls);
 
         // detect bundles entries
-
         I18nBundleEntry[] entries =
                 I18nBundleUtil.getBundleEntries(bundles);
 
         // copy all bundle entries resource
-
         for (I18nBundleEntry e : entries) {
 
             URL url = e.getPath();
@@ -190,8 +186,7 @@ public class UserI18nInitializer extends DefaultI18nInitializer {
                 log.info("Create user file to create : " + dst);
             }
 
-            // recopie du fichier
-
+            // copy file
             outStream = new FileOutputStream(dst);
             try {
                 IOUtils.copy(url.openStream(), outStream);

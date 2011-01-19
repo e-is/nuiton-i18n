@@ -23,7 +23,7 @@
  * #L%
  */
 
-/* *
+/**
  * i18nFilter.java
  *
  * Created: 2 déc. 2003

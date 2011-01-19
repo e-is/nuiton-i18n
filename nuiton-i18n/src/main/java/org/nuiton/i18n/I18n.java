@@ -128,12 +128,13 @@ public class I18n {
     }
 
     /**
-     * Retourne la chaine traduite si possible.
+     * Retourne la chaine traduite si possible dans la locale demandée.
      *
      * @param locale la locale dans lequel on souhaite la traduction
      * @param message la chaine a traduire
      * @return la traduction si possible ou la chaine passee en parametre
      *         sinon.
+     * @since 2.1
      */
     public static String l_(Locale locale, String message) {
 
@@ -150,14 +151,16 @@ public class I18n {
         return applyFilter(result);
     }
 
-        /**
-     * Retourne la chaine traduite si possible.
+    /**
+     * Retourne la chaine traduite si possible dans la locale demandée.
      *
+     * @param locale  la locale dans lequel on souhaite la traduction
      * @param message message formate avec la meme syntaxe que {@link
      *                String#format}
      * @param args    les parametres pour le message.
      * @return la traduction si possible ou la chaine passee en parametre
      *         sinon.
+     * @since 2.1
      */
     public static String l_(Locale locale, String message, Object... args) {
 
@@ -273,7 +276,7 @@ public class I18n {
     }
 
     /**
-     * close i18n caches, says the store if exists
+     * Close i18n caches, says the store if exists.
      * <p/>
      * This method should be called to reset all caches (languages,
      * bundles,...)
@@ -335,49 +338,4 @@ public class I18n {
         return filter;
     }
 
-    /**
-     * @return the current store
-     * @deprecated since 1.1, only keep for compatibility
-     */
-    @Deprecated
-    public static I18nStore getLoader() {
-        return getStore();
-    }
-
-    /**
-     * Parse a list of {@link Locale} seperated by comma.
-     * <p/>
-     * Example : fr_FR,en_GB
-     *
-     * @param str the string representation of locale separated by comma
-     * @return list of available locales
-     * @throws IllegalArgumentException ia a locale is not valid
-     * @deprecated since 1.1, prefer use the {@link I18nUtil#parseLocales(String)}
-     */
-    @Deprecated
-    public static Locale[] parseLocales(String str)
-            throws IllegalArgumentException {
-        return I18nUtil.parseLocales(str);
-    }
-
-    /**
-     * @param str the text representation of the locale
-     * @return the locale, or default locale if could not parse the given one
-     * @deprecated since 1.1, prefer use the {@link I18nUtil#newLocale(String)}
-     */
-    @Deprecated
-    public static Locale newLocale(String str) {
-        return I18nUtil.newLocale(str);
-    }
-
-    /**
-     * @param language the language of the locale
-     * @param country  the country of the locale
-     * @return the required locale
-     * @deprecated since 1.1, prefer use the {@link I18nUtil#newLocale(String,String)}
-     */
-    @Deprecated
-    public static Locale newLocale(String language, String country) {
-        return I18nUtil.newLocale(language, country);
-    }
 }

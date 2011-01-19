@@ -51,7 +51,7 @@ public class I18nStoreTest {
     I18nStore store;
 
     @BeforeClass
-    public static void beforeClass() throws MalformedURLException {
+    public static void beforeClass() {
         I18n.setInitializer(
                 new DefaultI18nInitializer(I18nStoreTest.class.getSimpleName())
         );

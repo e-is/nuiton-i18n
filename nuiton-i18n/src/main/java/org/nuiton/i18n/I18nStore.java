@@ -158,7 +158,7 @@ public class I18nStore {
         }
         I18nLanguage result = getLanguage(locale);
         language = result;
-        //TC-20090702 the selected langue is the default locale, usefull for
+        //TC-20090702 the selected language is the default locale, usefull for
         // objects dealing with the default locale (swing widgets,...)
         Locale.setDefault(locale);
     }
@@ -166,7 +166,7 @@ public class I18nStore {
     /**
      * Close store and release cache ofg language.
      * <p/>
-     * Current language will be also clean.
+     * Current language will be also cleaned.
      */
     protected void close() {
         if (languages != null) {
@@ -186,8 +186,14 @@ public class I18nStore {
     }
 
     /**
+     * Recherche un object de type {@link I18nLanguage} pour la locale donnée
+     * en paramètre dans le cache des langues chargées ({@link #languages}).
+     *
+     * Si un tel objet n'existe pas, alors on en crée un et on le place dans le
+     * cache.
+     *
      * @param locale la locale du language recherche
-     * @return le language trouve dans le cache, ou null.
+     * @return le language trouve dans le cache.
      */
     protected I18nLanguage getLanguage(Locale locale) {
         I18nLanguage result = null;
@@ -207,7 +213,6 @@ public class I18nStore {
                 log.debug("using cached language : " + result);
             }
         }
-
 
         return result;
     }

@@ -116,12 +116,11 @@ public class ClassPathI18nInitializer extends I18nInitializer {
 
     @Override
     public I18nBundle[] resolvBundles() throws Exception {
-        // detect bundles urls
 
+        // detect bundles urls
         URL[] urls = resolvURLs();
 
         // detect bundles
-
         I18nBundle[] result = resolvBundles(urls);
         return result;
     }

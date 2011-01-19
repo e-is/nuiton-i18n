@@ -162,9 +162,8 @@ public class DefaultI18nInitializer extends I18nInitializer {
         return definitionURL;
     }
 
-//    @Override
-
-    public URL[] resolvURLs(String prefixURL, Properties definition) throws Exception {
+    public URL[] resolvURLs(String prefixURL,
+                            Properties definition) throws Exception {
 
         // get locales from properties
 
@@ -206,11 +205,9 @@ public class DefaultI18nInitializer extends I18nInitializer {
         String prefixURL = resolvDefinition(definition);
 
         // detect bundles urls
-
         URL[] urls = resolvURLs(prefixURL, definition);
 
         // detect bundles
-
         I18nBundle[] result = resolvBundles(urls);
         return result;
     }

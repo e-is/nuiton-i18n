@@ -23,7 +23,7 @@
  * #L%
  */
 
-package org.nuiton.util;
+package org.nuiton.util.converter;
 
 import junit.framework.TestCase;
 import org.apache.commons.beanutils.Converter;

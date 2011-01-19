@@ -61,13 +61,6 @@ public class I18nBundleUtil {
 
     public static final String DIRECTORY_SEARCH_BUNDLE_PATTERN = "i18n";
 
-    /**
-     * @deprecated since 2.0, this is not compatible with os, so do not used it
-     *             any more.
-     */
-    @Deprecated
-    public static final String SEARCH_BUNDLE_PATTERN = ".*i18n/.+\\.properties";
-
     private static final I18nBundleEntry[] EMPTY_I18N_BUNDLE_ENTRYS_ARRAY =
             new I18nBundleEntry[0];
 
