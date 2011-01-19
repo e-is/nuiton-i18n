@@ -55,6 +55,11 @@
 
   </dependencies>
 
+  <properties>
+    <i18n.bundles>fr_FR,en_GB</i18n.bundles>
+    <i18n.verbose>true</i18n.verbose>
+    <i18n.keepGetters>true</i18n.keepGetters>
+  </properties>
   <build>
 
     <plugins>
@@ -92,7 +97,16 @@
             </configuration>
           </execution>
           <execution>
-            <!-- this execution is to test thread with no files -->
+            <id>gen</id>
+            <goals>
+              <goal>gen</goal>
+            </goals>
+            <!--<configuration>-->
+              <!--<keepGetters>true</keepGetters>-->
+            <!--</configuration>-->
+          </execution>
+          <!-- this execution is to test thread with no files -->
+          <!--execution>
             <id>second</id>
             <goals>
               <goal>parserJava</goal>
@@ -101,7 +115,7 @@
               <goal>parserGWTJava</goal>
             </goals>
             <phase>compile</phase>
-          </execution>
+          </execution-->
         </executions>
       </plugin>
     </plugins>

@@ -24,12 +24,20 @@
  */
 package org.nuiton.i18n.test;
 
+import java.util.Locale;
+
 import static org.nuiton.i18n.I18n._;
 import static org.nuiton.i18n.I18n.n_;
+import static org.nuiton.i18n.I18n.l_;
 
 public class MyBean {
 
     protected String field1 = n_("javaGetter.key1");
 
     protected String field2 = _("javaGetter.key2");
+
+
+    public void method() {
+        l_(Locale.FRENCH,"javaGetter.key3");
+    }
 }

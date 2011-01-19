@@ -97,6 +97,9 @@ public class GetterMojo extends AbstractI18nMojo {
             propertiesOut.putAll(propertiesIn);
 
             if (!keepGetters) {
+                if (isVerbose()) {
+                    getLog().info("Will delete getter " + bundleGetter);
+                }
                 deleteFile(bundleGetter);
             }
             if (!silent) {

@@ -168,6 +168,9 @@ public class GenerateMojo extends AbstractI18nMojo {
             }
 
             if (!keepGetters) {
+                if (isVerbose()) {
+                    getLog().info("Will delete getter " + bundleGetterOut);
+                }
                 deleteFile(bundleGetterOut);
             }
         }
