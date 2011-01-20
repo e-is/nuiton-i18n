@@ -330,7 +330,7 @@ public class I18n {
      *         not init.
      */
     protected static I18nLanguage getCurrentLanguage() {
-        I18nLanguage language = store == null ? null : store.getLanguage();
+        I18nLanguage language = getStore().getLanguage();
         return language;
     }
 
