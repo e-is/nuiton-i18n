@@ -207,6 +207,11 @@ public class I18nStore {
         }
 
         if (result == null) {
+            if (!isInit()) {
+
+                // always init the store
+                init();
+            }
             result = addLanguage(locale);
         } else {
             if (log.isDebugEnabled()) {

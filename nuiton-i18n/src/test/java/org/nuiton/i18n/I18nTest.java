@@ -24,6 +24,7 @@
  */
 package org.nuiton.i18n;
 
+import org.junit.After;
 import org.junit.AfterClass;
 import org.junit.Assert;
 import org.junit.BeforeClass;
@@ -47,10 +48,29 @@ public class I18nTest {
         );
     }
 
+    @After
+    public void after() throws Exception {
+        I18n.close();
+    }
+
     @AfterClass
     public static void afterClass() throws Exception {
         I18n.setInitializer(null);
         I18n.close();
+    }
+
+    @Test
+    public void testWithNoInit() {
+
+        String actual;
+        String expected;
+
+        actual = I18n._("key.with.param");
+        Assert.assertNotNull(actual);
+
+        expected = "Clef avec %s";
+        actual = I18n.l_(Locale.FRANCE, "key.with.param");
+        Assert.assertEquals(expected, actual);
     }
 
     @Test
