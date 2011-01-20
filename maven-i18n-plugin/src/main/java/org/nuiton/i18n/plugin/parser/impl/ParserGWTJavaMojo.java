@@ -34,6 +34,7 @@ import org.nuiton.i18n.plugin.parser.SourceEntry;
 import org.nuiton.io.FileUpdater;
 import org.nuiton.io.MirroredFileUpdater;
 import org.nuiton.io.SortedProperties;
+import org.nuiton.processor.ProcessorUtil;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -252,20 +253,20 @@ public class ParserGWTJavaMojo extends AbstractI18nParserMojo {
      */
     public static class GWTJavaProcessor extends ProcessorHelper.AbstractParserProcessor {
 
-        protected ProcessorHelper.KeyExtractor filter1 =
-                new ProcessorHelper.KeyExtractor(
+        protected ProcessorUtil.FragmentExtractor filter1 =
+                new ProcessorUtil.FragmentExtractor(
                         "@Key(\"",
                         "\")"
                 );
 
-        protected ProcessorHelper.KeyExtractor filter2 =
-                new ProcessorHelper.KeyExtractor(
+        protected ProcessorUtil.FragmentExtractor filter2 =
+                new ProcessorUtil.FragmentExtractor(
                         "@LocalizableResource.Key(\"",
                         "\")"
                 );
 
-        protected ProcessorHelper.KeyExtractor filter3 =
-                new ProcessorHelper.KeyExtractor(
+        protected ProcessorUtil.FragmentExtractor filter3 =
+                new ProcessorUtil.FragmentExtractor(
                         "@com.google.gwt.i18n.client.LocalizableResource.Key(\"",
                         "\")"
                 );

@@ -184,12 +184,17 @@ public class ParserJavaMojo extends AbstractI18nParserMojo {
         }
     }
 
+    /**
+     * Pour filtrer les clefs i18n dans un fichier java.
+     *
+     * @since 2.1
+     */
     public static class I18nFilter extends DefaultFilter {
 
         /** Instance logger */
         private final Log log;
 
-//        private String header = "_\\(\\s*\"";
+        //        private String header = "_\\(\\s*\"";
         private String header = "^_\\(\\s*\\\"|[^l]_\\(\\s*\\\"|l_\\([^,]+\\s*,\\s*\\\"";
 
         private String footer = "\"\\s*(\\)|,|\\+|$)";

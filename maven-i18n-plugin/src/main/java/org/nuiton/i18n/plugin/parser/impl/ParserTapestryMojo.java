@@ -34,6 +34,7 @@ import org.nuiton.i18n.plugin.parser.SourceEntry;
 import org.nuiton.io.FileUpdater;
 import org.nuiton.io.MirroredFileUpdater;
 import org.nuiton.io.SortedProperties;
+import org.nuiton.processor.ProcessorUtil;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -256,14 +257,14 @@ public class ParserTapestryMojo extends AbstractI18nParserMojo {
                         "-" + "-" + ">"
                 );
 
-        protected ProcessorHelper.KeyExtractor extractor1 =
-                new ProcessorHelper.KeyExtractor(
+        protected ProcessorUtil.FragmentExtractor extractor1 =
+                new ProcessorUtil.FragmentExtractor(
                         "$" + "{" + "m" + "e" + "s" + "s" + "a" + "g" + "e" + ":",
                         "}"
                 );
 
-        protected ProcessorHelper.KeyExtractor extractor2 =
-                new ProcessorHelper.KeyExtractor(
+        protected ProcessorUtil.FragmentExtractor extractor2 =
+                new ProcessorUtil.FragmentExtractor(
                         "$" + "{" + "f" + "o" + "r" + "m" + "a" + "t" + ":",
                         "}") {
 
