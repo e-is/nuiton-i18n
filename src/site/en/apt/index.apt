@@ -52,6 +52,9 @@ System.out.println(I18n._("This text will be translated"));
   - {{{./maven-i18n-plugin/index.html}I18n Maven Plugin}}
 
 What's new in 2.1 version
+
+* News in maven plugin
+
   It is now possible to generate a default locale (for example
   myTranslations.properties) using the generateDefaultLocale option in your pom.
 
@@ -59,6 +62,32 @@ What's new in 2.1 version
   all the keys identified by the annotation @Key. Coupling it with the XML Parser
   for UIBinder screens, you can manage all the translations of your application
   using nuiton-i18n.
+
+* News in api
+
+  It is now possible to specify the locale to use for a translation using the
+  method <l_> :
+
+--------------------------------------------------------------------------------
+I18n.l_(Locale.FRANCE, "To translate");
+--------------------------------------------------------------------------------
+
+  So now it is possible to use I18n for some application like web one by
+  passing the user's locale.
+
+
+  This new mode of translation required to review the initialisation of I18n,
+  which is now simplier and improved. Some methods were depreciates and will be
+  removed in version 3.0.
+
+  At the end (in version 3.0), only one init method should stay :
+
+--------------------------------------------------------------------------------
+I18n.init(I18nInitializer, Locale);
+--------------------------------------------------------------------------------
+
+  Methods <n_(String)>, <_(String)> has been depreciate and will also be removed
+  in version 3.0.
 
 What is new in the 2.0 version
 

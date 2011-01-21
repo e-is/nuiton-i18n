@@ -69,7 +69,7 @@ Goodbye\ World = Au revoir le monde
   not know whiwh language to load. We will then modify our class adding the line
 
 ----
-org.nuiton.i18n.I18n.init("fr","FR");
+org.nuiton.i18n.I18n.init(Locale.FRANCE);
 
 ----
 

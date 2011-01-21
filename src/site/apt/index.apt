@@ -84,13 +84,8 @@ I18n.l_(Locale.FRANCE, "To translate");
 I18n.init(I18nInitializer, Locale);
 --------------------------------------------------------------------------------
 
-
   Les méthodes <n_(String)>, <_(String)> ont été dépréciées et seront supprimées
   en version 3.0.
-
-
-
-  
 
 Quoi de nouveau dans la version 2.0
 
