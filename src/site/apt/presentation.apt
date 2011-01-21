@@ -30,8 +30,8 @@ Présentation
   I18n.n_("Chaîne à ne pas traduire").
 
   La librairie doit être initialisée au lancement de votre application par une
-  des méthodes I18n.init() qui peuvent prendre en paramètre, une locale, une
-  chaîne décrivant la langue,...
+  des méthodes I18n.init() qui peuvent prendre en paramètre, un initializer et
+  une locale, ou une chaîne décrivant la langue,...
 
   Les chaînes à traduire doivent être rentrées dans un fichier de propriétés
   situé dans le classpath de votre application, dans un dossier i18n, et nommé

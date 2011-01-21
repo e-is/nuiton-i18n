@@ -54,34 +54,52 @@ public class I18nTest {
         I18n.close();
     }
 
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void testWithNoInit() {
 
-        I18n._("key.with.param");
+
+        String expected;
+        String actual;
+
+        // pas de traduction possible car l'initialiser n'est pas bon :)
+
+        expected = "key.with.param";
+        actual = I18n._("key.with.param");
+        Assert.assertEquals(expected, actual);
+
     }
 
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void testWithNoInit2() {
 
-        I18n.l_(Locale.FRANCE, "key.with.param");
+
+        String expected;
+        String actual;
+
+        // pas de traduction possible car l'initialiser n'est pas bon :)
+        
+        expected = "key.with.param";
+        actual = I18n.l_(Locale.FRANCE, "key.with.param");
+        Assert.assertEquals(expected, actual);
+
+        actual = I18n.l_(Locale.UK, "key.with.param");
+        Assert.assertEquals(expected, actual);
+
     }
 
 
     @Test
     public void testDefaultInit() {
 
-        String expected;
-        String actual;
-
         Assert.assertNull(I18n.store);
 
-        I18n.init();
+        I18n.init(null, (Locale) null);
 
         Assert.assertNotNull(I18n.store);
         Assert.assertNotNull(I18n.getDefaultLocale());
         Assert.assertEquals(Locale.getDefault(), I18n.getDefaultLocale());
-        Assert.assertNotNull(I18n.store.getLanguage());
-        Assert.assertEquals(Locale.getDefault(), I18n.store.getLanguage().getLocale());
+        Assert.assertNotNull(I18n.store.getCurrentLanguage());
+        Assert.assertEquals(Locale.getDefault(), I18n.store.getCurrentLocale());
 
     }
 

@@ -71,7 +71,7 @@ Goodbye\ World = Au revoir le monde
   la ligne
 
 ----
-org.nuiton.i18n.I18n.init("fr","FR");
+org.nuiton.i18n.I18n.init(Locale.FRANCE);
 
 ----
 

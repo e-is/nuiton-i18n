@@ -57,19 +57,17 @@ Nuiton I18n (utilisation de Maven)
 package org.myOrganisation.myApplication;
 
 import org.myOrganisation.myLibrary.myLibrary;
-import static org.nuiton.i18n.I18n._;
-import static org.nuiton.i18n.I18n.init;
-import static org.nuiton.i18n.I18n.setInitializer;
+import org.nuiton.i18n.I18n;
 import org.nuiton.i18n.init.DefaultI18nInitializer;
+import java.util.Locale;
 
 public class myApplication {
 
     public static void main(String[] args){
 
-        setInitializer(new DefaultI18nInitializer("myApplication-i18n"));
-        init("fr","FR");
+        I18n.init(new DefaultI18nInitializer("myApplication-i18n"), Locale.FRANCE);
 
-        System.out.println(_("String to translate in my application"));
+        System.out.println(I18n._("String to translate in my application"));
         myLibrary.myMethod();
     }
 }
