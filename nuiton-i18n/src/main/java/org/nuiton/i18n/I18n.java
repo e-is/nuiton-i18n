@@ -57,15 +57,30 @@ public class I18n {
     /** Logger */
     private static final Log log = LogFactory.getLog(I18n.class);
 
+    /** @deprecated since 2.1, will be removed in version 3.0 */
+    @Deprecated
     public static final String ISO_8859_1_ENCONDING = "ISO-8859-1";
 
+    /** @deprecated since 2.1, will be removed in version 3.0 */
+    @Deprecated
     public static final String UTF_8_ENCONDING = "UTF-8";
 
+    /** @deprecated since 2.1, will be removed in version 3.0 */
+    @Deprecated
     public static final String DEFAULT_ENCODING = ISO_8859_1_ENCONDING;
 
+    /** @deprecated since 2.1, will be removed in version 3.0 */
+    @Deprecated
     public static final Locale DEFAULT_LOCALE = Locale.UK;
 
-    /** I18n initializer */
+    /**
+     * I18n initializer,
+     *
+     * @deprecated since 2.1, will be removed in version 3.0, in stead use the
+     *             method {@link I18n#init(I18nInitializer, Locale)} which
+     *             will pass directly the initializer to the store.
+     */
+    @Deprecated
     protected static I18nInitializer initializer;
 
     /** I18n store of languages */
@@ -74,7 +89,7 @@ public class I18n {
     /** Filtre a appliquer avant de retourner les chaines */
     protected static I18nFilter filter;
 
-    public static final Object[] EMPTY_OBJECT_ARRAY = new Object[0];
+    private static final Object[] EMPTY_OBJECT_ARRAY = new Object[0];
 
     /**
      * Sets the initializer to use to init the I18n system.
@@ -84,7 +99,10 @@ public class I18n {
      *
      * @param initializer the initializer to set.
      * @see DefaultI18nInitializer
+     * @deprecated since 2.1, will be removed in version 3.0, use instead the
+     *             method {@link I18n#init(I18nInitializer, Locale)}.
      */
+    @Deprecated
     public static void setInitializer(I18nInitializer initializer) {
         I18n.initializer = initializer;
     }
@@ -98,60 +116,153 @@ public class I18n {
         I18n.filter = filter;
     }
 
-    /** Initialise la librairie avec encoding par defaut et locale par defaut */
+    /**
+     * Initialize I18n with default initializer and default locale of the system.
+     * <p/>
+     * <strong>We recommand not to use any longer this method.</strong>
+     *
+     * @deprecated since 2.1,  will be removed in version 3.0, prefer use the
+     *             {@link #init(I18nInitializer, Locale)} instead.
+     */
+    @Deprecated
     public static void init() {
-        init(null);
+        if (log.isWarnEnabled()) {
+            log.warn("Using deprecated init method.");
+        }
+        init(getDefaultInitializer(), null);
     }
 
     /**
-     * Initialise la librairie
+     * Initialize I18n with default initializer and given locale.
+     * <p/>
+     * <strong>We recommand not to use any longer this method.</strong>
      *
      * @param language une chaine representant la langue à utiliser fr, en, ...
      * @param country  une chaine representant le pays à utiliser FR, GB, ...
+     * @deprecated since 2.1,  will be removed in version 3.0, prefer use the
+     *             {@link #init(I18nInitializer, Locale)} instead.
      */
+    @Deprecated
     public static void init(String language, String country) {
-        init(I18nUtil.newLocale(language, country));
+        if (log.isWarnEnabled()) {
+            log.warn("Using deprecated init method.");
+        }
+        init(getDefaultInitializer(), I18nUtil.newLocale(language, country));
     }
 
     /**
-     * Initialize the library for given <code>locale</code> with {@link
-     * #DEFAULT_ENCODING}.
+     * Initialize I18n with default initializer and given {@code locale}.
+     * <p/>
+     * <strong>We recommand not to use any longer this method.</strong>
      *
      * @param locale language to use
+     * @deprecated since 2.1, will be removed in version 3.0, prefer use the
+     *             {@link #init(I18nInitializer, Locale)} instead.
      */
+    @Deprecated
     public static void init(Locale locale) {
+        if (log.isWarnEnabled()) {
+            log.warn("Using deprecated init method.");
+        }
+        init(getDefaultInitializer(), locale);
+    }
+
+    /**
+     * Initialize I18n system.
+     * <p/>
+     * The {@code initializer} can be null, in that case it will use the default
+     * implementation of it given by the method {@link I18n#getDefaultInitializer()}.
+     * <p/>
+     * The {@code locale} can also be null, and in that case we will use the
+     * default locale of the system given by the method
+     * {@link Locale#getDefault()}.
+     * <p/>
+     * <strong>We strongly recommand not to use the default initializer</strong>,
+     * since this one scanq all the class-path to detects i18n files and can
+     * <strong>NOT</strong> garantee the order of loading such files.
+     * <p/>
+     * Prefer use at least the {@link DefaultI18nInitializer} instead.
+     * <p/>
+     * In version 3.0, we will try to make the {@link DefaultI18nInitializer} the
+     * default initializer using a convention over i18n files names.
+     *
+     * @param initializer the initializer to use to detect bundles
+     * @param locale      the default locale to use
+     * @since 2.1
+     */
+    public static void init(I18nInitializer initializer, Locale locale) {
+
+        if (initializer == null) {
+
+            // get a default initializer
+            initializer = getDefaultInitializer();
+        }
+
         if (locale == null) {
 
             // use default locale
             locale = I18nUtil.newLocale(null, null);
         }
 
-        // let the store use this locale
-        getStore().setLanguage(locale);
+        initStore(initializer, locale);
+    }
+
+    public static void reload() throws IllegalStateException {
+
+        checkInit();
+
+        // get back initializer
+        I18nInitializer initializer = store.getResolver();
+
+        // get back default locale
+        Locale locale = store.getCurrentLocale();
+
+        // close the current store
+        close();
+
+        // reload store
+        init(initializer, locale);
     }
 
     /**
-     * Retourne la chaine traduite si possible dans la locale demandée.
+     * Sets the default locale used by I18n for the method
+     * {@link I18n#_(String, Object...)}.     *
+     * <p/>
+     * As a side effect, it will also set this locale is the default locale in
+     * the system (says the method {@link Locale#getDefault()} will return the
+     * given locale).
+     * <p/>
+     * <b>Note :</b> The I18n system must have been initialized by one of the
+     * {@code init} method.
      *
-     * @param locale  la locale dans lequel on souhaite la traduction
-     * @param message la chaine a traduire
-     * @return la traduction si possible ou la chaine passee en parametre
-     *         sinon.
+     * @param locale the new default locale.
+     * @throws IllegalStateException if I18n was not init
      * @since 2.1
      */
-    public static String l_(Locale locale, String message) {
+    public static void setDefaultLocale(Locale locale) throws IllegalStateException {
 
-        // if the key to translate is null, just return null
-        if (message == null) {
-            return null;
-        }
+        checkInit();
 
-        I18nLanguage language = getLanguage(locale);
-        String result = message;
-        if (language != null) {
-            result = language.translate(message);
-        }
-        return applyFilter(result);
+        store.setCurrentLocale(locale);
+    }
+
+    /**
+     * Obtain the default locale setted in I18n. This very locale is used in
+     * translation when no locale information is given
+     * (says in method {@link I18n#_(String, Object...)}.
+     * <p/>
+     * <b>Note :</b> The I18n system must have been initialized by one of the
+     * {@code init} method.
+     *
+     * @return the default locale initialized in I18n
+     * @throws IllegalStateException if I18n was not init
+     */
+    public static Locale getDefaultLocale() throws IllegalStateException {
+
+        checkInit();
+
+        Locale locale = store.getCurrentLocale();
+        return locale;
     }
 
     /**
@@ -167,16 +278,22 @@ public class I18n {
      */
     public static String l_(Locale locale, String message, Object... args) {
 
+        checkInit();
+
         // if the key to translate is null, just return null
         if (message == null) {
             return null;
         }
 
         I18nLanguage language = getLanguage(locale);
-        String result = message;
-        if (language != null) {
-            result = language.translate(message);
+        String result = language.translate(message);
+
+        if (args.length == 0) {
+
+            // no argument form translation
+            return applyFilter(result);
         }
+
         try {
             return applyFilter(String.format(result, args));
         } catch (Exception eee) {
@@ -199,20 +316,13 @@ public class I18n {
      * @param message la chaine a traduire
      * @return la traduction si possible ou la chaine passee en parametre
      *         sinon.
+     * @deprecated since 2.1, will be removed in version 3.0, use instead the
+     *             method {@link I18n#_(String, Object...)}.
      */
+    @Deprecated
     public static String _(String message) {
 
-        // if the key to translate is null, just return null
-        if (message == null) {
-            return null;
-        }
-
-        // get current locale (from the language in the store)
-        Locale locale = getCurrentLanguage().getLocale();
-
-        // translate with this locale
-        String result = l_(locale, message);
-        return result;
+        return _(message, EMPTY_OBJECT_ARRAY);
     }
 
     /**
@@ -232,7 +342,7 @@ public class I18n {
         }
 
         // get current locale (from the language in the store)
-        Locale locale = getCurrentLanguage().getLocale();
+        Locale locale = getDefaultLocale();
 
         // translate with this locale
         String result = l_(locale, message, args);
@@ -261,6 +371,10 @@ public class I18n {
      * @return le message passe en argument mais formatté avec les parametres
      */
     public static String n_(String message, Object... args) {
+        if (args.length == 0) {
+            return message;
+        }
+
         try {
             return String.format(message, args);
         } catch (Exception eee) {
@@ -291,9 +405,12 @@ public class I18n {
      *
      * @param message la chaine à traduire
      * @return la chaine passée en argument.
+     * @deprecated since 2.1, will be removed in version 3.0, use instead the
+     *             method {@link I18n#n_(String, Object...)}.
      */
+    @Deprecated
     public static String n_(String message) {
-        return message;
+        return n_(message, EMPTY_OBJECT_ARRAY);
     }
 
     /**
@@ -315,11 +432,15 @@ public class I18n {
      * If no one was specified, then use the {@link ClassPathI18nInitializer}.
      *
      * @return the i81n initializer to used to init system
+     * @deprecated since 2.1, will be removed in version 3.0, the initializer
+     *             will no more be saved in this class but directly in the
+     *             {@link I18nStore}.
      */
+    @Deprecated
     public static I18nInitializer getInitializer() {
-        if (initializer == null) {
-            initializer = new ClassPathI18nInitializer();
-        }
+//        if (initializer == null) {
+//            initializer = new ClassPathI18nInitializer();
+//        }
         return initializer;
     }
 
@@ -331,9 +452,9 @@ public class I18n {
      * @return the instanciated i18n store
      */
     public static I18nStore getStore() {
-        if (store == null) {
-            store = new I18nStore(DEFAULT_LOCALE, getInitializer());
-        }
+//        if (store == null) {
+//            store = new I18nStore(DEFAULT_LOCALE, getInitializer());
+//        }
         return store;
     }
 
@@ -361,7 +482,6 @@ public class I18n {
      *         not init.
      */
     protected static I18nLanguage getCurrentLanguage() {
-//        I18nLanguage language = getStore().getLanguage();
         I18nLanguage language = getLanguage(null);
         return language;
     }
@@ -381,33 +501,78 @@ public class I18n {
      * @since 2.1
      */
     protected static I18nLanguage getLanguage(Locale locale) {
+
+        checkInit();
+
         I18nLanguage language;
         if (locale == null) {
 
             // default locale required : means wants the one of the store
 
-            language = getStore().getLanguage();
+            locale = getDefaultLocale();
 
-            if (language == null) {
+            if (locale == null) {
 
-                // store was not initialized
-
-                // use the default locale of the store
-                locale = getStore().getDefaultLocale();
-
-                // get the language for this default locale
-                language = getStore().getLanguage(locale);
+                // no locale registed in store, use the default locale from store
+                locale = store.getDefaultLocale();
             }
-        } else {
-
-            // get the given language from the store
-            language = getStore().getLanguage(locale);
         }
+
+        // get the given language from the store
+        language = store.getLanguage(locale);
+
         return language;
     }
 
     protected static I18nFilter getFilter() {
         return filter;
+    }
+
+    protected static void initStore(I18nInitializer initializer,
+                                    Locale locale) throws NullPointerException {
+
+        if (initializer == null) {
+            throw new NullPointerException(
+                    "initializer parameter can not be null");
+        }
+
+        if (locale == null) {
+            throw new NullPointerException(
+                    "locale parameter can not be null");
+        }
+
+        if (store != null) {
+            store.close();
+            store = null;
+        }
+        store = new I18nStore(locale, initializer);
+
+        setDefaultLocale(locale);
+    }
+
+    protected static I18nInitializer getDefaultInitializer() {
+
+        I18nInitializer initializer;
+
+        // will be removed in version 3.0
+        if (I18n.initializer != null) {
+            initializer = I18n.initializer;
+        } else {
+            initializer = new ClassPathI18nInitializer();
+        }
+        return initializer;
+    }
+
+    /**
+     * Checks if the I18n was initialized.
+     *
+     * @throws IllegalStateException if I18n was not initialized
+     * @since 2.1
+     */
+    protected static void checkInit() throws IllegalStateException {
+        if (store == null) {
+            throw new IllegalStateException("I18n was not initialized!");
+        }
     }
 
 }

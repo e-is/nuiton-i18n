@@ -25,7 +25,6 @@
 package org.nuiton.i18n;
 
 import org.junit.After;
-import org.junit.AfterClass;
 import org.junit.Assert;
 import org.junit.BeforeClass;
 import org.junit.Test;
@@ -41,11 +40,13 @@ import java.util.Locale;
  */
 public class I18nTest {
 
+    static DefaultI18nInitializer initializer;
+
     @BeforeClass
     public static void beforeClass() {
-        I18n.setInitializer(
-                new DefaultI18nInitializer(I18nStoreTest.class.getSimpleName())
-        );
+
+        initializer = new DefaultI18nInitializer(
+                I18nStoreTest.class.getSimpleName());
     }
 
     @After
@@ -53,24 +54,35 @@ public class I18nTest {
         I18n.close();
     }
 
-    @AfterClass
-    public static void afterClass() throws Exception {
-        I18n.setInitializer(null);
-        I18n.close();
-    }
-
-    @Test
+    @Test(expected = IllegalStateException.class)
     public void testWithNoInit() {
 
-        String actual;
+        I18n._("key.with.param");
+    }
+
+    @Test(expected = IllegalStateException.class)
+    public void testWithNoInit2() {
+
+        I18n.l_(Locale.FRANCE, "key.with.param");
+    }
+
+
+    @Test
+    public void testDefaultInit() {
+
         String expected;
+        String actual;
 
-        actual = I18n._("key.with.param");
-        Assert.assertNotNull(actual);
+        Assert.assertNull(I18n.store);
 
-        expected = "Clef avec %s";
-        actual = I18n.l_(Locale.FRANCE, "key.with.param");
-        Assert.assertEquals(expected, actual);
+        I18n.init();
+
+        Assert.assertNotNull(I18n.store);
+        Assert.assertNotNull(I18n.getDefaultLocale());
+        Assert.assertEquals(Locale.getDefault(), I18n.getDefaultLocale());
+        Assert.assertNotNull(I18n.store.getLanguage());
+        Assert.assertEquals(Locale.getDefault(), I18n.store.getLanguage().getLocale());
+
     }
 
     @Test
@@ -81,7 +93,8 @@ public class I18nTest {
 
         // passage en français
 
-        I18n.getStore().setLanguage(Locale.FRANCE);
+        I18n.init(initializer, Locale.FRANCE);
+//        I18n.getStore().setLanguage(Locale.FRANCE);
 
         expected = "Clef avec %s";
         actual = I18n._("key.with.param");
@@ -93,7 +106,8 @@ public class I18nTest {
 
         // passage en anglais
 
-        I18n.getStore().setLanguage(Locale.UK);
+        I18n.setDefaultLocale(Locale.UK);
+//        I18n.getStore().setLanguage(Locale.UK);
 
         expected = "Key with %s";
         actual = I18n._("key.with.param");
@@ -105,7 +119,8 @@ public class I18nTest {
 
         // passage langue inconnue
 
-        I18n.getStore().setLanguage(Locale.CHINA);
+        I18n.setDefaultLocale(Locale.CHINA);
+//        I18n.getStore().setLanguage(Locale.CHINA);
 
         expected = "key.with.param";
         actual = I18n._("key.with.param");
@@ -124,6 +139,8 @@ public class I18nTest {
 
         // en français
 
+        I18n.init(initializer, null);
+
         expected = "Clef avec %s";
         actual = I18n.l_(Locale.FRANCE, "key.with.param");
         Assert.assertEquals(expected, actual);
@@ -134,7 +151,7 @@ public class I18nTest {
 
         // en anglais
 
-        I18n.getStore().setLanguage(Locale.UK);
+//        I18n.getStore().setLanguage(Locale.UK);
 
         expected = "Key with %s";
         actual = I18n.l_(Locale.UK, "key.with.param");

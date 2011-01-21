@@ -38,7 +38,7 @@ Nuiton I18n
   Petit exemple qui démontre la simplicité d'utilisation de Nuiton I18n :
 
 --------------------------------------------------------------------------------
-I18n.init(Locale.FR);
+I18n.init(Locale.UK);
 System.out.println(I18n._("This text will be translated"));
 --------------------------------------------------------------------------------
 

@@ -25,13 +25,12 @@
 
 package org.nuiton.i18n;
 
-import org.junit.AfterClass;
+import org.junit.After;
 import org.junit.Assert;
 import org.junit.BeforeClass;
 import org.junit.Test;
 import org.nuiton.i18n.init.DefaultI18nInitializer;
 
-import java.net.MalformedURLException;
 import java.util.Locale;
 
 /**
@@ -50,16 +49,18 @@ public class I18nStoreTest {
 
     I18nStore store;
 
+
+    static DefaultI18nInitializer initializer;
+
     @BeforeClass
     public static void beforeClass() {
-        I18n.setInitializer(
-                new DefaultI18nInitializer(I18nStoreTest.class.getSimpleName())
-        );
+
+        initializer = new DefaultI18nInitializer(
+                I18nStoreTest.class.getSimpleName());
     }
 
-    @AfterClass
-    public static void afterClass() throws Exception {
-        I18n.setInitializer(null);
+    @After
+    public void after() throws Exception {
         I18n.close();
     }
 
@@ -69,16 +70,23 @@ public class I18nStoreTest {
         Assert.assertNull(I18n.store);
 
         store = I18n.getStore();
+        Assert.assertNull(I18n.store);
+
+        I18n.init(initializer, null);
+
+        store = I18n.getStore();
+        
         Assert.assertNotNull(store);
         //assertEquals(I18n.DEFAULT_ENCODING, store.getEncoding());
-        Assert.assertNull(store.getLanguage());
+        Assert.assertNotNull(store.getCurrentLanguage());
     }
 
     @Test
     public void testChangeLocale() throws Exception {
 
-        locale = I18nUtil.newLocale("fr_FR");
-        encoding = I18n.ISO_8859_1_ENCONDING;
+        I18n.init(initializer, locale = I18nUtil.newLocale("fr_FR"));
+//        locale = I18nUtil.newLocale("fr_FR");
+//        encoding = I18n.ISO_8859_1_ENCONDING;
         updateLanguage();
         assertNbLanguages(1);
         updateLanguage();
@@ -101,39 +109,17 @@ public class I18nStoreTest {
     }
 
     protected void assertLanguageChanged() {
-        Assert.assertNotSame(language, store.getLanguage());
+        Assert.assertNotSame(language, store.getCurrentLanguage());
     }
 
-    /*public void testChangeEncoding() throws Exception {
-        locale = I18n.newLocale("fr_FR");
-        encoding = I18n.ISO_8859_1_ENCONDING;
-        updateLanguage();
-
-        locale = I18n.newLocale("en_GB");
-        updateLanguage();
-
-        // language change (from his encoding)
-        assertLanguageChanged();
-        // 2 language in cache
-        assertNbLanguages(2);
-
-        encoding = I18n.UTF_8_ENCONDING;
-        updateLanguage();
-        // language change (from his encoding)
-        assertLanguageChanged();
-        // one language in cache
-        assertNbLanguages(1);
-
-    }*/
-
     protected void assertNbLanguages(int i) {
-        Assert.assertEquals(i, store.getLanguages().size());
+        Assert.assertEquals(i, store.getLanguages().length);
     }
 
     protected void updateLanguage() {
-        language = store == null ? null : store.getLanguage();
+        language = store == null ? null : store.getCurrentLanguage();
         store = I18n.getStore();
-        store.setLanguage(locale);
+        store.setCurrentLocale(locale);
     }
 
 }
