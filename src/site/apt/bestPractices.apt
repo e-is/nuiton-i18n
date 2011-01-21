@@ -38,3 +38,9 @@ Bonnes pratiques Nuiton I18n
   Ce n'est pas une obligation, mais comme cela vous fait gagner un temps
   considérable à l'initialisation, il est fortement conseillé d'utiliser
   DefaultI18nInitializer pour toutes vos applications finales.
+
+  De plus cet initializer basé sur une unique bundle (produit par le goal bundle)
+  permet de vous assurer que les traductions de plus haut niveau (celles que
+  vous avez peut-être surchargées dans votre application finale seront bien
+  celles utilisés et non pas celle d'une librairie...).
+  

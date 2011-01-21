@@ -38,7 +38,7 @@ Nuiton I18n
   Here is a small example that shows Nuiton I18n usage simplicity :
 
 -----------------------------------------------------------------------------
-I18n.init(Locale.FR);
+I18n.init(new DefaultI18nInitializer("myBundle"), Locale.FR);
 System.out.println(I18n._("This text will be translated"));
 -----------------------------------------------------------------------------
 

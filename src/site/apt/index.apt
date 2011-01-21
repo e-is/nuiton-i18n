@@ -38,7 +38,7 @@ Nuiton I18n
   Petit exemple qui démontre la simplicité d'utilisation de Nuiton I18n :
 
 --------------------------------------------------------------------------------
-I18n.init(Locale.UK);
+I18n.init(new DefaultI18nInitializer("myBundle"), Locale.FRANCE);
 System.out.println(I18n._("This text will be translated"));
 --------------------------------------------------------------------------------
 
@@ -52,6 +52,8 @@ System.out.println(I18n._("This text will be translated"));
 
 Quoi de neuf dans la version 2.1
 
+* Nouveautés dans le module maven
+
   Il est maintenant possible de générer une locale par défaut (par exemple
   mesTraductions.properties) en utilisant l'option generateDefaultLocale dans
   votre pom.
@@ -59,6 +61,36 @@ Quoi de neuf dans la version 2.1
   Un <<parserTapestry>> et un <<parserGWTJava>> ont été ajoutés. Le parseur GWT
   récupère toutes les clés identifiées par l'annotation @Key. En le couplant
   avec le parseurXML, vous pouvez gérer complètement vos traductions avec nuiton-i18n.
+
+* Nouveautés dans l'api
+
+  Il est possible désormais de spécifier la locale à utiliser pour la traduction
+  en utilisant la nouvelle méthode
+
+--------------------------------------------------------------------------------
+I18n.l_(Locale.FRANCE, "To translate");
+--------------------------------------------------------------------------------
+
+  Ainsi on peut désormais utiliser I18n pour des applications de type web dans
+  les couches de services en passant la locale de l'utilisateur.
+
+  Ce nouveau mode de traduction a nécessité de revoir le design d'initialisation
+  de la librarie qui s'en trouve simplifié et renforcé. Un certain nombre de
+  méthodes sont dépréciées et seront supprimées en version 3.0.
+
+  Globalement une seule méthode devrait rester dans la version 3.0 :
+
+--------------------------------------------------------------------------------
+I18n.init(I18nInitializer, Locale);
+--------------------------------------------------------------------------------
+
+
+  Les méthodes <n_(String)>, <_(String)> ont été dépréciées et seront supprimées
+  en version 3.0.
+
+
+
+  
 
 Quoi de nouveau dans la version 2.0
 
