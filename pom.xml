@@ -210,7 +210,7 @@
   <profiles>
     <!-- to include in the build the ant task -->
     <profile>
-      <id>ant-task-profile</id>
+      <id>extra-modules</id>
 
       <modules>
         <module>ant-i18n-task</module>
