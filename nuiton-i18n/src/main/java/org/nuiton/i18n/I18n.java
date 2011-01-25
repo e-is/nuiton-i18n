@@ -311,21 +311,6 @@ public class I18n {
     /**
      * Retourne la chaine traduite si possible.
      *
-     * @param message la chaine a traduire
-     * @return la traduction si possible ou la chaine passee en parametre
-     *         sinon.
-     * @deprecated since 2.1, will be removed in version 3.0, use instead the
-     *             method {@link I18n#_(String, Object...)}.
-     */
-    @Deprecated
-    public static String _(String message) {
-
-        return _(message, EMPTY_OBJECT_ARRAY);
-    }
-
-    /**
-     * Retourne la chaine traduite si possible.
-     *
      * @param message message formate avec la meme syntaxe que {@link
      *                String#format}
      * @param args    les parametres pour le message.
@@ -383,32 +368,6 @@ public class I18n {
             }
             return message;
         }
-    }
-
-    /**
-     * Retourne la chaine passé en argument.
-     * <p/>
-     * Utile surtout pour collecter les chaines et ne pas les traduires à leur
-     * apparition.
-     * <p/>
-     * Par exemple :
-     * <pre>String key = "nuitonutils.key";
-     * String result = l_(key)</pre>
-     * fonctionnera, mais la chaine n'aura pas été marquée comme devant être
-     * internationalisé.
-     * <p/>
-     * Tres utile par exemple, pour crée des objets non internationnalisé, et
-     * devant être traduit seulement à leur lecture suivant la locale du lecteur
-     * et non du créateur.
-     *
-     * @param message la chaine à traduire
-     * @return la chaine passée en argument.
-     * @deprecated since 2.1, will be removed in version 3.0, use instead the
-     *             method {@link I18n#n_(String, Object...)}.
-     */
-    @Deprecated
-    public static String n_(String message) {
-        return n_(message, EMPTY_OBJECT_ARRAY);
     }
 
     /**

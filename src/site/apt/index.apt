@@ -50,6 +50,20 @@ System.out.println(I18n._("This text will be translated"));
 
   - {{{./ant-i18n-task/index.html}I18n Ant task}} (ce module a été désactivé depuis la version 2.0)
 
+
+Quoi de neuf dans la version 2.2
+
+  La version 2.2 supprimer juste des deux méthodes dépréciées en <2.1> :
+
+--------------------------------------------------------------------------------
+I18n._(String)
+I18n.n_(String)
+--------------------------------------------------------------------------------
+
+  Il est conseillé d'utiliser dans vos applications directement cette version
+  et non pas la version 2.1, pour vous éviter des problèmes ensuite... (si par
+  exemple vous utiliser à plus haut niveau la version 2.2).
+
 Quoi de neuf dans la version 2.1
 
 * Nouveautés dans le module maven

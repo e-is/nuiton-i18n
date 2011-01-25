@@ -51,6 +51,20 @@ System.out.println(I18n._("This text will be translated"));
 
   - {{{./maven-i18n-plugin/index.html}I18n Maven Plugin}}
 
+
+What's new in 2.2 version
+
+  Version 2.2 just suppress the two depreciated methods in 2.1 version :
+
+--------------------------------------------------------------------------------
+I18n._(String)
+I18n.n_(String)
+--------------------------------------------------------------------------------
+
+  We strongly suggest you to use directly this new version and not the 2.1
+  version to avoid some possible problems later (for example if a higer library or
+  application use the version 2.2... Some linkage error will appear).
+
 What's new in 2.1 version
 
 * News in maven plugin
