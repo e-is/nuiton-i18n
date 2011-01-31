@@ -58,7 +58,6 @@
     <i18n.bundles>fr_FR,en_GB</i18n.bundles>
   </properties>
 
-
   <dependencies>
 
     <dependency>
@@ -66,7 +65,7 @@
       <artifactId>nuiton-i18n</artifactId>
       <version>@pom.version@</version>
     </dependency>
-    
+
     <dependency>
       <groupId>junit</groupId>
       <artifactId>junit</artifactId>
@@ -95,11 +94,10 @@
         <executions>
           <execution>
             <goals>
-              <goal>parserJava</goal>
               <goal>gen</goal>
               <goal>bundle</goal>
             </goals>
-          </execution>          
+          </execution>
         </executions>
       </plugin>
     </plugins>

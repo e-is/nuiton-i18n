@@ -35,7 +35,6 @@ import org.nuiton.i18n.plugin.parser.SourceEntry;
 import org.nuiton.io.FileUpdater;
 import org.nuiton.io.FileUpdaterHelper;
 import org.nuiton.io.SortedProperties;
-import org.nuiton.processor.filters.DefaultFilter;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -130,14 +129,23 @@ public class ParserJavaMojo extends AbstractI18nParserMojo {
 
     protected static class JavaFileParser extends AbstractFileParser {
 
-        protected final I18nFilter filter;
+        /**
+         * Pattern used to detect i18n keys.
+         *
+         * @since 2.3
+         */
+        protected final Pattern i18nPattern =
+                Pattern.compile("(?:^_\\(\\s*\\\"|[^l]_\\(\\s*\\\"|l_\\([^,]+\\s*,\\s*\\\")(.*?)\"");
 
         public JavaFileParser(Log log,
                               String encoding,
                               SortedProperties oldParser,
                               boolean showTouchedFiles) {
             super(log, encoding, oldParser, showTouchedFiles);
-            filter = new I18nFilter(log);
+        }
+
+        public Pattern getI18nPattern() {
+            return i18nPattern;
         }
 
         @Override
@@ -164,155 +172,20 @@ public class ParserJavaMojo extends AbstractI18nParserMojo {
         @Override
         public void parseLine(File file, String line) throws IOException {
 
-            String keysSet = filter.parse(line);
+            Matcher matcher = i18nPattern.matcher(line);
 
-            if (keysSet.equals(I18nFilter.EMPTY_STRING)) {
-                // no key detected on this line
-                return;
-            }
+            while (matcher.find()) {
 
-            // one key found in file, so file is marked as touched
-            setTouched(true);
-            // Found a set of i18n Strings, split it.
-            String[] keys = keysSet.split("=");
-            for (String key : keys) {
+                String key = matcher.group(1);
                 if (getLog().isDebugEnabled()) {
                     getLog().debug(file.getName() + " detected key = " + key);
                 }
+                // one key found in file, so file is marked as touched
+                setTouched(true);
+
+                // register key
                 registerKey(key);
             }
-        }
-    }
-
-    /**
-     * Pour filtrer les clefs i18n dans un fichier java.
-     *
-     * @since 2.1
-     */
-    public static class I18nFilter extends DefaultFilter {
-
-        /** Instance logger */
-        private final Log log;
-
-        //        private String header = "_\\(\\s*\"";
-        private String header = "^_\\(\\s*\\\"|[^l]_\\(\\s*\\\"|l_\\([^,]+\\s*,\\s*\\\"";
-
-        private String footer = "\"\\s*(\\)|,|\\+|$)";
-
-        private Pattern headerPattern = Pattern.compile(getHeader());
-
-        private Pattern footerPattern = Pattern.compile(getFooter());
-
-        private Matcher matcher;
-
-        public I18nFilter(Log log) {
-            this.log = log;
-        }
-
-        protected void setFooter(String footer) {
-            this.footer = footer;
-        }
-
-        protected void setHeader(String header) {
-            this.header = header;
-        }
-
-        @Override
-        protected String getHeader() {
-            return header;
-        }
-
-        @Override
-        protected String getFooter() {
-            return footer;
-        }
-
-        @Override
-        public int getMatchIndexFor(String input, String sequence) {
-            int index = NOT_FOUND;
-
-            setMatcher(null);
-            if (sequence.equals(getHeader())) {
-                setMatcher(getHeaderPattern().matcher(input));
-            } else if (sequence.equals(getFooter())) {
-                setMatcher(getFooterPattern().matcher(input));
-            }
-            if (getMatcher() != null) {
-                try {
-                    getMatcher().find();
-                    index = getMatcher().start();
-                } catch (RuntimeException e) {
-                    if (log.isDebugEnabled()) {
-                        log.debug("Could not match with " + getMatcher() + " input " + input);
-                    }
-                }
-            }
-
-            return index;
-        }
-
-        @Override
-        public int getMatchLengthFor(String sequence) {
-            int length = NOT_FOUND;
-
-            try {
-                length = getMatcher().end() - getMatcher().start();
-            } catch (RuntimeException e) {
-                if (log.isDebugEnabled()) {
-                    log.debug("Could not match with " + getMatcher() + " input " + sequence);
-                }
-            }
-
-            return length;
-        }
-
-        /**
-         * methode appele lorsqu'on a la chaine entiere entre le header et le
-         * footer.
-         *
-         * @param ch la chaine trouve
-         * @return ce qu'il faut ecrire dans le fichier de sortie
-         */
-        @Override
-        protected String performInFilter(String ch) {
-            return ch.replaceAll("\"\\s*\\+\\s*\"", "") + "=";
-        }
-
-        @Override
-        public String performHeaderFooterFilter(String ch) {
-            return ch.substring(ch.indexOf('"') + 1, ch.lastIndexOf('"'));
-        }
-
-        /**
-         * methode appele lorsqu'on a la chaine entiere a l'exterieur du
-         * header/footer
-         *
-         * @param ch la chaine trouve
-         * @return ce qu'il faut ecrire dans le fichier de sortie
-         */
-        @Override
-        protected String performOutFilter(String ch) {
-            return EMPTY_STRING;
-        }
-
-        /** @return Returns the footerPattern. */
-        protected Pattern getFooterPattern() {
-            return footerPattern;
-        }
-
-        /** @return Returns the headerPattern. */
-        protected Pattern getHeaderPattern() {
-            return headerPattern;
-        }
-
-        /** @return Returns the matcher. */
-        protected Matcher getMatcher() {
-            return matcher;
-        }
-
-        /** @param matcher The matcher to set. */
-        protected void setMatcher(Matcher matcher) {
-            this.matcher = matcher;
         }
     }
 }

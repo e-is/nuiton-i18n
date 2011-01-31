@@ -1,7 +1,7 @@
 /*
  * #%L
  * I18n :: Maven Plugin
- * 
+ * *
  * $Id$
  * $HeadURL$
  * %%
@@ -24,7 +24,9 @@
  */
 package org.nuiton.i18n;
 
+import org.junit.After;
 import org.junit.Assert;
+import org.junit.Before;
 import org.junit.Test;
 import org.nuiton.i18n.init.DefaultI18nInitializer;
 
@@ -32,20 +34,51 @@ import java.util.Locale;
 
 public class I18nTest {
 
+    public static final String I18n_KEY = "say.hello";
+
+    public static final String FRENCH_HELLO = "Salut";
+
+    public static final String ENGLISH_HELLO = "Hello";
+
+    @Before
+    public void setup() {
+        I18n.init(new DefaultI18nInitializer("ano-672-i18n"), null);
+    }
+
+    @After
+    public void after() {
+        I18n.close();
+    }
+
     @Test
-    public void testI18n() {
+    public void _() {
 
-        I18n.setInitializer(new DefaultI18nInitializer("ano-672-i18n"));
-        I18n.init(Locale.FRANCE);
+        String expected, actual;
 
-        String expected = "Salut";
-        String actual = I18n._("javaGetter.key1");
+        I18n.setDefaultLocale(Locale.FRANCE);
+
+        expected = FRENCH_HELLO;
+        actual = I18n._(I18n_KEY);
         Assert.assertEquals(expected, actual);
 
-        I18n.init(Locale.ENGLISH);
+        I18n.setDefaultLocale(Locale.ENGLISH);
 
-        expected = "Hello";
-        actual = I18n._("javaGetter.key1");
+        expected = ENGLISH_HELLO;
+        actual = I18n._(I18n_KEY);
+        Assert.assertEquals(expected, actual);
+    }
+
+    @Test
+    public void l_() {
+
+        String expected, actual;
+
+        expected = FRENCH_HELLO;
+        actual = I18n.l_(Locale.FRANCE, I18n_KEY);
+        Assert.assertEquals(expected, actual);
+
+        expected = ENGLISH_HELLO;
+        actual = I18n.l_(Locale.UK, I18n_KEY);
         Assert.assertEquals(expected, actual);
 
     }
