@@ -217,16 +217,4 @@ public class ParserValidationMojo extends AbstractParserXmlMojo {
             }
         };
     }
-
-    @Override
-    @Deprecated
-    protected String getKeyModifierStart() {
-        return "=\\s*[\"\']";
-    }
-
-    @Override
-    @Deprecated
-    protected String getKeyModifierEnd() {
-        return "[\"\']";
-    }
 }

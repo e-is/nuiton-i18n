@@ -135,16 +135,6 @@ public class ParserXmlUserMojo extends AbstractParserXmlMojo {
     }
 
     @Override
-    protected String getKeyModifierStart() {
-        return null;
-    }
-
-    @Override
-    protected String getKeyModifierEnd() {
-        return null;
-    }
-
-    @Override
     public FileUpdater newFileUpdater(SourceEntry entry) {
         return new MirroredFileUpdater("", "", entry.getBasedir(), cp) {
 

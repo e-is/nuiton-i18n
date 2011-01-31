@@ -57,22 +57,6 @@ public class I18n {
     /** Logger */
     private static final Log log = LogFactory.getLog(I18n.class);
 
-    /** @deprecated since 2.1, will be removed in version 3.0 */
-    @Deprecated
-    public static final String ISO_8859_1_ENCONDING = "ISO-8859-1";
-
-    /** @deprecated since 2.1, will be removed in version 3.0 */
-    @Deprecated
-    public static final String UTF_8_ENCONDING = "UTF-8";
-
-    /** @deprecated since 2.1, will be removed in version 3.0 */
-    @Deprecated
-    public static final String DEFAULT_ENCODING = ISO_8859_1_ENCONDING;
-
-    /** @deprecated since 2.1, will be removed in version 3.0 */
-    @Deprecated
-    public static final Locale DEFAULT_LOCALE = Locale.UK;
-
     /**
      * I18n initializer,
      *
@@ -88,24 +72,6 @@ public class I18n {
 
     /** Filtre a appliquer avant de retourner les chaines */
     protected static I18nFilter filter;
-
-    private static final Object[] EMPTY_OBJECT_ARRAY = new Object[0];
-
-    /**
-     * Sets the initializer to use to init the I18n system.
-     * <p/>
-     * You must inovke this method before any invocation of methods {@code
-     * init(XXX)}.
-     *
-     * @param initializer the initializer to set.
-     * @see DefaultI18nInitializer
-     * @deprecated since 2.1, will be removed in version 3.0, use instead the
-     *             method {@link I18n#init(I18nInitializer, Locale)}.
-     */
-    @Deprecated
-    public static void setInitializer(I18nInitializer initializer) {
-        I18n.initializer = initializer;
-    }
 
     /**
      * Change le filtre des chaines traduites
@@ -154,57 +120,6 @@ public class I18n {
         }
 
         initStore(initializer, locale);
-    }
-
-    /**
-     * Initialize I18n with default initializer and default locale of the system.
-     * <p/>
-     * <strong>We recommand not to use any longer this method.</strong>
-     *
-     * @deprecated since 2.1,  will be removed in version 3.0, prefer use the
-     *             {@link #init(I18nInitializer, Locale)} instead.
-     */
-    @Deprecated
-    public static void init() {
-        if (log.isWarnEnabled()) {
-            log.warn("Using deprecated init method.");
-        }
-        init(null, (Locale) null);
-    }
-
-    /**
-     * Initialize I18n with default initializer and given locale.
-     * <p/>
-     * <strong>We recommand not to use any longer this method.</strong>
-     *
-     * @param language une chaine representant la langue à utiliser fr, en, ...
-     * @param country  une chaine representant le pays à utiliser FR, GB, ...
-     * @deprecated since 2.1,  will be removed in version 3.0, prefer use the
-     *             {@link #init(I18nInitializer, Locale)} instead.
-     */
-    @Deprecated
-    public static void init(String language, String country) {
-        if (log.isWarnEnabled()) {
-            log.warn("Using deprecated init method.");
-        }
-        init(null, I18nUtil.newLocale(language, country));
-    }
-
-    /**
-     * Initialize I18n with default initializer and given {@code locale}.
-     * <p/>
-     * <strong>We recommand not to use any longer this method.</strong>
-     *
-     * @param locale language to use
-     * @deprecated since 2.1, will be removed in version 3.0, prefer use the
-     *             {@link #init(I18nInitializer, Locale)} instead.
-     */
-    @Deprecated
-    public static void init(Locale locale) {
-        if (log.isWarnEnabled()) {
-            log.warn("Using deprecated init method.");
-        }
-        init(null, locale);
     }
 
     public static void reload() {
@@ -384,21 +299,6 @@ public class I18n {
     }
 
     /**
-     * Get the i18n initializer.
-     * <p/>
-     * If no one was specified, then use the {@link ClassPathI18nInitializer}.
-     *
-     * @return the i81n initializer to used to init system
-     * @deprecated since 2.1, will be removed in version 3.0, the initializer
-     *             will no more be saved in this class but directly in the
-     *             {@link I18nStore}.
-     */
-    @Deprecated
-    public static I18nInitializer getInitializer() {
-        return initializer;
-    }
-
-    /**
      * Get the i18n store.
      * <p/>
      * If store is not init, then instanciate it.
@@ -514,13 +414,14 @@ public class I18n {
 
     protected static I18nInitializer getDefaultInitializer() {
 
-        I18nInitializer initializer;
+        I18nInitializer initializer = new ClassPathI18nInitializer();
 
-        // will be removed in version 3.0
-        if (I18n.initializer != null) {
-            initializer = I18n.initializer;
-        } else {
-            initializer = new ClassPathI18nInitializer();
+        if (log.isWarnEnabled()) {
+            log.warn("\n\nI18n was not initialized! will init it with " +
+                     "default initializer and default locale, it might " +
+                     "not translate anything fro you...\nPlease use the " +
+                     "method I18n.init(I18nInitializer, Locale) before " +
+                     "any calling to a translation...\n\n");
         }
         return initializer;
     }
@@ -537,15 +438,7 @@ public class I18n {
 
         if (store == null) {
 
-            if (log.isWarnEnabled()) {
-
-                log.warn("\n\nI18n was not initialized! will init it with " +
-                         "default initializer and default locale, it might " +
-                         "not translate anything fro you...\nPlease use the " +
-                         "method I18n.init(I18nInitializer, Locale) before " +
-                         "any calling to a translation...\n\n");
-            }
-            init(null, (Locale) null);
+            init(null, null);
         }
     }
 

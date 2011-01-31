@@ -135,18 +135,6 @@ public class ParserGWTJavaMojo extends AbstractI18nParserMojo {
     }
 
     @Override
-    @Deprecated
-    protected String getKeyModifierStart() {
-        return "_\\(\\s*\"";
-    }
-
-    @Override
-    @Deprecated
-    protected String getKeyModifierEnd() {
-        return "\"\\s*(\\)|,|\\+|$)";
-    }
-
-    @Override
     protected String getOutGetter() {
         return outputGetter;
     }

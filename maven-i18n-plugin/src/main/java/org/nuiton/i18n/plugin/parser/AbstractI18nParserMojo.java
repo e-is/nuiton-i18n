@@ -44,22 +44,6 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
     /** @return the outGetter to use for the instance (java.getter,...) */
     protected abstract String getOutGetter();
 
-    /**
-     * @return the starting regex expression to catch keys in key modifier
-     * @deprecated since 1.2, no more used, incompatible with multi-threading
-     *             parsing
-     */
-    @Deprecated
-    protected abstract String getKeyModifierStart();
-
-    /**
-     * @return the ending regex expression to catch keys in key modifier
-     * @deprecated since 1.2, no more used, incompatible with multi-threading
-     *             parsing
-     */
-    @Deprecated
-    protected abstract String getKeyModifierEnd();
-
     /** @return the default includes to add to directory scanner */
     protected abstract String[] getDefaultIncludes();
 
@@ -87,21 +71,6 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
      * @parameter expression="${i18n.cp}" default-value="${basedir}/target/classes"
      */
     protected File cp;
-
-    /**
-     * To activate the modification of keys
-     * <p/>
-     * <b>Note :</b> By default not active, since it requires to have UI available
-     * and this is not acceptable for server build.
-     * <p/>
-     * <b>Note :</b> At the moment the fully fonctionnality is no more available
-     * and will be recode in a separated goal (one day...)
-     *
-     * @parameter expression="${i18n.keysModifier}" default-value="false"
-     * @deprecated since 1.2, will no more used
-     */
-    @Deprecated
-    protected boolean keysModifier;
 
     /**
      * To treate default entry offered by the mojo.
@@ -209,11 +178,7 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
 
     @Override
     protected void doAction() throws Exception {
-        if (keysModifier) {
-            getLog().warn("\n" +
-                          "\nWarning : keysModifier is deprecated and has no more effect." +
-                          "\n");
-        }
+
         if (!silent && strictMode) {
             getLog().info("config - strictMode is on (all files will be" +
                           " parsed).");
