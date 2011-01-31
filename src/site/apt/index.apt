@@ -1,23 +1,23 @@
 ~~~
 ~~ #%L
 ~~ I18n
-~~ 
+~~
 ~~ $Id$
 ~~ $HeadURL$
 ~~ %%
 ~~ Copyright (C) 2008 - 2010 CodeLutin
 ~~ %%
 ~~ This program is free software: you can redistribute it and/or modify
-~~ it under the terms of the GNU Lesser General Public License as 
-~~ published by the Free Software Foundation, either version 3 of the 
+~~ it under the terms of the GNU Lesser General Public License as
+~~ published by the Free Software Foundation, either version 3 of the
 ~~ License, or (at your option) any later version.
-~~ 
+~~
 ~~ This program is distributed in the hope that it will be useful,
 ~~ but WITHOUT ANY WARRANTY; without even the implied warranty of
 ~~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 ~~ GNU General Lesser Public License for more details.
-~~ 
-~~ You should have received a copy of the GNU General Lesser Public 
+~~
+~~ You should have received a copy of the GNU General Lesser Public
 ~~ License along with this program.  If not, see
 ~~ <http://www.gnu.org/licenses/lgpl-3.0.html>.
 ~~ #L%
@@ -32,7 +32,7 @@ Nuiton I18n
   utile. De nombreux autre avantages existent à utiliser Nuiton I18n :
 
     - Extraction des clés de traduction
-    
+
     - Integration au process de build au travers de Maven ou Ant
 
   Petit exemple qui démontre la simplicité d'utilisation de Nuiton I18n :
@@ -50,6 +50,32 @@ System.out.println(I18n._("This text will be translated"));
 
   - {{{./ant-i18n-task/index.html}I18n Ant task}} (ce module a été désactivé depuis la version 2.0)
 
+
+Quoi de neuf dans la version 2.3
+
+  La version 2.3 améliore de façon considérable les temps de détection des clefs
+   i18n pour les fichiers java (mojo <<parserJava>>).
+
+   Voir {{{http://nuiton.org/issues/show/1275}Evolution #1275: Improve parserJava performance}}.
+
+   On passe à des temps très raisonnable (en dessous de 5 millisecondes par
+   fichier!) comme montré ci-dessous :
+
+--------------------------------------------------------------------------------
+mvn package -Pnotests -Di18n.strictMode -DnuitonI18nVersion=2.2
+
+[INFO] --- maven-i18n-plugin:2.2:parserJava (default) @ observe-business ---
+[INFO] Parsing is done. [treated file(s) : 76/187](total time:19.852s) ( ~ 106.158ms / file)
+[INFO] --- maven-i18n-plugin:2.2:parserJava (scan-sources) @ observe-swing ---
+[INFO] Parsing is done. [treated file(s) : 151/206](total time:38.732s) ( ~ 188.021ms / file)
+
+mvn package -Pnotests -Di18n.strictMode -DnuitonI18nVersion=2.3-SNAPSHOT
+
+[INFO] --- maven-i18n-plugin:2.3-SNAPSHOT:parserJava (default) @ observe-business ---
+[INFO] Parsing is done. [treated file(s) : 76/187](total time:640.602ms) ( ~ 3.426ms / file)
+[INFO] --- maven-i18n-plugin:2.3-SNAPSHOT:parserJava (scan-sources) @ observe-swing ---
+[INFO] Parsing is done. [treated file(s) : 151/206](total time:450.823ms) ( ~ 2.188ms / file)
+--------------------------------------------------------------------------------
 
 Quoi de neuf dans la version 2.2
 
@@ -114,7 +140,7 @@ malib-fr_FR.properties
 -----------------------------------------------------------------------------
 
   Et maintenant c'est :
-  
+
 -----------------------------------------------------------------------------
 malib_fr_FR.properties
 -----------------------------------------------------------------------------
@@ -133,7 +159,7 @@ malib_fr_FR.properties
   * Ajout d'un parseur JSP
 
   Un nouveau parseur JSP a été introduit pour pouvoir intégrer le système de
-  détection I18n dans des développement web (struts par exemple). 
+  détection I18n dans des développement web (struts par exemple).
 
   Jettez un oeil aux tutoriaux pour voir comment enrichir votre application
   avec Nuiton I18n.
@@ -157,10 +183,7 @@ malib_fr_FR.properties
   profile nommé <<ant-task-profile>>.
 
   Donc pour construire le projet I18n avec ce module il suffit de lancer :
-  
+
 -----------------------------------------------------------------------------
-mvn install -Pant-task-profile
+mvn install -Pextra-modules
 -----------------------------------------------------------------------------
-
-
-

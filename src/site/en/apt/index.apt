@@ -1,23 +1,23 @@
 ~~~
 ~~ #%L
 ~~ I18n
-~~ 
+~~
 ~~ $Id$
 ~~ $HeadURL$
 ~~ %%
 ~~ Copyright (C) 2008 - 2010 CodeLutin
 ~~ %%
 ~~ This program is free software: you can redistribute it and/or modify
-~~ it under the terms of the GNU Lesser General Public License as 
-~~ published by the Free Software Foundation, either version 3 of the 
+~~ it under the terms of the GNU Lesser General Public License as
+~~ published by the Free Software Foundation, either version 3 of the
 ~~ License, or (at your option) any later version.
-~~ 
+~~
 ~~ This program is distributed in the hope that it will be useful,
 ~~ but WITHOUT ANY WARRANTY; without even the implied warranty of
 ~~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 ~~ GNU General Lesser Public License for more details.
-~~ 
-~~ You should have received a copy of the GNU General Lesser Public 
+~~
+~~ You should have received a copy of the GNU General Lesser Public
 ~~ License along with this program.  If not, see
 ~~ <http://www.gnu.org/licenses/lgpl-3.0.html>.
 ~~ #L%
@@ -51,6 +51,31 @@ System.out.println(I18n._("This text will be translated"));
 
   - {{{./maven-i18n-plugin/index.html}I18n Maven Plugin}}
 
+What's new in 2.3 version
+
+  Version 2.3 improves a lot performance on detection of java file i18n keys
+  (mojo <<parserJava>>).
+
+   See {{{http://nuiton.org/issues/show/1275}Evolution #1275: Improve parserJava performance}}.
+
+   We are now having some nice times (under 5 millisecondes for a file!) as
+   shown below :
+
+--------------------------------------------------------------------------------
+mvn package -Pnotests -Di18n.strictMode -DnuitonI18nVersion=2.2
+
+[INFO] --- maven-i18n-plugin:2.2:parserJava (default) @ observe-business ---
+[INFO] Parsing is done. [treated file(s) : 76/187](total time:19.852s) ( ~ 106.158ms / file)
+[INFO] --- maven-i18n-plugin:2.2:parserJava (scan-sources) @ observe-swing ---
+[INFO] Parsing is done. [treated file(s) : 151/206](total time:38.732s) ( ~ 188.021ms / file)
+
+mvn package -Pnotests -Di18n.strictMode -DnuitonI18nVersion=2.3-SNAPSHOT
+
+[INFO] --- maven-i18n-plugin:2.3-SNAPSHOT:parserJava (default) @ observe-business ---
+[INFO] Parsing is done. [treated file(s) : 76/187](total time:640.602ms) ( ~ 3.426ms / file)
+[INFO] --- maven-i18n-plugin:2.3-SNAPSHOT:parserJava (scan-sources) @ observe-swing ---
+[INFO] Parsing is done. [treated file(s) : 151/206](total time:450.823ms) ( ~ 2.188ms / file)
+--------------------------------------------------------------------------------
 
 What's new in 2.2 version
 
@@ -158,7 +183,5 @@ mylib_fr_FR.properties
   So to build the I18n project with this module, you just have to launch :
 
 -----------------------------------------------------------------------------
-mvn install -Pant-task-profile
+mvn install -Pextra-modules
 -----------------------------------------------------------------------------
-
-
