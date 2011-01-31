@@ -35,14 +35,13 @@ public class I18nTest {
     @Test
     public void testI18n() {
 
-        I18n.setInitializer(new DefaultI18nInitializer("ano-672-i18n"));
-        I18n.init(Locale.FRANCE);
+        I18n.init(new DefaultI18nInitializer("ano-672-i18n"), Locale.FRANCE);
 
         String expected = "Salut";
         String actual = I18n._("javaGetter.key1");
         Assert.assertEquals(expected, actual);
 
-        I18n.init(Locale.ENGLISH);
+        I18n.setDefaultLocale(Locale.ENGLISH);
 
         expected = "Hello";
         actual = I18n._("javaGetter.key1");
