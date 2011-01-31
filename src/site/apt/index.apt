@@ -51,6 +51,32 @@ System.out.println(I18n._("This text will be translated"));
   - {{{./ant-i18n-task/index.html}I18n Ant task}} (ce module a été désactivé depuis la version 2.0)
 
 
+Quoi de neuf dans la version 2.3
+
+  La version 2.3 améliore de façon considérable les temps de détection des clefs
+   i18n pour les fichiers java (mojo <<parserJava>>).
+
+   Voir {{{http://nuiton.org/issues/show/1275}Evolution #1275: Improve parserJava performance}}.
+
+   On passe à des temps très raisonnable (en de dessous de 5 millisecondes par
+   fichier!) montré ci-dessous :
+
+--------------------------------------------------------------------------------
+mvn package -Pnotests -Di18n.strictMode -DnuitonI18nVersion=2.2
+
+[INFO] --- maven-i18n-plugin:2.2:parserJava (default) @ observe-business ---
+[INFO] Parsing is done. [treated file(s) : 76/187](total time:19.852s) ( ~ 106.158ms / file)
+[INFO] --- maven-i18n-plugin:2.2:parserJava (scan-sources) @ observe-swing ---
+[INFO] Parsing is done. [treated file(s) : 151/206](total time:38.732s) ( ~ 188.021ms / file)
+
+mvn package -Pnotests -Di18n.strictMode -DnuitonI18nVersion=2.3-SNAPSHOT
+
+[INFO] --- maven-i18n-plugin:2.3-SNAPSHOT:parserJava (default) @ observe-business ---
+[INFO] Parsing is done. [treated file(s) : 76/187](total time:640.602ms) ( ~ 3.426ms / file)
+[INFO] --- maven-i18n-plugin:2.3-SNAPSHOT:parserJava (scan-sources) @ observe-swing ---
+[INFO] Parsing is done. [treated file(s) : 151/206](total time:450.823ms) ( ~ 2.188ms / file)
+--------------------------------------------------------------------------------
+
 Quoi de neuf dans la version 2.2
 
   La version 2.2 supprimer juste des deux méthodes dépréciées en <2.1> :
@@ -159,8 +185,5 @@ malib_fr_FR.properties
   Donc pour construire le projet I18n avec ce module il suffit de lancer :
   
 -----------------------------------------------------------------------------
-mvn install -Pant-task-profile
+mvn install -Pextra-modules
 -----------------------------------------------------------------------------
-
-
-
