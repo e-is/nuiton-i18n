@@ -95,7 +95,6 @@
         <executions>
           <execution>
             <goals>
-              <goal>parserJava</goal>
               <goal>gen</goal>
               <goal>bundle</goal>
             </goals>
