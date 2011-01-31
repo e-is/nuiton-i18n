@@ -58,8 +58,8 @@ Quoi de neuf dans la version 2.3
 
    Voir {{{http://nuiton.org/issues/show/1275}Evolution #1275: Improve parserJava performance}}.
 
-   On passe à des temps très raisonnable (en de dessous de 5 millisecondes par
-   fichier!) montré ci-dessous :
+   On passe à des temps très raisonnable (en dessous de 5 millisecondes par
+   fichier!) comme montré ci-dessous :
 
 --------------------------------------------------------------------------------
 mvn package -Pnotests -Di18n.strictMode -DnuitonI18nVersion=2.2

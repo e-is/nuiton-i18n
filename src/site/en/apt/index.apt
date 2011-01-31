@@ -53,10 +53,10 @@ System.out.println(I18n._("This text will be translated"));
 
 What's new in 2.3 version
 
-  Version 2.3 improves a lot performance on dectection of java file i18n keys
+  Version 2.3 improves a lot performance on detection of java file i18n keys
   (mojo <<parserJava>>).
 
-   Voir {{{http://nuiton.org/issues/show/1275}Evolution #1275: Improve parserJava performance}}.
+   See {{{http://nuiton.org/issues/show/1275}Evolution #1275: Improve parserJava performance}}.
 
    We are now having some nice times (under 5 millisecondes for a file!) as
    shown below :
