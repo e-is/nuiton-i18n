@@ -25,10 +25,12 @@
 
 package org.nuiton.i18n.plugin.parser.impl;
 
+import org.apache.commons.lang.StringUtils;
 import org.nuiton.i18n.plugin.parser.I18nSourceEntry;
 import org.nuiton.i18n.plugin.parser.SourceEntry;
 import org.nuiton.io.FileUpdater;
 import org.nuiton.io.MirroredFileUpdater;
+import org.nuiton.plugin.PluginHelper;
 import org.nuiton.processor.ProcessorUtil;
 import org.nuiton.processor.filters.DefaultFilter;
 import org.nuiton.processor.filters.Filter;
@@ -168,13 +170,39 @@ public class ParserJspMojo extends AbstractParserXmlMojo {
                 createDirectoryIfNecessary(result.getParentFile());
                 JspFileProcessor processor = new JspFileProcessor();
                 processor.process(file, result, getEncoding());
+                String resultFileContent =
+                        PluginHelper.readAsString(result, getEncoding());
+                resultFileContent = resultFileContent.trim();
+
+                if (StringUtils.isBlank(resultFileContent)) {
+
+                    // nothing to scan inside this file
+                    result = null;
+                } else {
+
+                    if (resultFileContent.startsWith("<html") ||
+                        resultFileContent.startsWith("<HTML") ||
+                        resultFileContent.startsWith("<?xml")
+                            ) {
+
+                        // document should be well-formed...
+                        
+                    } else {
+                        // to be sure, document is well formed, add a start and end tag
+                        resultFileContent = "<div>\n" + resultFileContent + "\n</div>";
+
+                        PluginHelper.writeString(result, resultFileContent, getEncoding());
+                    }
+
+                }
+
                 return result;
             }
 
             @Override
             public String extract(String i18nString) {
                 String s = null;
-                if (!i18nString.trim().isEmpty()) {
+                if (!StringUtils.isEmpty(i18nString.trim())) {
                     s = i18nString.trim();
                 }
                 if (getLog().isDebugEnabled()) {
@@ -214,11 +242,18 @@ public class ParserJspMojo extends AbstractParserXmlMojo {
                         "%" + ">"
                 );
 
+        protected ProcessorHelper.FragmentRemover remover3 =
+                new ProcessorHelper.FragmentRemover(
+                        "<" + "!" + "-" + "-",
+                        "-" + "-" + ">"
+                );
+
         public JspFileProcessor() {
             setInputFilter(
                     new Filter[]{
                             remover1,
                             remover2,
+                            remover3,
                             new JspAttributeWithTagFilter()
                     }
             );

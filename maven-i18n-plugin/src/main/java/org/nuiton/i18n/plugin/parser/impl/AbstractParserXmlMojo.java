@@ -257,12 +257,12 @@ public abstract class AbstractParserXmlMojo extends AbstractI18nParserMojo {
      */
     private String readInputStream(InputStream in) throws IOException {
         StringBuilder sb = new StringBuilder();
-//        byte[] buffer = new byte[BUFFER_SIZE];
-        BufferedReader reader = new BufferedReader(new InputStreamReader(in, getEncoding()));
+        BufferedReader reader = new BufferedReader(
+                new InputStreamReader(in, getEncoding()));
 
         try {
             String line;
-            while ((line = reader.readLine())!=null) {
+            while ((line = reader.readLine()) != null) {
                 line = line.trim();
                 if (line.startsWith("#")) {
 
@@ -271,21 +271,11 @@ public abstract class AbstractParserXmlMojo extends AbstractI18nParserMojo {
                 }
                 sb.append(" ").append(line);
             }
-//            sb.append(PluginHelper.readAsString(reader));
         } finally {
             reader.close();
         }
-//
-//        while (in.read(buffer, 0, BUFFER_SIZE) != -1) {
-//            String tmp = new String(buffer);
-//            sb.append(tmp);
-//        }
-//        in.close();
-        // Suppression
+        // Suppression des espaces au début et à la fin
         String txt = sb.toString().trim();
-
-        // suppression des commentaires
-//        txt = txt.replaceAll("#.*\n", "");
 
         // contruction du xpath avec des ou
         txt = txt.replaceAll("\\s+", " | ");
@@ -379,6 +369,15 @@ public abstract class AbstractParserXmlMojo extends AbstractI18nParserMojo {
         public void parseFile(File file) throws IOException {
 
             File fileToProcess = prepareFile(file);
+            if (fileToProcess == null) {
+
+                // this case means not to treate the file
+                if (verbose) {
+                    getLog().info("Skip file " + file);
+                }
+                return;
+            }
+
             try {
 
                 // Recherche des clés à partir d'un xpath

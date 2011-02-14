@@ -31,7 +31,6 @@ import org.nuiton.io.SortedProperties;
 import org.nuiton.plugin.PluginHelper;
 
 import java.io.File;
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.LinkedBlockingQueue;
@@ -219,7 +218,7 @@ public class ParserExecutor extends ThreadPoolExecutor
 
                 parser.parseFile(file);
 
-            } catch (IOException e) {
+            } catch (Exception e) {
                 if (getLog().isErrorEnabled()) {
                     getLog().error("could not parse file " + file, e);
                 }
