@@ -42,13 +42,6 @@
 
   <dependencies>
 
-    <!--dependency>
-      <groupId>${project.groupId}</groupId>
-      <artifactId>nuiton-i18n</artifactId>
-      <version>${project.version}</version>
-      <scope>compile</scope>
-    </dependency-->
-
     <dependency>
       <groupId>org.nuiton.processor</groupId>
       <artifactId>nuiton-processor</artifactId>

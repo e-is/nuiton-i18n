@@ -29,7 +29,6 @@ import org.apache.tools.ant.BuildException;
 import org.apache.tools.ant.DirectoryScanner;
 import org.apache.tools.ant.Project;
 import org.apache.tools.ant.taskdefs.MatchingTask;
-import org.nuiton.processor.I18nExtractor;
 import org.nuiton.processor.ProcessorUtil;
 
 import java.io.File;
