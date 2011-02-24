@@ -419,7 +419,7 @@ public class I18n {
         if (log.isWarnEnabled()) {
             log.warn("\n\nI18n was not initialized! will init it with " +
                      "default initializer and default locale, it might " +
-                     "not translate anything fro you...\nPlease use the " +
+                     "not translate anything for you...\nPlease use the " +
                      "method I18n.init(I18nInitializer, Locale) before " +
                      "any calling to a translation...\n\n");
         }
