@@ -73,7 +73,7 @@ public class TapestryBundleMojo extends AbstractMakeI18nBundleMojo {
             long t0 = System.nanoTime();
 
             File bundleOut = getBundleFile(
-                    bundleOutputDir,
+                    outputFolder,
                     bundleOutputName,
                     locale,
                     false

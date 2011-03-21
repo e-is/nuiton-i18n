@@ -25,8 +25,6 @@
 
 package org.nuiton.i18n.plugin.bundle;
 
-import org.apache.commons.io.FileUtils;
-import org.apache.commons.io.IOUtils;
 import org.nuiton.i18n.bundle.I18nBundleEntry;
 import org.nuiton.i18n.bundle.I18nBundleUtil;
 import org.nuiton.i18n.init.DefaultI18nInitializer;
@@ -70,21 +68,6 @@ import java.util.Map.Entry;
 public class BundleMojo extends AbstractMakeI18nBundleMojo {
 
     /**
-     * A flag to use the parent of directory {@link #bundleOutputDir}
-     * as directory to add in build ressources.
-     * <p/>
-     * If the flag is not activated, the, we use directly the given
-     * {@link #bundleOutputDir} directory.
-     * <p/>
-     * <b>Note :</b> By default we use the parent directory, since this is more
-     * natural, only special cases should desactivate this parameter.
-     *
-     * @parameter expression="${i18n.addBundleOuputDirParent}" default-value="true"
-     * @since 2.0
-     */
-    protected boolean addBundleOuputDirParent;
-
-    /**
      * A flag to generate the i18n definition file.
      * <p/>
      * This file contains all generated bundles and the paths of all i18n
@@ -99,15 +82,9 @@ public class BundleMojo extends AbstractMakeI18nBundleMojo {
     public void init() throws Exception {
         super.init();
 
-        // ajout de repertoire de generation (le parent en fait)
-        // dans les resources du projet
-
-        File ressourceDir = bundleOutputDir;
-
-        if (addBundleOuputDirParent) {
-            ressourceDir = ressourceDir.getParentFile();
-        }
-        addResourceDir(ressourceDir, "**/*.properties");
+        // add root bundle directory as resources of the project
+        
+        addResourceDir(bundleOutputDir, "**/*.properties");
     }
 
     @Override
@@ -118,10 +95,11 @@ public class BundleMojo extends AbstractMakeI18nBundleMojo {
         version = PluginHelper.removeSnapshotSuffix(version);
 
         if (!silent) {
-            getLog().info("config - bundle name : " + bundleOutputName);
-            getLog().info("config - basedir     : " + bundleOutputDir);
-            getLog().info("config - locales     : " + Arrays.toString(locales));
-            getLog().info("config - version     : " + version);
+            getLog().info("config - resources dir : " + bundleOutputDir);
+            getLog().info("config - package name  : " + bundleOutputPackage);
+            getLog().info("config - bundle name   : " + bundleOutputName);
+            getLog().info("config - locales       : " + Arrays.toString(locales));
+            getLog().info("config - version       : " + version);
         }
 
         Map<Locale, String> bundleDico =
@@ -131,7 +109,7 @@ public class BundleMojo extends AbstractMakeI18nBundleMojo {
 
             long t0 = System.nanoTime();
 
-            File bundleOut = getI18nFile(bundleOutputDir,
+            File bundleOut = getI18nFile(outputFolder,
                                          bundleOutputName,
                                          locale,
                                          false
@@ -227,7 +205,7 @@ public class BundleMojo extends AbstractMakeI18nBundleMojo {
         // charger
         String f = String.format(DefaultI18nInitializer.UNIQUE_BUNDLE_DEF,
                                  bundleOutputName);
-        File defOut = new File(bundleOutputDir, f);
+        File defOut = new File(outputFolder, f);
         if (!silent) {
             getLog().info("prepare i18n definition file in " +
                           defOut.getAbsolutePath());

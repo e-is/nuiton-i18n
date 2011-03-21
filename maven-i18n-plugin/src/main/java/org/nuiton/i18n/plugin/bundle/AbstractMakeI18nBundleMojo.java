@@ -25,6 +25,7 @@
 package org.nuiton.i18n.plugin.bundle;
 
 import org.apache.commons.io.FileUtils;
+import org.apache.commons.lang.StringUtils;
 import org.apache.maven.plugin.MojoFailureException;
 
 import java.io.File;
@@ -43,13 +44,36 @@ import java.util.SortedSet;
 public abstract class AbstractMakeI18nBundleMojo extends AbstractI18nBundleMojo {
 
     /**
-     * Directory where to generate aggregated bundles.
+     * Root directory where to generate aggregated bundles (this directory will
+     * be added as resources of the project).
      *
-     * @parameter expression="${i18n.bundleOutputDir}" default-value="${basedir}/target/generated-sources/resources/META-INF"
+     * @parameter expression="${i18n.bundleOutputDir}" default-value="${basedir}/target/generated-sources/resources"
      * @required
      * @since 1.0.0
      */
     protected File bundleOutputDir;
+
+
+    /**
+     * Package name  of the generate aggregated bundles.
+     * <p/>
+     * <strong>Note:</strong> By default we use the <code>META-INF</code> package
+     * since it is the favorite package of <code>I18n</code> runtime initializer.
+     * <p/>
+     * The package name is dotted as it will be stored as folder like in Java
+     * language.
+     * <p/>
+     * Example :
+     * <pre>
+     *     package name : foo.bar
+     *     directory    : foo/bar
+     * </pre>
+     *
+     * @parameter expression="${i18n.bundleOutputPackage}" default-value="META-INF"
+     * @required
+     * @since 2.3.2
+     */
+    protected String bundleOutputPackage;
 
     /**
      * Name of the bundle to generate.
@@ -104,6 +128,14 @@ public abstract class AbstractMakeI18nBundleMojo extends AbstractI18nBundleMojo 
     /** to keep all none translated i18n keys by locale. */
     protected Map<Locale, SortedSet<String>> unsafeMapping;
 
+    /**
+     * The definitive directory where to generate the bundles (includes the
+     * package of bunlde).
+     *
+     * @since 2.3.2
+     */
+    protected File outputFolder;
+
     @Override
     public void init() throws Exception {
         super.init();
@@ -118,7 +150,15 @@ public abstract class AbstractMakeI18nBundleMojo extends AbstractI18nBundleMojo 
             unsafeMapping = null;
         }
 
-        createDirectoryIfNecessary(bundleOutputDir);
+        // get the definitive folder where to generate bundles (including
+        // bundle package)
+        
+        outputFolder = getBundleOutputFolder();
+
+        if (isVerbose()) {
+            getLog().info("Will generates bundles in " + outputFolder);
+        }
+        createDirectoryIfNecessary(outputFolder);
     }
 
     protected void failsIfWarning() throws MojoFailureException {
@@ -165,13 +205,13 @@ public abstract class AbstractMakeI18nBundleMojo extends AbstractI18nBundleMojo 
      */
     protected void generateDefaultBundle() throws IOException {
 
-        File bundleFirstLocale = getBundleFile(bundleOutputDir,
+        File bundleFirstLocale = getBundleFile(outputFolder,
                                                bundleOutputName,
                                                locales[0],
                                                false
         );
 
-        File bundleWithoutLocale = getBundleFile(bundleOutputDir,
+        File bundleWithoutLocale = getBundleFile(outputFolder,
                                                  bundleOutputName,
                                                  null,
                                                  false
@@ -182,6 +222,17 @@ public abstract class AbstractMakeI18nBundleMojo extends AbstractI18nBundleMojo 
         }
 
         FileUtils.copyFile(bundleFirstLocale, bundleWithoutLocale);
+    }
+
+    protected File getBundleOutputFolder() {
+        File result = bundleOutputDir;
+        if (StringUtils.isNotEmpty(bundleOutputPackage)) {
+            String[] paths = bundleOutputPackage.split("\\.");
+            for (String path : paths) {
+                result = new File(result, path);
+            }
+        }
+        return result;
     }
 
 }
