@@ -57,6 +57,7 @@
       <item name="Home" href="index.html"/>
       <item name="Presentation" href="presentation.html"/>
       <item name="Best Practices" href="bestPractices.html"/>
+      <item name="Use with GWT" href="gwt.html"/>
     </menu>
 
     <menu name="Tutorials">
