@@ -80,5 +80,7 @@ public class myApplication {
 
 * Sources du tutoriel
 
-  {{{./application-i18n.zip}Sources du tutoriel}}
+  * {{{./application-i18n.zip}Sources du tutoriel (zip)}}
+
+  * {{{./application-i18n.tar.gz}Sources du tutoriel (tar.gz)}}
 

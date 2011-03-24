@@ -46,7 +46,7 @@ Library using Nuiton I18n tutorial (using Maven)
 <plugin>
     <groupId>org.nuiton.i18n</groupId>
     <artifactId>maven-i18n-plugin</artifactId>
-    <version>1.2.1</version>
+    <version>${project.version}</version>
     <executions>
         <execution>
             <goals>
@@ -71,7 +71,7 @@ Library using Nuiton I18n tutorial (using Maven)
 <dependency>
     <groupId>org.nuiton.i18n</groupId>
     <artifactId>nuiton-i18n-api</artifactId>
-    <version>1.2.1</version>
+    <version>${project.version}</version>
     <scope>compile</scope>
 </dependency>
 -------------------------------------------------------------------------------
@@ -201,4 +201,6 @@ public class myLibrary {
 
 * Tutorial sources
 
-  {{{../library-i18n.zip}Tutorial sources}}
+  * {{{../library-i18n.zip}Tutorial sources (zip)}}
+
+  * {{{../library-i18n.tar.gz}Tutorial sources (tar.gz)}}

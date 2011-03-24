@@ -48,7 +48,7 @@ finale ?
 <plugin>
     <groupId>org.nuiton.i18n</groupId>
     <artifactId>maven-i18n-plugin</artifactId>
-    <version>1.2.1</version>
+    <version>${projet.version}</version>
     <executions>
         <execution>
             <goals>
@@ -73,7 +73,7 @@ finale ?
 <dependency>
     <groupId>org.nuiton.i18n</groupId>
     <artifactId>nuiton-i18n-api</artifactId>
-    <version>1.2.1</version>
+    <version>${projet.version}</version>
     <scope>compile</scope>
 </dependency>
 -------------------------------------------------------------------------------
@@ -203,4 +203,6 @@ public class myLibrary {
 
 * Sources du tutoriel
 
-  {{{./library-i18n.zip}Sources du tutoriel}}
+  * {{{./library-i18n.zip}Sources du tutoriel (zip)}}
+
+  * {{{./library-i18n.tar.gz}Sources du tutoriel (tar.gz)}}

@@ -71,14 +71,14 @@ Goodbye\ World = Au revoir le monde
   la ligne
 
 ----
-org.nuiton.i18n.I18n.init(Locale.FRANCE);
+org.nuiton.i18n.I18n.init(null, Locale.FRANCE);
 
 ----
 
   avant le premier appel à la librairie Nuiton I18n. Cela a pour effet de dire
-  à Nuiton I18n quelle langue utiliser (en l'occurence le français). Il
-  recherche donc dans le classpath tous les fichiers i18n/????fr_FR et les
-  charge.
+  à Nuiton I18n quelle langue utiliser (en l'occurence le français). Comme nous
+  mettons l'initializer à null, il utilise celui par défaut. Il recherche donc
+  dans le classpath tous les fichiers i18n/????fr_FR et les charge.
 
   Pour tester il suffit de recompiler et de relancer l'application, vous devriez
   obtenir :
@@ -111,6 +111,6 @@ Félicitation, vous venez de traduire votre première application avec Nuiton I1
 Sources du tutoriel
 
   Les sources de ce tutoriel sont téléchargeables
-  {{{./helloworld.zip}ici}}. Elles sont packagées
-  avec les librairies nécessaires à la compilation et l'exécution de cet
-  exemple.
+  {{{./helloworld.zip}ici (zip)}} ou {{{./helloworld.tar.gz}ici (tar.gz)}}.
+  Elles sont packagées avec les librairies nécessaires à la compilation et
+  l'exécution de cet exemple.

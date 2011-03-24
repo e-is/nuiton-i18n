@@ -69,13 +69,14 @@ Goodbye\ World = Au revoir le monde
   not know whiwh language to load. We will then modify our class adding the line
 
 ----
-org.nuiton.i18n.I18n.init(Locale.FRANCE);
+org.nuiton.i18n.I18n.init(null, Locale.FRANCE);
 
 ----
 
   before the first call to Nuiton I18n library. This will tell Nuiton I18n which
-  language to use (in this case french). Nuiton I18n looks in the classpath
-  for all the files i18n/?????fr_FR and loads them.
+  language to use (in this case french). We put null to the initializer, like
+  that Nuiton I18n looks in the classpath for all the files i18n/?????fr_FR and
+  loads them.
 
   To test, you just need to compile and launch the application again, you should
   obtain :
@@ -105,6 +106,6 @@ Congratulations, you translated your first application with Nuiton I18n
 
 Tutorial sources
 
-  This tutorial sources can be downloaded {{{../helloworld.zip}here}}. They are
-  packaged with the libraries needed for the compilation and execution of this
-  example.
+  This tutorial sources can be downloaded {{{../helloworld.zip}here (zip)}} or
+  {{{../helloworld.tar.gz}here (tar.gz)}}. They are packaged with the libraries
+  needed for the compilation and execution of this example.
