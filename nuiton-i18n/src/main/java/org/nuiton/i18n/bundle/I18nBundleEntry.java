@@ -122,51 +122,46 @@ public class I18nBundleEntry implements Comparable<I18nBundleEntry> {
      *
      * @param resource the save of resources already loaded
      * @throws IOException if any pb while reading resource file
+     * @deprecated since 2.4 use {@link #load(Properties, String)} instead, charset must be provided to avoid encoding problems
      */
+    @Deprecated
     public void load(Properties resource) throws IOException {
+        String encoding = I18nUtil.ISO_8859_1_ENCONDING;
+        load(resource, encoding);
+    }
+
+    /**
+     * For a given language, load the resource file of this entry into the
+     * <code>resource</code> properties object. Use {@code charset} to load
+     * properties. It could be different from resulting properties store.
+     *
+     * @param resource the save of resources already loaded
+     * @param encoding Encoding used to store the properties
+     * @throws IOException if any pb while reading resource file
+     * @since 2.4
+     */
+    public void load(Properties resource, String encoding) throws IOException {
         InputStream inputStream = null;
         StringBuilder sb = new StringBuilder();
         try {
-//            I18nFileReader fileReader = new I18nFileReader();
-            Properties fileReader = new Properties() {
-
-                private static final long serialVersionUID = 1L;
-
-                @Override
-                public synchronized void load(InputStream inStream) throws IOException {
-                    String charset = I18nUtil.ISO_8859_1_ENCONDING;
-                    Charset charsetTo = Charset.forName(charset);
-
-                    BufferedReader readerFile = new BufferedReader(
-                            new InputStreamReader(inStream, charsetTo));
-                    try {
-                        String lineFile;
-                        StringBuilder builderFile;
-                        builderFile = new StringBuilder();
-                        while ((lineFile = readerFile.readLine()) != null) {
-                            builderFile.append(lineFile).append('\n');
-                        }
-                        super.load(new ByteArrayInputStream(
-                                builderFile.toString().getBytes()));
-                    } finally {
-                        readerFile.close();
-                    }
-                }
-            };
 
             inputStream = getPath().openStream();
-            //String encoding = language.getEncoding();
             if (I18nBundle.log.isDebugEnabled()) {
                 sb.append(getPath()).append("\n");
             }
-            // TC 20081117 always use ISO_8859_1_ENCONDING, since java does
-            // it like this.
-            fileReader.load(inputStream);
-//            fileReader.load(inputStream, I18nUtil.ISO_8859_1_ENCONDING);
+
+            // Prepare new Properties using charset to load entries
+            Properties fileReader = new Properties();
+            Reader reader = new InputStreamReader(inputStream, encoding);
+            try {
+                fileReader.load(reader);
+            } finally {
+                reader.close();
+            }
 
             if (I18nBundle.log.isDebugEnabled()) {
                 for (Entry<Object, Object> entry : fileReader.entrySet()) {
-                    sb.append(I18nUtil.ISO_8859_1_ENCONDING);
+                    sb.append(encoding);
                     sb.append(" : ");
                     sb.append(entry);
                     sb.append("\n");
