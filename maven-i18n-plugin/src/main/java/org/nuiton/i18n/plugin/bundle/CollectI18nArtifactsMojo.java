@@ -35,7 +35,6 @@ import org.apache.maven.artifact.resolver.filter.ScopeArtifactFilter;
 import org.apache.maven.shared.dependency.tree.DependencyNode;
 import org.apache.maven.shared.dependency.tree.DependencyTreeBuilder;
 import org.apache.maven.shared.dependency.tree.DependencyTreeBuilderException;
-import org.codehaus.plexus.util.CollectionUtils;
 import org.nuiton.i18n.bundle.I18nBundleEntry;
 import org.nuiton.plugin.DependencyUtil;
 
@@ -43,7 +42,6 @@ import java.io.File;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
@@ -185,7 +183,7 @@ public class CollectI18nArtifactsMojo extends AbstractI18nBundleMojo {
                 getLog().info("add " + path);
             }
         }
-        writeFile(bundleOut, buffer.toString(), encoding);
+        writeFile(bundleOut, buffer.toString(), outEncoding);
     }
 
     /**

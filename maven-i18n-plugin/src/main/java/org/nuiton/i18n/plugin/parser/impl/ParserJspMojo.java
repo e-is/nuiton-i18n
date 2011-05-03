@@ -152,7 +152,7 @@ public class ParserJspMojo extends AbstractParserXmlMojo {
                                              final DocumentBuilder builder) {
 
         return new XmlFileParser(getLog(),
-                                 getEncoding(),
+                                 outEncoding,
                                  oldParser,
                                  showTouchedFiles,
                                  rules,

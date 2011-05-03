@@ -28,7 +28,6 @@ package org.nuiton.i18n.plugin;
 import org.nuiton.io.SortedProperties;
 
 import java.io.File;
-import java.io.FileOutputStream;
 import java.util.Arrays;
 import java.util.Locale;
 
@@ -95,6 +94,7 @@ public class GenerateMojo extends AbstractI18nMojo {
         if (!silent) {
             getLog().info("config - src basedir : " + src.getAbsolutePath());
             getLog().info("config - out basedir : " + out.getAbsolutePath());
+            getLog().info("config - src and out encoding : " + srcEncoding);
             getLog().info("config - locales     : " + Arrays.toString(locales));
         }
         for (Locale locale : locales) {
@@ -107,20 +107,23 @@ public class GenerateMojo extends AbstractI18nMojo {
             File bundleGetterOut = getI18nFile(
                     out, artifactId + GetterMojo.FROM_GETTERS, locale, false);
 
-            SortedProperties propertiesSrc = new SortedProperties(encoding);
+            SortedProperties propertiesSrc = new SortedProperties(srcEncoding);
 
             if (bundleSrc.exists()) {
                 propertiesSrc.load(bundleSrc);
             }
 
-            SortedProperties propertiesOut = new SortedProperties(encoding);
+            SortedProperties propertiesOut = new SortedProperties();
 
             if (!strictMode) {
                 // si on n'est pas en mode strict, on doit push back in
-                //  bundle out, all the bundle src keys
+                // bundle out, all the bundle src keys
                 propertiesOut.putAll(propertiesSrc);
             }
-            propertiesOut.load(bundleGetterOut);
+
+            // Les parser utilisent outEncoding pour gérer les fichiers, donc
+            // la lecture se fera avec cet encoding et non pas le srcEncoding
+            propertiesOut.load(bundleGetterOut, outEncoding);
 
             // Parcours des clés
             for (Object key : propertiesOut.keySet()) {
@@ -139,13 +142,9 @@ public class GenerateMojo extends AbstractI18nMojo {
                 }
             }
 
-            //fixme : on devrait laisser le fichier en utf8 ?
-            FileOutputStream outStream = new FileOutputStream(bundleOut);
-            try {
-                propertiesOut.store(outStream);
-            } finally {
-                outStream.close();
-            }
+            // La sauvegarde doit assurer l'encoding de départ pour ne pas
+            // transformer les fichiers sources.
+            propertiesOut.store(bundleOut, srcEncoding);
 
             // Sauvegarde avant copie
             if (genSrc && keepBackup) {

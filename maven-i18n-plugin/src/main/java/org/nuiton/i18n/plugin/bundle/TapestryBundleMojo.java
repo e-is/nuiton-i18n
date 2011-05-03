@@ -85,7 +85,7 @@ public class TapestryBundleMojo extends AbstractMakeI18nBundleMojo {
             }
 
             SortedProperties propertiesOut =
-                    new SortedProperties(encoding, false);
+                    new SortedProperties(outEncoding, false);
             StringBuilder buffer = new StringBuilder();
 
             URL[] urls = getCollectI18nResources(locale);

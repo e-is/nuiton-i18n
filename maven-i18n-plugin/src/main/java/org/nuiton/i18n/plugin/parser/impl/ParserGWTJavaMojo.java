@@ -143,7 +143,7 @@ public class ParserGWTJavaMojo extends AbstractI18nParserMojo {
     public FileParser newFileParser() {
 
         return new GWTJavaFileParser(getLog(),
-                                     getEncoding(),
+                                     outEncoding,
                                      oldParser,
                                      isShowTouchedFiles()
         );

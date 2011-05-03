@@ -109,7 +109,7 @@ public class ParserJavaMojo extends AbstractI18nParserMojo {
     public FileParser newFileParser() {
 
         return new JavaFileParser(getLog(),
-                                  getEncoding(),
+                                  outEncoding,
                                   oldParser,
                                   isShowTouchedFiles()
         );

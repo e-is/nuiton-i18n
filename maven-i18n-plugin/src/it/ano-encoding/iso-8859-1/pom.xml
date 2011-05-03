@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  #%L
+  I18n :: Maven Plugin
+  
+  $Id: pom.xml 1882 2011-02-14 15:54:14Z tchemit $
+  $HeadURL: http://svn.nuiton.org/svn/i18n/trunk/maven-i18n-plugin/src/it/parsers/newProject/pom.xml $
+  %%
+  Copyright (C) 2007 - 2010 CodeLutin
+  %%
+  This program is free software: you can redistribute it and/or modify
+  it under the terms of the GNU Lesser General Public License as 
+  published by the Free Software Foundation, either version 3 of the 
+  License, or (at your option) any later version.
+  
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Lesser Public License for more details.
+  
+  You should have received a copy of the GNU General Lesser Public 
+  License along with this program.  If not, see
+  <http://www.gnu.org/licenses/lgpl-3.0.html>.
+  #L%
+  -->
+
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+
+  <modelVersion>4.0.0</modelVersion>
+
+  <!-- ************************************************************* -->
+  <!-- *** POM Relationships *************************************** -->
+  <!-- ************************************************************* -->
+
+  <parent>
+    <groupId>org.nuiton</groupId>
+    <artifactId>i18n</artifactId>
+    <version>@pom.version@</version>
+  </parent>
+
+  <groupId>org.nuiton.i18n</groupId>
+  <artifactId>ano-encoding-iso-8859-1</artifactId>
+
+  <name>I18n Test :: ano-encoding-iso-8859-1</name>
+
+  <dependencies>
+
+    <dependency>
+      <groupId>${project.groupId}</groupId>
+      <artifactId>nuiton-i18n</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+
+  </dependencies>
+
+  <properties>
+    <i18n.bundles>fr_FR,en_GB</i18n.bundles>
+    <i18n.verbose>true</i18n.verbose>
+    <i18n.keepGetters>true</i18n.keepGetters>
+  </properties>
+  <build>
+
+    <plugins>
+
+      <plugin>
+        <groupId>org.nuiton.i18n</groupId>
+        <artifactId>maven-i18n-plugin</artifactId>
+        <version>@pom.version@</version>
+        <configuration>
+          <verbose>true</verbose>
+          <srcEncoding>iso-8859-1</srcEncoding>
+          <bundleOutputName>ResultBundle</bundleOutputName>
+          <bundleOutputPackage>org.nuiton</bundleOutputPackage>
+        </configuration>
+        <executions>
+          <execution>
+            <id>first</id>
+            <goals>
+              <goal>parserJava</goal>
+              <goal>gen</goal>
+              <goal>bundle</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+
+</project>
+
+

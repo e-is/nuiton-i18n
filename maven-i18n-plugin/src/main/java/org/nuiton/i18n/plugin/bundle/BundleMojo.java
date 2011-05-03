@@ -32,7 +32,6 @@ import org.nuiton.io.SortedProperties;
 import org.nuiton.plugin.PluginHelper;
 
 import java.io.File;
-import java.io.FileOutputStream;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ArrayList;
@@ -116,7 +115,7 @@ public class BundleMojo extends AbstractMakeI18nBundleMojo {
             );
 
             SortedProperties propertiesOut =
-                    new SortedProperties(encoding, false);
+                    new SortedProperties(outEncoding, false);
             StringBuilder buffer = new StringBuilder();
 
             URL[] urls = getCollectI18nResources(locale);
@@ -135,7 +134,11 @@ public class BundleMojo extends AbstractMakeI18nBundleMojo {
                 long t000 = System.nanoTime();
                 I18nBundleEntry bundleEntry =
                         new I18nBundleEntry(url, locale, null);
-                bundleEntry.load(propertiesOut);
+                // Use srcEncoding, i18n files are generated using this encoding
+                // If bundle are from other libs, maybe encoding could be uncompatible :/
+                // Generally those files are ISO Latin1 or UTF-8, reading in
+                // UTF8 ISO Latin1 files will be Ok.
+                bundleEntry.load(propertiesOut, srcEncoding);
                 String strPath = bundleEntry.getPath().toString();
                 int index = strPath.indexOf("i18n/");
 
@@ -210,19 +213,14 @@ public class BundleMojo extends AbstractMakeI18nBundleMojo {
             getLog().info("prepare i18n definition file in " +
                           defOut.getAbsolutePath());
         }
-        SortedProperties p = new SortedProperties(encoding, false);
+        SortedProperties p = new SortedProperties(outEncoding, false);
         p.setProperty(DefaultI18nInitializer.BUNDLE_DEF_LOCALES, bundles);
         p.setProperty(DefaultI18nInitializer.BUNDLE_DEF_VERSION, version);
         for (Entry<Locale, String> e : bundleDico.entrySet()) {
             p.setProperty(DefaultI18nInitializer.BUNDLES_FOR_LOCALE +
                           e.getKey().toString(), e.getValue());
         }
-        FileOutputStream out = new FileOutputStream(defOut);
-        try {
-            p.store(out, null);
-        } finally {
-            out.close();
-        }
+        p.store(defOut);
     }
 
     @Override

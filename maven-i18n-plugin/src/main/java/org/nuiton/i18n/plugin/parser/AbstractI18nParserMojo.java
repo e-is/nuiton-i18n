@@ -139,9 +139,9 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
     public void init() throws Exception {
         super.init();
         t0 = System.nanoTime();
-        result = new SortedProperties(encoding);
-        oldParser = new SortedProperties(encoding);
-        oldLanguage = new SortedProperties(encoding);
+        result = new SortedProperties(outEncoding);
+        oldParser = new SortedProperties(outEncoding);
+        oldLanguage = new SortedProperties(outEncoding);
         createDirectoryIfNecessary(out);
 //        // evenements
 //        if (keysModifier) {
