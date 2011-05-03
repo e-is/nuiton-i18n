@@ -54,7 +54,7 @@ public class ClassPathI18nInitializer extends I18nInitializer {
 
     /** Logger */
     private static final Log log =
-            LogFactory.getLog(DefaultI18nInitializer.class);
+            LogFactory.getLog(ClassPathI18nInitializer.class);
 
     /** class loader to use (optional) */
     protected ClassLoader loader;
