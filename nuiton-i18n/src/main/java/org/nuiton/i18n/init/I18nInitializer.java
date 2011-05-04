@@ -27,11 +27,13 @@ package org.nuiton.i18n.init;
 
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
+import org.nuiton.i18n.I18nUtil;
 import org.nuiton.i18n.bundle.I18nBundle;
 import org.nuiton.i18n.bundle.I18nBundleEntry;
 import org.nuiton.i18n.bundle.I18nBundleUtil;
 
 import java.net.URL;
+import java.nio.charset.Charset;
 import java.util.List;
 
 /**
@@ -44,6 +46,17 @@ public abstract class I18nInitializer {
 
     /** Logger */
     private static final Log log = LogFactory.getLog(I18nInitializer.class);
+
+    protected Charset encoding;
+
+    protected I18nInitializer() {
+        this(null);
+    }
+
+    protected I18nInitializer(Charset encoding) {
+        Charset defaultEncoding = Charset.forName(I18nUtil.DEFAULT_ENCODING);
+        this.encoding = encoding == null ? defaultEncoding : encoding;
+    }
 
     /**
      * Resolv the bundles.
@@ -69,6 +82,14 @@ public abstract class I18nInitializer {
         }
 
         return result;
+    }
+
+    public Charset getEncoding() {
+        return encoding;
+    }
+
+    public void setEncoding(Charset encoding) {
+        this.encoding = encoding;
     }
 
 }

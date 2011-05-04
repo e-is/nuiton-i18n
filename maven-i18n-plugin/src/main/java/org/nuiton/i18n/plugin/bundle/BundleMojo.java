@@ -34,6 +34,7 @@ import org.nuiton.plugin.PluginHelper;
 import java.io.File;
 import java.io.IOException;
 import java.net.URL;
+import java.nio.charset.Charset;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
@@ -130,6 +131,7 @@ public class BundleMojo extends AbstractMakeI18nBundleMojo {
             }
 
             List<String> bundlesUrls = new ArrayList<String>();
+            Charset loadEncoding = Charset.forName(srcEncoding);
             for (URL url : urls) {
                 long t000 = System.nanoTime();
                 I18nBundleEntry bundleEntry =
@@ -138,7 +140,7 @@ public class BundleMojo extends AbstractMakeI18nBundleMojo {
                 // If bundle are from other libs, maybe encoding could be uncompatible :/
                 // Generally those files are ISO Latin1 or UTF-8, reading in
                 // UTF8 ISO Latin1 files will be Ok.
-                bundleEntry.load(propertiesOut, srcEncoding);
+                bundleEntry.load(propertiesOut, loadEncoding);
                 String strPath = bundleEntry.getPath().toString();
                 int index = strPath.indexOf("i18n/");
 

@@ -306,7 +306,7 @@ public class I18nStore {
         I18nLanguage result;
         result = new I18nLanguage(locale);
         I18nBundleEntry[] entries = getBundleEntries(locale);
-        result.load(entries);
+        result.load(entries, resolver.getEncoding());
 
         if (log.isInfoEnabled()) {
             log.info(result + ", nbEntries: " + entries.length +

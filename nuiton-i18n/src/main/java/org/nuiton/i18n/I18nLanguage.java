@@ -29,7 +29,12 @@ import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.nuiton.i18n.bundle.I18nBundleEntry;
 
-import java.io.*;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.nio.charset.Charset;
 import java.util.Enumeration;
 import java.util.Locale;
 import java.util.MissingResourceException;
@@ -71,8 +76,24 @@ public class I18nLanguage {
      * fichiers de traduction.
      *
      * @param bundleEntries the used bundles entries to load
+     * @deprecated since 2.4 use {@link #load(I18nBundleEntry[], Charset)} instead,
+     * charset must be provided to avoid encoding problems
      */
+    @Deprecated
     public void load(I18nBundleEntry[] bundleEntries) {
+        Charset encoding = Charset.forName(I18nUtil.ISO_8859_1_ENCONDING);
+        load(bundleEntries, encoding);
+    }
+
+    /**
+     * charge les traductions de la languea partir d'une liste donnee de
+     * fichiers de traduction.
+     *
+     * @param bundleEntries the used bundles entries to load
+     * @param encoding Charset to use for Properties loading
+     * @since 2.4
+     */
+    public void load(I18nBundleEntry[] bundleEntries, Charset encoding) {
 
         // use a recursive properties
         // inspired from nuiton-utils:org.nuiton.util.RecursiveProperties
@@ -119,7 +140,7 @@ public class I18nLanguage {
 
         try {
             for (I18nBundleEntry e : bundleEntries) {
-                e.load(resource);
+                e.load(resource, encoding);
             }
         } catch (IOException e) {
             throw new RuntimeException(e);

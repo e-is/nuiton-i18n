@@ -32,7 +32,12 @@ import org.nuiton.i18n.bundle.I18nBundle;
 
 import java.io.InputStream;
 import java.net.URL;
-import java.util.*;
+import java.nio.charset.Charset;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Locale;
+import java.util.Properties;
 
 /**
  * Default implementation of a {@link I18nInitializer} using the default i18n
@@ -84,6 +89,14 @@ public class DefaultI18nInitializer extends I18nInitializer {
     public DefaultI18nInitializer(String bundleName,
                                   ClassLoader loader,
                                   String i18nPath) throws NullPointerException {
+        this(bundleName, loader, i18nPath, null);
+    }
+
+    public DefaultI18nInitializer(String bundleName,
+                                  ClassLoader loader,
+                                  String i18nPath,
+                                  Charset encoding) throws NullPointerException {
+        super(encoding);
         if (bundleName == null) {
             throw new NullPointerException(
                     "parameter 'bundleName' can not be null");

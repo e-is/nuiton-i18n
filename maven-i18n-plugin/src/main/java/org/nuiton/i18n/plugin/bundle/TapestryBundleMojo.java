@@ -33,6 +33,7 @@ import org.nuiton.plugin.PluginHelper;
 import java.io.File;
 import java.io.IOException;
 import java.net.URL;
+import java.nio.charset.Charset;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.Locale;
@@ -94,11 +95,12 @@ public class TapestryBundleMojo extends AbstractMakeI18nBundleMojo {
                 continue;
             }
 
+            Charset loadEncoding = Charset.forName(outEncoding);
             for (URL url : urls) {
                 long t000 = System.nanoTime();
                 I18nBundleEntry bundleEntry =
                         new I18nBundleEntry(url, locale, null);
-                bundleEntry.load(propertiesOut);
+                bundleEntry.load(propertiesOut, loadEncoding);
                 String strPath = bundleEntry.getPath().toString();
                 int index = strPath.indexOf("i18n/");
 

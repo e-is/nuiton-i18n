@@ -27,7 +27,10 @@ package org.nuiton.i18n.bundle;
 
 import org.nuiton.i18n.I18nUtil;
 
-import java.io.*;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.Reader;
 import java.net.URL;
 import java.nio.charset.Charset;
 import java.util.Locale;
@@ -122,11 +125,12 @@ public class I18nBundleEntry implements Comparable<I18nBundleEntry> {
      *
      * @param resource the save of resources already loaded
      * @throws IOException if any pb while reading resource file
-     * @deprecated since 2.4 use {@link #load(Properties, String)} instead, charset must be provided to avoid encoding problems
+     * @deprecated since 2.4 use {@link #load(Properties, Charset)} instead,
+     * charset must be provided to avoid encoding problems
      */
     @Deprecated
     public void load(Properties resource) throws IOException {
-        String encoding = I18nUtil.ISO_8859_1_ENCONDING;
+        Charset encoding = Charset.forName(I18nUtil.ISO_8859_1_ENCONDING);
         load(resource, encoding);
     }
 
@@ -136,11 +140,11 @@ public class I18nBundleEntry implements Comparable<I18nBundleEntry> {
      * properties. It could be different from resulting properties store.
      *
      * @param resource the save of resources already loaded
-     * @param encoding Encoding used to store the properties
+     * @param encoding Charset used to store the properties
      * @throws IOException if any pb while reading resource file
      * @since 2.4
      */
-    public void load(Properties resource, String encoding) throws IOException {
+    public void load(Properties resource, Charset encoding) throws IOException {
         InputStream inputStream = null;
         StringBuilder sb = new StringBuilder();
         try {

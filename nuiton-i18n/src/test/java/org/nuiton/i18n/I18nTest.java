@@ -29,7 +29,9 @@ import org.junit.Assert;
 import org.junit.BeforeClass;
 import org.junit.Test;
 import org.nuiton.i18n.init.DefaultI18nInitializer;
+import org.nuiton.i18n.init.I18nInitializer;
 
+import java.nio.charset.Charset;
 import java.util.Locale;
 
 /**
@@ -101,6 +103,20 @@ public class I18nTest {
         Assert.assertNotNull(I18n.store.getCurrentLanguage());
         Assert.assertEquals(Locale.getDefault(), I18n.store.getCurrentLocale());
 
+    }
+
+    @Test
+    public void testEncodingUTF8() {
+
+        Charset utf8 = Charset.forName("utf-8");
+
+        I18nInitializer initializerUtf8 = new DefaultI18nInitializer(
+                I18nStoreTest.class.getSimpleName(), null, null, utf8);
+
+        I18n.init(initializerUtf8, Locale.JAPAN);
+
+        Assert.assertNotNull(I18n.store.resolver.getEncoding());
+        Assert.assertEquals("最初の", I18n._("key.one"));
     }
 
     @Test
