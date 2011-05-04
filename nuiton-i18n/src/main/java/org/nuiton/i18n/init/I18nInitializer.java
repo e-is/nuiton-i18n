@@ -53,6 +53,11 @@ public abstract class I18nInitializer {
         this(null);
     }
 
+    /**
+     * Constructor with {@code encoding} used to load Properties file.
+     *
+     * @param encoding Charset to use for Properties loading
+     */
     protected I18nInitializer(Charset encoding) {
         Charset defaultEncoding = Charset.forName(I18nUtil.DEFAULT_ENCODING);
         this.encoding = encoding == null ? defaultEncoding : encoding;
