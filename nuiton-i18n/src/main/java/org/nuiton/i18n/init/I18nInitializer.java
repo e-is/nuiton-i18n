@@ -47,10 +47,12 @@ public abstract class I18nInitializer {
     /** Logger */
     private static final Log log = LogFactory.getLog(I18nInitializer.class);
 
+    protected static Charset defaultEncoding =
+            Charset.forName(I18nUtil.DEFAULT_ENCODING);
+
     protected Charset encoding;
 
     protected I18nInitializer() {
-        this(null);
     }
 
     /**
@@ -59,8 +61,7 @@ public abstract class I18nInitializer {
      * @param encoding Charset to use for Properties loading
      */
     protected I18nInitializer(Charset encoding) {
-        Charset defaultEncoding = Charset.forName(I18nUtil.DEFAULT_ENCODING);
-        this.encoding = encoding == null ? defaultEncoding : encoding;
+        this.encoding = encoding;
     }
 
     /**
@@ -90,7 +91,8 @@ public abstract class I18nInitializer {
     }
 
     public Charset getEncoding() {
-        return encoding;
+        Charset result = encoding == null ? defaultEncoding : encoding;
+        return result;
     }
 
     public void setEncoding(Charset encoding) {

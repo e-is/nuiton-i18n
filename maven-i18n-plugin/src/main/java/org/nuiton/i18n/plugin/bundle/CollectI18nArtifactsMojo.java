@@ -183,7 +183,7 @@ public class CollectI18nArtifactsMojo extends AbstractI18nBundleMojo {
                 getLog().info("add " + path);
             }
         }
-        writeFile(bundleOut, buffer.toString(), outEncoding);
+        writeFile(bundleOut, buffer.toString(), encoding);
     }
 
     /**

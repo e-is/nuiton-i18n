@@ -36,7 +36,6 @@ def checkContent(path, values) {
   content = file.text;
 
   for (value in values) {
-    println("VALUE : " + value);
     if (!content.contains(value)) {
       println("Could not find " + value + " in file " + file);
       return false;

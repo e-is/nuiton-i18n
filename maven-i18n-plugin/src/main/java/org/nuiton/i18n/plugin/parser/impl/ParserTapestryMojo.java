@@ -141,7 +141,7 @@ public class ParserTapestryMojo extends AbstractI18nParserMojo {
     public FileParser newFileParser() {
 
         return new TapestryFileParser(getLog(),
-                                      outEncoding,
+                                      encoding,
                                       oldParser,
                                       isShowTouchedFiles()
         );

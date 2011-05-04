@@ -258,7 +258,7 @@ public abstract class AbstractParserXmlMojo extends AbstractI18nParserMojo {
     private String readInputStream(InputStream in) throws IOException {
         StringBuilder sb = new StringBuilder();
         BufferedReader reader = new BufferedReader(
-                new InputStreamReader(in, outEncoding));
+                new InputStreamReader(in, encoding));
 
         try {
             String line;

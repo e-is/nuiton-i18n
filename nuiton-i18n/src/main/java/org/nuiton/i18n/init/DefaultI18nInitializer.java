@@ -60,6 +60,8 @@ public class DefaultI18nInitializer extends I18nInitializer {
 
     public static String BUNDLE_DEF_VERSION = "version";
 
+    public static String BUNDLE_DEF_ENCODING = "encoding";
+
     public static String BUNDLES_FOR_LOCALE = "bundles.";
 
     /** the name of the bundle */
@@ -89,14 +91,6 @@ public class DefaultI18nInitializer extends I18nInitializer {
     public DefaultI18nInitializer(String bundleName,
                                   ClassLoader loader,
                                   String i18nPath) throws NullPointerException {
-        this(bundleName, loader, i18nPath, null);
-    }
-
-    public DefaultI18nInitializer(String bundleName,
-                                  ClassLoader loader,
-                                  String i18nPath,
-                                  Charset encoding) throws NullPointerException {
-        super(encoding);
         if (bundleName == null) {
             throw new NullPointerException(
                     "parameter 'bundleName' can not be null");
@@ -134,7 +128,7 @@ public class DefaultI18nInitializer extends I18nInitializer {
         return url;
     }
 
-    public String resolvDefinition(Properties p) throws Exception {
+    public String resolvDefinition(Properties properties) throws Exception {
 
         String filename = String.format(UNIQUE_BUNDLE_DEF, getBundleName());
 
@@ -147,10 +141,17 @@ public class DefaultI18nInitializer extends I18nInitializer {
         // load definition file
         InputStream stream = url.openStream();
         try {
-            p.load(stream);
+            properties.load(stream);
             stream.close();
         } finally {
             stream.close();
+        }
+
+        // Load encoding from definition file and use it as Charset encoding
+        if (encoding == null) {
+            String encoding = properties.getProperty(BUNDLE_DEF_ENCODING);
+            Charset charset = Charset.forName(encoding);
+            setEncoding(charset);
         }
 
         String prefix = url.toString();

@@ -106,7 +106,7 @@ public class ParserXmlUserMojo extends AbstractParserXmlMojo {
     @Override
     protected XmlFileParser newXmlFileParser(XPath xpath, DocumentBuilder builder) {
         XmlFileParser fileParser = new XmlFileParser(getLog(),
-                                                     outEncoding,
+                                                     encoding,
                                                      oldParser,
                                                      showTouchedFiles,
                                                      rules,

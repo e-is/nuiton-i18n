@@ -116,7 +116,7 @@ public class BundleMojo extends AbstractMakeI18nBundleMojo {
             );
 
             SortedProperties propertiesOut =
-                    new SortedProperties(outEncoding, false);
+                    new SortedProperties(encoding, false);
             StringBuilder buffer = new StringBuilder();
 
             URL[] urls = getCollectI18nResources(locale);
@@ -131,15 +131,12 @@ public class BundleMojo extends AbstractMakeI18nBundleMojo {
             }
 
             List<String> bundlesUrls = new ArrayList<String>();
-            Charset loadEncoding = Charset.forName(srcEncoding);
+
+            Charset loadEncoding = Charset.forName(encoding);
             for (URL url : urls) {
                 long t000 = System.nanoTime();
                 I18nBundleEntry bundleEntry =
                         new I18nBundleEntry(url, locale, null);
-                // Use srcEncoding, i18n files are generated using this encoding
-                // If bundle are from other libs, maybe encoding could be uncompatible :/
-                // Generally those files are ISO Latin1 or UTF-8, reading in
-                // UTF8 ISO Latin1 files will be Ok.
                 bundleEntry.load(propertiesOut, loadEncoding);
                 String strPath = bundleEntry.getPath().toString();
                 int index = strPath.indexOf("i18n/");
@@ -215,9 +212,10 @@ public class BundleMojo extends AbstractMakeI18nBundleMojo {
             getLog().info("prepare i18n definition file in " +
                           defOut.getAbsolutePath());
         }
-        SortedProperties p = new SortedProperties(outEncoding, false);
+        SortedProperties p = new SortedProperties(encoding, false);
         p.setProperty(DefaultI18nInitializer.BUNDLE_DEF_LOCALES, bundles);
         p.setProperty(DefaultI18nInitializer.BUNDLE_DEF_VERSION, version);
+        p.setProperty(DefaultI18nInitializer.BUNDLE_DEF_ENCODING, encoding);
         for (Entry<Locale, String> e : bundleDico.entrySet()) {
             p.setProperty(DefaultI18nInitializer.BUNDLES_FOR_LOCALE +
                           e.getKey().toString(), e.getValue());

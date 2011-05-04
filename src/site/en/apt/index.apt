@@ -51,6 +51,13 @@ System.out.println(I18n._("This text will be translated"));
 
   - {{{./maven-i18n-plugin/index.html}I18n Maven Plugin}}
 
+What's new in 2.4 version
+
+  The 2.4 version manage properties file with UTF-8 encoding by default.
+   It's also possible to change this encoding with maven plugin and with
+   {{{/i18n/nuiton-i18n/apidocs/org/nuiton/i18n/init/I18nInitializer.html}I18nInitializer}}
+   for runtime api.
+
 What's new in 2.3 version
 
   Version 2.3 improves a lot performance on detection of java file i18n keys

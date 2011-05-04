@@ -47,7 +47,7 @@ import java.util.TreeSet;
  * @author tchemit <chemit@codelutin.com>
  * @author jruchaud <ruchaud@codelutin.com>
  */
-public abstract class AbstractI18nMojo extends AbstractPlugin {
+public abstract class AbstractI18nMojo extends AbstractPlugin implements PluginWithEncoding {
 
     /** Le nombre de getters détectés pendant le cycle de vie du build. */
     private static int NB_GETTER_FILES;
@@ -99,35 +99,12 @@ public abstract class AbstractI18nMojo extends AbstractPlugin {
     protected File out;
 
     /**
-     * Deprecated param.
+     * Encoding used to load and store properties.
      *
      * @parameter expression="${i18n.encoding}" default-value="${project.build.sourceEncoding}"
      * @required
-     * @deprecated since 2.4, not used anymore, use srcEncoding or outEncoding instead
      */
     protected String encoding;
-
-    /**
-     * Encoding used to load files. All external bundle files or from user
-     * sources will be load using this encoding. The merge in sources (from
-     * generate goal) will not change this encoding.
-     * <p/>
-     * <b>Note:</b> If nothing is filled here, we will use the system
-     * property {@code file.encoding}.
-     *
-     * @parameter expression="${i18n.srcEncoding}" default-value="${project.build.sourceEncoding}"
-     * @required
-     */
-    protected String srcEncoding;
-
-    /**
-     * Encoding used to load and store files. Default is iso-8859-1 for
-     * properties file.
-     *
-     * @parameter expression="${i18n.outEncoding}" default-value="iso-8859-1"
-     * @required
-     */
-    protected String outEncoding;
 
     /**
      * To update generated files to user i18n files.
@@ -345,5 +322,15 @@ public abstract class AbstractI18nMojo extends AbstractPlugin {
 
     public boolean isStrictMode() {
         return strictMode;
+    }
+
+    @Override
+    public String getEncoding() {
+        return encoding;
+    }
+
+    @Override
+    public void setEncoding(String encoding) {
+        this.encoding = encoding;
     }
 }

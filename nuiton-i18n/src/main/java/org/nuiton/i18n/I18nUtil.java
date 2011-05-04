@@ -36,7 +36,11 @@ import java.net.MalformedURLException;
 import java.net.URISyntaxException;
 import java.net.URL;
 import java.net.URLClassLoader;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Locale;
+import java.util.Stack;
 import java.util.jar.Attributes;
 import java.util.jar.JarFile;
 import java.util.jar.Manifest;
@@ -52,7 +56,7 @@ public class I18nUtil {
 
     public static final String UTF_8_ENCONDING = "UTF-8";
 
-    public static final String DEFAULT_ENCODING = ISO_8859_1_ENCONDING;
+    public static final String DEFAULT_ENCODING = UTF_8_ENCONDING;
 
     public static final Locale DEFAULT_LOCALE = Locale.UK;
 

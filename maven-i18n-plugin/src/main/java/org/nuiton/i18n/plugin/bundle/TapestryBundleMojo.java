@@ -86,7 +86,7 @@ public class TapestryBundleMojo extends AbstractMakeI18nBundleMojo {
             }
 
             SortedProperties propertiesOut =
-                    new SortedProperties(outEncoding, false);
+                    new SortedProperties(encoding, false);
             StringBuilder buffer = new StringBuilder();
 
             URL[] urls = getCollectI18nResources(locale);
@@ -95,7 +95,7 @@ public class TapestryBundleMojo extends AbstractMakeI18nBundleMojo {
                 continue;
             }
 
-            Charset loadEncoding = Charset.forName(outEncoding);
+            Charset loadEncoding = Charset.forName(encoding);
             for (URL url : urls) {
                 long t000 = System.nanoTime();
                 I18nBundleEntry bundleEntry =

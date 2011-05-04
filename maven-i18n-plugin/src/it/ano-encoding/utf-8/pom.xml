@@ -81,7 +81,7 @@
         <version>@pom.version@</version>
         <configuration>
           <verbose>true</verbose>
-          <srcEncoding>utf-8</srcEncoding>
+          <encoding>utf-8</encoding>
           <bundleOutputName>ResultBundle</bundleOutputName>
           <bundleOutputPackage>org.nuiton</bundleOutputPackage>
         </configuration>

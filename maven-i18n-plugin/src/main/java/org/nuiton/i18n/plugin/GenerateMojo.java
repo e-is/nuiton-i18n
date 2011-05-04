@@ -94,7 +94,6 @@ public class GenerateMojo extends AbstractI18nMojo {
         if (!silent) {
             getLog().info("config - src basedir : " + src.getAbsolutePath());
             getLog().info("config - out basedir : " + out.getAbsolutePath());
-            getLog().info("config - src and out encoding : " + srcEncoding);
             getLog().info("config - locales     : " + Arrays.toString(locales));
         }
         for (Locale locale : locales) {
@@ -107,13 +106,13 @@ public class GenerateMojo extends AbstractI18nMojo {
             File bundleGetterOut = getI18nFile(
                     out, artifactId + GetterMojo.FROM_GETTERS, locale, false);
 
-            SortedProperties propertiesSrc = new SortedProperties(srcEncoding);
+            SortedProperties propertiesSrc = new SortedProperties(encoding);
 
             if (bundleSrc.exists()) {
                 propertiesSrc.load(bundleSrc);
             }
 
-            SortedProperties propertiesOut = new SortedProperties();
+            SortedProperties propertiesOut = new SortedProperties(encoding);
 
             if (!strictMode) {
                 // si on n'est pas en mode strict, on doit push back in
@@ -121,9 +120,7 @@ public class GenerateMojo extends AbstractI18nMojo {
                 propertiesOut.putAll(propertiesSrc);
             }
 
-            // Les parser utilisent outEncoding pour gérer les fichiers, donc
-            // la lecture se fera avec cet encoding et non pas le srcEncoding
-            propertiesOut.load(bundleGetterOut, outEncoding);
+            propertiesOut.load(bundleGetterOut);
 
             // Parcours des clés
             for (Object key : propertiesOut.keySet()) {
@@ -142,9 +139,7 @@ public class GenerateMojo extends AbstractI18nMojo {
                 }
             }
 
-            // La sauvegarde doit assurer l'encoding de départ pour ne pas
-            // transformer les fichiers sources.
-            propertiesOut.store(bundleOut, srcEncoding);
+            propertiesOut.store(bundleOut);
 
             // Sauvegarde avant copie
             if (genSrc && keepBackup) {
@@ -160,7 +155,10 @@ public class GenerateMojo extends AbstractI18nMojo {
 
             if (genSrc) {
                 // Copie des fichiers dans les sources
-                copyFile(bundleOut, bundleSrc);
+//                copyFile(bundleOut, bundleSrc);
+
+                propertiesOut.store(bundleSrc);
+
                 if (!silent) {
                     getLog().info("copy bundle " + locale + " to src");
                 }

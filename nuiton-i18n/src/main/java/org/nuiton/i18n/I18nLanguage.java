@@ -139,6 +139,9 @@ public class I18nLanguage {
         // load resources
 
         try {
+            if (log.isInfoEnabled()) {
+                log.info("Encoding " + encoding + " will be used to load files");
+            }
             for (I18nBundleEntry e : bundleEntries) {
                 e.load(resource, encoding);
             }

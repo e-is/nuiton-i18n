@@ -76,7 +76,7 @@ public class GetterMojo extends AbstractI18nMojo {
 
         createDirectoryIfNecessary(bundleGetters.getParentFile());
 
-        SortedProperties propertiesOut = new SortedProperties(outEncoding);
+        SortedProperties propertiesOut = new SortedProperties(encoding);
 
         DirectoryScanner ds = new DirectoryScanner();
         ds.setBasedir(out);
@@ -91,7 +91,7 @@ public class GetterMojo extends AbstractI18nMojo {
 
             // chargement du getter
             SortedProperties propertiesIn =
-                    new SortedProperties(outEncoding).load(bundleGetter);
+                    new SortedProperties(encoding).load(bundleGetter);
 
             // ajout des entrées dans le bundle
             propertiesOut.putAll(propertiesIn);

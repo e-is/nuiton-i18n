@@ -144,7 +144,7 @@ public class ParserValidationMojo extends AbstractParserXmlMojo {
         builder.setEntityResolver(getEntityResolver());
 
         return new XmlFileParser(getLog(),
-                                 outEncoding,
+                                 encoding,
                                  oldParser,
                                  showTouchedFiles,
                                  rules,

@@ -29,9 +29,7 @@ import org.junit.Assert;
 import org.junit.BeforeClass;
 import org.junit.Test;
 import org.nuiton.i18n.init.DefaultI18nInitializer;
-import org.nuiton.i18n.init.I18nInitializer;
 
-import java.nio.charset.Charset;
 import java.util.Locale;
 
 /**
@@ -106,14 +104,9 @@ public class I18nTest {
     }
 
     @Test
-    public void testEncodingUTF8() {
+    public void testJapanese() {
 
-        Charset utf8 = Charset.forName("utf-8");
-
-        I18nInitializer initializerUtf8 = new DefaultI18nInitializer(
-                I18nStoreTest.class.getSimpleName(), null, null, utf8);
-
-        I18n.init(initializerUtf8, Locale.JAPAN);
+        I18n.init(initializer, Locale.JAPAN);
 
         Assert.assertNotNull(I18n.store.resolver.getEncoding());
         Assert.assertEquals("最初の", I18n._("key.one"));
@@ -130,11 +123,11 @@ public class I18nTest {
         I18n.init(initializer, Locale.FRANCE);
 //        I18n.getStore().setLanguage(Locale.FRANCE);
 
-        expected = "Clef avec %s";
+        expected = "Clé avec %s";
         actual = I18n._("key.with.param");
         Assert.assertEquals(expected, actual);
 
-        expected = "Clef avec param";
+        expected = "Clé avec param";
         actual = I18n._("key.with.param", "param");
         Assert.assertEquals(expected, actual);
 
@@ -175,11 +168,11 @@ public class I18nTest {
 
         I18n.init(initializer, null);
 
-        expected = "Clef avec %s";
+        expected = "Clé avec %s";
         actual = I18n.l_(Locale.FRANCE, "key.with.param");
         Assert.assertEquals(expected, actual);
 
-        expected = "Clef avec param";
+        expected = "Clé avec param";
         actual = I18n.l_(Locale.FRANCE, "key.with.param", "param");
         Assert.assertEquals(expected, actual);
 
