@@ -73,6 +73,8 @@ public class I18n {
     /** Filtre a appliquer avant de retourner les chaines */
     protected static I18nFilter filter;
 
+    protected static I18nFormatter formatter = I18nFormat.STRING_FORMAT;
+
     /**
      * Change le filtre des chaines traduites
      *
@@ -80,6 +82,10 @@ public class I18n {
      */
     public static void setFilter(I18nFilter filter) {
         I18n.filter = filter;
+    }
+
+    public static void setFormatter(I18nFormatter formatter) {
+        I18n.formatter = formatter;
     }
 
     /**
@@ -182,8 +188,7 @@ public class I18n {
      * Retourne la chaine traduite si possible dans la locale demandée.
      *
      * @param locale  la locale dans lequel on souhaite la traduction
-     * @param message message formate avec la meme syntaxe que {@link
-     *                String#format}
+     * @param message message formate avec {@link I18nFormatter}
      * @param args    les parametres pour le message.
      * @return la traduction si possible ou la chaine passee en parametre
      *         sinon.
@@ -208,10 +213,10 @@ public class I18n {
         }
 
         try {
-            return applyFilter(String.format(result, args));
+            return applyFilter(formatter.format(locale, result, args));
         } catch (Exception eee) {
             try {
-                return applyFilter(String.format(message, args));
+                return applyFilter(formatter.format(locale, message, args));
             } catch (Exception zzz) {
                 if (log.isWarnEnabled()) {
                     log.warn(
@@ -226,8 +231,7 @@ public class I18n {
     /**
      * Retourne la chaine traduite si possible.
      *
-     * @param message message formate avec la meme syntaxe que {@link
-     *                String#format}
+     * @param message message formate avec {@link I18nFormatter}
      * @param args    les parametres pour le message.
      * @return la traduction si possible ou la chaine passee en parametre
      *         sinon.
@@ -263,8 +267,7 @@ public class I18n {
      * devant être traduit seulement à leur lecture suivant la locale du lecteur
      * et non du créateur.
      *
-     * @param message message formate avec la meme syntaxe que {@link
-     *                String#format(String, Object...)}
+     * @param message message formate avec {@link I18nFormatter}
      * @param args    les parametres pour le message.
      * @return le message passe en argument mais formatté avec les parametres
      */
@@ -274,7 +277,10 @@ public class I18n {
         }
 
         try {
-            return String.format(message, args);
+            // XXX-fdesbois-2011-05-05 : don't know if it's relevant to format here,
+            // seems pretty useless because we will not use the value
+            // corresponding to given key message
+            return formatter.format(getDefaultLocale(), message, args);
         } catch (Exception eee) {
             if (log.isWarnEnabled()) {
                 log.warn(
@@ -377,6 +383,10 @@ public class I18n {
 
     protected static I18nFilter getFilter() {
         return filter;
+    }
+
+    public static I18nFormatter getFormatter() {
+        return formatter;
     }
 
     /**

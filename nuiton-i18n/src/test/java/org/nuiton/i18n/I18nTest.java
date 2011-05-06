@@ -30,6 +30,8 @@ import org.junit.BeforeClass;
 import org.junit.Test;
 import org.nuiton.i18n.init.DefaultI18nInitializer;
 
+import java.util.Date;
+import java.util.GregorianCalendar;
 import java.util.Locale;
 
 /**
@@ -197,5 +199,29 @@ public class I18nTest {
         expected = "key.with.param";
         actual = I18n.l_(Locale.CHINA, "key.with.param", "param");
         Assert.assertEquals(expected, actual);
+    }
+
+    @Test
+    public void testFormatterMessageFormat() {
+
+        I18n.init(initializer, Locale.UK);
+        I18n.setFormatter(I18nFormat.MESSAGE_FORMAT);
+
+        Date date = new GregorianCalendar(2011, 4, 5).getTime();
+
+        String expected = "Key with 05-May-2011";
+        String actual = I18n.l_(Locale.UK, "key.with.date", date);
+        Assert.assertEquals(expected, actual);
+
+        expected = "とキー 2011/05/05";
+        actual = I18n.l_(Locale.JAPAN, "key.with.date", date);
+        Assert.assertEquals(expected, actual);
+
+        expected = "Clé avec 5 mai 2011";
+        actual = I18n.l_(Locale.FRANCE, "key.with.date", date);
+        Assert.assertEquals(expected, actual);
+
+        // reset default value
+        I18n.setFormatter(I18nFormat.STRING_FORMAT);
     }
 }
