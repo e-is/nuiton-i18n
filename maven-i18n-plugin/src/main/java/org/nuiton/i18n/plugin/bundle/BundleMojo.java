@@ -42,6 +42,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.Properties;
 
 /**
  * Generate an aggregate i18n bundle for all dependencies of the project.
@@ -78,6 +79,14 @@ public class BundleMojo extends AbstractMakeI18nBundleMojo {
      */
     protected boolean generateDefinitionFile;
 
+    /**
+     * Converter used to change format of bundles.
+     *
+     * @parameter expression="${i18n.bundleFormatConverter}"
+     * @since 2.4
+     */
+    protected String bundleFormatConverter;
+
     @Override
     public void init() throws Exception {
         super.init();
@@ -95,11 +104,12 @@ public class BundleMojo extends AbstractMakeI18nBundleMojo {
         version = PluginHelper.removeSnapshotSuffix(version);
 
         if (!silent) {
-            getLog().info("config - resources dir : " + bundleOutputDir);
-            getLog().info("config - package name  : " + bundleOutputPackage);
-            getLog().info("config - bundle name   : " + bundleOutputName);
-            getLog().info("config - locales       : " + Arrays.toString(locales));
-            getLog().info("config - version       : " + version);
+            getLog().info("config - resources dir    : " + bundleOutputDir);
+            getLog().info("config - package name     : " + bundleOutputPackage);
+            getLog().info("config - bundle name      : " + bundleOutputName);
+            getLog().info("config - format converter : " + bundleFormatConverter);
+            getLog().info("config - locales          : " + Arrays.toString(locales));
+            getLog().info("config - version          : " + version);
         }
 
         Map<Locale, String> bundleDico =
@@ -163,6 +173,12 @@ public class BundleMojo extends AbstractMakeI18nBundleMojo {
                     }
                 }
             }
+
+            // Apply conversion if necessary, depends on input bundleFormatConverter
+            if (bundleFormatConverter != null) {
+                applyConversion(propertiesOut, bundleFormatConverter);
+            }
+
             propertiesOut.store(bundleOut);
             if (!silent && verbose) {
                 getLog().info(
@@ -232,4 +248,30 @@ public class BundleMojo extends AbstractMakeI18nBundleMojo {
         URL[] urls = PluginHelper.getLinesAsURL(file);
         return urls;
     }
+
+    /**
+     * Apply conversion over {@code properties} with converter named
+     * {@code converterName}.
+     *
+     * @param properties Properties to walk through
+     * @param converterName Name of the converter
+     * @throws ClassNotFoundException if converterName doesn't match any class
+     * @throws IllegalAccessException if no access could be done to converter
+     * @throws InstantiationException if no instance could be done from converter class
+     * @since 2.4
+     */
+    protected void applyConversion(Properties properties, String converterName)
+            throws ClassNotFoundException, IllegalAccessException, InstantiationException {
+
+        // Instantiate the converter
+        BundleFormatConverter converter =
+                (BundleFormatConverter) Class.forName(converterName).newInstance();
+
+        // Apply conversion
+        for (Entry<Object, Object> entry : properties.entrySet()) {
+            String convertedValue = converter.convert((String) entry.getValue());
+            properties.setProperty((String) entry.getKey(), convertedValue);
+        }
+    }
+
 }

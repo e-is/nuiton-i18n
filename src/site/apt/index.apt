@@ -55,8 +55,14 @@ Quoi de neuf dans la version 2.4
 
   La version 2.4 gère désormais les fichiers properties en UTF-8 par défaut.
    Il est cependant possible de modifier cet encoding dans le plugin et via
-   le {{{/i18n/nuiton-i18n/apidocs/org/nuiton/i18n/init/I18nInitializer.html}I18nInitializer}}
+   le {{{./nuiton-i18n/apidocs/org/nuiton/i18n/init/I18nInitializer.html}I18nInitializer}}
    pour l'api runtime.
+
+   Il est aussi possible d'utiliser un autre formattage que celui de <String.format>
+   en utilisant l'interface {{{./nuiton-i18n/apidocs/org/nuiton/i18n/I18nFormatter.html}I18nFormatter}}.
+   Le plugin maven permet d'appliquer une conversion si différents formattages
+   sont utilisés en utilisant le paramètre <<bundleFormatConverter>> du goal <<bundle>>.
+   Ce converter implante le contrat {{{./nuiton-i18n/apidocs/org/nuiton/i18n/plugin/bundle/BundleFormatConverter.html}BundleFormatConverter}}.
 
 Quoi de neuf dans la version 2.3
 

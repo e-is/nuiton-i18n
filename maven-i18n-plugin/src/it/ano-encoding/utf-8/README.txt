@@ -1,2 +1,1 @@
-To test parserJava on a new project (says a project with no i18n translations)
-At the end we should have in target/generated-sources/i18n getters detected.
+To test utf-8 encoding. It becomes the default encoding since 2.4

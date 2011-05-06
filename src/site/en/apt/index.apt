@@ -55,8 +55,15 @@ What's new in 2.4 version
 
   The 2.4 version manage properties file with UTF-8 encoding by default.
    It's also possible to change this encoding with maven plugin and with
-   {{{/i18n/nuiton-i18n/apidocs/org/nuiton/i18n/init/I18nInitializer.html}I18nInitializer}}
+   {{{./nuiton-i18n/apidocs/org/nuiton/i18n/init/I18nInitializer.html}I18nInitializer}}
    for runtime api.
+
+   A new formatter {{{./nuiton-i18n/apidocs/org/nuiton/i18n/I18nFormatter.html}I18nFormatter}}
+   is available to allow different implementation than <String.format> (default one).
+   The maven plugin also allow to apply a conversion if different format are used
+   when using <<bundle>> goal, you can set the <<bundleFormatConverter>> parameter.
+   This converter implements the interface
+   {{{./nuiton-i18n/apidocs/org/nuiton/i18n/plugin/bundle/BundleFormatConverter.html}BundleFormatConverter}}.
 
 What's new in 2.3 version
 

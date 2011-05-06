@@ -1,2 +1,1 @@
-To test parserJava on a new project (says a project with no i18n translations)
-At the end we should have in target/generated-sources/i18n getters detected.
+To test iso-8859-1 encoding with unicode chars escape.
