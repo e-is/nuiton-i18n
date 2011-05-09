@@ -87,6 +87,14 @@ public class BundleMojo extends AbstractMakeI18nBundleMojo {
      */
     protected String bundleFormatConverter;
 
+    /**
+     * Map of all availables {@link BundleFormatConverter}.
+     *
+     * @component role="org.nuiton.i18n.plugin.bundle.BundleFormatConverter"
+     * @since 2.4
+     */
+    protected Map<String, BundleFormatConverter> bundleFormatConverters;
+
     @Override
     public void init() throws Exception {
         super.init();
@@ -255,17 +263,13 @@ public class BundleMojo extends AbstractMakeI18nBundleMojo {
      *
      * @param properties Properties to walk through
      * @param converterName Name of the converter
-     * @throws ClassNotFoundException if converterName doesn't match any class
-     * @throws IllegalAccessException if no access could be done to converter
-     * @throws InstantiationException if no instance could be done from converter class
      * @since 2.4
      */
-    protected void applyConversion(Properties properties, String converterName)
-            throws ClassNotFoundException, IllegalAccessException, InstantiationException {
+    protected void applyConversion(Properties properties, String converterName) {
 
         // Instantiate the converter
         BundleFormatConverter converter =
-                (BundleFormatConverter) Class.forName(converterName).newInstance();
+                bundleFormatConverters.get(converterName);
 
         // Apply conversion
         for (Entry<Object, Object> entry : properties.entrySet()) {

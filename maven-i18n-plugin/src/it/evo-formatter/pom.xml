@@ -76,7 +76,7 @@
         <version>@pom.version@</version>
         <configuration>
           <verbose>true</verbose>
-          <bundleFormatConverter>org.nuiton.i18n.plugin.bundle.StringFormatToMessageFormat</bundleFormatConverter>
+          <bundleFormatConverter>toMessageFormat</bundleFormatConverter>
           <bundleOutputName>ResultBundle</bundleOutputName>
           <bundleOutputPackage>org.nuiton</bundleOutputPackage>
         </configuration>

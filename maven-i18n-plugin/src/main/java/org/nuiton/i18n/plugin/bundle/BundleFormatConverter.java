@@ -9,6 +9,7 @@ import org.nuiton.i18n.I18nFormatter;
  *
  * @author fdesbois <desbois@codelutin.com>
  *         $Id$
+ * @since 2.4
  */
 public interface BundleFormatConverter {
 

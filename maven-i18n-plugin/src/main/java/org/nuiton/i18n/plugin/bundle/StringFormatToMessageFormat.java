@@ -14,6 +14,8 @@ import org.apache.commons.logging.LogFactory;
  *
  * @author fdesbois <desbois@codelutin.com>
  *         $Id$
+ * @plexus.component role="org.nuiton.i18n.plugin.bundle.BundleFormatConverter" role-hint="toMessageFormat"
+ * @since 2.4
  */
 public class StringFormatToMessageFormat implements BundleFormatConverter {
 
