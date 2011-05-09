@@ -1,11 +1,11 @@
 package org.nuiton.i18n.plugin.bundle;
 
-import org.apache.commons.logging.Log;
-import org.apache.commons.logging.LogFactory;
-
 import java.text.MessageFormat;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+
+import org.apache.commons.logging.Log;
+import org.apache.commons.logging.LogFactory;
 
 /**
  * Converter used to change printf args syntax by {@link MessageFormat} syntax
@@ -19,7 +19,7 @@ public class StringFormatToMessageFormat implements BundleFormatConverter {
 
     private static final Log log = LogFactory.getLog(StringFormatToMessageFormat.class);
 
-    protected static Pattern PATTERN = Pattern.compile("%\\$?(\\d?)([^\\s])?[^\\s]+");
+    protected static Pattern PATTERN = Pattern.compile("%\\$?(\\d?)[^\\s']*");
 
     @Override
     public String convert(String value) {
@@ -59,14 +59,33 @@ public class StringFormatToMessageFormat implements BundleFormatConverter {
 
             log.debug("Result : " + result);
 
-            // Replace ' by ''
-            result = result.replaceAll("([^']+)'([^']+)", "$1''$2");
-
-            log.debug("Result with ' escape : " + result);
+            result = escapeQuoteChar(result);
 
         } else {
             result = value;
         }
+        return result;
+    }
+
+    /**
+     * Escape ' char with '', needed by {@link MessageFormat}.
+     *
+     * @param value Message that contains '
+     * @return the message with ' escaped
+     */
+    protected String escapeQuoteChar(String value) {
+
+        // Replace ' by ''
+        String result = value.replaceAll("([^'])'([^'])", "$1''$2");
+
+        // Manage ' as last char
+        result = result.replaceFirst("([^'])'$", "$1''");
+
+        // Manage ' as first char
+        result = result.replaceFirst("^'([^'])", "''$1");
+
+        log.debug("Result with ' escape : " + result);
+
         return result;
     }
 

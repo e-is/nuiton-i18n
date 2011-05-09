@@ -33,7 +33,11 @@ public class StringFormatToMessageFormatTest {
         Assert.assertEquals(expected, actual);
 
         expected = "Salut à tous pour l''ouverture de {1} le {0} à l''heure {0}";
-        actual = converter.convert("Salut à tous pour l''ouverture de %$2s le %$1td à l'heure %1tH");
+        actual = converter.convert("Salut à tous pour l'ouverture de %$2s le %$1td à l'heure %1tH");
+        Assert.assertEquals(expected, actual);
+
+        expected = "Salut à tous pour l''ouverture de ''{0}''";
+        actual = converter.convert("Salut à tous pour l''ouverture de '%$1s'");
         Assert.assertEquals(expected, actual);
     }
 
