@@ -73,6 +73,11 @@ public class I18n {
     /** Filtre a appliquer avant de retourner les chaines */
     protected static I18nFilter filter;
 
+    /**
+     * Formatter to use, default value is {@link I18nFormat#STRING_FORMAT}
+     *
+     * @since 2.4
+     */
     protected static I18nFormatter formatter = I18nFormat.STRING_FORMAT;
 
     /**
@@ -84,6 +89,12 @@ public class I18n {
         I18n.filter = filter;
     }
 
+    /**
+     * Change {@code formatter} to use on each translation with args.
+     *
+     * @param formatter I18nFormatter to use
+     * @since 2.4
+     */
     public static void setFormatter(I18nFormatter formatter) {
         I18n.formatter = formatter;
     }

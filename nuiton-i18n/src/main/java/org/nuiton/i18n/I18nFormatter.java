@@ -10,6 +10,7 @@ import java.util.Locale;
  * @author fdesbois <desbois@codelutin.com>
  * @see I18nFormat
  * $Id$
+ * @since 2.4
  */
 public interface I18nFormatter {
 

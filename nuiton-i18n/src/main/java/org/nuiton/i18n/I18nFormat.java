@@ -12,6 +12,7 @@ import java.util.Locale;
  *
  * @author fdesbois <desbois@codelutin.com>
  *         $Id$
+ * @since 2.4
  */
 public enum I18nFormat implements I18nFormatter {
 
