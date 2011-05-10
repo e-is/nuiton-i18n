@@ -217,11 +217,13 @@ public class I18n {
         I18nLanguage language = getLanguage(locale);
         String result = language.translate(message);
 
-        if (args.length == 0) {
-
-            // no argument form translation
-            return applyFilter(result);
-        }
+        // Don't check the length, this will be done directly in formatter if necessary.
+        // In MessageFormat case it must format all messages even there is no args (because of '' escape case).
+//        if (args.length == 0) {
+//
+//            // no argument form translation
+//            return applyFilter(result);
+//        }
 
         try {
             return applyFilter(formatter.format(locale, result, args));

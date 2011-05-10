@@ -50,7 +50,14 @@ public enum I18nFormat implements I18nFormatter {
 
         @Override
         public String format(Locale locale, String message, Object... args) {
-            return String.format(locale, message, args);
+            String result;
+            // Previous behavior, no format will be done for empty args
+            if (args.length == 0) {
+                result = message;
+            } else {
+                result = String.format(locale, message, args);
+            }
+            return result;
         }
     },
 
