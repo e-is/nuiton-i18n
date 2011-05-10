@@ -25,6 +25,8 @@
 
 package org.nuiton.i18n.plugin.bundle;
 
+import org.apache.commons.lang.StringUtils;
+import org.apache.maven.plugin.MojoExecutionException;
 import org.nuiton.i18n.bundle.I18nBundleEntry;
 import org.nuiton.i18n.bundle.I18nBundleUtil;
 import org.nuiton.i18n.init.DefaultI18nInitializer;
@@ -95,13 +97,31 @@ public class BundleMojo extends AbstractMakeI18nBundleMojo {
      */
     protected Map<String, BundleFormatConverter> bundleFormatConverters;
 
+    /** Format converter to apply if */
+    protected BundleFormatConverter converter;
+
     @Override
     public void init() throws Exception {
         super.init();
 
         // add root bundle directory as resources of the project
-        
+
         addResourceDir(bundleOutputDir, "**/*.properties");
+
+        if (StringUtils.isNotEmpty(bundleFormatConverter)) {
+
+            // get converter from universe
+            converter = bundleFormatConverters.get(bundleFormatConverter);
+
+            if (converter == null) {
+
+                // unknown converter
+                throw new MojoExecutionException(
+                        "There is no bundleFormatConverter named \"" +
+                        bundleFormatConverter + "\", known ones are " +
+                        bundleFormatConverters.keySet());
+            }
+        }
     }
 
     @Override
@@ -111,11 +131,18 @@ public class BundleMojo extends AbstractMakeI18nBundleMojo {
         String version = getProject().getVersion();
         version = PluginHelper.removeSnapshotSuffix(version);
 
+        String inputEncoding = getBundleInputEncoding();
+        String outputEncoding = getBundleOutputEncoding();
+
         if (!silent) {
             getLog().info("config - resources dir    : " + bundleOutputDir);
             getLog().info("config - package name     : " + bundleOutputPackage);
             getLog().info("config - bundle name      : " + bundleOutputName);
-            getLog().info("config - format converter : " + bundleFormatConverter);
+            getLog().info("config - input  encoding  : " + inputEncoding);
+            getLog().info("config - output encoding  : " + outputEncoding);
+            if (bundleFormatConverter != null) {
+                getLog().info("config - format converter : " + bundleFormatConverter);
+            }
             getLog().info("config - locales          : " + Arrays.toString(locales));
             getLog().info("config - version          : " + version);
         }
@@ -134,7 +161,7 @@ public class BundleMojo extends AbstractMakeI18nBundleMojo {
             );
 
             SortedProperties propertiesOut =
-                    new SortedProperties(encoding, false);
+                    new SortedProperties(outputEncoding, false);
             StringBuilder buffer = new StringBuilder();
 
             URL[] urls = getCollectI18nResources(locale);
@@ -150,7 +177,7 @@ public class BundleMojo extends AbstractMakeI18nBundleMojo {
 
             List<String> bundlesUrls = new ArrayList<String>();
 
-            Charset loadEncoding = Charset.forName(encoding);
+            Charset loadEncoding = Charset.forName(inputEncoding);
             for (URL url : urls) {
                 long t000 = System.nanoTime();
                 I18nBundleEntry bundleEntry =
@@ -183,8 +210,8 @@ public class BundleMojo extends AbstractMakeI18nBundleMojo {
             }
 
             // Apply conversion if necessary, depends on input bundleFormatConverter
-            if (bundleFormatConverter != null) {
-                applyConversion(propertiesOut, bundleFormatConverter);
+            if (converter != null) {
+                applyConversion(propertiesOut);
             }
 
             propertiesOut.store(bundleOut);
@@ -258,20 +285,13 @@ public class BundleMojo extends AbstractMakeI18nBundleMojo {
     }
 
     /**
-     * Apply conversion over {@code properties} with converter named
-     * {@code converterName}.
+     * Apply conversion over {@code properties} with internal converter.
      *
      * @param properties Properties to walk through
-     * @param converterName Name of the converter
      * @since 2.4
      */
-    protected void applyConversion(Properties properties, String converterName) {
+    protected void applyConversion(Properties properties) {
 
-        // Instantiate the converter
-        BundleFormatConverter converter =
-                bundleFormatConverters.get(converterName);
-
-        // Apply conversion
         for (Entry<Object, Object> entry : properties.entrySet()) {
             String convertedValue = converter.convert((String) entry.getValue());
             properties.setProperty((String) entry.getKey(), convertedValue);

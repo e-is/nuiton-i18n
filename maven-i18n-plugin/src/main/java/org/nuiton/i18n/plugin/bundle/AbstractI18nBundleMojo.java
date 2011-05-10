@@ -26,7 +26,6 @@
 package org.nuiton.i18n.plugin.bundle;
 
 import org.nuiton.i18n.plugin.AbstractI18nMojo;
-import org.nuiton.plugin.PluginHelper;
 
 import java.io.File;
 import java.io.IOException;
@@ -89,18 +88,6 @@ public abstract class AbstractI18nBundleMojo extends AbstractI18nMojo {
         File bundleOut = getI18nFile(collectOutputDir, collectOutputName,
                                      locale, create);
         return bundleOut;
-    }
-
-    /**
-     * @param src the source file to read
-     * @return the url instanciated from lines of the source file.
-     * @throws IOException if any pb while reading file
-     * @deprecated since 1.2.2, use the {@link PluginHelper#getLinesAsURL(File)}
-     *             instead.
-     */
-    @Deprecated
-    public static URL[] getLinesAsURL(File src) throws IOException {
-        return PluginHelper.getLinesAsURL(src);
     }
 
 }

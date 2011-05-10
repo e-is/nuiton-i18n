@@ -44,6 +44,26 @@ import java.util.SortedSet;
 public abstract class AbstractMakeI18nBundleMojo extends AbstractI18nBundleMojo {
 
     /**
+     * Encoding used to load any i18n property files.
+     * <p/>
+     * If not defined, will use the {@link #encoding} parameter.
+     *
+     * @parameter expression="${i18n.bundleInputEncoding}"
+     * @since 2.4
+     */
+    protected String bundleInputEncoding;
+
+    /**
+     * Encoding used to write any i18n property files.
+     * <p/>
+     * If not defined, will use the {@link #encoding} parameter.
+     *
+     * @parameter expression="${i18n.bundleOutputEncoding}"
+     * @since 2.4
+     */
+    protected String bundleOutputEncoding;
+
+    /**
      * Root directory where to generate aggregated bundles (this directory will
      * be added as resources of the project).
      *
@@ -52,7 +72,6 @@ public abstract class AbstractMakeI18nBundleMojo extends AbstractI18nBundleMojo 
      * @since 1.0.0
      */
     protected File bundleOutputDir;
-
 
     /**
      * Package name  of the generate aggregated bundles.
@@ -152,13 +171,34 @@ public abstract class AbstractMakeI18nBundleMojo extends AbstractI18nBundleMojo 
 
         // get the definitive folder where to generate bundles (including
         // bundle package)
-        
+
         outputFolder = getBundleOutputFolder();
 
         if (isVerbose()) {
             getLog().info("Will generates bundles in " + outputFolder);
         }
         createDirectoryIfNecessary(outputFolder);
+
+        if (StringUtils.isEmpty(bundleInputEncoding)) {
+
+            // use the default encoding
+            bundleInputEncoding = getEncoding();
+            if (getLog().isDebugEnabled()) {
+                getLog().debug("Use as input encoding the default one : " +
+                               bundleInputEncoding);
+            }
+        }
+
+        if (StringUtils.isEmpty(bundleOutputEncoding)) {
+
+            // use the default encoding
+            bundleOutputEncoding = getEncoding();
+
+            if (getLog().isDebugEnabled()) {
+                getLog().debug("Use as output encoding the default one : " +
+                               bundleOutputEncoding);
+            }
+        }
     }
 
     protected void failsIfWarning() throws MojoFailureException {
@@ -233,6 +273,14 @@ public abstract class AbstractMakeI18nBundleMojo extends AbstractI18nBundleMojo 
             }
         }
         return result;
+    }
+
+    public String getBundleOutputEncoding() {
+        return bundleOutputEncoding;
+    }
+
+    public String getBundleInputEncoding() {
+        return bundleInputEncoding;
     }
 
 }
