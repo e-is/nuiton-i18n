@@ -53,7 +53,10 @@ import java.util.Map;
  * @requiresProject true
  * @requiresDependencyResolution runtime
  * @since 1.2
+ * @deprecated since 2.4, will not be replaced, use the simple {@code bundle}
+ *             goal instead
  */
+@Deprecated
 public class TapestryBundleMojo extends AbstractMakeI18nBundleMojo {
 
     @Override
