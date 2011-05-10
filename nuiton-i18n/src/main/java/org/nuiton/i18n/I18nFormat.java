@@ -64,6 +64,6 @@ public enum I18nFormat implements I18nFormatter {
             MessageFormat formatter = new MessageFormat(message, locale);
             return formatter.format(args);
         }
-    };
+    }
 
 }
