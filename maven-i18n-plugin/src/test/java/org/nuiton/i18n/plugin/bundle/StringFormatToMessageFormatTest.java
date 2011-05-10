@@ -28,41 +28,70 @@ import org.junit.Assert;
 import org.junit.Test;
 
 /**
+ * Tests the {@link StringFormatToMessageFormat}.
+ * <p/>
  * Created: 05/05/11
  *
  * @author fdesbois <desbois@codelutin.com>
- *         $Id$
  */
 public class StringFormatToMessageFormatTest {
+
+    BundleFormatConverter converter;
 
     @Test
     public void testConvert() throws Exception {
 
-        BundleFormatConverter converter = new StringFormatToMessageFormat();
 
-        String expected = "Salut à tous pour l'ouverture";
-        String actual = converter.convert("Salut à tous pour l'ouverture");
-        Assert.assertEquals(expected, actual);
+        converter = new StringFormatToMessageFormat();
 
-        expected = "Salut à tous pour l''ouverture de {0}";
-        actual = converter.convert("Salut à tous pour l'ouverture de %s");
-        Assert.assertEquals(expected, actual);
+//        String expected;
+//        String actual;
 
-        expected = "Salut à tous pour l''ouverture de {0}";
-        actual = converter.convert("Salut à tous pour l'ouverture de %$1s");
-        Assert.assertEquals(expected, actual);
+        convertAndAssertEquals("Salut à tous pour l'ouverture",
+                               "Salut à tous pour l''ouverture");
 
-        expected = "Salut à tous pour l''ouverture de {1} le {0}";
-        actual = converter.convert("Salut à tous pour l'ouverture de %$2s le %$1t");
-        Assert.assertEquals(expected, actual);
+        convertAndAssertEquals("Salut à tous pour l''ouverture",
+                               "Salut à tous pour l''''ouverture");
 
-        expected = "Salut à tous pour l''ouverture de {1} le {0} à l''heure {0}";
-        actual = converter.convert("Salut à tous pour l'ouverture de %$2s le %$1td à l'heure %1tH");
-        Assert.assertEquals(expected, actual);
+//        actual = converter.convert("Salut à tous pour l'ouverture");
+//        Assert.assertEquals(expected, actual);
 
-        expected = "Salut à tous pour l''ouverture de ''{0}''";
-        actual = converter.convert("Salut à tous pour l''ouverture de '%$1s'");
-        Assert.assertEquals(expected, actual);
+        convertAndAssertEquals("Salut à tous pour l'ouverture de %s",
+                               "Salut à tous pour l''ouverture de {0}");
+//        expected = "Salut à tous pour l''ouverture de {0}";
+//        actual = converter.convert("Salut à tous pour l'ouverture de %s");
+//        Assert.assertEquals(expected, actual);
+
+        convertAndAssertEquals("Salut à tous pour l'ouverture de %$1s",
+                               "Salut à tous pour l''ouverture de {0}");
+//        expected = "Salut à tous pour l''ouverture de {0}";
+//        actual = converter.convert("Salut à tous pour l'ouverture de %$1s");
+//        Assert.assertEquals(expected, actual);
+
+        convertAndAssertEquals("Salut à tous pour l'ouverture de %$2s le %$1t",
+                               "Salut à tous pour l''ouverture de {1} le {0}"
+        );
+//        expected = "Salut à tous pour l''ouverture de {1} le {0}";
+//        actual = converter.convert("Salut à tous pour l'ouverture de %$2s le %$1t");
+//        Assert.assertEquals(expected, actual);
+
+        convertAndAssertEquals(
+                "Salut à tous pour l'ouverture de %$2s le %$1td à l'heure %1tH",
+                "Salut à tous pour l''ouverture de {1} le {0} à l''heure {0}"
+        );
+//        expected = "Salut à tous pour l''ouverture de {1} le {0} à l''heure {0}";
+//        actual = converter.convert("Salut à tous pour l'ouverture de %$2s le %$1td à l'heure %1tH");
+//        Assert.assertEquals(expected, actual);
+
+        convertAndAssertEquals("Salut à tous pour l''ouverture de '%$1s'",
+                               "Salut à tous pour l''''ouverture de ''{0}''");
+//        expected = "Salut à tous pour l''ouverture de ''{0}''";
+//        actual = converter.convert("Salut à tous pour l''ouverture de '%$1s'");
+//        Assert.assertEquals(expected, actual);
     }
 
+    protected void convertAndAssertEquals(String incoming, String expected) {
+        String actual = converter.convert(incoming);
+        Assert.assertEquals(expected, actual);
+    }
 }

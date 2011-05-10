@@ -5,7 +5,7 @@
  * $Id$
  * $HeadURL$
  * %%
- * Copyright (C) 2007 - 2011 CodeLutin
+ * Copyright (C) 2007 - 2011 CodeLutin, Tony chemit
  * %%
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License as 
@@ -24,26 +24,28 @@
  */
 package org.nuiton.i18n.plugin.bundle;
 
+import org.apache.commons.lang.StringUtils;
+import org.apache.commons.logging.Log;
+import org.apache.commons.logging.LogFactory;
+
 import java.text.MessageFormat;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import org.apache.commons.logging.Log;
-import org.apache.commons.logging.LogFactory;
-
 /**
- * Converter used to change printf args syntax by {@link MessageFormat} syntax
+ * Converter used to change printf args syntax by {@link MessageFormat} syntax.
  * <p/>
  * Created: 05/05/11
  *
  * @author fdesbois <desbois@codelutin.com>
- *         $Id$
+ * @author tchemit <chemit@codelutin.com>
  * @plexus.component role="org.nuiton.i18n.plugin.bundle.BundleFormatConverter" role-hint="toMessageFormat"
  * @since 2.4
  */
 public class StringFormatToMessageFormat implements BundleFormatConverter {
 
-    private static final Log log = LogFactory.getLog(StringFormatToMessageFormat.class);
+    private static final Log log =
+            LogFactory.getLog(StringFormatToMessageFormat.class);
 
     protected static Pattern PATTERN = Pattern.compile("%\\$?(\\d?)[^\\s']*");
 
@@ -55,7 +57,9 @@ public class StringFormatToMessageFormat implements BundleFormatConverter {
         Matcher matcher = PATTERN.matcher(value);
         boolean matches = matcher.find();
 
-        log.debug("> value : " + value + " _ matches ? " + matches);
+        if (log.isDebugEnabled()) {
+            log.debug("> value : " + value + " _ matches ? " + matches);
+        }
 
         if (matches) {
 
@@ -63,33 +67,58 @@ public class StringFormatToMessageFormat implements BundleFormatConverter {
             matcher.reset();
 
             StringBuffer sb = new StringBuffer();
-            for (int i = 0; matcher.find(); i++) {
+            int i = 0;
 
-                log.debug("> match group : " + matcher.group(0));
-                log.debug("> match group for number : " + matcher.group(1));
+            while (matcher.find()) {
 
-                int nb = i;
-
-                // Group 1 is the arg number, for MessageFormat it starts from 0
-                // compare to printf that starts from 1
-                if (!"".equals(matcher.group(1))) {
-                    nb = Integer.parseInt(matcher.group(1)) - 1;
+                if (log.isDebugEnabled()) {
+                    log.debug("> match group : " + matcher.group(0));
+                    log.debug("> match group for number : " + matcher.group(1));
                 }
+
+                String argNumber = matcher.group(1);
+
+                int nb;
+
+                if (StringUtils.isNotEmpty(argNumber)) {
+
+                    // there is a arg position number, so must use the -1 value
+                    nb = Integer.parseInt(argNumber) - 1;
+                } else {
+
+                    // use the current argument position value
+                    nb = i;
+                }
+
+//                int nb = i;
+//                // Group 1 is the arg number, for MessageFormat it starts from 0
+//                // compare to printf that starts from 1
+//                if (!"".equals(matcher.group(1))) {
+//                    nb = Integer.parseInt(matcher.group(1)) - 1;
+//                }
 
                 // Append replacement for current occurence
                 matcher.appendReplacement(sb, "\\{" + nb + "\\}");
+                i++;
             }
             // Append last chars from input String
             matcher.appendTail(sb);
             result = sb.toString();
 
-            log.debug("Result : " + result);
+            if (log.isDebugEnabled()) {
+                log.debug("Result : " + result);
+            }
 
-            result = escapeQuoteChar(result);
+//            result = escapeQuoteChar(result);
 
         } else {
+
+            // there is no argument in incoming string value
             result = value;
         }
+
+        result = escapeQuoteChar(result);
+
         return result;
     }
 
@@ -102,15 +131,18 @@ public class StringFormatToMessageFormat implements BundleFormatConverter {
     protected String escapeQuoteChar(String value) {
 
         // Replace ' by ''
-        String result = value.replaceAll("([^'])'([^'])", "$1''$2");
+        String result = value.replaceAll("'", "''");
+//        String result = value.replaceAll("([^'])'([^'])", "$1''$2");
 
         // Manage ' as last char
-        result = result.replaceFirst("([^'])'$", "$1''");
+//        result = result.replaceFirst("([^'])'$", "$1''");
 
         // Manage ' as first char
-        result = result.replaceFirst("^'([^'])", "''$1");
+//        result = result.replaceFirst("^'([^'])", "''$1");
 
-        log.debug("Result with ' escape : " + result);
+        if (log.isDebugEnabled()) {
+            log.debug("Result with ' escape : " + result);
+        }
 
         return result;
     }
