@@ -58,4 +58,9 @@
       </pluginRepositories>
     </profile>
   </profiles>
+
+  <pluginGroups>
+    <pluginGroup>org.nuiton.i18n</pluginGroup>
+  </pluginGroups>
+
 </settings>
