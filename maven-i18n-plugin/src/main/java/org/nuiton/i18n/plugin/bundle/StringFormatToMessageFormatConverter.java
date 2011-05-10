@@ -42,10 +42,10 @@ import java.util.regex.Pattern;
  * @plexus.component role="org.nuiton.i18n.plugin.bundle.BundleFormatConverter" role-hint="toMessageFormat"
  * @since 2.4
  */
-public class StringFormatToMessageFormat implements BundleFormatConverter {
+public class StringFormatToMessageFormatConverter implements BundleFormatConverter {
 
     private static final Log log =
-            LogFactory.getLog(StringFormatToMessageFormat.class);
+            LogFactory.getLog(StringFormatToMessageFormatConverter.class);
 
     protected static Pattern PATTERN = Pattern.compile("%\\$?(\\d?)[^\\s']*");
 
@@ -90,13 +90,6 @@ public class StringFormatToMessageFormat implements BundleFormatConverter {
                     nb = i;
                 }
 
-//                int nb = i;
-//                // Group 1 is the arg number, for MessageFormat it starts from 0
-//                // compare to printf that starts from 1
-//                if (!"".equals(matcher.group(1))) {
-//                    nb = Integer.parseInt(matcher.group(1)) - 1;
-//                }
-
                 // Append replacement for current occurence
                 matcher.appendReplacement(sb, "\\{" + nb + "\\}");
                 i++;
@@ -109,14 +102,13 @@ public class StringFormatToMessageFormat implements BundleFormatConverter {
                 log.debug("Result : " + result);
             }
 
-//            result = escapeQuoteChar(result);
-
         } else {
 
             // there is no argument in incoming string value
             result = value;
         }
 
+        // Always escape quote ' to ''
         result = escapeQuoteChar(result);
 
         return result;
@@ -132,13 +124,6 @@ public class StringFormatToMessageFormat implements BundleFormatConverter {
 
         // Replace ' by ''
         String result = value.replaceAll("'", "''");
-//        String result = value.replaceAll("([^'])'([^'])", "$1''$2");
-
-        // Manage ' as last char
-//        result = result.replaceFirst("([^'])'$", "$1''");
-
-        // Manage ' as first char
-//        result = result.replaceFirst("^'([^'])", "''$1");
 
         if (log.isDebugEnabled()) {
             log.debug("Result with ' escape : " + result);
