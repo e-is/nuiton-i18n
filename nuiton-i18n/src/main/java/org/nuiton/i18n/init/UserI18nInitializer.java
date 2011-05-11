@@ -28,6 +28,7 @@ package org.nuiton.i18n.init;
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
+import org.nuiton.i18n.I18nMessageFormatter;
 import org.nuiton.i18n.bundle.I18nBundle;
 import org.nuiton.i18n.bundle.I18nBundleEntry;
 import org.nuiton.i18n.bundle.I18nBundleUtil;
@@ -37,6 +38,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.net.URL;
 import java.net.URLClassLoader;
+import java.nio.charset.Charset;
 import java.util.Properties;
 
 /**
@@ -94,6 +96,26 @@ public class UserI18nInitializer extends DefaultI18nInitializer {
 
     public DefaultI18nInitializer getDelegate() {
         return delegate;
+    }
+
+    @Override
+    public Charset getEncoding() {
+        return getDelegate().getEncoding();
+    }
+
+    @Override
+    public void setEncoding(Charset encoding) {
+        getDelegate().setEncoding(encoding);
+    }
+
+    @Override
+    public I18nMessageFormatter getMessageFormatter() {
+        return getDelegate().getMessageFormatter();
+    }
+
+    @Override
+    public void setMessageFormatter(I18nMessageFormatter messageFormatter) {
+        getDelegate().setMessageFormatter(messageFormatter);
     }
 
     @Override
@@ -164,8 +186,7 @@ public class UserI18nInitializer extends DefaultI18nInitializer {
         I18nBundle[] bundles = resolvBundles(urls);
 
         // detect bundles entries
-        I18nBundleEntry[] entries =
-                I18nBundleUtil.getBundleEntries(bundles);
+        I18nBundleEntry[] entries = I18nBundleUtil.getBundleEntries(bundles);
 
         // copy all bundle entries resource
         for (I18nBundleEntry e : entries) {

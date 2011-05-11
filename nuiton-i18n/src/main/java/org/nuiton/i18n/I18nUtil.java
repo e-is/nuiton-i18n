@@ -36,8 +36,11 @@ import java.net.MalformedURLException;
 import java.net.URISyntaxException;
 import java.net.URL;
 import java.net.URLClassLoader;
+import java.nio.charset.Charset;
+import java.text.MessageFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Formatter;
 import java.util.List;
 import java.util.Locale;
 import java.util.Stack;
@@ -49,7 +52,7 @@ import java.util.zip.ZipFile;
 /** @author tchemit <chemit@codelutin.com> */
 public class I18nUtil {
 
-    /** to use log facility, just put in your code: log.info(\"...\"); */
+    /** Logger. */
     private static final Log log = LogFactory.getLog(I18nUtil.class);
 
     public static final String ISO_8859_1_ENCONDING = "ISO-8859-1";
@@ -57,6 +60,12 @@ public class I18nUtil {
     public static final String UTF_8_ENCONDING = "UTF-8";
 
     public static final String DEFAULT_ENCODING = UTF_8_ENCONDING;
+
+    public static final Charset DEFAULT_CHARSET =
+            Charset.forName(DEFAULT_ENCODING);
+
+    public static final I18nMessageFormatter DEFAULT_MESSAGE_FORMATTER =
+            new StringFormatI18nMessageFormatter();
 
     public static final Locale DEFAULT_LOCALE = Locale.UK;
 
@@ -83,7 +92,7 @@ public class I18nUtil {
                 result.add(l);
             } catch (Exception e) {
                 throw new IllegalArgumentException("bundle " + s +
-                                                   " is not a valid locale,e");
+                                                   " is not a valid locale", e);
             }
         }
         return result.toArray(new Locale[result.size()]);
@@ -91,15 +100,18 @@ public class I18nUtil {
 
     public static Locale newLocale(String str) {
         if (str == null) {
-            // get use locale
+
+            // get user locale
             return newLocale(null, null);
         }
         try {
             return (Locale) new LocaleConverter().convert(Locale.class, str);
         } catch (Exception e) {
-             if (log.isWarnEnabled()) {
-                 log.warn("could not load locale '" + str + " for reason : " +  e.getMessage());
-             }
+            if (log.isWarnEnabled()) {
+                log.warn("could not load locale '" + str +
+                         " for reason : " + e.getMessage());
+            }
+
             // use default locale
             return DEFAULT_LOCALE;
         }
@@ -107,6 +119,7 @@ public class I18nUtil {
 
     public static Locale newLocale(String language, String country) {
         if (language == null) {
+
             // get user locale
             language = System.getProperty("user.language",
                                           DEFAULT_LOCALE.getLanguage());
@@ -378,4 +391,46 @@ public class I18nUtil {
         }
         return result;
     }
+
+    /**
+     * Implementation of {@link I18nMessageFormatter} based on {@link Formatter}
+     * syntax.
+     * <p/>
+     * <strong>Note: </strong> This is the default message formatter used by
+     * i18n system.
+     *
+     * @see Formatter
+     * @see String#format(Locale, String, Object...)
+     * @since 2.4
+     */
+    public static class StringFormatI18nMessageFormatter implements I18nMessageFormatter {
+
+        @Override
+        public String format(Locale locale, String message, Object... args) {
+            String result;
+            // Previous behavior, no format will be done for empty args
+            if (args.length == 0) {
+                result = message;
+            } else {
+                result = String.format(locale, message, args);
+            }
+            return result;
+        }
+    }
+
+    /**
+     * Implementation of {@link I18nMessageFormatter} based on
+     * {@link MessageFormat} syntax.
+     *
+     * @see MessageFormat
+     * @since 2.4
+     */
+    public static class MessageFormatI18nMessageFormatter implements I18nMessageFormatter {
+        @Override
+        public String format(Locale locale, String message, Object... args) {
+            MessageFormat formatter = new MessageFormat(message, locale);
+            return formatter.format(args);
+        }
+    }
+
 }

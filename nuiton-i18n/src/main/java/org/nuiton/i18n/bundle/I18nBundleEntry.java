@@ -130,8 +130,7 @@ public class I18nBundleEntry implements Comparable<I18nBundleEntry> {
      */
     @Deprecated
     public void load(Properties resource) throws IOException {
-        Charset encoding = Charset.forName(I18nUtil.DEFAULT_ENCODING);
-        load(resource, encoding);
+        load(resource, I18nUtil.DEFAULT_CHARSET);
     }
 
     /**

@@ -33,7 +33,6 @@ import org.nuiton.i18n.bundle.I18nBundleUtil;
 
 import java.net.URL;
 import java.net.URLClassLoader;
-import java.nio.charset.Charset;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Iterator;
@@ -71,11 +70,6 @@ public class ClassPathI18nInitializer extends I18nInitializer {
     }
 
     public ClassPathI18nInitializer(ClassLoader loader, URL[] extraURLs) {
-        this(loader, extraURLs, null);
-    }
-
-    public ClassPathI18nInitializer(ClassLoader loader, URL[] extraURLs, Charset encoding) {
-        super(encoding);
         this.loader = loader == null ? getClass().getClassLoader() : loader;
         this.extraURLs = extraURLs;
     }

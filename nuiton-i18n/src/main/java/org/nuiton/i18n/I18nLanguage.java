@@ -81,8 +81,7 @@ public class I18nLanguage {
      */
     @Deprecated
     public void load(I18nBundleEntry[] bundleEntries) {
-        Charset encoding = Charset.forName(I18nUtil.DEFAULT_ENCODING);
-        load(bundleEntries, encoding);
+        load(bundleEntries, I18nUtil.DEFAULT_CHARSET);
     }
 
     /**

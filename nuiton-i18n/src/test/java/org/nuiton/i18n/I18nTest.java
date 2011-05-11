@@ -79,7 +79,7 @@ public class I18nTest {
         String actual;
 
         // pas de traduction possible car l'initialiser n'est pas bon :)
-        
+
         expected = "key.with.param";
         actual = I18n.l_(Locale.FRANCE, "key.with.param");
         Assert.assertEquals(expected, actual);
@@ -204,8 +204,8 @@ public class I18nTest {
     @Test
     public void testFormatterMessageFormat() {
 
+        initializer.setMessageFormatter(new I18nUtil.MessageFormatI18nMessageFormatter());
         I18n.init(initializer, Locale.UK);
-        I18n.setFormatter(I18nFormat.MESSAGE_FORMAT);
 
         Date date = new GregorianCalendar(2011, 4, 5).getTime();
 
@@ -220,8 +220,5 @@ public class I18nTest {
         expected = "Clé avec 5 mai 2011";
         actual = I18n.l_(Locale.FRANCE, "key.with.date", date);
         Assert.assertEquals(expected, actual);
-
-        // reset default value
-        I18n.setFormatter(I18nFormat.STRING_FORMAT);
     }
 }

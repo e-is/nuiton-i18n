@@ -74,11 +74,15 @@ public class I18n {
     protected static I18nFilter filter;
 
     /**
-     * Formatter to use, default value is {@link I18nFormat#STRING_FORMAT}
+     * Formatter to apply on each translation.
+     * <p/>
+     * This formatter can not be configured directly here, but must be setted
+     * into the {@code initializer} used to configure the I18n system.
      *
+     * @see I18nInitializer#setMessageFormatter(I18nMessageFormatter)
      * @since 2.4
      */
-    protected static I18nFormatter formatter = I18nFormat.STRING_FORMAT;
+    protected static I18nMessageFormatter messageFormatter;
 
     /**
      * Change le filtre des chaines traduites
@@ -87,16 +91,6 @@ public class I18n {
      */
     public static void setFilter(I18nFilter filter) {
         I18n.filter = filter;
-    }
-
-    /**
-     * Change {@code formatter} to use on each translation with args.
-     *
-     * @param formatter I18nFormatter to use
-     * @since 2.4
-     */
-    public static void setFormatter(I18nFormatter formatter) {
-        I18n.formatter = formatter;
     }
 
     /**
@@ -199,7 +193,7 @@ public class I18n {
      * Retourne la chaine traduite si possible dans la locale demandée.
      *
      * @param locale  la locale dans lequel on souhaite la traduction
-     * @param message message formate avec {@link I18nFormatter}
+     * @param message message formate avec {@link I18nMessageFormatter}
      * @param args    les parametres pour le message.
      * @return la traduction si possible ou la chaine passee en parametre
      *         sinon.
@@ -217,7 +211,7 @@ public class I18n {
         I18nLanguage language = getLanguage(locale);
         String result = language.translate(message);
 
-        // Don't check the length, this will be done directly in formatter if necessary.
+        // Don't check the length, this will be done directly in messageFormatter if necessary.
         // In MessageFormat case it must format all messages even there is no args (because of '' escape case).
 //        if (args.length == 0) {
 //
@@ -226,10 +220,10 @@ public class I18n {
 //        }
 
         try {
-            return applyFilter(formatter.format(locale, result, args));
+            return applyFilter(messageFormatter.format(locale, result, args));
         } catch (Exception eee) {
             try {
-                return applyFilter(formatter.format(locale, message, args));
+                return applyFilter(messageFormatter.format(locale, message, args));
             } catch (Exception zzz) {
                 if (log.isWarnEnabled()) {
                     log.warn(
@@ -244,7 +238,7 @@ public class I18n {
     /**
      * Retourne la chaine traduite si possible.
      *
-     * @param message message formate avec {@link I18nFormatter}
+     * @param message message formate avec {@link I18nMessageFormatter}
      * @param args    les parametres pour le message.
      * @return la traduction si possible ou la chaine passee en parametre
      *         sinon.
@@ -280,7 +274,7 @@ public class I18n {
      * devant être traduit seulement à leur lecture suivant la locale du lecteur
      * et non du créateur.
      *
-     * @param message message formate avec {@link I18nFormatter}
+     * @param message message formate avec {@link I18nMessageFormatter}
      * @param args    les parametres pour le message.
      * @return le message passe en argument mais formatté avec les parametres
      */
@@ -293,7 +287,7 @@ public class I18n {
             // XXX-fdesbois-2011-05-05 : don't know if it's relevant to format here,
             // seems pretty useless because we will not use the value
             // corresponding to given key message
-            return formatter.format(getDefaultLocale(), message, args);
+            return messageFormatter.format(getDefaultLocale(), message, args);
         } catch (Exception eee) {
             if (log.isWarnEnabled()) {
                 log.warn(
@@ -314,6 +308,9 @@ public class I18n {
         if (store != null) {
             store.close();
             store = null;
+        }
+        if (messageFormatter != null) {
+            messageFormatter = null;
         }
     }
 
@@ -398,8 +395,8 @@ public class I18n {
         return filter;
     }
 
-    public static I18nFormatter getFormatter() {
-        return formatter;
+    public static I18nMessageFormatter getMessageFormatter() {
+        return messageFormatter;
     }
 
     /**
@@ -433,6 +430,8 @@ public class I18n {
         store = new I18nStore(locale, initializer);
 
         setDefaultLocale(locale);
+
+        messageFormatter = initializer.getMessageFormatter();
     }
 
     protected static I18nInitializer getDefaultInitializer() {

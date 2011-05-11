@@ -27,6 +27,8 @@ package org.nuiton.i18n.init;
 
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
+import org.nuiton.i18n.I18n;
+import org.nuiton.i18n.I18nMessageFormatter;
 import org.nuiton.i18n.I18nUtil;
 import org.nuiton.i18n.bundle.I18nBundle;
 import org.nuiton.i18n.bundle.I18nBundleEntry;
@@ -37,7 +39,8 @@ import java.nio.charset.Charset;
 import java.util.List;
 
 /**
- * Contract of a resolver of {@link I18nBundle}.
+ * Abstract object to resolv {@link I18nBundle} and prepare initialization of
+ * {@link I18n}.
  *
  * @author tchemit <chemit@codelutin.com>
  * @since 1.1
@@ -47,21 +50,28 @@ public abstract class I18nInitializer {
     /** Logger */
     private static final Log log = LogFactory.getLog(I18nInitializer.class);
 
-    protected static Charset defaultEncoding =
-            Charset.forName(I18nUtil.DEFAULT_ENCODING);
-
+    /**
+     * Encoding used to load i18n bundles.
+     *
+     * @since 2.4
+     */
     protected Charset encoding;
 
-    protected I18nInitializer() {
-    }
-
     /**
-     * Constructor with {@code encoding} used to load Properties file.
+     * Message formatter used in {@link I18n} to produce final translated
+     * messages.
      *
-     * @param encoding Charset to use for Properties loading
+     * @since 2.4
      */
-    protected I18nInitializer(Charset encoding) {
-        this.encoding = encoding;
+    protected I18nMessageFormatter messageFormatter;
+
+    protected I18nInitializer() {
+
+        // use the default encoding
+        setEncoding(I18nUtil.DEFAULT_CHARSET);
+
+        // use the default message formatter
+        setMessageFormatter(I18nUtil.DEFAULT_MESSAGE_FORMATTER);
     }
 
     /**
@@ -86,17 +96,29 @@ public abstract class I18nInitializer {
             log.info(bundles.size() + " bundle(s) found, in " +
                      entries.length + " file(s).");
         }
-
         return result;
     }
 
     public Charset getEncoding() {
-        Charset result = encoding == null ? defaultEncoding : encoding;
-        return result;
+        return encoding;
     }
 
     public void setEncoding(Charset encoding) {
+        if (encoding == null) {
+            throw new NullPointerException("Can not set a null encoding");
+        }
         this.encoding = encoding;
     }
 
+    public I18nMessageFormatter getMessageFormatter() {
+        return messageFormatter;
+    }
+
+    public void setMessageFormatter(I18nMessageFormatter messageFormatter) {
+        if (messageFormatter == null) {
+            throw new NullPointerException(
+                    "Can not set a null message formatter");
+        }
+        this.messageFormatter = messageFormatter;
+    }
 }

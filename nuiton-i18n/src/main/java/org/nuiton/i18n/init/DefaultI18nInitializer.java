@@ -78,13 +78,13 @@ public class DefaultI18nInitializer extends I18nInitializer {
     public static final String DEFAULT_I18N_PATH = "META-INF/";
 
     public DefaultI18nInitializer(String bundleName) throws
-                                                     NullPointerException {
+            NullPointerException {
         this(bundleName, null, null);
     }
 
     public DefaultI18nInitializer(String bundleName,
                                   ClassLoader loader) throws
-                                                      NullPointerException {
+            NullPointerException {
         this(bundleName, loader, null);
     }
 
@@ -148,11 +148,12 @@ public class DefaultI18nInitializer extends I18nInitializer {
         }
 
         // Load encoding from definition file and use it as Charset encoding
-        if (encoding == null) {
-            String encoding = properties.getProperty(BUNDLE_DEF_ENCODING);
-            Charset charset = Charset.forName(encoding);
-            setEncoding(charset);
+        String encoding = properties.getProperty(BUNDLE_DEF_ENCODING);
+        Charset charset = Charset.forName(encoding);
+        if (log.isInfoEnabled()) {
+            log.info("Use encoding " + charset);
         }
+        setEncoding(charset);
 
         String prefix = url.toString();
         prefix = prefix.substring(0, prefix.length() - filename.length());
