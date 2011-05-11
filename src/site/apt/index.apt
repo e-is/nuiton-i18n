@@ -53,26 +53,47 @@ System.out.println(I18n._("This text will be translated"));
 
 Quoi de neuf dans la version 2.4
 
-  La version 2.4 gère désormais les fichiers properties en UTF-8 par défaut.
-   Il est cependant possible de modifier cet encoding dans le plugin et via
-   le {{{./nuiton-i18n/apidocs/org/nuiton/i18n/init/I18nInitializer.html}I18nInitializer}}
-   pour l'api runtime.
+* Meilleure utilisation des encodings
 
-   Il est aussi possible d'utiliser un autre formattage que celui de <String.format>
-   en utilisant l'interface {{{./nuiton-i18n/apidocs/org/nuiton/i18n/I18nFormatter.html}I18nFormatter}}.
-   Le plugin maven permet d'appliquer une conversion si différents formattages
-   sont utilisés en utilisant le paramètre <<bundleFormatConverter>> du goal <<bundle>>.
-   Ce converter implante le contrat {{{./nuiton-i18n/apidocs/org/nuiton/i18n/plugin/bundle/BundleFormatConverter.html}BundleFormatConverter}}.
+  Depuis la JDK 1.6, il est possible de charger et écrire des fichiers de
+  propriétés en spécifiant son propre encoding, il n'y a donc plus de raison de
+  rester sur un encoding ISO-8859-1 ou US/ASCII.
+
+  I18n a intégré ces changements, et il devient donc désormais raisonnable
+  d'utiliser comme encoding par défaut <UTF-8>. Cet encoding par défaut peut
+  toujours être modifié à différents niveaux :
+
+  - lors de la génération des fichiers i18n (via le plugin i18n)
+  - lors de l'initialisation de I18n au runtime via l'initializer ({{{./nuiton-i18n/apidocs/org/nuiton/i18n/init/I18nInitializer.html}I18nInitializer}}).
+
+* Gestion d'autre formats pour les traductions
+
+  Par défaut, I18n utilise un <String.format> et sa syntaxe pour les traductions.
+
+  Cependant, on peut vouloir utiliser le plugin i18n sans utiliser le runtime
+  I18n et utiliser à la place un système de traduction basé notamment sur
+  <MessageFormat> (comme le fait struts2 ou GWT par exemple).
+
+  La version 2.4 permet d'utiliser désormais de changer de syntaxe et ceci
+  à différents niveaux :
+
+  - au niveau de la génération d'un bundle via le paramètre <<bundleFormatConverter>> du goal <<bundle>>
+  - au niveau du runtime en spécifiant à l'initializer le bon messageFormatter à utiliser.
+    (voir l'interface {{{./nuiton-i18n/apidocs/org/nuiton/i18n/I18nMessageFormatter.html}I18nMessageFormatter}}).
+
+  A noter qu'au runtime, les syntaxes de traductions ne peuvents pas être
+  changées et utiliser un formatter qui ne correspond pas à la syntaxe des
+  traductions ne fonctionnera pas correctement.
 
 Quoi de neuf dans la version 2.3
 
   La version 2.3 améliore de façon considérable les temps de détection des clefs
-   i18n pour les fichiers java (mojo <<parserJava>>).
+  i18n pour les fichiers java (mojo <<parserJava>>).
 
-   Voir {{{http://nuiton.org/issues/show/1275}Evolution #1275: Improve parserJava performance}}.
+  Voir {{{http://nuiton.org/issues/show/1275}Evolution #1275: Improve parserJava performance}}.
 
-   On passe à des temps très raisonnable (en dessous de 5 millisecondes par
-   fichier!) comme montré ci-dessous :
+  On passe à des temps très raisonnable (en dessous de 5 millisecondes par
+  fichier!) comme montré ci-dessous :
 
 --------------------------------------------------------------------------------
 mvn package -Pnotests -Di18n.strictMode -DnuitonI18nVersion=2.2

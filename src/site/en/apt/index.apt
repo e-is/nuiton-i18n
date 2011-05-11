@@ -53,17 +53,37 @@ System.out.println(I18n._("This text will be translated"));
 
 What's new in 2.4 version
 
-  The 2.4 version manage properties file with UTF-8 encoding by default.
-   It's also possible to change this encoding with maven plugin and with
-   {{{./nuiton-i18n/apidocs/org/nuiton/i18n/init/I18nInitializer.html}I18nInitializer}}
-   for runtime api.
+* Better usage of encodings
 
-   A new formatter {{{./nuiton-i18n/apidocs/org/nuiton/i18n/I18nFormatter.html}I18nFormatter}}
-   is available to allow different implementation than <String.format> (default one).
-   The maven plugin also allow to apply a conversion if different format are used
-   when using <<bundle>> goal, you can set the <<bundleFormatConverter>> parameter.
-   This converter implements the interface
-   {{{./nuiton-i18n/apidocs/org/nuiton/i18n/plugin/bundle/BundleFormatConverter.html}BundleFormatConverter}}.
+  Since JDK 1.6, it is possible to load and store properties files using a
+  given encoding, there is then no more reason to stay on a hardcoded encoding
+  such as <ISO-8859-1> or <US/ASCII>.
+
+  I18n integrates this changes and now it is more serious to use as default
+  encoding <<UTF-8>>.
+
+  This encoding can be changed at two places:
+
+  - while generating files (by the i18n plugin)
+  - at the runtime initialization of I18n class via the initializer ({{{./nuiton-i18n/apidocs/org/nuiton/i18n/init/I18nInitializer.html}I18nInitializer}}).
+
+* Deal other syntax formats for translations
+
+  By default, I18n use the <String.format> syntax for translations.
+
+  By sometimes, we would like to use the i18n plugin to manage translations and
+  their bundles, but use a different i18n runtime system base on <MessageFormat>
+  (like does struts2 or GWT).
+
+  Version 2.4 allows now to change the syntax of translations at differents places:
+
+  - at generation time of the bundle using parameter <<bundleFormatConverter>> of <<bundle>> mojo.
+  - at runtime time, by giving to the i18n initializer the correct messageFormatter to use.
+    (see contract {{{./nuiton-i18n/apidocs/org/nuiton/i18n/I18nMessageFormatter.html}I18nMessageFormatter}}).
+
+  Note that at runtime time translations can not be swapped froma syntax to
+  another one, using a different syntax from the one used by translations will
+  not work properly. 
 
 What's new in 2.3 version
 
