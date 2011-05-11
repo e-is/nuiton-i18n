@@ -29,11 +29,13 @@ import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 
 import java.text.MessageFormat;
+import java.util.Formatter;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Converter used to change printf args syntax by {@link MessageFormat} syntax.
+ * Implementation of {@link BundleFormatConverter} to convert {@link Formatter}
+ * syntax to a {@link MessageFormat} syntax.
  * <p/>
  * Created: 05/05/11
  *

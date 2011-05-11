@@ -41,9 +41,9 @@
   </parent>
 
   <groupId>org.nuiton.i18n</groupId>
-  <artifactId>evo-formatter</artifactId>
+  <artifactId>evo-1507</artifactId>
 
-  <name>I18n Test :: evo-formatter</name>
+  <name>I18n Test :: evo-1507</name>
 
   <dependencies>
 
@@ -78,7 +78,6 @@
           <verbose>true</verbose>
           <bundleFormatConverter>toMessageFormat</bundleFormatConverter>
           <bundleOutputName>ResultBundle</bundleOutputName>
-          <bundleOutputPackage>org.nuiton</bundleOutputPackage>
         </configuration>
         <executions>
           <execution>

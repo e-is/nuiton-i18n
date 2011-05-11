@@ -28,6 +28,7 @@ import org.junit.After;
 import org.junit.Assert;
 import org.junit.Test;
 import org.nuiton.i18n.init.DefaultI18nInitializer;
+import org.nuiton.i18n.init.I18nInitializer;
 
 import java.util.Locale;
 
@@ -42,18 +43,17 @@ public class ReadMessageFormatTest {
     @After
     public void tearDown() {
         I18n.close();
-        I18n.setFormatter(I18nFormat.STRING_FORMAT);
     }
 
     @Test
     public void testMessageFormatFormatter() {
 
-        DefaultI18nInitializer initializer =
-                new DefaultI18nInitializer("ResultBundle", null, "org/nuiton/");
+        I18nInitializer initializer = new DefaultI18nInitializer("ResultBundle");
+
+        initializer.setMessageFormatter(
+                new I18nUtil.MessageFormatI18nMessageFormatter());
 
         I18n.init(initializer, Locale.FRANCE);
-
-        I18n.setFormatter(I18nFormat.MESSAGE_FORMAT);
 
         String expected = "Message qui fait attention à la conversion de param";
         String actual = I18n._("lib.property.message2", "param");
