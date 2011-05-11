@@ -68,10 +68,10 @@ public abstract class I18nInitializer {
     protected I18nInitializer() {
 
         // use the default encoding
-        setEncoding(I18nUtil.DEFAULT_CHARSET);
+        encoding = I18nUtil.DEFAULT_CHARSET;
 
         // use the default message formatter
-        setMessageFormatter(I18nUtil.DEFAULT_MESSAGE_FORMATTER);
+        messageFormatter = I18nUtil.DEFAULT_MESSAGE_FORMATTER;
     }
 
     /**
