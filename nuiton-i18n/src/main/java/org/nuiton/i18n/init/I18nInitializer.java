@@ -25,6 +25,11 @@
 
 package org.nuiton.i18n.init;
 
+import java.net.URL;
+import java.nio.charset.Charset;
+import java.util.List;
+import java.util.Properties;
+
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.nuiton.i18n.I18n;
@@ -33,10 +38,6 @@ import org.nuiton.i18n.I18nUtil;
 import org.nuiton.i18n.bundle.I18nBundle;
 import org.nuiton.i18n.bundle.I18nBundleEntry;
 import org.nuiton.i18n.bundle.I18nBundleUtil;
-
-import java.net.URL;
-import java.nio.charset.Charset;
-import java.util.List;
 
 /**
  * Abstract object to resolv {@link I18nBundle} and prepare initialization of
@@ -99,22 +100,46 @@ public abstract class I18nInitializer {
         return result;
     }
 
+    /**
+     * Get the {@link Charset} encoding used for i18n {@link Properties} file loading.
+     *
+     * @return Charset
+     */
     public Charset getEncoding() {
         return encoding;
     }
 
-    public void setEncoding(Charset encoding) {
+    /**
+     * Set {@code encoding} to use for i18n {@link Properties} file loading.
+     *
+     * @param encoding Charset encoding to use
+     * @throws NullPointerException if {@code encoding} is null
+     * @since 2.4
+     */
+    public void setEncoding(Charset encoding) throws NullPointerException {
         if (encoding == null) {
             throw new NullPointerException("Can not set a null encoding");
         }
         this.encoding = encoding;
     }
 
+    /**
+     * Get the {@link I18nMessageFormatter} to use on each i18n message translation.
+     *
+     * @return I18nMessageFormatter
+     */
     public I18nMessageFormatter getMessageFormatter() {
         return messageFormatter;
     }
 
-    public void setMessageFormatter(I18nMessageFormatter messageFormatter) {
+    /**
+     * Set {@code messageFormatter} to use on each i18n message translation.
+     *
+     * @param messageFormatter I18nMessageFormatter to use
+     * @throws NullPointerException if {@code messageFormatter} is null
+     * @since 2.4
+     */
+    public void setMessageFormatter(I18nMessageFormatter messageFormatter) throws NullPointerException {
         if (messageFormatter == null) {
             throw new NullPointerException(
                     "Can not set a null message formatter");

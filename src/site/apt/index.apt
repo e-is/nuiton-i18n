@@ -81,8 +81,8 @@ Quoi de neuf dans la version 2.4
   - au niveau du runtime en spécifiant à l'initializer le bon messageFormatter à utiliser.
     (voir l'interface {{{./nuiton-i18n/apidocs/org/nuiton/i18n/I18nMessageFormatter.html}I18nMessageFormatter}}).
 
-  A noter qu'au runtime, les syntaxes de traductions ne peuvents pas être
-  changées et utiliser un formatter qui ne correspond pas à la syntaxe des
+  A noter qu'au runtime, les syntaxes de traductions ne peuvent pas être
+  changées. Utiliser un formatter qui ne correspond pas à la syntaxe des
   traductions ne fonctionnera pas correctement.
 
 Quoi de neuf dans la version 2.3
