@@ -25,11 +25,6 @@
 
 package org.nuiton.i18n.init;
 
-import java.net.URL;
-import java.nio.charset.Charset;
-import java.util.List;
-import java.util.Properties;
-
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.nuiton.i18n.I18n;
@@ -38,6 +33,11 @@ import org.nuiton.i18n.I18nUtil;
 import org.nuiton.i18n.bundle.I18nBundle;
 import org.nuiton.i18n.bundle.I18nBundleEntry;
 import org.nuiton.i18n.bundle.I18nBundleUtil;
+
+import java.net.URL;
+import java.nio.charset.Charset;
+import java.util.List;
+import java.util.Properties;
 
 /**
  * Abstract object to resolv {@link I18nBundle} and prepare initialization of
