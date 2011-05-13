@@ -44,9 +44,9 @@ def checkContent(path, values) {
   return true;
 }
 
-assert fileExists('target/classes/org/nuiton/ResultBundle_fr_FR.properties');
+assert fileExists('target/classes/META-INF/ResultBundle_fr_FR.properties');
 
-assert checkContent('target/classes/org/nuiton/ResultBundle_fr_FR.properties',
+assert checkContent('target/classes/META-INF/ResultBundle_fr_FR.properties',
                     ['lib.property.message1=Message qui a besoin de conversion pour {0} et {1}',
                      'app.property=Mon application {0}',
                      'lib.property.message2=Message qui fait attention à la conversion de {0}']);
