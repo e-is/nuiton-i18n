@@ -65,14 +65,14 @@ import java.util.Locale;
  */
 public class I18nBundle implements Iterable<I18nBundleEntry> {
 
-    /** to use log facility, just put in your code: log.info(\"...\"); */
+    /** Logger. */
     static final Log log = LogFactory.getLog(I18nBundle.class);
 
     /** les entrés du bundle */
     protected List<I18nBundleEntry> entries;
 
     /** le nom du bundle encapsulé (correspond au prefix de l'url de chargement) */
-    final String bundlePrefix;
+    protected final String bundlePrefix;
 
     public I18nBundle(String bundlePrefix) {
         this.bundlePrefix = bundlePrefix;

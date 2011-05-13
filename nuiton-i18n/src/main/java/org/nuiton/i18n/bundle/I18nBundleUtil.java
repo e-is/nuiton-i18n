@@ -56,7 +56,7 @@ import java.util.zip.ZipInputStream;
  */
 public class I18nBundleUtil {
 
-    /** Logger */
+    /** Logger. */
     private static final Log log = LogFactory.getLog(I18nBundleUtil.class);
 
     public static final String DIRECTORY_SEARCH_BUNDLE_PATTERN = "i18n";

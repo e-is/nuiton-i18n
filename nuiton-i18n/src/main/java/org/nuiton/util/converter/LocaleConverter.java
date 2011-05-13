@@ -51,7 +51,7 @@ public class LocaleConverter implements Converter {
     private static final Pattern MEDIUM_SCOPE_PATTERN =
             Pattern.compile("([a-zA-Z]{2})");
 
-    /** to use log facility, just put in your code: log.info(\"...\"); */
+    /** Logger. */
     static Log log = getLog(LocaleConverter.class);
 
     @Override
@@ -133,14 +133,14 @@ public class LocaleConverter implements Converter {
 
     public LocaleConverter() {
         if (log.isDebugEnabled()) {
-            log.debug(this);
+            log.debug("init locale converter : " + this);
         }
     }
 
     protected boolean isEnabled(Class<?> aClass) {
         return Locale.class.equals(aClass);
     }
-    
+
     public Class<?> getType() {
         return Locale.class;
     }

@@ -48,7 +48,7 @@ import java.util.Properties;
  */
 public class DefaultI18nInitializer extends I18nInitializer {
 
-    /** Logger */
+    /** Logger. */
     private static final Log log =
             LogFactory.getLog(DefaultI18nInitializer.class);
 
@@ -64,15 +64,16 @@ public class DefaultI18nInitializer extends I18nInitializer {
 
     public static String BUNDLES_FOR_LOCALE = "bundles.";
 
-    /** the name of the bundle */
+    /** the name of the bundle. */
     protected final String bundleName;
 
-    /** class loader to use (optional) */
+    /** class loader to use (optional). */
     protected ClassLoader loader;
 
-    /** i18n path  where to seek for resources (optional) */
+    /** i18n path  where to seek for resources (optional). */
     protected String i18nPath;
 
+    /** location of the definition file. */
     protected URL definitionURL;
 
     public static final String DEFAULT_I18N_PATH = "META-INF/";
@@ -121,8 +122,8 @@ public class DefaultI18nInitializer extends I18nInitializer {
     }
 
     protected URL getResourceURL(String resource) {
-        if (log.isInfoEnabled()) {
-            log.info("resource to seek : " + resource);
+        if (log.isDebugEnabled()) {
+            log.debug("resource to seek : " + resource);
         }
         URL url = getLoader().getResource(resource);
         return url;

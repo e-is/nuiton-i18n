@@ -28,7 +28,7 @@ package org.nuiton.i18n.init;
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
-import org.nuiton.i18n.I18nMessageFormatter;
+import org.nuiton.i18n.format.I18nMessageFormatter;
 import org.nuiton.i18n.bundle.I18nBundle;
 import org.nuiton.i18n.bundle.I18nBundleEntry;
 import org.nuiton.i18n.bundle.I18nBundleUtil;
@@ -50,7 +50,7 @@ import java.util.Properties;
  */
 public class UserI18nInitializer extends DefaultI18nInitializer {
 
-    /** Logger */
+    /** Logger. */
     private static final Log log = LogFactory.getLog(UserI18nInitializer.class);
 
     /** the user directory where to store the i18n resources. */

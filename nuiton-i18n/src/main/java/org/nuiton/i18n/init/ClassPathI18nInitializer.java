@@ -52,7 +52,7 @@ import java.util.List;
  */
 public class ClassPathI18nInitializer extends I18nInitializer {
 
-    /** Logger */
+    /** Logger. */
     private static final Log log =
             LogFactory.getLog(ClassPathI18nInitializer.class);
 

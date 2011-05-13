@@ -49,7 +49,7 @@ import java.util.Map;
  */
 public class I18nStore {
 
-    /** Logger */
+    /** Logger. */
     private static final Log log = LogFactory.getLog(I18nStore.class);
 
     /** le language actuellement utilise */

@@ -186,7 +186,7 @@ public class ParserJspMojo extends AbstractParserXmlMojo {
                             ) {
 
                         // document should be well-formed...
-                        
+
                     } else {
                         // to be sure, document is well formed, add a start and end tag
                         resultFileContent = "<div>\n" + resultFileContent + "\n</div>";

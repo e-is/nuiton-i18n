@@ -27,6 +27,8 @@ package org.nuiton.i18n;
 
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
+import org.nuiton.i18n.format.I18nMessageFormatter;
+import org.nuiton.i18n.format.StringFormatI18nMessageFormatter;
 import org.nuiton.util.converter.LocaleConverter;
 
 import java.io.File;
@@ -40,7 +42,6 @@ import java.nio.charset.Charset;
 import java.text.MessageFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Formatter;
 import java.util.List;
 import java.util.Locale;
 import java.util.Stack;
@@ -390,47 +391,6 @@ public class I18nUtil {
             }
         }
         return result;
-    }
-
-    /**
-     * Implementation of {@link I18nMessageFormatter} based on {@link Formatter}
-     * syntax.
-     * <p/>
-     * <strong>Note: </strong> This is the default message formatter used by
-     * i18n system.
-     *
-     * @see Formatter
-     * @see String#format(Locale, String, Object...)
-     * @since 2.4
-     */
-    public static class StringFormatI18nMessageFormatter implements I18nMessageFormatter {
-
-        @Override
-        public String format(Locale locale, String message, Object... args) {
-            String result;
-            // Previous behavior, no format will be done for empty args
-            if (args.length == 0) {
-                result = message;
-            } else {
-                result = String.format(locale, message, args);
-            }
-            return result;
-        }
-    }
-
-    /**
-     * Implementation of {@link I18nMessageFormatter} based on
-     * {@link MessageFormat} syntax.
-     *
-     * @see MessageFormat
-     * @since 2.4
-     */
-    public static class MessageFormatI18nMessageFormatter implements I18nMessageFormatter {
-        @Override
-        public String format(Locale locale, String message, Object... args) {
-            MessageFormat formatter = new MessageFormat(message, locale);
-            return formatter.format(args);
-        }
     }
 
 }

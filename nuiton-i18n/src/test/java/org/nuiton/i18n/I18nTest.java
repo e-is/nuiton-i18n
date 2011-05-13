@@ -28,6 +28,7 @@ import org.junit.After;
 import org.junit.Assert;
 import org.junit.BeforeClass;
 import org.junit.Test;
+import org.nuiton.i18n.format.MessageFormatI18nMessageFormatter;
 import org.nuiton.i18n.init.DefaultI18nInitializer;
 
 import java.util.Date;
@@ -204,7 +205,7 @@ public class I18nTest {
     @Test
     public void testFormatterMessageFormat() {
 
-        initializer.setMessageFormatter(new I18nUtil.MessageFormatI18nMessageFormatter());
+        initializer.setMessageFormatter(new MessageFormatI18nMessageFormatter());
         I18n.init(initializer, Locale.UK);
 
         Date date = new GregorianCalendar(2011, 4, 5).getTime();

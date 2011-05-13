@@ -46,6 +46,7 @@ import java.util.regex.Pattern;
  */
 public class StringFormatToMessageFormatConverter implements BundleFormatConverter {
 
+    /** Logger. */
     private static final Log log =
             LogFactory.getLog(StringFormatToMessageFormatConverter.class);
 

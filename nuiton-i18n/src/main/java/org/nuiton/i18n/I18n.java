@@ -27,6 +27,7 @@ package org.nuiton.i18n;
 
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
+import org.nuiton.i18n.format.I18nMessageFormatter;
 import org.nuiton.i18n.init.ClassPathI18nInitializer;
 import org.nuiton.i18n.init.DefaultI18nInitializer;
 import org.nuiton.i18n.init.I18nInitializer;
@@ -54,7 +55,7 @@ import java.util.Locale;
  */
 public class I18n {
 
-    /** Logger */
+    /** Logger. */
     private static final Log log = LogFactory.getLog(I18n.class);
 
     /**

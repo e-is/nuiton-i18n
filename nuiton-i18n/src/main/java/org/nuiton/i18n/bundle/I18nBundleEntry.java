@@ -126,7 +126,7 @@ public class I18nBundleEntry implements Comparable<I18nBundleEntry> {
      * @param resource the save of resources already loaded
      * @throws IOException if any pb while reading resource file
      * @deprecated since 2.4 use {@link #load(Properties, Charset)} instead,
-     * charset must be provided to avoid encoding problems
+     *             charset must be provided to avoid encoding problems
      */
     @Deprecated
     public void load(Properties resource) throws IOException {

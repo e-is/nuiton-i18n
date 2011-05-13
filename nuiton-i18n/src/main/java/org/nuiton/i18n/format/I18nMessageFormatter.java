@@ -22,7 +22,7 @@
  * <http://www.gnu.org/licenses/lgpl-3.0.html>.
  * #L%
  */
-package org.nuiton.i18n;
+package org.nuiton.i18n.format;
 
 import java.util.Locale;
 
@@ -30,11 +30,13 @@ import java.util.Locale;
  * Contract to format a i18n message.
  * <p/>
  * Created: 05/05/11
+ * <p/>
+ * $Id$
  *
  * @author fdesbois <desbois@codelutin.com>
  * @author tchemit <chemit@codelutin.com>
- * @see I18nUtil.DefaultI18nMessageFormatters
- *      $Id$
+ * @see StringFormatI18nMessageFormatter
+ * @see MessageFormatI18nMessageFormatter
  * @since 2.4
  */
 public interface I18nMessageFormatter {

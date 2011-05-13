@@ -50,7 +50,7 @@ import java.util.Set;
  */
 public class ProcessorHelper extends ProcessorUtil {
 
-    /** Logger */
+    /** Logger. */
     private static final Log log = LogFactory.getLog(ProcessorHelper.class);
 
     /**

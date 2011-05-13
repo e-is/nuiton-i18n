@@ -28,7 +28,7 @@ package org.nuiton.i18n.init;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.nuiton.i18n.I18n;
-import org.nuiton.i18n.I18nMessageFormatter;
+import org.nuiton.i18n.format.I18nMessageFormatter;
 import org.nuiton.i18n.I18nUtil;
 import org.nuiton.i18n.bundle.I18nBundle;
 import org.nuiton.i18n.bundle.I18nBundleEntry;
@@ -44,11 +44,12 @@ import java.util.Properties;
  * {@link I18n}.
  *
  * @author tchemit <chemit@codelutin.com>
+ * @author fdebois <debois@codelutin.com>
  * @since 1.1
  */
 public abstract class I18nInitializer {
 
-    /** Logger */
+    /** Logger. */
     private static final Log log = LogFactory.getLog(I18nInitializer.class);
 
     /**
@@ -103,7 +104,8 @@ public abstract class I18nInitializer {
     /**
      * Get the {@link Charset} encoding used for i18n {@link Properties} file loading.
      *
-     * @return Charset
+     * @return encoding to use
+     * @since 2.4
      */
     public Charset getEncoding() {
         return encoding;
@@ -124,9 +126,11 @@ public abstract class I18nInitializer {
     }
 
     /**
-     * Get the {@link I18nMessageFormatter} to use on each i18n message translation.
+     * Get the {@link I18nMessageFormatter} to use on each i18n message
+     * translation.
      *
-     * @return I18nMessageFormatter
+     * @return formatter to use
+     * @since 2.4
      */
     public I18nMessageFormatter getMessageFormatter() {
         return messageFormatter;

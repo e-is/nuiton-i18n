@@ -50,7 +50,7 @@ import java.util.Properties;
  */
 public class I18nLanguage {
 
-    /** to use log facility, just put in your code: log.info(\"...\"); */
+    /** Logger. */
     private static final Log log = LogFactory.getLog(I18nLanguage.class);
 
     /** toutes les traductions pour cette langue */
@@ -77,7 +77,7 @@ public class I18nLanguage {
      *
      * @param bundleEntries the used bundles entries to load
      * @deprecated since 2.4 use {@link #load(I18nBundleEntry[], Charset)} instead,
-     * charset must be provided to avoid encoding problems
+     *             charset must be provided to avoid encoding problems
      */
     @Deprecated
     public void load(I18nBundleEntry[] bundleEntries) {
@@ -89,7 +89,7 @@ public class I18nLanguage {
      * fichiers de traduction.
      *
      * @param bundleEntries the used bundles entries to load
-     * @param encoding Charset to use for Properties loading
+     * @param encoding      Charset to use for Properties loading
      * @since 2.4
      */
     public void load(I18nBundleEntry[] bundleEntries, Charset encoding) {
