@@ -304,7 +304,7 @@ public class I18nStore {
         }
 
         I18nLanguage result;
-        result = new I18nLanguage(locale);
+        result = new I18nLanguage(locale, resolver.isMissingKeyReturnNull());
         I18nBundleEntry[] entries = getBundleEntries(locale);
         result.load(entries, resolver.getEncoding());
 

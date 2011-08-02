@@ -29,6 +29,7 @@ import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.nuiton.i18n.bundle.I18nBundleEntry;
 
+import java.awt.datatransfer.StringSelection;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
@@ -62,13 +63,29 @@ public class I18nLanguage {
     /** Indique le chemin du fichier dans lequel ecrire les entrees non trouvees */
     protected String recordFilePath;
 
+    /**
+     * Used to know null should be returned when a key is not found.
+     *
+     * @since 2.4.1
+     */
+    protected boolean missingKeyReturnNull;
+
     public I18nLanguage(Locale l) {
         this(l, null);
     }
 
+    public I18nLanguage(Locale l, boolean missingKeyReturnNull) {
+        this(l, null, missingKeyReturnNull);
+    }
+
     public I18nLanguage(Locale locale, String recordFilePath) {
+        this(locale, recordFilePath, false);
+    }
+
+    public I18nLanguage(Locale locale, String recordFilePath, boolean missingKeyReturnNull) {
         this.locale = locale;
         this.recordFilePath = recordFilePath;
+        this.missingKeyReturnNull = missingKeyReturnNull;
     }
 
     /**
@@ -163,11 +180,15 @@ public class I18nLanguage {
         }
         try {
             String result = resource.getProperty(sentence);
-            if (null != result && !"".equals(result)) {
-                return result;
+            if (result == null || "".equals(result)) {
+                recordNotFound(sentence);
+                if (missingKeyReturnNull) {
+                    result = null;
+                } else {
+                    result = sentence;
+                }
             }
-            recordNotFound(sentence);
-            return sentence;
+            return result;
         } catch (MissingResourceException eee) {
             if (log.isWarnEnabled()) {
                 log.warn("Resource " + sentence + " unavailable", eee);

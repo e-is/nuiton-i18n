@@ -222,4 +222,29 @@ public class I18nTest {
         actual = I18n.l_(Locale.FRANCE, "key.with.date", date);
         Assert.assertEquals(expected, actual);
     }
+
+    @Test
+    public void testMissingKeyReturnNotNull() {
+
+        I18n.init(null, Locale.FRANCE);
+
+        String key = "youhou";
+        String text = I18n._(key);
+        Assert.assertNotNull(text);
+        Assert.assertEquals(key, text);
+    }
+
+    @Test
+    public void testMissingKeyReturnNull() {
+
+        DefaultI18nInitializer initializer = new DefaultI18nInitializer(
+                I18nStoreTest.class.getSimpleName());
+        initializer.setMissingKeyReturnNull(true);
+        I18n.init(initializer, Locale.FRANCE);
+
+        String key = "youhou";
+        String text = I18n._(key);
+        Assert.assertNull(text);
+    }
+
 }

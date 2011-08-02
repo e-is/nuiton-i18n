@@ -67,6 +67,14 @@ public abstract class I18nInitializer {
      */
     protected I18nMessageFormatter messageFormatter;
 
+    /**
+     * Used to know if the I18nLanguage has to return null when a key is not
+     * found.
+     *
+     * @since 2.4.1
+     */
+    protected boolean missingKeyReturnNull;
+
     protected I18nInitializer() {
 
         // use the default encoding
@@ -74,6 +82,9 @@ public abstract class I18nInitializer {
 
         // use the default message formatter
         messageFormatter = I18nUtil.DEFAULT_MESSAGE_FORMATTER;
+
+        // by default, missing key returns the key itself
+        missingKeyReturnNull = false;
     }
 
     /**
@@ -150,4 +161,25 @@ public abstract class I18nInitializer {
         }
         this.messageFormatter = messageFormatter;
     }
+
+    /**
+     * Get the {@code missingKeyReturnNull} to use on missing key
+     *
+     * @return the missingKeyReturnNull parameter
+     * @since 2.4.1
+     */
+    public boolean isMissingKeyReturnNull() {
+        return missingKeyReturnNull;
+    }
+
+    /**
+     * Get the {@code missingKeyReturnNull} to use on missing key
+     *
+     * @param missingKeyReturnNull missingKeyReturnNull to use
+     * @since 2.4.1
+     */
+    public void setMissingKeyReturnNull(boolean missingKeyReturnNull) {
+        this.missingKeyReturnNull = missingKeyReturnNull;
+    }
+
 }
