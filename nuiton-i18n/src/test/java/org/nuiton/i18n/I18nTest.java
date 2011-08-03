@@ -243,6 +243,9 @@ public class I18nTest {
 
         text = I18n._(key);
         Assert.assertNull(text);
+
+        text = I18n._(key, 123);
+        Assert.assertNull(text);
     }
 
     @Test

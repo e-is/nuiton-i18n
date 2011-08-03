@@ -276,7 +276,10 @@ public class I18n {
 //        }
 
         try {
-            return applyFilter(messageFormatter.format(locale, result, args));
+            if (result != null) {
+                result = applyFilter(messageFormatter.format(locale, result, args));
+            }
+            return result;
         } catch (Exception eee) {
             try {
                 return applyFilter(messageFormatter.format(locale, message, args));
