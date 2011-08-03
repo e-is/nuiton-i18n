@@ -191,6 +191,61 @@ public class I18n {
     }
 
     /**
+     * Look into the default {@link I18nLanguage} if the given {@code message}
+     * can be found.
+     *
+     * @param message the message to check presence
+     * @return true/false whether the message is present in the default language
+     * @see #getDefaultLocale()
+     * @see #hasKey(java.util.Locale, String)
+     * @since 2.4.1
+     */
+    public static boolean hasKey(String message) {
+
+        boolean result = false;
+
+        // if the key to find is null, just return false
+        if (message != null) {
+
+            // checkInit() will be done by 'getDefaultLocale' or 'hasKey' method
+
+            // get current locale (from the language in the store)
+            Locale locale = getDefaultLocale();
+            result = hasKey(locale, message);
+        }
+
+        return result;
+    }
+
+
+    /**
+     * Look into the {@link I18nLanguage} associated to the {@code locale} if
+     * the given {@code message} can be found.
+     *
+     * @param locale the locale to be used to get the I18nLanguage
+     * @param message the message to check presence
+     * @return true/false whether the message is present for the given locale
+     * @since 2.4.1
+     */
+    public static boolean hasKey(Locale locale, String message) {
+
+        boolean result = false;
+
+        // if the key to find is null, just return false
+        if (message != null) {
+
+            checkInit();
+
+            // Get the language associated to this locale...
+            I18nLanguage language = getLanguage(locale);
+            // ... and check key presence
+            result = language.hasRecord(message);
+        }
+
+        return result;
+    }
+
+    /**
      * Retourne la chaine traduite si possible dans la locale demandée.
      *
      * @param locale  la locale dans lequel on souhaite la traduction

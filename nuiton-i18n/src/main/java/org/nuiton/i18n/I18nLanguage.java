@@ -180,6 +180,7 @@ public class I18nLanguage {
         }
         try {
             String result = resource.getProperty(sentence);
+            // Empty String is also considered as missing
             if (result == null || "".equals(result)) {
                 recordNotFound(sentence);
                 if (missingKeyReturnNull) {
@@ -279,6 +280,17 @@ public class I18nLanguage {
             resource.clear();
             resource = null;
         }
+    }
+
+    public boolean hasRecord(String sentence) {
+        boolean result = false;
+        if (sentence != null) {
+            result = resource.containsKey(sentence);
+            // Empty String is considered as missing
+            String value = resource.getProperty(sentence);
+            result &= !"".equals(value);
+        }
+        return result;
     }
 
     @Override

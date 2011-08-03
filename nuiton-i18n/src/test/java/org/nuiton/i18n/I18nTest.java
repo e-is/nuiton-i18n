@@ -226,6 +226,8 @@ public class I18nTest {
     @Test
     public void testMissingKeyReturnNull() {
 
+        DefaultI18nInitializer initializer = new DefaultI18nInitializer(
+                I18nStoreTest.class.getSimpleName());
         initializer.setMissingKeyReturnNull(false);
         I18n.init(initializer, Locale.FRANCE);
 
@@ -234,11 +236,32 @@ public class I18nTest {
         Assert.assertNotNull(text);
         Assert.assertEquals(key, text);
 
+        initializer = new DefaultI18nInitializer(
+                I18nStoreTest.class.getSimpleName());
         initializer.setMissingKeyReturnNull(true);
         I18n.init(initializer, Locale.FRANCE);
 
         text = I18n._(key);
         Assert.assertNull(text);
+    }
+
+    @Test
+    public void testHasKey() {
+
+        I18n.init(initializer, Locale.FRANCE);
+
+        Assert.assertFalse(I18n.hasKey("key.fr.only.missing"));
+        Assert.assertFalse(I18n.hasKey("key.fr.only.empty"));
+        Assert.assertTrue(I18n.hasKey("key.fr.only.filled"));
+
+        Assert.assertFalse(I18n.hasKey(Locale.FRANCE, "key.fr.only.missing"));
+        Assert.assertFalse(I18n.hasKey(Locale.FRANCE, "key.fr.only.empty"));
+        Assert.assertTrue(I18n.hasKey(Locale.FRANCE, "key.fr.only.filled"));
+
+        Assert.assertFalse(I18n.hasKey(Locale.JAPAN, "key.fr.only.missing"));
+        Assert.assertFalse(I18n.hasKey(Locale.JAPAN, "key.fr.only.empty"));
+        Assert.assertFalse(I18n.hasKey(Locale.JAPAN, "key.fr.only.filled"));
+
     }
 
 }
