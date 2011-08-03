@@ -224,26 +224,20 @@ public class I18nTest {
     }
 
     @Test
-    public void testMissingKeyReturnNotNull() {
+    public void testMissingKeyReturnNull() {
 
-        I18n.init(null, Locale.FRANCE);
+        initializer.setMissingKeyReturnNull(false);
+        I18n.init(initializer, Locale.FRANCE);
 
         String key = "youhou";
         String text = I18n._(key);
         Assert.assertNotNull(text);
         Assert.assertEquals(key, text);
-    }
 
-    @Test
-    public void testMissingKeyReturnNull() {
-
-        DefaultI18nInitializer initializer = new DefaultI18nInitializer(
-                I18nStoreTest.class.getSimpleName());
         initializer.setMissingKeyReturnNull(true);
         I18n.init(initializer, Locale.FRANCE);
 
-        String key = "youhou";
-        String text = I18n._(key);
+        text = I18n._(key);
         Assert.assertNull(text);
     }
 
