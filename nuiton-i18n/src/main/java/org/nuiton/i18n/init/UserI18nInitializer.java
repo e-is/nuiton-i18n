@@ -212,7 +212,9 @@ public class UserI18nInitializer extends DefaultI18nInitializer {
                 if (log.isDebugEnabled()) {
                     log.debug("Keep user file " + dst);
                 }
+                continue;
             }
+
             if (log.isInfoEnabled()) {
                 log.info("Create user file to create : " + dst);
             }
