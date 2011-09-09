@@ -208,6 +208,13 @@
     <url>http://www.nuiton.org/repositories/browse/i18n/trunk</url>
   </scm>
 
+  <distributionManagement>
+    <site>
+      <id>${platform}</id>
+      <url>${our.site.repository}/${projectId}</url>
+    </site>
+  </distributionManagement>
+
   <profiles>
     <!-- to include in the build the ant task -->
     <profile>
