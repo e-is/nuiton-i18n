@@ -54,7 +54,7 @@
 
     <dependency>
       <groupId>org.nuiton</groupId>
-      <artifactId>maven-helper-plugin</artifactId>
+      <artifactId>helper-maven-plugin</artifactId>
     </dependency>
 
     <dependency>

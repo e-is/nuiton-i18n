@@ -31,6 +31,35 @@
     <href>index.html</href>
   </bannerLeft>
 
+  <bannerRight>
+    <src>http://www.codelutin.com/images/lutinorange-codelutin.png</src>
+    <href>http://www.codelutin.com</href>
+  </bannerRight>
+
+  <skin>
+    <groupId>org.apache.maven.skins</groupId>
+    <artifactId>maven-fluido-skin</artifactId>
+    <version>1.2.1</version>
+  </skin>
+
+  <custom>
+    <fluidoSkin>
+      <topBarEnabled>true</topBarEnabled>
+      <googleSearch/>
+      <sideBarEnabled>false</sideBarEnabled>
+      <searchEnabled>true</searchEnabled>
+      <sourceLineNumbersEnabled>true</sourceLineNumbersEnabled>
+    </fluidoSkin>
+  </custom>
+
+  <publishDate position="right" format="dd/MM/yyyy"/>
+  <version position="right"/>
+
+  <poweredBy>
+    <logo href="http://maven.apache.org" name="Maven"
+          img="${project.url}/images/logos/maven-feather.png"/>
+  </poweredBy>
+
   <body>
 
     <breadcrumbs>
@@ -63,6 +92,25 @@
     </menu>
 
     <menu ref="reports"/>
+
+    <footer>
+
+      <script type="text/javascript"
+              src="http://maven-site.nuiton.org/public/js/maven-site-nuiton.org.js">
+      </script>
+
+      <div id='projectMetas'
+           projectversion='${project.version}'
+           platform='${project.platform}'
+           projectid='${project.projectId}'
+           scm='${project.scm.connection}'
+           scmwebeditorenabled='${project.scmwebeditorEnabled}'
+           scmwebeditorurl='${project.scmwebeditorUrl}'
+           siteSourcesType='${project.siteSourcesType}'
+           piwikEnabled='${project.piwikEnabled}'
+           piwikId='${project.piwikId}'>
+      </div>
+    </footer>
 
   </body>
 </project>
