@@ -41,7 +41,7 @@
 
   <modules>
     <module>nuiton-i18n</module>
-    <module>maven-i18n-plugin</module>
+    <module>i18n-maven-plugin</module>
     <!--<module>ant-i18n-task</module>-->
     <!--module>nuiton-i18n-editor</module-->
   </modules>
