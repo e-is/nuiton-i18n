@@ -24,15 +24,17 @@
 <Table fill='both' constraints='JarI18nProject.class.getName()'
        implements='org.nuiton.i18n.editor.project.I18nProjectConfigurePanelUI&lt;JarI18nProject&gt;'>
 
+<import>
+jaxx.runtime.SwingUtil
+
+org.nuiton.i18n.editor.ui.project.ProjectUIModel
+org.nuiton.i18n.editor.project.I18nProject
+
+java.io.File
+
+</import>
+
     <script><![CDATA[
-import jaxx.runtime.SwingUtil;
-
-import org.nuiton.i18n.editor.*;
-import org.nuiton.i18n.editor.project.I18nProject;
-import org.nuiton.i18n.editor.project.impl.*;
-import org.nuiton.i18n.editor.ui.project.*;
-
-import java.io.File;
 
 protected ProjectUIModel model = getContextValue(ProjectUIModel.class);
 

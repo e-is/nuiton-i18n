@@ -25,13 +25,24 @@
 <!-- ***************************************** -->
 <AbstractProjectTabPanelUI _step='{ProjectStep.CHOOSE_PROJECT_TYPE}'>
 
+<import>
+java.beans.PropertyChangeEvent
+java.beans.PropertyChangeListener
+org.nuiton.i18n.editor.project.I18nProjectProvider
+org.nuiton.i18n.editor.project.I18nProjectFactory
+org.nuiton.i18n.editor.ui.project.ProjectUIModel
+org.nuiton.i18n.editor.ui.project.ProjectStep
+
+javax.swing.JRadioButton
+javax.swing.AbstractButton
+
+java.awt.GridBagConstraints
+java.awt.Insets
+
+static org.nuiton.i18n.I18n._
+</import>
+
     <script><![CDATA[
-import java.beans.PropertyChangeEvent;
-import java.beans.PropertyChangeListener;
-    
-import org.nuiton.i18n.editor.*;
-import org.nuiton.i18n.editor.project.*;
-import org.nuiton.i18n.editor.ui.project.*;
 
 void $afterCompleteSetup() {
     // ajout des types de projets connus a partir des providers connus

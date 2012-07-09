@@ -26,14 +26,18 @@
                    toolTipText='{_("i18neditor.resource.name", getUrl())}'
                    onItemStateChanged='updateState(event)'>
 
+<import>
+org.nuiton.i18n.editor.I18nEditorContext
+java.util.Locale
+jaxx.runtime.JAXXContext
+
+static org.nuiton.i18n.I18n._
+</import>
+
     <!-- le nom du bundle -->
     <String id='url' javaBean='""'/>
 
     <script><![CDATA[
-import org.nuiton.i18n.editor.*;
-import java.util.Locale;
-import jaxx.runtime.JAXXContext;
-
 public PackageCheckBoxMenuUI(JAXXContext parentContext, String bundle, boolean selected) {
     super(null, selected);
     setContextValue(parentContext);

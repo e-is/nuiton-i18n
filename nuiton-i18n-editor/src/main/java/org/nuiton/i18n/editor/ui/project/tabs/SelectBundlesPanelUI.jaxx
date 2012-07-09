@@ -22,12 +22,19 @@
 -->
 
 <AbstractProjectTabPanelUI _step='{ProjectStep.SELECT_BUNDLES}'>
-    
-    <script><![CDATA[
-import jaxx.runtime.SwingUtil;
 
-import org.nuiton.i18n.editor.*;
-import org.nuiton.i18n.editor.ui.project.*;
+<import>
+jaxx.runtime.SwingUtil
+org.nuiton.i18n.editor.I18nEditorConfig
+org.nuiton.i18n.editor.ui.project.ProjectStep
+org.nuiton.i18n.editor.ui.project.ProjectUIModel
+org.nuiton.i18n.editor.ui.project.ProjectStep
+org.nuiton.i18n.editor.ui.project.SelectBundlesTableModel
+
+static org.nuiton.i18n.I18n._
+</import>
+
+    <script><![CDATA[
 
 
 void $afterCompleteSetup() {

@@ -23,13 +23,17 @@
 
 <JDialog id='main'>
 
-    <style source='CreateBundleUI.css'/>
+<import>
+java.util.Locale
+java.awt.Color
+
+org.nuiton.i18n.editor.I18nEditorContext
+
+static org.nuiton.i18n.I18n._
+</import>
 
     <String id='bundle'/>
     <script><![CDATA[
-import java.util.Locale;
-import org.nuiton.i18n.editor.*;
-
 public boolean acceptLocale(Locale l, String expected) {
   return l !=null && l.toString().equals(expected);
 }

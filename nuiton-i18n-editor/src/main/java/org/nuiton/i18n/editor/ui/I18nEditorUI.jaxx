@@ -27,18 +27,29 @@
         onWindowClosing='handler.close(context)'
         undecorated='{config.isFullScreen()}'>
 
-    <style source='I18nEditorUI.css'/>
+<import>
+java.beans.PropertyChangeEvent
+java.beans.PropertyChangeListener
+
+jaxx.runtime.SwingUtil
+javax.swing.tree.*
+java.util.Locale
+org.nuiton.i18n.editor.I18nEditorContext
+org.nuiton.i18n.editor.I18nEditorConfig
+org.nuiton.i18n.editor.project.I18nProject
+
+javax.swing.SwingUtilities
+javax.swing.tree.TreePath
+javax.swing.tree.DefaultTreeCellRenderer
+javax.swing.event.TreeSelectionEvent
+javax.swing.event.TreeSelectionListener
+javax.swing.tree.TreeNode
+java.awt.Component
+
+static org.nuiton.i18n.I18n._
+</import>
 
     <script><![CDATA[
-import java.beans.PropertyChangeEvent;
-import java.beans.PropertyChangeListener;
-
-import jaxx.runtime.SwingUtil;
-import javax.swing.tree.*;
-import java.util.Locale;
-import org.nuiton.i18n.editor.*;
-import org.nuiton.i18n.editor.project.I18nProject;
-
 protected I18nEditorUIHandler handler = getContextValue(I18nEditorUIHandler.class);
 protected I18nEditorConfig config = getContextValue(I18nEditorConfig.class);
 protected I18nEditorContext context = getContextValue(I18nEditorContext.class);

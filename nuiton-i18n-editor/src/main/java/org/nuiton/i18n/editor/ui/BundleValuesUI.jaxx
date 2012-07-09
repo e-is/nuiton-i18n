@@ -24,8 +24,22 @@
 <org.jdesktop.swingx.JXTitledPanel id='content'
                                    title='{updateTitle(getPackageName())}'>
 
+<import>
+java.util.List
+java.util.Locale
+
+java.awt.Dimension
+
+org.nuiton.i18n.editor.ui.project.ProjectStep
+org.nuiton.i18n.editor.ui.project.ProjectUIModel
+org.nuiton.i18n.editor.project.I18nProject
+org.nuiton.i18n.editor.project.AbstractI18nProject
+
+static org.nuiton.i18n.I18n._
+</import>
+
     <!-- les locales -->
-    <java.util.List id='bundles' javaBean='null' genericType='Locale'/>
+    <List id='bundles' javaBean='null' genericType='Locale'/>
 
     <!-- le nom du package -->
     <String id='packageName' javaBean='null'/>

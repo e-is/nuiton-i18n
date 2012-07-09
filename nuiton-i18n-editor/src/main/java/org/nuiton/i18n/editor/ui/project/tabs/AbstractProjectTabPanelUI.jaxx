@@ -25,17 +25,18 @@
         abstract='true'
         implements='jaxx.runtime.swing.wizard.WizardStepUI&lt;ProjectStep, ProjectUIModel&gt;'>
 
-    <style source='AbstractProjectTabPanelUI.css'/>
+<import>
+static org.nuiton.i18n.I18n.n_
+org.nuiton.i18n.editor.I18nEditorContext
+org.nuiton.i18n.editor.I18nEditorConfig
+org.nuiton.i18n.editor.ui.I18nEditorUIHandler
+org.nuiton.i18n.editor.ui.project.ProjectStep
+org.nuiton.i18n.editor.ui.project.ProjectUIModel
+
+static org.nuiton.i18n.I18n._
+</import>
 
     <script><![CDATA[
-import static org.nuiton.i18n.I18n.n_;
-import org.nuiton.i18n.editor.I18nEditorContext;
-import org.nuiton.i18n.editor.I18nEditorConfig;
-import org.nuiton.i18n.editor.ui.I18nEditorUIHandler;
-import org.nuiton.i18n.editor.ui.project.ProjectStep;
-import org.nuiton.i18n.editor.ui.project.ProjectUIModel;
-
-import jaxx.runtime.swing.wizard.WizardOperationState;
 
 protected I18nEditorUIHandler handler = getContextValue(I18nEditorUIHandler.class);
 protected I18nEditorConfig config = getContextValue(I18nEditorConfig.class);

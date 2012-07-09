@@ -23,10 +23,18 @@
 
 <AbstractProjectTabPanelUI _step='{ProjectStep.RESUME}'>
 
-    <script><![CDATA[
+<import>
+org.nuiton.i18n.editor.ui.project.ProjectStep
+org.nuiton.i18n.editor.ui.project.ProjectUIModel
+org.nuiton.i18n.editor.project.I18nProject
+org.nuiton.i18n.editor.project.AbstractI18nProject
 
-import org.nuiton.i18n.editor.*;
-import org.nuiton.i18n.editor.ui.project.*;
+javax.swing.JLabel
+
+static org.nuiton.i18n.I18n._
+</import>
+
+    <script><![CDATA[
 
 void $afterCompleteSetup() {
     if (getStep()!=null) {

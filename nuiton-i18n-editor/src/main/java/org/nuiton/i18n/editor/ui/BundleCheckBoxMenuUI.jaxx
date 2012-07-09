@@ -23,13 +23,18 @@
 
 <JCheckBoxMenuItem id='content' text='{getBundle().getDisplayName()}' toolTipText='{_("i18neditor.bundle.name", getBundle().getDisplayName())}' onItemStateChanged='updateState(event)'>
 
+    <import>
+org.nuiton.i18n.editor.I18nEditorContext
+java.util.Locale
+jaxx.runtime.JAXXContext
+
+static org.nuiton.i18n.I18n._
+    </import>
+
     <!-- le nom du bundle -->
     <Locale id='bundle' javaBean='Locale.FRANCE'/>
 
     <script><![CDATA[
-import org.nuiton.i18n.editor.*;
-import java.util.Locale;
-import jaxx.runtime.JAXXContext;
 
 public BundleCheckBoxMenuUI(JAXXContext parentContext, Locale bundle, boolean selected) {
     super(null, selected);

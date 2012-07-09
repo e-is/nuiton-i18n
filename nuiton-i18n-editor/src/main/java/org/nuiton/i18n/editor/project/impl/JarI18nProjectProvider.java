@@ -18,11 +18,18 @@
  */
 package org.nuiton.i18n.editor.project.impl;
 
-import java.io.File;
-import java.io.IOException;
-
+import org.apache.commons.logging.Log;
+import org.apache.commons.logging.LogFactory;
+import org.nuiton.i18n.I18n;
 import org.nuiton.i18n.bundle.I18nBundleUtil;
 import org.nuiton.i18n.editor.project.AbstractI18nProjectProvider;
+import org.nuiton.i18n.editor.project.I18nProjectConfigurePanelUI;
+import org.nuiton.i18n.editor.ui.project.ProjectUIModel;
+import org.nuiton.util.ConverterUtil;
+import org.nuiton.util.Resource;
+
+import java.io.File;
+import java.io.IOException;
 import java.net.URL;
 import java.net.URLClassLoader;
 import java.util.ArrayList;
@@ -30,13 +37,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Properties;
 import java.util.TreeMap;
-import org.apache.commons.logging.Log;
-import org.apache.commons.logging.LogFactory;
-import org.nuiton.i18n.I18n;
-import org.nuiton.i18n.editor.project.I18nProjectConfigurePanelUI;
-import org.nuiton.i18n.editor.ui.project.ProjectUIModel;
-import org.nuiton.util.ConverterUtil;
-import org.nuiton.util.Resource;
 
 /**
  *
@@ -142,7 +142,7 @@ public class JarI18nProjectProvider extends AbstractI18nProjectProvider<JarI18nP
                 urls.remove(u);
             }
         } else {
-            urls = Resource.getURLs(I18nBundleUtil.SEARCH_BUNDLE_PATTERN, loader);
+            urls = Resource.getURLs(I18nBundleUtil.DIRECTORY_SEARCH_BUNDLE_PATTERN, loader);
             log.info("detected bundles : " + urls);
         }
         return urls;

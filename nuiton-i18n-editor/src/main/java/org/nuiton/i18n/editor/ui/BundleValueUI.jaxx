@@ -23,7 +23,14 @@
 
 <JPanel layout='{new BorderLayout()}'>
 
-    <style source='BundleValueUI.css'/>
+    <import>
+java.util.Locale
+jaxx.runtime.SwingUtil
+
+org.nuiton.i18n.editor.I18nEditorContext
+
+static org.nuiton.i18n.I18n._
+    </import>
 
     <!-- la locale -->
     <Locale id='bundle' javaBean='null'/>
@@ -40,9 +47,6 @@
     <Boolean id='modified' javaBean='Boolean.FALSE'/>
 
     <script><![CDATA[
-import java.util.Locale;
-import jaxx.runtime.SwingUtil;
-import org.nuiton.i18n.editor.*;
 
 protected I18nEditorUIHandler handler = getContextValue(I18nEditorUIHandler.class);
 protected I18nEditorContext context = getContextValue(I18nEditorContext.class);

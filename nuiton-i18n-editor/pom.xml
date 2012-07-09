@@ -11,7 +11,7 @@
   <parent>
     <groupId>org.nuiton</groupId>
     <artifactId>i18n</artifactId>
-    <version>1.2.3-SNAPSHOT</version>
+    <version>2.5-SNAPSHOT</version>
   </parent>
 
   <groupId>org.nuiton.i18n</groupId>
@@ -73,10 +73,11 @@
     <!-- main class in jar -->
     <maven.jar.main.class>org.nuiton.i18n.editor.I18nEditor</maven.jar.main.class>
 
-    <jaxxVersion>2.0</jaxxVersion>
+    <jaxxVersion>2.5.1-SNAPSHOT</jaxxVersion>
     <nuitonUtilsVersion>1.2</nuitonUtilsVersion>
 
     <!-- default license to use  -->
+    <licensePluginVersion>1.1</licensePluginVersion>
     <license.licenseName>gpl_v3</license.licenseName>
 
     <!-- jnlp -->
@@ -92,6 +93,9 @@
     <jaxx.useUIManagerForIcon>true</jaxx.useUIManagerForIcon>
     <jaxx.addProjectClassPath>true</jaxx.addProjectClassPath>
     <jaxx.addSourcesToClassPath>true</jaxx.addSourcesToClassPath>
+
+    <!-- generate license bundled files -->
+    <license.generateBundle>true</license.generateBundle>
   </properties>
 
   <build>
@@ -122,7 +126,7 @@
 
       <plugin>
         <groupId>org.nuiton.jaxx</groupId>
-        <artifactId>maven-jaxx-plugin</artifactId>
+        <artifactId>jaxx-maven-plugin</artifactId>
         <version>${jaxxVersion}</version>
         <executions>
           <execution>
@@ -134,8 +138,8 @@
       </plugin>
 
       <plugin>
-        <groupId>org.nuiton</groupId>
-        <artifactId>maven-license-plugin</artifactId>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>license-maven-plugin</artifactId>
         <executions>
           <execution>
             <id>attach-licenses</id>
@@ -143,6 +147,14 @@
               <goal>update-project-license</goal>
               <goal>add-third-party</goal>
             </goals>
+            <configuration>
+              <licenseMerges>
+                <licenseMerge>
+                  The Apache Software License, Version 2.0|Apache License, Version 2.0
+                </licenseMerge>
+                <licenseMerge>BSD License|BSD</licenseMerge>
+              </licenseMerges>
+            </configuration>
           </execution>
         </executions>
       </plugin>
@@ -150,7 +162,7 @@
       <!-- plugin i18n -->
       <plugin>
         <groupId>${project.groupId}</groupId>
-        <artifactId>maven-i18n-plugin</artifactId>
+        <artifactId>i18n-maven-plugin</artifactId>
         <version>${project.version}</version>
         <configuration>
           <silent>true</silent>
@@ -171,25 +183,24 @@
         </executions>
       </plugin>
 
+
       <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-dependency-plugin</artifactId>
         <executions>
           <execution>
-            <id>copy-deps</id>
+            <id>copy-dependencies</id>
             <goals>
               <goal>copy-dependencies</goal>
             </goals>
             <configuration>
-              <silent>true</silent>
               <overWriteReleases>false</overWriteReleases>
-              <overWriteSnapshots>false</overWriteSnapshots>
+              <overWriteSnapshots>true</overWriteSnapshots>
               <overWriteIfNewer>true</overWriteIfNewer>
               <outputDirectory>${project.build.directory}/lib</outputDirectory>
+              <silent>true</silent>
             </configuration>
           </execution>
         </executions>
-
       </plugin>
 
     </plugins>
@@ -197,44 +208,6 @@
     <pluginManagement>
       <plugins>
 
-        <plugin>
-          <groupId>org.nuiton.thirdparty</groupId>
-          <artifactId>webstart-maven-plugin</artifactId>
-          <configuration>
-            <jnlpExtensions>
-              <jnlpExtension>
-                <name>sun</name>
-                <title>Sun MicroSystems</title>
-                <vendor>Sun MicroSystems, Inc.</vendor>
-                <includes>
-                  <include>javax.help:javahelp</include>
-                </includes>
-              </jnlpExtension>
-              <jnlpExtension>
-                <name>jxlayer</name>
-                <title>Swing labs JXLayer</title>
-                <vendor>Swing Labs</vendor>
-                <includes>
-                  <include>org.swinglabs:jxlayer</include>
-                </includes>
-              </jnlpExtension>
-            </jnlpExtensions>
-          </configuration>
-        </plugin>
-
-        <plugin>
-          <groupId>org.nuiton</groupId>
-          <artifactId>maven-license-plugin</artifactId>
-          <version>${licensePluginVersion}</version>
-          <configuration>
-            <licenseMerges>
-              <licenseMerge>The Apache Software License, Version 2.0|Apache License, Version 2.0</licenseMerge>
-              <licenseMerge>BSD License|BSD</licenseMerge>
-            </licenseMerges>
-            <generateBundle>true</generateBundle>
-          </configuration>
-        </plugin>
-        
         <plugin>
           <artifactId>maven-jar-plugin</artifactId>
           <configuration>
@@ -250,10 +223,9 @@
         <!-- plugin site -->
         <plugin>
           <artifactId>maven-site-plugin</artifactId>
-          <version>2.1.1</version>
           <dependencies>
             <dependency>
-              <groupId>org.nuiton</groupId>
+              <groupId>org.nuiton.jrst</groupId>
               <artifactId>doxia-module-jrst</artifactId>
               <version>${jrstPluginVersion}</version>
             </dependency>
@@ -266,11 +238,7 @@
 
   <reporting>
     <plugins>
-      <plugin>
-        <groupId>org.nuiton.thirdparty</groupId>
-        <artifactId>webstart-maven-plugin</artifactId>
-        <version>${webstartPluginVersion}</version>
-      </plugin>
+
     </plugins>
   </reporting>
 
@@ -289,43 +257,6 @@
       </activation>
       <build>
         <plugins>
-
-          <!-- key store secrets availables -->
-          <plugin>
-            <groupId>org.nuiton</groupId>
-            <artifactId>maven-helper-plugin</artifactId>
-            <executions>
-              <execution>
-                <id>get-keystore</id>
-                <goals>
-                  <goal>share-server-secret</goal>
-                </goals>
-                <phase>package</phase>
-                <configuration>
-                  <serverId>codelutin-keystore</serverId>
-                  <privateKeyOut>keystorepath</privateKeyOut>
-                  <passwordOut>keystorepass</passwordOut>
-                  <usernameOut>keyalias</usernameOut>
-                  <passphraseOut>keypass</passphraseOut>
-                </configuration>
-              </execution>
-            </executions>
-          </plugin>
-
-          <!-- make webstart  -->
-          <plugin>
-            <groupId>org.nuiton.thirdparty</groupId>
-            <artifactId>webstart-maven-plugin</artifactId>
-            <executions>
-              <execution>
-                <id>generate-jnlp</id>
-                <phase>package</phase>
-                <goals>
-                  <goal>jnlp-inline</goal>
-                </goals>
-              </execution>
-            </executions>
-          </plugin>
 
           <plugin>
             <artifactId>maven-assembly-plugin</artifactId>

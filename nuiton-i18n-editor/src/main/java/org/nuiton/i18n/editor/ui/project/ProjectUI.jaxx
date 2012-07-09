@@ -25,26 +25,41 @@
          implements='jaxx.runtime.swing.wizard.WizardUI&lt;ProjectStep, ProjectUIModel&gt;'
          width='550' height='560' defaultCloseOperation='dispose_on_close'>
 
-    <style source='ProjectUI.css'/>
-    
+<import>
+javax.swing.table.DefaultTableCellRenderer
+
+jaxx.runtime.JAXXContext
+jaxx.runtime.SwingUtil
+jaxx.runtime.swing.editor.MyDefaultCellEditor
+jaxx.runtime.swing.wizard.WizardUtil
+static jaxx.runtime.JAXXUtil.newContextEntryDef
+static jaxx.runtime.JAXXUtil.checkJAXXContextEntry
+
+org.nuiton.i18n.editor.I18nEditorContext
+org.nuiton.i18n.editor.I18nEditorConfig
+org.nuiton.i18n.editor.ui.I18nEditorUIHandler
+org.nuiton.i18n.editor.ui.project.ProjectStep
+org.nuiton.i18n.editor.ui.project.ProjectUIModel
+org.nuiton.i18n.editor.ui.project.tabs.AbstractProjectTabPanelUI
+org.nuiton.i18n.editor.ui.project.tabs.SelectBundlesPanelUI
+org.nuiton.i18n.editor.ui.project.tabs.ChooseProjectTypePanelUI
+org.nuiton.i18n.editor.ui.project.tabs.ConfigureProjectPanelUI
+org.nuiton.i18n.editor.ui.project.tabs.PersistPanelUI
+org.nuiton.i18n.editor.ui.project.tabs.ResumePanelUI
+org.nuiton.i18n.editor.ui.project.SelectBundlesTableModel
+
+javax.swing.SwingUtilities
+javax.swing.JTable
+java.awt.Component
+javax.swing.JComponent
+java.awt.event.MouseAdapter
+java.awt.event.MouseEvent
+
+static org.nuiton.i18n.I18n.n_
+static org.nuiton.i18n.I18n._
+</import>
+
     <script><![CDATA[
-import javax.swing.table.DefaultTableCellRenderer;
-
-import jaxx.runtime.JAXXContext;
-import jaxx.runtime.SwingUtil;
-import jaxx.runtime.swing.editor.MyDefaultCellEditor;
-import jaxx.runtime.swing.wizard.WizardOperationState;
-import jaxx.runtime.swing.wizard.WizardUtil;
-import static jaxx.runtime.JAXXUtil.newContextEntryDef;
-import static jaxx.runtime.JAXXUtil.checkJAXXContextEntry;
-
-import org.nuiton.i18n.editor.I18nEditorContext;
-import org.nuiton.i18n.editor.I18nEditorConfig;
-import org.nuiton.i18n.editor.ui.I18nEditorUIHandler;
-import org.nuiton.i18n.editor.ui.project.ProjectStep;
-import org.nuiton.i18n.editor.ui.project.ProjectUIModel;
-import org.nuiton.i18n.editor.ui.project.tabs.*;
-import static org.nuiton.i18n.I18n.n_;
 
 protected I18nEditorUIHandler handler = getContextValue(I18nEditorUIHandler.class);
 protected I18nEditorConfig config = getContextValue(I18nEditorConfig.class);
@@ -121,7 +136,7 @@ public AbstractProjectTabPanelUI getSelectedStepUI() {
     return ui;
 }
 
-@Override
+/*@Override
 public void onWasStarted() {    
 }
 
@@ -132,7 +147,7 @@ public void onModelStateChanged(WizardOperationState newState) {
 @Override
 public void onOperationStateChanged(ProjectStep step, WizardOperationState newState) {
     // mettre a jour l'onglet
-}
+}*/
 
 @Override
 public void onStepChanged(ProjectStep newStep) {

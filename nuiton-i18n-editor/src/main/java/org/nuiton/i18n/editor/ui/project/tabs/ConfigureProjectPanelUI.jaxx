@@ -23,15 +23,19 @@
 
 <AbstractProjectTabPanelUI _step='{ProjectStep.CONFIGURE_PROJECT}'>
 
+<import>
+
+java.lang.reflect.Constructor
+
+org.nuiton.i18n.editor.ui.project.ProjectStep
+org.nuiton.i18n.editor.project.I18nProjectProvider
+org.nuiton.i18n.editor.project.I18nProjectFactory
+org.nuiton.i18n.editor.project.I18nProjectConfigurePanelUI
+
+static org.nuiton.i18n.I18n._
+</import>
+
     <script><![CDATA[
-
-import java.lang.reflect.Constructor;
-
-import org.nuiton.i18n.editor.*;
-import org.nuiton.i18n.editor.project.I18nProjectProvider;
-import org.nuiton.i18n.editor.project.I18nProjectFactory;
-import org.nuiton.i18n.editor.project.I18nProjectConfigurePanelUI;
-import org.nuiton.i18n.editor.ui.project.*;
 
 protected String updateContentLayout(I18nProjectProvider<?> projectType) {
     if (projectType == null) {

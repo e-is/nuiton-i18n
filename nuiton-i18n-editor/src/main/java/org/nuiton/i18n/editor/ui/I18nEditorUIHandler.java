@@ -18,57 +18,56 @@
  */
 package org.nuiton.i18n.editor.ui;
 
-import java.awt.Component;
-import java.awt.Container;
-import java.awt.event.ActionEvent;
-import java.io.IOException;
-import java.util.Map;
-import java.util.Set;
-import javax.swing.JMenu;
-
-import jaxx.runtime.swing.editor.config.model.ConfigUIModelBuilder;
-import org.nuiton.i18n.editor.*;
-import java.awt.Desktop;
-import java.io.File;
-import java.io.FileInputStream;
-import java.net.URL;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.Locale;
-import javax.swing.AbstractAction;
-import javax.swing.Action;
-import javax.swing.JCheckBoxMenuItem;
-import javax.swing.JComboBox;
-import javax.swing.JComponent;
-import javax.swing.JMenuItem;
-import javax.swing.JOptionPane;
-import javax.swing.JPanel;
-import javax.swing.JScrollPane;
-import jaxx.runtime.context.DefaultApplicationContext.AutoLoad;
 import jaxx.runtime.JAXXContext;
+import jaxx.runtime.context.DefaultApplicationContext.AutoLoad;
 import jaxx.runtime.swing.AboutPanel;
 import jaxx.runtime.swing.editor.config.ConfigUI;
-import jaxx.runtime.swing.editor.config.ConfigUIBuilder;
+import jaxx.runtime.swing.editor.config.ConfigUIHelper;
 import jaxx.runtime.swing.editor.config.model.ConfigUIModel;
+import jaxx.runtime.swing.editor.config.model.ConfigUIModelBuilder;
 import jaxx.runtime.swing.wizard.WizardUILancher;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.nuiton.i18n.I18n;
+import org.nuiton.i18n.editor.I18nEditorConfig;
+import org.nuiton.i18n.editor.I18nEditorContext;
 import org.nuiton.i18n.editor.project.I18nProject;
 import org.nuiton.i18n.editor.project.I18nProjectFactory;
 import org.nuiton.i18n.editor.project.I18nProjectProvider;
 import org.nuiton.i18n.editor.ui.project.ProjectStep;
 import org.nuiton.i18n.editor.ui.project.ProjectUI;
 import org.nuiton.i18n.editor.ui.project.ProjectUIModel;
+
+import javax.swing.AbstractAction;
+import javax.swing.Action;
+import javax.swing.JCheckBoxMenuItem;
+import javax.swing.JComboBox;
+import javax.swing.JComponent;
+import javax.swing.JMenu;
+import javax.swing.JMenuItem;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import java.awt.Component;
+import java.awt.Container;
+import java.awt.Desktop;
+import java.awt.event.ActionEvent;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.net.URL;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+
 import static org.nuiton.i18n.I18n._;
 import static org.nuiton.i18n.I18n.n_;
 import static org.nuiton.i18n.editor.I18nEditorConfig.Option;
 
-/**
- *
- * @author tchemit <chemit@codelutin.com>
- */
+/** @author tchemit <chemit@codelutin.com> */
 @AutoLoad
 public class I18nEditorUIHandler {
 
@@ -77,11 +76,11 @@ public class I18nEditorUIHandler {
 
     /**
      * Methode pour initialiser l'ui principale sans l'afficher.
-     *
+     * <p/>
      * Si un projet est charge dans le context, alors on le charge dans l'ui.
      *
-     * @param context le context applicatif
-     * @param fullscreen  flag pour indiquer si on doit ouvrir l'ui en model console (pleine ecran).
+     * @param context    le context applicatif
+     * @param fullscreen flag pour indiquer si on doit ouvrir l'ui en model console (pleine ecran).
      * @return l'ui instancie et initialisee mais non visible encore
      */
     public I18nEditorUI initUI(I18nEditorContext context, boolean fullscreen) {
@@ -172,11 +171,11 @@ public class I18nEditorUIHandler {
         try {
 
             File f = ProjectUIModel.chooseFile(getUI(context),
-                    _("i18neditor.title.choose.project"),
-                    _("i18neditor.action.choose.project"),
-                    null,
-                    "^.+\\.i18nproject$",
-                    _("i18neditor.action.choose.project.description"));
+                                               _("i18neditor.title.choose.project"),
+                                               _("i18neditor.action.choose.project"),
+                                               null,
+                                               "^.+\\.i18nproject$",
+                                               _("i18neditor.action.choose.project.description"));
             if (f == null) {
                 return;
             }
@@ -201,7 +200,7 @@ public class I18nEditorUIHandler {
      * Ouvre un projet.
      *
      * @param context le context applicatif
-     * @param name le nom du projet a ouvrir
+     * @param name    le nom du projet a ouvrir
      */
     public void openProject(I18nEditorContext context, String name) {
         try {
@@ -272,7 +271,7 @@ public class I18nEditorUIHandler {
      * mode console (c'est à dire en mode plein écran exclusif), sinon on
      * passe en mode fenetré normal.
      *
-     * @param context le context applicatif
+     * @param context    le context applicatif
      * @param fullscreen le nouvel état requis.
      */
     public void changeScreen(I18nEditorContext context, boolean fullscreen) {
@@ -289,11 +288,11 @@ public class I18nEditorUIHandler {
 
     /**
      * Methode pour changer la langue utilisee.
-     *
+     * <p/>
      * Cette action recharge le systeme i18n avec la nouvelle locale
      * donnee puis recherge les interfaces graphiques.
      *
-     * @param context applicatif
+     * @param context   applicatif
      * @param newLocale la nouvelle locale a utilisee dans l'application.
      */
     public void changeLanguage(I18nEditorContext context, Locale newLocale) {
@@ -317,7 +316,7 @@ public class I18nEditorUIHandler {
         config.setLocale(newLocale);
 
         // chargement de la nouvelle locale dans le système i18n
-        I18n.init(newLocale);
+        I18n.init(null, newLocale);
 
         // on recharge l'ui
         reloadUI(context);
@@ -512,7 +511,7 @@ public class I18nEditorUIHandler {
 //                Option.TMP_DIRECTORY);
 
         builder.addCategory(
-                 n_("i18neditor.config.category.ui"),
+                n_("i18neditor.config.category.ui"),
                 n_("i18neditor.config.category.ui.description")
         );
 
@@ -524,13 +523,14 @@ public class I18nEditorUIHandler {
 //                n_("i18neditor.config.category.ui.description"),
 //                Option.FULL_SCREEN,
 //                Option.LOCALE);
-        
+
         ConfigUIModel model = builder.flushModel();
 
-        ConfigUI configUI = ConfigUIBuilder.newConfigUI(
-                context, model, "i18neditor.config.category.ui");
+        ConfigUIHelper configUIHelper = new ConfigUIHelper(null);
+        ConfigUI configUI = configUIHelper.buildUI(ui, "default");
+//                context, model, "i18neditor.config.category.ui");
 
-        ConfigUIBuilder.showConfigUI(configUI, ui, false);
+        configUIHelper.displayUI(ui, false);
 //        configUI.showInDialog(ui, ui != null);
     }
 
@@ -746,7 +746,7 @@ public class I18nEditorUIHandler {
     /**
      * Charger un projet.
      *
-     * @param context le context applicatif
+     * @param context     le context applicatif
      * @param projectFile le fichier de definition du projet a ouvrir
      */
     public void loadProject(I18nEditorContext context, File projectFile) {
@@ -829,6 +829,7 @@ public class I18nEditorUIHandler {
 
     /**
      * Recharge les clés dans l'arbre des propriétés en fonction des paquetages
+     *
      * @param ui
      */
     protected void reloadKeys(I18nEditorUI ui) {
@@ -872,7 +873,7 @@ public class I18nEditorUIHandler {
 
     /**
      * Recharge les valeurs de la clef selectionnee dans l'arbre de navigation.
-     * 
+     *
      * @param ui
      */
     protected void reloadValues(I18nEditorUI ui) {
@@ -882,7 +883,7 @@ public class I18nEditorUIHandler {
 
     /**
      * Recharge les valeurs d'une clef donnee.
-     * 
+     *
      * @param ui
      * @param key la clef de traduction dont on va editer les traductions
      */

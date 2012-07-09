@@ -19,18 +19,18 @@
 package org.nuiton.i18n.editor;
 
 import jaxx.runtime.JAXXUtil;
-import org.nuiton.i18n.editor.ui.I18nEditorUIHandler;
-import org.nuiton.i18n.I18n;
-
-import java.io.IOException;
-import java.util.Arrays;
-import java.util.Date;
-import javax.swing.SwingUtilities;
 import jaxx.runtime.SwingUtil;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
+import org.nuiton.i18n.I18n;
 import org.nuiton.i18n.editor.ui.I18nEditorUI;
+import org.nuiton.i18n.editor.ui.I18nEditorUIHandler;
 import org.nuiton.util.StringUtil;
+
+import javax.swing.SwingUtilities;
+import java.io.IOException;
+import java.util.Arrays;
+import java.util.Date;
 
 import static org.nuiton.i18n.I18n._;
 
@@ -42,6 +42,7 @@ import static org.nuiton.i18n.I18n._;
 public class I18nEditor {
 
     private static long startingTime = System.nanoTime();
+
     /** to use log facility, just put in your code: log.info(\"...\"); */
     private static Log log = LogFactory.getLog(I18nEditor.class);
 
@@ -134,7 +135,7 @@ public class I18nEditor {
         config.parse(args);
 
         // init i18n
-        I18n.init(config.getLocale());
+        I18n.init(null, config.getLocale());
 
         log.info(_("i18neditor.message.config.loaded", config.getVersion()));
 
@@ -188,9 +189,7 @@ public class I18nEditor {
         config.setDisplayMainUI(false);
     }
 
-    /**
-     * Désactiver la possiblite de lancer l'ui principale.
-     */
+    /** Désactiver la possiblite de lancer l'ui principale. */
     public void disableMainUI() {
         if (log.isDebugEnabled()) {
             log.debug(this);
