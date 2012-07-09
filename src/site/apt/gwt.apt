@@ -147,7 +147,7 @@ GWT UiBinder et i18n, vous avez dit un cauchemard ?
 --------------------------------------------------------------------------------
 <plugin>
   <groupId>org.nuiton.i18n</groupId>
-  <artifactId>maven-i18n-plugin</artifactId>
+  <artifactId>i18n-maven-plugin</artifactId>
   <executions>
     <execution>
       <id>scan-gwt-sources</id>

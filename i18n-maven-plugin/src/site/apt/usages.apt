@@ -83,7 +83,7 @@ mymodule/
 -----------------------------------------------------------------------------
 <plugin>
     <groupId>org.nuiton.i18n</groupId>
-    <artifactId>maven-i18n-plugin</artifactId>
+    <artifactId>i18n-maven-plugin</artifactId>
     <executions>
         <execution>
             <goals>
@@ -103,7 +103,7 @@ mymodule/
 -----------------------------------------------------------------------------
 <plugin>
     <groupId>org.nuiton.i18n</groupId>
-    <artifactId>maven-i18n-plugin</artifactId>
+    <artifactId>i18n-maven-plugin</artifactId>
     <configuration>
         <entries>
             <entry>
@@ -132,7 +132,7 @@ mymodule/
 -----------------------------------------------------------------------------
 <plugin>
     <groupId>org.nuiton.i18n</groupId>
-    <artifactId>maven-i18n-plugin</artifactId>
+    <artifactId>i18n-maven-plugin</artifactId>
     <configuration>
         <treateDefaultEntry>true</treateDefaultEntry>
         <entries>
@@ -176,7 +176,7 @@ mymodule/
 -----------------------------------------------------------------------------
 <plugin>
     <groupId>org.nuiton.i18n</groupId>
-    <artifactId>maven-i18n-plugin</artifactId>
+    <artifactId>i18n-maven-plugin</artifactId>
     <executions>
         <execution>
             <goals>
@@ -201,7 +201,7 @@ mymodule/
 -----------------------------------------------------------------------------
 <plugin>
     <groupId>org.nuiton.i18n</groupId>
-    <artifactId>maven-i18n-plugin</artifactId>
+    <artifactId>i18n-maven-plugin</artifactId>
     <executions>
         <execution>
             <goals>
@@ -218,7 +218,7 @@ mymodule/
 -----------------------------------------------------------------------------
 <plugin>
     <groupId>org.nuiton.i18n</groupId>
-    <artifactId>maven-i18n-plugin</artifactId>
+    <artifactId>i18n-maven-plugin</artifactId>
     <executions>
         <execution>
             <goals>

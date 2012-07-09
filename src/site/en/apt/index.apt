@@ -85,6 +85,14 @@ What's new in 2.4 version
   another one, using a different syntax from the one used by translations will
   not work properly. 
 
+What's new in 2.5 version
+
+* Plugin module renamed to i18n-maven-plugin.
+
+  the i18n maven plugin was renamed from <maven-i18n-plugin> to <i18n-maven-plugin>.
+
+  Think to update your poms.
+
 What's new in 2.3 version
 
   Version 2.3 improves a lot performance on detection of java file i18n keys

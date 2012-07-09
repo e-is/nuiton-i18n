@@ -36,69 +36,95 @@
 
   <parent>
     <groupId>org.nuiton</groupId>
-    <artifactId>mavenpom4redmine</artifactId>
-    <version>2.4</version>
+    <artifactId>i18n</artifactId>
+    <version>@pom.version@</version>
   </parent>
 
-  <groupId>org.nuiton.i18n.test</groupId>
-  <artifactId>ano-672</artifactId>
-  <version>@pom.version@</version>
+  <groupId>org.nuiton.i18n</groupId>
+  <artifactId>parsers-withNewKeys</artifactId>
 
   <!-- ************************************************************* -->
   <!-- *** Project Information ************************************* -->
   <!-- ************************************************************* -->
 
-  <name>I18n Test :: ano-672</name>
+  <name>I18n Test :: parsers-new</name>
 
   <!-- ************************************************************* -->
   <!-- *** Build Settings ****************************************** -->
   <!-- ************************************************************* -->
 
-  <properties>
-    <i18n.bundles>fr_FR,en_GB</i18n.bundles>
-  </properties>
-
+  <packaging>jar</packaging>
 
   <dependencies>
 
     <dependency>
-      <groupId>org.nuiton.i18n</groupId>
+      <groupId>${project.groupId}</groupId>
       <artifactId>nuiton-i18n</artifactId>
-      <version>@pom.version@</version>
+      <version>${project.version}</version>
     </dependency>
-    
-    <dependency>
-      <groupId>junit</groupId>
-      <artifactId>junit</artifactId>
-    </dependency>
-
-    <dependency>
-      <groupId>log4j</groupId>
-      <artifactId>log4j</artifactId>
-      <scope>test</scope>
-    </dependency>
-
 
   </dependencies>
 
+  <properties>
+    <i18n.bundles>fr_FR,en_GB</i18n.bundles>
+    <i18n.verbose>true</i18n.verbose>
+    <i18n.keepGetters>true</i18n.keepGetters>
+  </properties>
   <build>
 
     <plugins>
 
       <plugin>
         <groupId>org.nuiton.i18n</groupId>
-        <artifactId>maven-i18n-plugin</artifactId>
+        <artifactId>i18n-maven-plugin</artifactId>
         <version>@pom.version@</version>
         <configuration>
+          <keepGetters>true</keepGetters>
           <verbose>true</verbose>
         </configuration>
         <executions>
           <execution>
+            <id>first</id>
+            <goals>
+              <goal>parserJava</goal>
+              <goal>parserGWTJava</goal>
+              <goal>parserValidation</goal>
+              <goal>parserTapestry</goal>
+            </goals>
+          </execution>
+          <execution>
+            <id>jsp</id>
+            <goals>
+              <goal>parserJsp</goal>
+            </goals>
+            <configuration>
+              <userRulesFiles>
+                <file>${basedir}/src/main/i18n/jsp.rules</file>
+              </userRulesFiles>
+              <namespaces>
+                <s>http://java.sun.com/xml/ns/j2ee/web-jsptaglibrary_2_0.xsd</s>
+                <jsp>http://java.sun.com/JSP/Page</jsp>
+              </namespaces>
+            </configuration>
+          </execution>
+          <execution>
+            <id>first-gen</id>
             <goals>
               <goal>gen</goal>
-              <goal>bundle</goal>
             </goals>
-          </execution>          
+          </execution>
+          <execution>
+            <!-- this execution is to test thread with no files -->
+            <id>second</id>
+            <goals>
+              <goal>parserJava</goal>
+              <goal>parserGWTJava</goal>
+              <goal>parserValidation</goal>
+              <goal>parserTapestry</goal>
+              <goal>gen</goal>
+            </goals>
+            <phase>compile</phase>
+          </execution>
         </executions>
       </plugin>
     </plugins>

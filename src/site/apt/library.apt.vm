@@ -47,7 +47,7 @@ finale ?
 -------------------------------------------------------------------------------
 <plugin>
     <groupId>org.nuiton.i18n</groupId>
-    <artifactId>maven-i18n-plugin</artifactId>
+    <artifactId>i18n-maven-plugin</artifactId>
     <version>${projet.version}</version>
     <executions>
         <execution>

@@ -50,6 +50,14 @@ System.out.println(I18n._("This text will be translated"));
 
   - {{{./ant-i18n-task/index.html}I18n Ant task}} (ce module a été désactivé depuis la version 2.0)
 
+Quoi de neuf dans la version 2.5
+
+* Renommage du plugin en i18n-maven-plugin.
+
+  Le plugin a été renommé de <maven-i18n-plugin> en <i18n-maven-plugin>.
+
+  Pensez à mettre à jour vos pom.
+
 
 Quoi de neuf dans la version 2.4
 

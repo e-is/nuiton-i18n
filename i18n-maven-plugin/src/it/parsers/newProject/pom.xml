@@ -41,9 +41,9 @@
   </parent>
 
   <groupId>org.nuiton.i18n</groupId>
-  <artifactId>ano-encoding-migrate</artifactId>
+  <artifactId>parsers-newProject</artifactId>
 
-  <name>I18n Test :: ano-encoding-migrate</name>
+  <name>I18n Test :: parsers-new</name>
 
   <dependencies>
 
@@ -66,22 +66,56 @@
 
       <plugin>
         <groupId>org.nuiton.i18n</groupId>
-        <artifactId>maven-i18n-plugin</artifactId>
+        <artifactId>i18n-maven-plugin</artifactId>
         <version>@pom.version@</version>
         <configuration>
           <verbose>true</verbose>
-          <bundleOutputName>ResultBundle</bundleOutputName>
-          <bundleOutputPackage>org.nuiton</bundleOutputPackage>
         </configuration>
         <executions>
           <execution>
             <id>first</id>
             <goals>
               <goal>parserJava</goal>
-              <goal>gen</goal>
-              <goal>bundle</goal>
+              <goal>parserValidation</goal>
+              <goal>parserTapestry</goal>
+              <goal>parserGWTJava</goal>
             </goals>
           </execution>
+          <execution>
+            <id>jsp</id>
+            <goals>
+              <goal>parserJsp</goal>
+            </goals>
+            <configuration>
+              <userRulesFiles>
+                <file>${basedir}/src/main/i18n/jsp.rules</file>
+              </userRulesFiles>
+              <namespaces>
+                <s>http://java.sun.com/xml/ns/j2ee/web-jsptaglibrary_2_0.xsd</s>
+                <jsp>http://java.sun.com/JSP/Page</jsp>
+              </namespaces>
+            </configuration>
+          </execution>
+          <execution>
+            <id>gen</id>
+            <goals>
+              <goal>gen</goal>
+            </goals>
+            <!--<configuration>-->
+              <!--<keepGetters>true</keepGetters>-->
+            <!--</configuration>-->
+          </execution>
+          <!-- this execution is to test thread with no files -->
+          <!--execution>
+            <id>second</id>
+            <goals>
+              <goal>parserJava</goal>
+              <goal>parserValidation</goal>
+              <goal>parserTapestry</goal>
+              <goal>parserGWTJava</goal>
+            </goals>
+            <phase>compile</phase>
+          </execution-->
         </executions>
       </plugin>
     </plugins>

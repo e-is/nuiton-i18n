@@ -45,7 +45,7 @@ Library using Nuiton I18n tutorial (using Maven)
 -------------------------------------------------------------------------------
 <plugin>
     <groupId>org.nuiton.i18n</groupId>
-    <artifactId>maven-i18n-plugin</artifactId>
+    <artifactId>i18n-maven-plugin</artifactId>
     <version>${project.version}</version>
     <executions>
         <execution>
