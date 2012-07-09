@@ -25,6 +25,10 @@
 
 package org.nuiton.i18n.plugin;
 
+import org.apache.maven.plugins.annotations.Execute;
+import org.apache.maven.plugins.annotations.LifecyclePhase;
+import org.apache.maven.plugins.annotations.Mojo;
+import org.apache.maven.plugins.annotations.Parameter;
 import org.nuiton.io.SortedProperties;
 
 import java.io.File;
@@ -36,19 +40,17 @@ import java.util.Locale;
  *
  * @author jruchaud <ruchaud@codelutin.com>
  * @author chemit <chemit@codelutin.com>
- * @goal gen
- * @phase generate-resources
- * @execute goal=get
  */
+@Mojo(name = "gen", defaultPhase = LifecyclePhase.GENERATE_RESOURCES)
+@Execute(goal = "get")
 public class GenerateMojo extends AbstractI18nMojo {
 
     /**
      * A flag to check that bundles are complete (no missing i18n translations).
      *
-     * @parameter expression="${i18n.checkBundle}" default-value="true"
-     * @required
      * @since 1.0.0
      */
+    @Parameter(property = "i18n.checkBundle", defaultValue = "true", required = true)
     protected boolean checkBundle;
 
     /**
@@ -56,28 +58,25 @@ public class GenerateMojo extends AbstractI18nMojo {
      * <p/>
      * <b>Note :</b> Need the {@link #checkBundle} to be activated).
      *
-     * @parameter expression="${i18n.showEmpty}" default-value="false"
-     * @required
      * @since 1.0.0
      */
+    @Parameter(property = "i18n.showEmpty", defaultValue = "false", required = true)
     protected boolean showEmpty;
 
     /**
      * To keep a backup of old i18n bundles (suffiex by a {@code ~}).
      * <p/>
      * <b>Note: </b> By default, this property is not active.
-     *
-     * @parameter expression="${i18n.keepBackup}" default-value="false"
      */
+    @Parameter(property = "i18n.keepBackup", defaultValue = "false")
     protected boolean keepBackup;
 
     /**
      * To keep generated getter files.
      * <p/>
      * <b>Note: </b> By default, this property is not active.
-     *
-     * @parameter expression="${i18n.keepGetters}" default-value="false"
      */
+    @Parameter(property = "i18n.keepGetters", defaultValue = "false")
     protected boolean keepGetters;
 
     @Override

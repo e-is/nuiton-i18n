@@ -33,7 +33,7 @@
   <parent>
     <groupId>org.nuiton</groupId>
     <artifactId>mavenpom4redmineAndCentral</artifactId>
-    <version>3.3.2</version>
+    <version>3.3.4</version>
   </parent>
 
   <artifactId>i18n</artifactId>
@@ -150,6 +150,13 @@
         <scope>provided</scope>
       </dependency>
 
+      <dependency>
+        <groupId>org.apache.maven.plugin-tools</groupId>
+        <artifactId>maven-plugin-annotations</artifactId>
+        <version>${pluginPluginVersion}</version>
+        <scope>compile</scope>
+      </dependency>
+
       <!-- FIXME si on ne le rajoute pas, on se retrouve avec la version 1.1 qui ne convient pas -->
       <dependency>
         <groupId>org.codehaus.plexus</groupId>
@@ -221,6 +228,7 @@
       <id>extra-modules</id>
 
       <modules>
+        <module>nuiton-i18n-editor</module>
         <module>ant-i18n-task</module>
       </modules>
     </profile>

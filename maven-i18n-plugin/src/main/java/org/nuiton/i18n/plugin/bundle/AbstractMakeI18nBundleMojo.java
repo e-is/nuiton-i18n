@@ -27,6 +27,7 @@ package org.nuiton.i18n.plugin.bundle;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang.StringUtils;
 import org.apache.maven.plugin.MojoFailureException;
+import org.apache.maven.plugins.annotations.Parameter;
 
 import java.io.File;
 import java.io.IOException;
@@ -48,9 +49,9 @@ public abstract class AbstractMakeI18nBundleMojo extends AbstractI18nBundleMojo 
      * <p/>
      * If not defined, will use the {@link #encoding} parameter.
      *
-     * @parameter expression="${i18n.bundleInputEncoding}"
      * @since 2.4
      */
+    @Parameter(property = "i18n.bundleInputEncoding")
     protected String bundleInputEncoding;
 
     /**
@@ -58,19 +59,18 @@ public abstract class AbstractMakeI18nBundleMojo extends AbstractI18nBundleMojo 
      * <p/>
      * If not defined, will use the {@link #encoding} parameter.
      *
-     * @parameter expression="${i18n.bundleOutputEncoding}"
      * @since 2.4
      */
+    @Parameter(property = "i18n.bundleOutputEncoding")
     protected String bundleOutputEncoding;
 
     /**
      * Root directory where to generate aggregated bundles (this directory will
      * be added as resources of the project).
      *
-     * @parameter expression="${i18n.bundleOutputDir}" default-value="${basedir}/target/generated-sources/resources"
-     * @required
      * @since 1.0.0
      */
+    @Parameter(property = "i18n.bundleOutputDir", defaultValue = "${basedir}/target/generated-sources/resources", required = true)
     protected File bundleOutputDir;
 
     /**
@@ -88,28 +88,26 @@ public abstract class AbstractMakeI18nBundleMojo extends AbstractI18nBundleMojo 
      *     directory    : foo/bar
      * </pre>
      *
-     * @parameter expression="${i18n.bundleOutputPackage}" default-value="META-INF"
-     * @required
      * @since 2.3.2
      */
+    @Parameter(property = "i18n.bundleOutputPackage", defaultValue = "META-INF", required = true)
     protected String bundleOutputPackage;
 
     /**
      * Name of the bundle to generate.
      *
-     * @parameter expression="${i18n.bundleOutputName}" default-value="${project.artifactId}-i18n"
-     * @required
      * @since 1.0.2
      */
+    @Parameter(property = "i18n.bundleOutputName", defaultValue = "${project.artifactId}-i18n", required = true)
     protected String bundleOutputName;
 
     /**
      * A flag to generate a bundle with the first locale defined as a default
      * bundle (with no locale specialization).
      *
-     * @parameter expression="${i18n.generateDefaultLocale}" default-value="false"
      * @since 2.1
      */
+    @Parameter(property = "i18n.generateDefaultLocale", defaultValue = "false")
     protected boolean generateDefaultLocale;
 
     /**
@@ -117,9 +115,9 @@ public abstract class AbstractMakeI18nBundleMojo extends AbstractI18nBundleMojo 
      * <p/>
      * <b>Note :</b> This behaviour will be activated is {@link #failsIfWarning} is on.
      *
-     * @parameter expression="${i18n.checkBundle}" default-value="true"
      * @since 1.0.0
      */
+    @Parameter(property = "i18n.checkBundle", defaultValue = "true")
     protected boolean checkBundle;
 
     /**
@@ -127,9 +125,9 @@ public abstract class AbstractMakeI18nBundleMojo extends AbstractI18nBundleMojo 
      * <p/>
      * <b>Note :</b> Need the {@link #checkBundle} to be activated).
      *
-     * @parameter expression="${i18n.showEmpty}" default-value="false"
      * @since 1.0.0
      */
+    @Parameter(property = "i18n.showEmpty", defaultValue = "false")
     protected boolean showEmpty;
 
     /**
@@ -139,9 +137,9 @@ public abstract class AbstractMakeI18nBundleMojo extends AbstractI18nBundleMojo 
      * <b>Note :</b> This parameter should be used in a release profile to
      * ensure bundles are complete.
      *
-     * @parameter expression="${i18n.failsIfWarning}" default-value="false"
      * @since 2.0
      */
+    @Parameter(property = "i18n.failsIfWarning", defaultValue = "false")
     protected boolean failsIfWarning;
 
     /** to keep all none translated i18n keys by locale. */

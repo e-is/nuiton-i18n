@@ -25,6 +25,9 @@
 
 package org.nuiton.i18n.plugin;
 
+import org.apache.maven.plugins.annotations.LifecyclePhase;
+import org.apache.maven.plugins.annotations.Mojo;
+import org.apache.maven.plugins.annotations.Parameter;
 import org.codehaus.plexus.util.DirectoryScanner;
 import org.nuiton.io.SortedProperties;
 import org.nuiton.plugin.PluginHelper;
@@ -37,18 +40,16 @@ import java.util.Locale;
  * Recupere les différents fichiers des parsers en un fichier de proprietes.
  *
  * @author julien
- * @goal get
- * @phase generate-resources
  */
+@Mojo(name = "get", defaultPhase = LifecyclePhase.GENERATE_RESOURCES)
 public class GetterMojo extends AbstractI18nMojo {
 
     /**
      * To keep generated getter files.
      * <p/>
      * <b>Note: </b> By default, this property is not active.
-     *
-     * @parameter expression="${i18n.keepGetters}" default-value="false"
      */
+    @Parameter(property = "i18n.keepGetters", defaultValue = "false")
     protected boolean keepGetters;
 
     protected static final String FROM_GETTERS = "-fromGetters";

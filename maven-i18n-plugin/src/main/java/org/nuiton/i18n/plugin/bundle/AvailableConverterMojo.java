@@ -24,6 +24,9 @@
  */
 package org.nuiton.i18n.plugin.bundle;
 
+import org.apache.maven.plugins.annotations.Component;
+import org.apache.maven.plugins.annotations.Mojo;
+import org.apache.maven.plugins.annotations.ResolutionScope;
 import org.nuiton.plugin.AbstractAvailableDataMojo;
 
 import java.util.Arrays;
@@ -37,19 +40,20 @@ import java.util.Map;
  *
  * @author fdesbois <desbois@codelutin.com>
  *         $Id$
- * @goal available-converters
- * @requiresProject true
- * @requiresDirectInvocation true
- * @requiresDependencyResolution test
  * @since 2.4
  */
+@Mojo(name = "available-converters",
+      requiresProject = true,
+      requiresDirectInvocation = true,
+      requiresDependencyResolution = ResolutionScope.TEST)
 public class AvailableConverterMojo extends AbstractAvailableDataMojo {
 
     /**
      * Map of all availables {@link BundleFormatConverter}.
      *
-     * @component role="org.nuiton.i18n.plugin.bundle.BundleFormatConverter"
+     * @since 2.4
      */
+    @Component(role = BundleFormatConverter.class)
     protected Map<String, BundleFormatConverter> bundleFormatConverters;
 
     @Override

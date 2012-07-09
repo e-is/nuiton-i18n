@@ -25,6 +25,9 @@
 
 package org.nuiton.i18n.plugin.parser.impl;
 
+import org.apache.maven.plugins.annotations.LifecyclePhase;
+import org.apache.maven.plugins.annotations.Mojo;
+import org.apache.maven.plugins.annotations.Parameter;
 import org.nuiton.i18n.plugin.parser.I18nSourceEntry;
 import org.nuiton.i18n.plugin.parser.SourceEntry;
 import org.nuiton.io.FileUpdater;
@@ -47,27 +50,23 @@ import java.net.URLConnection;
  * phase, otherwise all files will be considered as uptodate.
  *
  * @author tchemit <chemit@codelutin.com>
- * @goal parserValidation
- * @phase generate-resources
  */
+@Mojo(name = "parserValidation", defaultPhase = LifecyclePhase.GENERATE_RESOURCES)
 public class ParserValidationMojo extends AbstractParserXmlMojo {
 
     final URL xworksResource = getClass().getResource("/xwork-validator-1.0.2.dtd");
 
-    /**
-     * Root directory of the default entry.
-     *
-     * @parameter expression="${i18n.defaultBasedir}" default-value="${basedir}/src/main/resources"
-     * @required
-     */
+    /** Root directory of the default entry. */
+    @Parameter(property = "i18n.defaultBasedir", defaultValue = "${basedir}/src/main/resources", required = true)
     protected File defaultBasedir;
 
-    /**
-     * Default included files to process (ant-like expression).
+    /** Default included files to process (ant-like expression).
      *
-     * @parameter expression="${i18n.defaultIncludes}" default-value="**\/**-validation.xml"
-     */
-    protected String defaultIncludes;
+     * <strong>Note:</strong> default value is **\/**-validation.xml
+     * */
+//    @Parameter(property = "i18n.defaultIncludes", defaultValue = "**\\/**-validation.xml", required = true)
+    @Parameter(property = "i18n.defaultIncludes")
+    protected String defaultIncludes ="**\\/**-validation.xml";
 
     /**
      * Defines the core rules file used to detect i18n keys in xml validation
@@ -76,26 +75,26 @@ public class ParserValidationMojo extends AbstractParserXmlMojo {
      * <b>Note :</b> If you do not want to use it, set it to empty and fill the
      * {@link #userRulesFiles} parameter.
      *
-     * @parameter expression="${i18n.coreRuleFile}" default-value="validation.rules"
      * @since 2.0
      */
+    @Parameter(property = "i18n.coreRuleFile", defaultValue = "validation.rules", required = true)
     protected String coreRuleFile;
 
     /**
      * Always use the local xowrks dtd to increase performance.
      *
-     * @parameter expression="${i18n.useLocalResolver}" default-value="true"
      * @since 1.6.0
      */
+    @Parameter(property = "i18n.useLocalResolver", defaultValue = "true")
     protected boolean useLocalResolver;
 
     /**
      * Defines the file name of the getter where to put detected i18n keys
      * while getter phase.
      *
-     * @parameter expression="${i18n.outputGetter}" default-value="validation.getter"
      * @since 2.0
      */
+    @Parameter(property = "i18n.outputGetter", defaultValue = "validation.getter", required = true)
     protected String outputGetter;
 
 

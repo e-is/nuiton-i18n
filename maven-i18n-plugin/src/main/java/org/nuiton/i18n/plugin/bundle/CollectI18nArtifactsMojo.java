@@ -32,6 +32,11 @@ import org.apache.maven.artifact.repository.ArtifactRepository;
 import org.apache.maven.artifact.resolver.ArtifactCollector;
 import org.apache.maven.artifact.resolver.filter.ArtifactFilter;
 import org.apache.maven.artifact.resolver.filter.ScopeArtifactFilter;
+import org.apache.maven.plugins.annotations.Component;
+import org.apache.maven.plugins.annotations.LifecyclePhase;
+import org.apache.maven.plugins.annotations.Mojo;
+import org.apache.maven.plugins.annotations.Parameter;
+import org.apache.maven.plugins.annotations.ResolutionScope;
 import org.apache.maven.shared.dependency.tree.DependencyNode;
 import org.apache.maven.shared.dependency.tree.DependencyTreeBuilder;
 import org.apache.maven.shared.dependency.tree.DependencyTreeBuilderException;
@@ -55,54 +60,52 @@ import java.util.Map;
  * aggregated bundle.
  *
  * @author tchemit <chemit@codelutin.com>
- * @goal collect-i18n-artifacts
- * @phase generate-resources
- * @requiresProject true
- * @requiresDependencyResolution runtime
  * @since 1.0.2
  */
+@Mojo(name = "collect-i18n-artifacts",
+      defaultPhase = LifecyclePhase.GENERATE_RESOURCES,
+      requiresProject = true,
+      requiresDependencyResolution = ResolutionScope.RUNTIME)
 public class CollectI18nArtifactsMojo extends AbstractI18nBundleMojo {
 
     /**
      * Local Repository.
      *
-     * @parameter expression="${localRepository}"
-     * @required
-     * @readonly
      * @since 1.0.2
      */
+    @Parameter(property = "localRepository", required = true, readonly = true)
     protected ArtifactRepository localRepository;
 
     /**
      * Dependency tree builder component.
      *
-     * @component
      * @since 1.0.2
      */
+    @Component
     protected DependencyTreeBuilder dependencyTreeBuilder;
 
     /**
      * Artifact Factory component.
      *
-     * @component
      * @since 1.0.2
      */
+    @Component
     protected ArtifactFactory factory;
 
     /**
      * Artifact metadata source component.
      *
-     * @component
      * @since 1.0.2
      */
+    @Component
     protected ArtifactMetadataSource artifactMetadataSource;
 
     /**
      * Artifact collector component.
      *
-     * @component
      * @since 1.0.2
      */
+    @Component
     protected ArtifactCollector collector;
 
     I18nArtifact[] i18nArtifacts;

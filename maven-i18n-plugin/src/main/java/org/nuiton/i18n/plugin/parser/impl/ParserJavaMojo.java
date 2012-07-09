@@ -26,6 +26,9 @@
 package org.nuiton.i18n.plugin.parser.impl;
 
 import org.apache.maven.plugin.logging.Log;
+import org.apache.maven.plugins.annotations.LifecyclePhase;
+import org.apache.maven.plugins.annotations.Mojo;
+import org.apache.maven.plugins.annotations.Parameter;
 import org.nuiton.i18n.plugin.parser.AbstractFileParser;
 import org.nuiton.i18n.plugin.parser.AbstractI18nParserMojo;
 import org.nuiton.i18n.plugin.parser.FileParser;
@@ -52,32 +55,30 @@ import java.util.regex.Pattern;
  *
  * @author jruchaud <ruchaud@codelutin.com>
  * @author tchemit <tchemit@codelutin.com>
- * @goal parserJava
- * @phase generate-resources
  */
+@Mojo(name = "parserJava", defaultPhase = LifecyclePhase.GENERATE_RESOURCES)
 public class ParserJavaMojo extends AbstractI18nParserMojo {
 
-    /**
-     * Root directory of the default entry.
-     *
-     * @parameter expression="${i18n.defaultBasedir}" default-value="${basedir}/src/main/java"
-     */
+    /** Root directory of the default entry. */
+    @Parameter(property = "i18n.defaultBasedir", defaultValue = "${basedir}/src/main/java")
     protected File defaultBasedir;
 
     /**
      * Default included files to process (ant-like expression).
-     *
-     * @parameter expression="${i18n.defaultIncludes}" default-value="**\/*.java"
+     * <p/>
+     * <strong>Note:</strong> default value is **\/*.java
      */
-    protected String defaultIncludes;
+//    @Parameter(property = "i18n.defaultIncludes", defaultValue = "**\\/*.java", required = true)
+    @Parameter(property = "i18n.defaultIncludes")
+    protected String defaultIncludes = "**\\/*.java";
 
     /**
      * Defines the file name of the getter where to put detected i18n keys
      * while getter phase.
      *
-     * @parameter expression="${i18n.outputGetter}" default-value="java.getter"
      * @since 2.0
      */
+    @Parameter(property = "i18n.outputGetter", defaultValue = "java.getter")
     protected String outputGetter;
 
     @Override

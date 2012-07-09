@@ -27,6 +27,12 @@ package org.nuiton.i18n.plugin.bundle;
 
 import org.apache.commons.lang.StringUtils;
 import org.apache.maven.plugin.MojoExecutionException;
+import org.apache.maven.plugins.annotations.Component;
+import org.apache.maven.plugins.annotations.Execute;
+import org.apache.maven.plugins.annotations.LifecyclePhase;
+import org.apache.maven.plugins.annotations.Mojo;
+import org.apache.maven.plugins.annotations.Parameter;
+import org.apache.maven.plugins.annotations.ResolutionScope;
 import org.nuiton.i18n.bundle.I18nBundleEntry;
 import org.nuiton.i18n.bundle.I18nBundleUtil;
 import org.nuiton.i18n.init.DefaultI18nInitializer;
@@ -61,13 +67,13 @@ import java.util.Properties;
  * This goal permits this using the dependencies graph order of artifacts.
  *
  * @author tchemit <chemit@codelutin.com>
- * @goal bundle
- * @phase generate-resources
- * @execute goal=collect-i18n-artifacts
- * @requiresProject true
- * @requiresDependencyResolution runtime
  * @since 0.12
  */
+@Mojo(name = "bundle",
+      defaultPhase = LifecyclePhase.GENERATE_RESOURCES,
+      requiresProject = true,
+      requiresDependencyResolution = ResolutionScope.RUNTIME)
+@Execute(goal = "collect-i18n-artifacts")
 public class BundleMojo extends AbstractMakeI18nBundleMojo {
 
     /**
@@ -76,25 +82,25 @@ public class BundleMojo extends AbstractMakeI18nBundleMojo {
      * This file contains all generated bundles and the paths of all i18n
      * artifacts used to make it.
      *
-     * @parameter expression="${i18n.generateDefinitionFile}" default-value="true"
      * @since 2.0
      */
+    @Parameter(property = "i18n.generateDefinitionFile", defaultValue = "true")
     protected boolean generateDefinitionFile;
 
     /**
      * Converter used to change format of bundles.
      *
-     * @parameter expression="${i18n.bundleFormatConverter}"
      * @since 2.4
      */
+    @Parameter(property = "i18n.bundleFormatConverter")
     protected String bundleFormatConverter;
 
     /**
      * Map of all availables {@link BundleFormatConverter}.
      *
-     * @component role="org.nuiton.i18n.plugin.bundle.BundleFormatConverter"
      * @since 2.4
      */
+    @Component(role = BundleFormatConverter.class)
     protected Map<String, BundleFormatConverter> bundleFormatConverters;
 
     /** Format converter to apply if */

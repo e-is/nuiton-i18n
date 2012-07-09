@@ -24,6 +24,9 @@
  */
 package org.nuiton.i18n.plugin.parser.impl;
 
+import org.apache.maven.plugins.annotations.LifecyclePhase;
+import org.apache.maven.plugins.annotations.Mojo;
+import org.apache.maven.plugins.annotations.Parameter;
 import org.nuiton.i18n.plugin.parser.I18nSourceEntry;
 import org.nuiton.i18n.plugin.parser.SourceEntry;
 import org.nuiton.io.FileUpdater;
@@ -42,45 +45,42 @@ import java.io.File;
  * uptodate.
  *
  * @author tchemit <chemit@codelutin.com>
- * @goal parserXml
- * @phase generate-resources
  * @since 2.0
  */
+@Mojo(name = "parserXml", defaultPhase = LifecyclePhase.GENERATE_RESOURCES)
 public class ParserXmlUserMojo extends AbstractParserXmlMojo {
 
     /**
      * Default directory where to look for files.
      *
-     * @parameter expression="${i18n.xmlBasedir}" default-value="${basedir}/src/main/resources"
-     * @required
      * @since 2.0
      */
+    @Parameter(property = "i18n.xmlBasedir", defaultValue = "${basedir}/src/main/resources", required = true)
     protected File basedir;
 
     /**
      * Defines files to parse.
      *
-     * @parameter expression="${i18n.xmlIncludes}"
-     * @required
      * @since 2.0
      */
+    @Parameter(property = "i18n.xmlIncludes", required = true)
     protected String includes;
 
     /**
      * Defines an optional files which contain xpath rules to obtain i18n
      * keys in xml files and is defined in plugin.
      *
-     * @parameter expression="${i18n.coreRuleFiles}"
      * @since 2.0
      */
+    @Parameter(property = "i18n.coreRuleFiles")
     protected String coreRuleFile;
 
     /**
      * Defines the file name of the getter where to put detected i18n keys while getter phase.
      *
-     * @parameter expression="${i18n.outputGetter}" default-value="xmlUser.getter"
      * @since 2.0
      */
+    @Parameter(property = "i18n.outputGetter", defaultValue = "xmlUser.getter", required = true)
     protected String outputGetter;
 
     @Override

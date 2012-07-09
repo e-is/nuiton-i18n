@@ -25,6 +25,9 @@
 package org.nuiton.i18n.plugin.parser.impl;
 
 import org.apache.maven.plugin.logging.Log;
+import org.apache.maven.plugins.annotations.LifecyclePhase;
+import org.apache.maven.plugins.annotations.Mojo;
+import org.apache.maven.plugins.annotations.Parameter;
 import org.nuiton.i18n.plugin.parser.AbstractFileParser;
 import org.nuiton.i18n.plugin.parser.AbstractI18nParserMojo;
 import org.nuiton.i18n.plugin.parser.FileParser;
@@ -53,41 +56,45 @@ import java.util.Set;
  * phase, otherwise all files will be considered as uptodate.
  *
  * @author tchemit <chemit@codelutin.com>
- * @goal parserTapestry
- * @phase generate-resources
  * @since 2.1
  */
+@Mojo(name = "parserTapestry", defaultPhase = LifecyclePhase.GENERATE_RESOURCES)
 public class ParserTapestryMojo extends AbstractI18nParserMojo {
 
     /**
      * Root directory of the default entry.
      *
-     * @parameter expression="${i18n.defaultBasedir}" default-value="${basedir}/src/main/webapp"
+     * @since 2.1
      */
+    @Parameter(property = "i18n.defaultBasedir", defaultValue = "${basedir}/src/main/webapp", required = true)
     protected File defaultBasedir;
 
     /**
      * Default included files to process (ant-like expression).
      *
-     * @parameter expression="${i18n.defaultIncludes}" default-value="**\/*.tml"
+     * <strong>Note:</strong> default value is **\/*.tml
+     *
+     * @since 2.1
      */
-    protected String defaultIncludes;
+//    @Parameter(property = "i18n.defaultIncludes", defaultValue = "**\\/*.tml", required = true)
+    @Parameter(property = "i18n.defaultIncludes")
+    protected String defaultIncludes ="**\\/*.tml";
 
     /**
      * Defines the file name of the getter where to put detected i18n keys
      * while getter phase.
      *
-     * @parameter expression="${i18n.outputGetter}" default-value="tapestry.getter"
-     * @since 2.0
+     * @since 2.1
      */
+    @Parameter(property = "i18n.outputGetter", defaultValue = "tapestry.getter", required = true)
     protected String outputGetter;
 
     /**
      * Where to generated temporary processed files.
      *
-     * @parameter expression="${i18n.workdir}" default-value="${basedir}/target/i18n-workdir"
-     * @since 2.0
+     * @since 2.1
      */
+    @Parameter(property = "i18n.workdir", defaultValue = "${basedir}/target/i18n-workdir")
     protected File workdir;
 
     protected MirroredFileUpdater entryUpdater;

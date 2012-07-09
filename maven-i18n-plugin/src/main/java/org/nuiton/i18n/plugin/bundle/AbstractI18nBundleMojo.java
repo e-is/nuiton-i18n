@@ -25,6 +25,7 @@
 
 package org.nuiton.i18n.plugin.bundle;
 
+import org.apache.maven.plugins.annotations.Parameter;
 import org.nuiton.i18n.plugin.AbstractI18nMojo;
 
 import java.io.File;
@@ -41,22 +42,19 @@ import java.util.Locale;
 public abstract class AbstractI18nBundleMojo extends AbstractI18nMojo {
 
     /**
-     * Repertoire ou generer les bundles.
+     * Directory where to generate bundles.
      *
-     * @parameter expression="${i18n.collectOutputDir}" default-value="${basedir}/target/i18n"
-     * @required
      * @since 1.0.2
      */
+    @Parameter(property = "i18n.collectOutputDir", defaultValue = "${basedir}/target/i18n", required = true)
     protected File collectOutputDir;
 
     /**
-     * Nom de base des fichiers qui contient les localisations des bundles.
+     * BAse name of file which contains bundles locations.
      *
-     * @parameter expression="${i18n.collectOutputName}"
-     * default-value="collect-${project.artifactId}-i18n"
-     * @required
      * @since 1.0.2
      */
+    @Parameter(property = "i18n.collectOutputName", defaultValue = "collect-${project.artifactId}-i18n", required = true)
     protected String collectOutputName;
 
     /**

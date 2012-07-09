@@ -25,6 +25,8 @@
 
 package org.nuiton.i18n.plugin;
 
+import org.apache.maven.plugins.annotations.Component;
+import org.apache.maven.plugins.annotations.Parameter;
 import org.apache.maven.project.MavenProject;
 import org.nuiton.i18n.I18nUtil;
 import org.nuiton.plugin.AbstractPlugin;
@@ -55,20 +57,17 @@ public abstract class AbstractI18nMojo extends AbstractPlugin implements PluginW
     /**
      * Dependance du projet.
      *
-     * @parameter default-value="${project}"
-     * @required
      * @since 1.0.2
      */
+    @Component
     protected MavenProject project;
 
     /**
      * Name to use as prefix of generated files.
      * <p/>
      * <b>Note :</b> By default, use the artifact id.
-     *
-     * @parameter expression="${i18n.artifactId}" default-value="${project.artifactId}"
-     * @readonly
      */
+    @Parameter(property = "i18n.artifactId", defaultValue = "${project.artifactId}", readonly = true)
     protected String artifactId;
 
     /**
@@ -76,34 +75,20 @@ public abstract class AbstractI18nMojo extends AbstractPlugin implements PluginW
      * <p/>
      * Example :
      * <pre>fr_FR,en_GB</pre>
-     *
-     * @parameter expression="${i18n.bundles}" default-value="fr_FR,en_GB"
-     * @required
      */
+    @Parameter(property = "i18n.bundles", defaultValue = "fr_FR,en_GB", required = true)
     protected String bundles;
 
-    /**
-     * Directory where to find project i18n files.
-     *
-     * @parameter expression="${i18n.src}" default-value="${basedir}/src/main/resources/i18n"
-     * @required
-     */
+    /** Directory where to find project i18n files. */
+    @Parameter(property = "i18n.src", defaultValue = "\"${basedir}/src/main/resources/i18n", required = true)
     protected File src;
 
-    /**
-     * Directory where to generate i18n files.
-     *
-     * @parameter expression="${i18n.out}" default-value="${basedir}/target/generated-sources/i18n"
-     * @required
-     */
+    /** Directory where to generate i18n files. */
+    @Parameter(property = "i18n.out", defaultValue = "${basedir}/target/generated-sources/i18n", required = true)
     protected File out;
 
-    /**
-     * Encoding used to load and store properties.
-     *
-     * @parameter expression="${i18n.encoding}" default-value="${project.build.sourceEncoding}"
-     * @required
-     */
+    /** Encoding used to load and store properties. */
+    @Parameter(property = "i18n.encoding", defaultValue = "${project.build.sourceEncoding}", required = true)
     protected String encoding;
 
     /**
@@ -111,26 +96,24 @@ public abstract class AbstractI18nMojo extends AbstractPlugin implements PluginW
      * <p/>
      * <b>Note :</b> By default, this is active, in order to have a project uptodate
      * with last i18n bundles detected.
-     *
-     * @parameter expression="${i18n.genSrc}" default-value="true"
      */
+    @Parameter(property = "i18n.genSrc", defaultValue = "true")
     protected boolean genSrc;
 
     /**
      * Verbose flag.
      * <p/>
      * <b>Note :</b> if not setted, we used the {@code maven.verbose} property.
-     *
-     * @parameter expression="${i18n.verbose}" default-value="${maven.verbose}"
      */
+    @Parameter(property = "i18n.verbose", defaultValue = "${maven.verbose}")
     protected boolean verbose;
 
     /**
      * Silent flag to see only errors in console.
      *
-     * @parameter expression="${i18n.silent}" default-value="false"
      * @since 1.0.0-rc-5
      */
+    @Parameter(property = "i18n.silent", defaultValue = "false")
     protected boolean silent;
 
     /**
@@ -138,9 +121,8 @@ public abstract class AbstractI18nMojo extends AbstractPlugin implements PluginW
      * <p/>
      * <b>Note :</b> By default not active. Use this with care since it can
      * delete keys. Moreover if this flag is activated, then all files will be parsed.
-     *
-     * @parameter expression="${i18n.strictMode}" default-value="false"
      */
+    @Parameter(property = "i18n.strictMode", defaultValue = "false")
     protected boolean strictMode;
 
     /** locales to process */

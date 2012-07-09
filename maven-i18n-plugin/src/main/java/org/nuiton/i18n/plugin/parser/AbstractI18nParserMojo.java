@@ -25,6 +25,7 @@
 
 package org.nuiton.i18n.plugin.parser;
 
+import org.apache.maven.plugins.annotations.Parameter;
 import org.nuiton.i18n.plugin.AbstractI18nMojo;
 import org.nuiton.io.FileUpdater;
 import org.nuiton.io.SortedProperties;
@@ -65,25 +66,16 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
      */
     public abstract FileUpdater newFileUpdater(SourceEntry entry);
 
-    /**
-     * Build directory (used to know if files in sources are up-to-date).
-     *
-     * @parameter expression="${i18n.cp}" default-value="${basedir}/target/classes"
-     */
+    /** Build directory (used to know if files in sources are up-to-date). */
+    @Parameter(property = "i18n.cp", defaultValue = "${basedir}/target/classes")
     protected File cp;
 
-    /**
-     * To treate default entry offered by the mojo.
-     *
-     * @parameter expression="${i18n.treateDefaultEntry}" default-value="true"
-     */
+    /** To treat default entry offered by the mojo. */
+    @Parameter(property = "i18n.treateDefaultEntry", defaultValue = "true")
     protected boolean treateDefaultEntry;
 
-    /**
-     * Source entries (src+includes+excludes) to process.
-     *
-     * @parameter expression="${i18n.entries}"
-     */
+    /** Source entries (src+includes+excludes) to process. */
+    @Parameter(property = "i18n.entries")
     protected I18nSourceEntry[] entries;
 
     /**
@@ -92,9 +84,9 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
      * Note: the value will be always {@code true} if {@link #verbose} is
      * set at {@code true}.
      *
-     * @parameter expression="${i18n.showTouchedFiles}" default-value="${maven.verbose}"
      * @since 0.9
      */
+    @Parameter(property = "i18n.showTouchedFiles", defaultValue = "${maven.verbose}")
     protected boolean showTouchedFiles;
 
     /**
@@ -103,17 +95,17 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
      * Note: by default, do not perform backup (but it was here originaly so let
      * it possible...)
      *
-     * @parameter expression="${i18n.backupGetter}" default-value="false"
      * @since 1.0.2
      */
+    @Parameter(property = "i18n.backupGetter", defaultValue = "false")
     protected boolean backupGetter;
 
     /**
      * To force reparse of all sources.
      *
-     * @parameter expression="${i18n.force}" default-value="false"
      * @since 1.2
      */
+    @Parameter(property = "i18n.force", defaultValue = "false")
     protected boolean force;
 
     private SortedProperties result;
@@ -229,8 +221,7 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
                               entry.getFoudFiles() + " files)");
             }
 
-            for (int i = 0, max = files.length; i < max; i++) {
-                String file1 = files[i];
+            for (String file1 : files) {
                 String fileName = entry.getBasedir().getAbsolutePath() +
                                   File.separator + file1;
                 File file = new File(fileName);

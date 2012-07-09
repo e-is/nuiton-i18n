@@ -110,7 +110,7 @@
            projectversion='${project.version}'
            platform='${project.platform}'
            projectid='${project.projectId}'
-           scm='${project.scm.connection}'
+           scm='${project.scm.developerConnection}'
            scmwebeditorenabled='${project.scmwebeditorEnabled}'
            scmwebeditorurl='${project.scmwebeditorUrl}'
            siteSourcesType='${project.siteSourcesType}'

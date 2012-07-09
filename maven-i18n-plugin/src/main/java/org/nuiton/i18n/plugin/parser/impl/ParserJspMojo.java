@@ -26,6 +26,9 @@
 package org.nuiton.i18n.plugin.parser.impl;
 
 import org.apache.commons.lang.StringUtils;
+import org.apache.maven.plugins.annotations.LifecyclePhase;
+import org.apache.maven.plugins.annotations.Mojo;
+import org.apache.maven.plugins.annotations.Parameter;
 import org.nuiton.i18n.plugin.parser.I18nSourceEntry;
 import org.nuiton.i18n.plugin.parser.SourceEntry;
 import org.nuiton.io.FileUpdater;
@@ -47,26 +50,29 @@ import java.io.IOException;
  * phase, otherwise all files will be considered as uptodate.
  *
  * @author tchemit <chemit@codelutin.com>
- * @goal parserJsp
- * @phase generate-resources
  * @since 2.0
  */
+@Mojo(name = "parserJsp", defaultPhase = LifecyclePhase.GENERATE_RESOURCES)
 public class ParserJspMojo extends AbstractParserXmlMojo {
 
     /**
      * Root directory of the default entry.
      *
-     * @parameter expression="${i18n.defaultBasedir}" default-value="${basedir}/src/main/webapp"
-     * @required
+     * @since 2.0
      */
+    @Parameter(property = "i18n.defaultBasedir", defaultValue = "${basedir}/src/main/webapp", required = true)
     protected File defaultBasedir;
 
     /**
      * Default included files to process (ant-like expression).
+     * <p/>
+     * <strong>Note:</strong> default value is **\/**.jsp
      *
-     * @parameter expression="${i18n.defaultIncludes}" default-value="**\/**.jsp"
+     * @since 2.0
      */
-    protected String defaultIncludes;
+//    @Parameter(property = "i18n.defaultIncludes", defaultValue = "**\\/**.jsp", required = true)
+    @Parameter(property = "i18n.defaultIncludes")
+    protected String defaultIncludes = "**\\/**.jsp";
 
     /**
      * Defines the core rules file used to detect i18n keys in jsp files.
@@ -74,26 +80,26 @@ public class ParserJspMojo extends AbstractParserXmlMojo {
      * <b>Note :</b> If you do not want to use it, set it to empty and fill the
      * {@link #userRulesFiles} parameter.
      *
-     * @parameter expression="${i18n.coreRuleFile}"
      * @since 2.0
      */
+    @Parameter(property = "i18n.coreRuleFile")
     protected String coreRuleFile;
 
     /**
      * Defines the file name of the getter where to put detected i18n keys
      * while getter phase.
      *
-     * @parameter expression="${i18n.outputGetter}" default-value="jsp.getter"
      * @since 2.0
      */
+    @Parameter(property = "i18n.outputGetter", defaultValue = "jsp.getter", required = true)
     protected String outputGetter;
 
     /**
      * Where to generated temporary processed files.
      *
-     * @parameter expression="${i18n.workdir}" default-value="${basedir}/target/i18n-workdir"
      * @since 2.0
      */
+    @Parameter(property = "i18n.workdir", defaultValue = "${basedir}/target/i18n-workdir", required = true)
     protected File workdir;
 
     @Override

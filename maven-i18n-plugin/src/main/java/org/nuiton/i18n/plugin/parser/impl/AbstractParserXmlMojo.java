@@ -28,6 +28,7 @@ package org.nuiton.i18n.plugin.parser.impl;
 import org.apache.commons.lang.StringUtils;
 import org.apache.maven.plugin.MojoFailureException;
 import org.apache.maven.plugin.logging.Log;
+import org.apache.maven.plugins.annotations.Parameter;
 import org.nuiton.i18n.plugin.parser.AbstractFileParser;
 import org.nuiton.i18n.plugin.parser.AbstractI18nParserMojo;
 import org.nuiton.i18n.plugin.parser.FileParser;
@@ -86,9 +87,9 @@ public abstract class AbstractParserXmlMojo extends AbstractI18nParserMojo {
      * <b>Note : </b> If the {@code coreRulesFile} is not defined, then you must
      * fill this parameter.
      *
-     * @parameter
      * @since 2.0
      */
+    @Parameter
     protected String[] userRulesFiles;
 
     /**
@@ -101,9 +102,9 @@ public abstract class AbstractParserXmlMojo extends AbstractI18nParserMojo {
      * &lt;/namespaces&gt;
      * </pre>
      *
-     * @parameter
      * @since 2.0
      */
+    @Parameter
     protected Map<String, String> namespaces;
 
     protected abstract String getCoreRuleFile();
