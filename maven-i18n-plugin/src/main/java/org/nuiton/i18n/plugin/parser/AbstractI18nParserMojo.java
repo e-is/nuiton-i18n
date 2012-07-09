@@ -207,7 +207,7 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
 
             if (skip) {
                 if (!silent && verbose) {
-                    getLog().info("skip - " + entry.getSkipMessage());
+                    getLog().info("skip [" + entry + "] - " + entry.getSkipMessage());
                 }
                 continue;
             }

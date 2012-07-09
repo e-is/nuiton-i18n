@@ -55,6 +55,8 @@ import java.io.IOException;
 @Mojo(name = "parserJsp", defaultPhase = LifecyclePhase.GENERATE_RESOURCES)
 public class ParserJspMojo extends AbstractParserXmlMojo {
 
+    public static final String DEFAULT_INCLUDES = "**/*.jsp";
+
     /**
      * Root directory of the default entry.
      *
@@ -66,13 +68,12 @@ public class ParserJspMojo extends AbstractParserXmlMojo {
     /**
      * Default included files to process (ant-like expression).
      * <p/>
-     * <strong>Note:</strong> default value is **\/**.jsp
+     * <strong>Note:</strong> default value is **\/*.jsp
      *
      * @since 2.0
      */
-//    @Parameter(property = "i18n.defaultIncludes", defaultValue = "**\\/**.jsp", required = true)
-    @Parameter(property = "i18n.defaultIncludes")
-    protected String defaultIncludes = "**\\/**.jsp";
+    @Parameter(property = "i18n.defaultIncludes", defaultValue = DEFAULT_INCLUDES, required = true)
+    protected String defaultIncludes;
 
     /**
      * Defines the core rules file used to detect i18n keys in jsp files.

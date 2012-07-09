@@ -54,19 +54,21 @@ import java.net.URLConnection;
 @Mojo(name = "parserValidation", defaultPhase = LifecyclePhase.GENERATE_RESOURCES)
 public class ParserValidationMojo extends AbstractParserXmlMojo {
 
+    public static final String DEFAULT_INCLUDES = "**/*-validation.xml";
+
     final URL xworksResource = getClass().getResource("/xwork-validator-1.0.2.dtd");
 
     /** Root directory of the default entry. */
     @Parameter(property = "i18n.defaultBasedir", defaultValue = "${basedir}/src/main/resources", required = true)
     protected File defaultBasedir;
 
-    /** Default included files to process (ant-like expression).
-     *
+    /**
+     * Default included files to process (ant-like expression).
+     * <p/>
      * <strong>Note:</strong> default value is **\/**-validation.xml
-     * */
-//    @Parameter(property = "i18n.defaultIncludes", defaultValue = "**\\/**-validation.xml", required = true)
-    @Parameter(property = "i18n.defaultIncludes")
-    protected String defaultIncludes ="**\\/**-validation.xml";
+     */
+    @Parameter(property = "i18n.defaultIncludes", defaultValue = DEFAULT_INCLUDES, required = true)
+    protected String defaultIncludes;
 
     /**
      * Defines the core rules file used to detect i18n keys in xml validation
@@ -175,7 +177,7 @@ public class ParserValidationMojo extends AbstractParserXmlMojo {
         return new EntityResolver() {
 
             public static final String XWORK_PUBLIC_ID =
-                    "-//OpenSymphony Group//XWork Validator 1.0.2//EN";
+                    "-//Apache Struts//XWork Validator 1.0.3//EN";
 
             boolean useLocal = useLocalResolver;
 

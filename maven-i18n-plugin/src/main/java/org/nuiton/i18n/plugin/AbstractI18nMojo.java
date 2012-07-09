@@ -80,7 +80,7 @@ public abstract class AbstractI18nMojo extends AbstractPlugin implements PluginW
     protected String bundles;
 
     /** Directory where to find project i18n files. */
-    @Parameter(property = "i18n.src", defaultValue = "\"${basedir}/src/main/resources/i18n", required = true)
+    @Parameter(property = "i18n.src", defaultValue = "${basedir}/src/main/resources/i18n", required = true)
     protected File src;
 
     /** Directory where to generate i18n files. */

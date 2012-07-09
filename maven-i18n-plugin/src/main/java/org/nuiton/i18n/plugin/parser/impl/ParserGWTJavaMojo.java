@@ -63,6 +63,8 @@ import java.util.Set;
 @Mojo(name = "parserGWTJava", defaultPhase = LifecyclePhase.GENERATE_RESOURCES)
 public class ParserGWTJavaMojo extends AbstractI18nParserMojo {
 
+    public static final String DEFAULT_INCLUDES = "**/*.java";
+
     /** Root directory of the default entry. */
     @Parameter(property = "i18n.defaultBasedir", defaultValue = "${basedir}/src/main/java")
     protected File defaultBasedir;
@@ -72,9 +74,8 @@ public class ParserGWTJavaMojo extends AbstractI18nParserMojo {
      * <p/>
      * <strong>Note:</strong> default value is **\/*.java
      */
-//    @Parameter(property = "i18n.defaultIncludes", defaultValue = "**\\/*.java", required = true)
-    @Parameter(property = "i18n.defaultIncludes")
-    protected String defaultIncludes = "**\\/*.java";
+    @Parameter(property = "i18n.defaultIncludes", defaultValue = DEFAULT_INCLUDES, required = true)
+    protected String defaultIncludes;
 
     /**
      * Defines the file name of the getter where to put detected i18n keys

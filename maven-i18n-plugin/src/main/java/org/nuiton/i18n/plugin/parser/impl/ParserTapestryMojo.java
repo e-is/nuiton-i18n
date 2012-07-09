@@ -61,6 +61,8 @@ import java.util.Set;
 @Mojo(name = "parserTapestry", defaultPhase = LifecyclePhase.GENERATE_RESOURCES)
 public class ParserTapestryMojo extends AbstractI18nParserMojo {
 
+    public static final String DEFAULT_INCLUDES = "**/*.tml";
+
     /**
      * Root directory of the default entry.
      *
@@ -76,9 +78,8 @@ public class ParserTapestryMojo extends AbstractI18nParserMojo {
      *
      * @since 2.1
      */
-//    @Parameter(property = "i18n.defaultIncludes", defaultValue = "**\\/*.tml", required = true)
-    @Parameter(property = "i18n.defaultIncludes")
-    protected String defaultIncludes ="**\\/*.tml";
+    @Parameter(property = "i18n.defaultIncludes", defaultValue = DEFAULT_INCLUDES, required = true)
+    protected String defaultIncludes;
 
     /**
      * Defines the file name of the getter where to put detected i18n keys
