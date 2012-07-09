@@ -25,12 +25,14 @@ import org.apache.commons.logging.LogFactory;
 import org.nuiton.i18n.I18n;
 import org.nuiton.i18n.editor.ui.I18nEditorUI;
 import org.nuiton.i18n.editor.ui.I18nEditorUIHandler;
+import org.nuiton.i18n.init.DefaultI18nInitializer;
 import org.nuiton.util.StringUtil;
 
 import javax.swing.SwingUtilities;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.Date;
+import java.util.Locale;
 
 import static org.nuiton.i18n.I18n._;
 
@@ -56,6 +58,8 @@ public class I18nEditor {
 
         startingTime = System.nanoTime();
         log.info("I18nEditor start at " + new Date() + " args: " + Arrays.toString(args));
+
+        I18n.init(new DefaultI18nInitializer("nuiton-i18n-editor-i18n"), Locale.getDefault());
 
         try {
 
@@ -135,7 +139,7 @@ public class I18nEditor {
         config.parse(args);
 
         // init i18n
-        I18n.init(null, config.getLocale());
+        I18n.init(new DefaultI18nInitializer("nuiton-i18n-editor-i18n"), config.getLocale());
 
         log.info(_("i18neditor.message.config.loaded", config.getVersion()));
 

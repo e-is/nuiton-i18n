@@ -26,13 +26,16 @@
         implements='jaxx.runtime.swing.wizard.WizardStepUI&lt;ProjectStep, ProjectUIModel&gt;'>
 
 <import>
-static org.nuiton.i18n.I18n.n_
 org.nuiton.i18n.editor.I18nEditorContext
 org.nuiton.i18n.editor.I18nEditorConfig
 org.nuiton.i18n.editor.ui.I18nEditorUIHandler
 org.nuiton.i18n.editor.ui.project.ProjectStep
 org.nuiton.i18n.editor.ui.project.ProjectUIModel
+javax.swing.border.LineBorder
+javax.swing.JLabel
+java.awt.Color
 
+static org.nuiton.i18n.I18n.n_
 static org.nuiton.i18n.I18n._
 </import>
 
