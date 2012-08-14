@@ -33,7 +33,7 @@
   <parent>
     <groupId>org.nuiton</groupId>
     <artifactId>mavenpom4redmineAndCentral</artifactId>
-    <version>3.3.5</version>
+    <version>3.3.6</version>
   </parent>
 
   <artifactId>i18n</artifactId>
@@ -154,7 +154,13 @@
         <groupId>org.apache.maven.plugin-tools</groupId>
         <artifactId>maven-plugin-annotations</artifactId>
         <version>${pluginPluginVersion}</version>
-        <scope>compile</scope>
+        <scope>provided</scope>
+      </dependency>
+
+      <dependency>
+        <groupId>org.apache.struts.xwork</groupId>
+        <artifactId>xwork-core</artifactId>
+        <version>2.3.4</version>
       </dependency>
 
       <!-- FIXME si on ne le rajoute pas, on se retrouve avec la version 1.1 qui ne convient pas -->

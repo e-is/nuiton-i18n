@@ -37,6 +37,7 @@ import org.nuiton.io.SortedProperties;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
+import org.xml.sax.SAXException;
 
 import javax.xml.namespace.NamespaceContext;
 import javax.xml.parsers.DocumentBuilder;
@@ -385,7 +386,7 @@ public abstract class AbstractParserXmlMojo extends AbstractI18nParserMojo {
                 if (verbose) {
                     getLog().info("Start parsing file " + fileToProcess);
                 }
-                Document doc = builder.parse(fileToProcess.getAbsolutePath());
+                Document doc = fileToDocument(fileToProcess);
                 XPathExpression expression = xpath.compile(rules);
                 NodeList list = (NodeList)
                         expression.evaluate(doc, XPathConstants.NODESET);
@@ -410,6 +411,10 @@ public abstract class AbstractParserXmlMojo extends AbstractI18nParserMojo {
                 setTouched(true);
                 registerKey(key);
             }
+        }
+
+        protected Document fileToDocument(File fileToProcess) throws SAXException, IOException {
+            return builder.parse(fileToProcess.getAbsolutePath());
         }
     }
 }

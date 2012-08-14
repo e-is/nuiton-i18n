@@ -97,6 +97,12 @@
       <artifactId>maven-plugin-annotations</artifactId>
     </dependency>
 
+    <!-- pour parser les fichiers de validation -->
+    <dependency>
+      <groupId>org.apache.struts.xwork</groupId>
+      <artifactId>xwork-core</artifactId>
+    </dependency>
+
     <!-- FIXME si on ne le rajoute pas, on se retrouve avec la version 1.1 qui ne convient pas -->
     <dependency>
       <groupId>org.codehaus.plexus</groupId>

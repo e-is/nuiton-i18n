@@ -25,6 +25,8 @@
 
 package org.nuiton.i18n.plugin.parser.impl;
 
+import com.opensymphony.xwork2.util.DomHelper;
+import org.apache.commons.io.FileUtils;
 import org.apache.maven.plugins.annotations.LifecyclePhase;
 import org.apache.maven.plugins.annotations.Mojo;
 import org.apache.maven.plugins.annotations.Parameter;
@@ -32,16 +34,16 @@ import org.nuiton.i18n.plugin.parser.I18nSourceEntry;
 import org.nuiton.i18n.plugin.parser.SourceEntry;
 import org.nuiton.io.FileUpdater;
 import org.nuiton.io.MirroredFileUpdater;
-import org.xml.sax.EntityResolver;
+import org.w3c.dom.Document;
 import org.xml.sax.InputSource;
+import org.xml.sax.SAXException;
 
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.xpath.XPath;
 import java.io.File;
 import java.io.IOException;
-import java.net.SocketTimeoutException;
-import java.net.URL;
-import java.net.URLConnection;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Find i18n keys from xworks xml validation files.
@@ -55,8 +57,6 @@ import java.net.URLConnection;
 public class ParserValidationMojo extends AbstractParserXmlMojo {
 
     public static final String DEFAULT_INCLUDES = "**/*-validation.xml";
-
-    final URL xworksResource = getClass().getResource("/xwork-validator-1.0.2.dtd");
 
     /** Root directory of the default entry. */
     @Parameter(property = "i18n.defaultBasedir", defaultValue = "${basedir}/src/main/resources", required = true)
@@ -83,7 +83,7 @@ public class ParserValidationMojo extends AbstractParserXmlMojo {
     protected String coreRuleFile;
 
     /**
-     * Always use the local xowrks dtd to increase performance.
+     * Always use the local xworks dtd to increase performance.
      *
      * @since 1.6.0
      */
@@ -98,6 +98,16 @@ public class ParserValidationMojo extends AbstractParserXmlMojo {
      */
     @Parameter(property = "i18n.outputGetter", defaultValue = "validation.getter", required = true)
     protected String outputGetter;
+
+    private Map<String, String> dtdMappings;
+
+    public ParserValidationMojo() {
+
+        dtdMappings = new HashMap<String, String>();
+        dtdMappings.put("-//Apache Struts//XWork Validator 1.0//EN", "xwork-validator-1.0.dtd");
+        dtdMappings.put("-//Apache Struts//XWork Validator 1.0.2//EN", "xwork-validator-1.0.2.dtd");
+        dtdMappings.put("-//Apache Struts//XWork Validator 1.0.3//EN", "xwork-validator-1.0.3.dtd");
+    }
 
 
     @Override
@@ -141,9 +151,6 @@ public class ParserValidationMojo extends AbstractParserXmlMojo {
     protected XmlFileParser newXmlFileParser(final XPath xpath,
                                              final DocumentBuilder builder) {
 
-        // add cached entity resolver
-        builder.setEntityResolver(getEntityResolver());
-
         return new XmlFileParser(getLog(),
                                  encoding,
                                  oldParser,
@@ -153,6 +160,14 @@ public class ParserValidationMojo extends AbstractParserXmlMojo {
                                  builder,
                                  namespaces,
                                  isVerbose()) {
+
+            @Override
+            protected Document fileToDocument(File fileToProcess) throws SAXException, IOException {
+                InputSource in = new InputSource(FileUtils.openInputStream(fileToProcess));
+                Document doc = DomHelper.parse(in, dtdMappings);
+                return doc;
+            }
+
             @Override
             public String extract(String i18nString) {
                 String s = null;
@@ -172,50 +187,4 @@ public class ParserValidationMojo extends AbstractParserXmlMojo {
         };
     }
 
-    protected EntityResolver getEntityResolver() {
-
-        return new EntityResolver() {
-
-            public static final String XWORK_PUBLIC_ID =
-                    "-//Apache Struts//XWork Validator 1.0.3//EN";
-
-            boolean useLocal = useLocalResolver;
-
-            @Override
-            public InputSource resolveEntity(String publicId,
-                                             String systemId) throws IOException {
-                if (getLog().isDebugEnabled()) {
-                    getLog().debug("publicID:" + publicId + ", systemId:" +
-                                   systemId);
-                }
-                if (XWORK_PUBLIC_ID.equals(publicId)) {
-                    if (!useLocal) {
-                        URL uri = new URL(systemId);
-                        if (verbose) {
-                            getLog().info("try to connect to " + uri);
-                        }
-                        URLConnection openConnection = uri.openConnection();
-                        openConnection.setUseCaches(true);
-                        openConnection.setConnectTimeout(1000);
-                        try {
-                            openConnection.connect();
-                            return new InputSource(
-                                    openConnection.getInputStream());
-                        } catch (SocketTimeoutException e) {
-                            useLocal = true;
-                        } catch (IOException e) {
-                            useLocal = true;
-                        }
-                    }
-
-                    // use directly local resource
-                    InputSource inputSource =
-                            new InputSource(xworksResource.openStream());
-                    return inputSource;
-                }
-                // use the default behaviour
-                return null;
-            }
-        };
-    }
 }
