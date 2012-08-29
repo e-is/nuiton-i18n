@@ -99,19 +99,16 @@ public class Struts2JspFileParserTest {
 
         line = "key=\"key22\"   label='%{getText(\"i18n.key2\")}'/>   ";
         parseLine(file, line, "i18n.key2");
-    }
-
-    @Test
-    public void getKeys2() throws IOException {
-
-        String line;
-        File file = new File("getKeys2");
 
         line = "<s:text name=\"i18n.key3\"/>";
         parseLine(file, line, "i18n.key3");
 
         line = "<s:text key='i18n.key4'/>";
         parseLine(file, line, "i18n.key4");
+
+        line = "key=\"key52\"   label=\"%{getText('i18n.key5')}\"/>   ";
+        parseLine(file, line, "i18n.key5");
+
     }
 
     protected void parseLine(File f, String line, String... expectedKeys) throws IOException {

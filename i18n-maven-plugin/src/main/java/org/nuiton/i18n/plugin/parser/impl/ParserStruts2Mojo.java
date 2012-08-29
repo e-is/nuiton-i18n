@@ -134,7 +134,7 @@ public class ParserStruts2Mojo extends AbstractI18nParserMojo {
          * @since 2.5
          */
         protected final Pattern i18nPattern =
-                Pattern.compile("(?:%\\{getText\\(\\\"|text name=\\\"|key=\\\")(.*?)\"|(?:text\\s*name='|key=')(.*?)'");
+                Pattern.compile("(?:%\\{getText\\(\\\"|text name=\\\"|key=\\\")(.*?)\"|(?:%\\{getText\\('|text\\s*name='|key=')(.*?)'");
 
         public Struts2JspFileParser(Log log,
                                     String encoding,
