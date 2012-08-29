@@ -93,7 +93,7 @@
     <!-- main class in jar -->
     <maven.jar.main.class>org.nuiton.i18n.editor.I18nEditor</maven.jar.main.class>
 
-    <jaxxVersion>2.5.1-SNAPSHOT</jaxxVersion>
+    <jaxxVersion>2.5.5</jaxxVersion>
     <nuitonUtilsVersion>1.2</nuitonUtilsVersion>
 
     <!-- default license to use  -->
