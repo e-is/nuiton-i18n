@@ -43,7 +43,6 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.LineNumberReader;
-import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -132,13 +131,10 @@ public class ParserStruts2Mojo extends AbstractI18nParserMojo {
         /**
          * Pattern used to detect i18n keys.
          *
-         * @since 2.3
+         * @since 2.5
          */
         protected final Pattern i18nPattern =
-                Pattern.compile("(?:%\\{getText\\(\\\"|text name=\\\"|key=\\\")(.*?)\"");
-
-        protected final Pattern i18nPattern2 =
-                Pattern.compile("(?:text\\s*name='|key=')(.*?)'");
+                Pattern.compile("(?:%\\{getText\\(\\\"|text name=\\\"|key=\\\")(.*?)\"|(?:text\\s*name='|key=')(.*?)'");
 
         public Struts2JspFileParser(Log log,
                                     String encoding,
@@ -178,33 +174,16 @@ public class ParserStruts2Mojo extends AbstractI18nParserMojo {
 
             Matcher matcher = i18nPattern.matcher(line);
 
-            boolean match = false;
             while (matcher.find()) {
-                match = true;
                 String key = matcher.group(1);
+                if (key == null) {
+                    key = matcher.group(2);
+                }
                 if (getLog().isDebugEnabled()) {
                     getLog().debug(file.getName() + " detected key = " + key);
                 }
                 // register key
                 registerKey(key);
-            }
-
-            if (!match) {
-
-                // try with second pattern
-                matcher = i18nPattern2.matcher(line);
-
-                while (matcher.find()) {
-                    String key = matcher.group(1);
-                    if (getLog().isDebugEnabled()) {
-                        getLog().debug(file.getName() + " detected key = " + key);
-                    }
-//                    // one key found in file, so file is marked as touched
-//                    setTouched(true);
-
-                    // register key
-                    registerKey(key);
-                }
             }
         }
     }
