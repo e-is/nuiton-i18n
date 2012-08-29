@@ -33,7 +33,7 @@
   <parent>
     <groupId>org.nuiton</groupId>
     <artifactId>mavenpom4redmineAndCentral</artifactId>
-    <version>3.3.6</version>
+    <version>3.3.7-SNAPSHOT</version>
   </parent>
 
   <artifactId>i18n</artifactId>
@@ -42,8 +42,6 @@
   <modules>
     <module>nuiton-i18n</module>
     <module>i18n-maven-plugin</module>
-    <!--<module>ant-i18n-task</module>-->
-    <!--module>nuiton-i18n-editor</module-->
   </modules>
 
   <dependencyManagement>
