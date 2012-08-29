@@ -77,6 +77,16 @@ Quoi de neuf dans la version 2.5
   Cela permet de limiter les clefs entrantes (ce qui est nécessaire pour le
   parseur struts2...)
 
+* Permettre de générer un fichier csv avec toutes les traductions d'un bundle
+
+  Cela peut aider grandement à compléter les traduction à partir des
+  traductions complètes d'une langue.
+
+  Pour utiliser cette fonctionnalité, il suffit d'ajouter à la ligne de
+  commande <-Di18n.generateCsvFile> lors de l'execution du mojo <bundle>.
+
+  See {{{http://nuiton.org/issues/2291}Evolution #2291: Generate a csv file with all translations for all locales in a csv file in bundle mojo}}.
+
 Quoi de neuf dans la version 2.4
 
 * Meilleure utilisation des encodings

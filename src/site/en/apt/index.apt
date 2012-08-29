@@ -75,6 +75,14 @@ What's new in 2.5 version
 
   This permits to limit incoming keys by a regex.
 
+* Can generate a csv file from the generated bundle for all locales.
+
+  This can help people to translate missing keys.
+
+  To use this just add *-Di18n.generateCsvFile* on the bundle mojo.
+
+  See {{{http://nuiton.org/issues/2291}Evolution #2291: Generate a csv file with all translations for all locales in a csv file in bundle mojo}}.
+
 What's new in 2.4 version
 
 * Better usage of encodings
@@ -108,14 +116,6 @@ What's new in 2.4 version
   Note that at runtime time translations can not be swapped froma syntax to
   another one, using a different syntax from the one used by translations will
   not work properly. 
-
-What's new in 2.5 version
-
-* Plugin module renamed to i18n-maven-plugin.
-
-  the i18n maven plugin was renamed from <maven-i18n-plugin> to <i18n-maven-plugin>.
-
-  Think to update your poms.
 
 What's new in 2.3 version
 

@@ -147,7 +147,7 @@ public abstract class AbstractMakeI18nBundleMojo extends AbstractI18nBundleMojo 
 
     /**
      * The definitive directory where to generate the bundles (includes the
-     * package of bunlde).
+     * package of bundle).
      *
      * @since 2.3.2
      */

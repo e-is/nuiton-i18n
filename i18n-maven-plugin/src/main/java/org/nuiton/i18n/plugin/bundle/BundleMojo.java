@@ -25,6 +25,7 @@
 
 package org.nuiton.i18n.plugin.bundle;
 
+import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang.StringUtils;
 import org.apache.maven.plugin.MojoExecutionException;
 import org.apache.maven.plugins.annotations.Component;
@@ -39,18 +40,23 @@ import org.nuiton.i18n.init.DefaultI18nInitializer;
 import org.nuiton.io.SortedProperties;
 import org.nuiton.plugin.PluginHelper;
 
+import java.io.BufferedWriter;
 import java.io.File;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.net.URL;
 import java.nio.charset.Charset;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Properties;
+import java.util.Set;
 
 /**
  * Generate an aggregate i18n bundle for all dependencies of the project.
@@ -86,6 +92,36 @@ public class BundleMojo extends AbstractMakeI18nBundleMojo {
      */
     @Parameter(property = "i18n.generateDefinitionFile", defaultValue = "true")
     protected boolean generateDefinitionFile;
+
+    /**
+     * A flag to generate the i18n csv file wich contains all translation for
+     * all locales.
+     * <p/>
+     * Useful to translate from a language to another one.
+     *
+     * @since 2.5
+     */
+    @Parameter(property = "i18n.generateCsvFile", defaultValue = "false")
+    protected boolean generateCsvFile;
+
+    /**
+     * Location of the csv file to generate if parameter
+     * {@link #generateCsvFile} is on.
+     *
+     * @since 2.5
+     */
+    @Parameter(property = "i18n.bundleCsvFile",
+               defaultValue = "${basedir}/target/${project.artifactId}-i18n.csv")
+    protected File bundleCsvFile;
+
+    /**
+     * Char separator used when generating the csf bundle file if parameter
+     * {@link #generateCsvFile} is on.
+     *
+     * @since 2.5
+     */
+    @Parameter(property = "i18n.bundleCsvSeparator", defaultValue = "\t")
+    protected String bundleCsvSeparator;
 
     /**
      * Converter used to change format of bundles.
@@ -242,6 +278,11 @@ public class BundleMojo extends AbstractMakeI18nBundleMojo {
 
             generateDefinitionFile(version, bundleDico);
         }
+
+        if (generateCsvFile) {
+            generateCsvFile();
+        }
+
         if (!silent && verbose) {
             getLog().info("done in " +
                           PluginHelper.convertTime(t00, System.nanoTime()));
@@ -301,6 +342,71 @@ public class BundleMojo extends AbstractMakeI18nBundleMojo {
         for (Entry<Object, Object> entry : properties.entrySet()) {
             String convertedValue = converter.convert((String) entry.getValue());
             properties.setProperty((String) entry.getKey(), convertedValue);
+        }
+    }
+
+    /**
+     * Generates a csv file with all translations.
+     * <p/>
+     * First column is key, second is first locale translation, ...
+     *
+     * @throws IOException if any IO problem while the copy.
+     * @since 2.5
+     */
+    protected void generateCsvFile() throws IOException {
+
+        if (!bundleCsvFile.exists()) {
+            createNewFile(bundleCsvFile);
+        }
+
+        Set<String> allKeys = new HashSet<String>();
+        Map<Locale, SortedProperties> bundlesByLocale =
+                new LinkedHashMap<Locale, SortedProperties>();
+        for (Locale locale : locales) {
+            File bundleFile = getBundleFile(outputFolder,
+                                            bundleOutputName,
+                                            locale,
+                                            false
+            );
+
+            SortedProperties properties = new SortedProperties(bundleOutputEncoding);
+            properties.load(bundleFile);
+            for (Object o : properties.keySet()) {
+                allKeys.add((String) o);
+            }
+            bundlesByLocale.put(locale, properties);
+        }
+        List<String> keys = new ArrayList<String>(allKeys);
+        Collections.sort(keys);
+
+        BufferedWriter writer = new BufferedWriter(new FileWriter(bundleCsvFile));
+        try {
+            // add header line
+            StringBuilder builder = new StringBuilder("Key");
+            for (Locale locale : locales) {
+                builder.append(bundleCsvSeparator).append(locale.getCountry());
+            }
+            writer.write(builder.toString());
+
+            // for each key get all translations for all
+            for (String key : keys) {
+                writer.newLine();
+                builder = new StringBuilder(key);
+                for (Locale locale : locales) {
+                    SortedProperties properties = bundlesByLocale.get(locale);
+                    Object value = properties.get(key);
+                    builder.append(bundleCsvSeparator);
+                    builder.append(value == null ? "" : value);
+                }
+                writer.write(builder.toString());
+            }
+            writer.close();
+        } finally {
+            IOUtils.closeQuietly(writer);
+        }
+
+        if (!isSilent()) {
+            getLog().info("Generate csv bundle file at " + bundleCsvFile);
         }
     }
 
