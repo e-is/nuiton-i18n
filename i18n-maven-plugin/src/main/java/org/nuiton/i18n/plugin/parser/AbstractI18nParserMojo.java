@@ -34,6 +34,7 @@ import org.nuiton.plugin.PluginHelper;
 import java.io.File;
 import java.io.IOException;
 import java.util.List;
+import java.util.regex.Pattern;
 
 /**
  * Abstract implementation for parsing goal.
@@ -55,10 +56,11 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
     protected abstract File getDefaultBasedir();
 
     /**
+     * @param acceptPattern optional pattern to accept incoming keys
      * @return a new file parser to be used in the parser consumer parserExecutor
      * @since 1.2
      */
-    public abstract FileParser newFileParser();
+    public abstract FileParser newFileParser(Pattern acceptPattern);
 
     /**
      * @param entry the incoming source entry to attach to the file updater
@@ -107,6 +109,18 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
      */
     @Parameter(property = "i18n.force", defaultValue = "false")
     protected boolean force;
+
+    /**
+     * A regex pattern to accept incoming keys.
+     *
+     * Only incoming keys which match the pattern will be kept.
+     *
+     * @since 2.5
+     */
+    @Parameter(property = "i18n.acceptKeyFormat")
+    protected String acceptKeyFormat;
+
+    protected Pattern acceptPattern;
 
     private SortedProperties result;
 
@@ -158,6 +172,10 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
                                   e.getSpecificGoal());
                 }
             }
+        }
+
+        if (acceptKeyFormat != null) {
+            acceptPattern = Pattern.compile(acceptKeyFormat);
         }
 
         parserExecutor = new ParserExecutor(this);
@@ -225,7 +243,7 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
                 String fileName = entry.getBasedir().getAbsolutePath() +
                                   File.separator + file1;
                 File file = new File(fileName);
-                parserExecutor.addFile(newFileParser(), file);
+                parserExecutor.addFile(newFileParser(acceptPattern), file);
             }
         }
 

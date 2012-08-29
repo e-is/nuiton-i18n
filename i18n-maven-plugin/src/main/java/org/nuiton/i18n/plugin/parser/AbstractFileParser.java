@@ -30,7 +30,8 @@ import org.nuiton.io.SortedProperties;
 
 import java.io.File;
 import java.io.IOException;
-
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * A abstract implementation of a {@link FileParser} with no logic.
@@ -53,15 +54,19 @@ public abstract class AbstractFileParser implements FileParser {
 
     private final String encoding;
 
+    protected final Pattern acceptKeyPattern;
+
     protected AbstractFileParser(Log log,
                                  String encoding,
                                  SortedProperties oldParser,
+                                 Pattern acceptKeyPattern,
                                  boolean showTouchedFiles) {
         this.log = log;
         this.oldParser = oldParser;
         this.showTouchedFiles = showTouchedFiles;
         this.encoding = encoding;
         result = new SortedProperties(encoding);
+        this.acceptKeyPattern = acceptKeyPattern;
     }
 
     public boolean isShowTouchedFiles() {
@@ -104,6 +109,13 @@ public abstract class AbstractFileParser implements FileParser {
      * @param key the i18n key to register
      */
     protected void registerKey(String key) {
+        if (acceptKeyPattern != null) {
+            Matcher matcher = acceptKeyPattern.matcher(key);
+            if (!matcher.matches()) {
+                return;
+            }
+        }
+
         Object value = oldParser.get(key);
         if (value == null) {
             // nouvelle clef du parser, on utilise la clef comme valeur
@@ -111,6 +123,9 @@ public abstract class AbstractFileParser implements FileParser {
         }
         // register result
         getResult().put(key, value);
+
+        // one key found in file, so file is marked as touched
+        setTouched(true);
 
         //old code with event
 //        String keyModified = key;

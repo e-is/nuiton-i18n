@@ -108,6 +108,7 @@ public class ParserXmlUserMojo extends AbstractParserXmlMojo {
         XmlFileParser fileParser = new XmlFileParser(getLog(),
                                                      encoding,
                                                      oldParser,
+                                                     acceptPattern,
                                                      showTouchedFiles,
                                                      rules,
                                                      xpath,

@@ -45,7 +45,9 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.LineNumberReader;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
+import java.util.regex.Pattern;
 
 /**
  * To detect from GWT java files new I18n keys, says content of patterns :
@@ -142,11 +144,12 @@ public class ParserGWTJavaMojo extends AbstractI18nParserMojo {
     }
 
     @Override
-    public FileParser newFileParser() {
+    public FileParser newFileParser(Pattern acceptPattern) {
 
         return new GWTJavaFileParser(getLog(),
                                      encoding,
                                      oldParser,
+                                     acceptPattern,
                                      isShowTouchedFiles()
         );
     }
@@ -157,8 +160,9 @@ public class ParserGWTJavaMojo extends AbstractI18nParserMojo {
         public GWTJavaFileParser(Log log,
                                  String encoding,
                                  SortedProperties oldParser,
+                                 Pattern acceptKeyPattern,
                                  boolean showTouchedFiles) {
-            super(log, encoding, oldParser, showTouchedFiles);
+            super(log, encoding, oldParser, acceptKeyPattern,showTouchedFiles);
         }
 
 
@@ -218,8 +222,8 @@ public class ParserGWTJavaMojo extends AbstractI18nParserMojo {
                 return;
             }
 
-            // one key found in file, so file is marked as touched
-            setTouched(true);
+//            // one key found in file, so file is marked as touched
+//            setTouched(true);
             // Found a i18n key, register it.
             if (getLog().isDebugEnabled()) {
                 getLog().debug(file.getName() + " detected key = " + key);

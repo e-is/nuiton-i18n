@@ -44,6 +44,7 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.LineNumberReader;
+import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -108,11 +109,12 @@ public class ParserJavaMojo extends AbstractI18nParserMojo {
     }
 
     @Override
-    public FileParser newFileParser() {
+    public FileParser newFileParser(Pattern acceptPattern) {
 
         return new JavaFileParser(getLog(),
                                   encoding,
                                   oldParser,
+                                  acceptPattern,
                                   isShowTouchedFiles()
         );
     }
@@ -130,8 +132,9 @@ public class ParserJavaMojo extends AbstractI18nParserMojo {
         public JavaFileParser(Log log,
                               String encoding,
                               SortedProperties oldParser,
+                              Pattern acceptKeyPattern,
                               boolean showTouchedFiles) {
-            super(log, encoding, oldParser, showTouchedFiles);
+            super(log, encoding, oldParser, acceptKeyPattern, showTouchedFiles);
         }
 
         public Pattern getI18nPattern() {
@@ -170,8 +173,8 @@ public class ParserJavaMojo extends AbstractI18nParserMojo {
                 if (getLog().isDebugEnabled()) {
                     getLog().debug(file.getName() + " detected key = " + key);
                 }
-                // one key found in file, so file is marked as touched
-                setTouched(true);
+//                // one key found in file, so file is marked as touched
+//                setTouched(true);
 
                 // register key
                 registerKey(key);

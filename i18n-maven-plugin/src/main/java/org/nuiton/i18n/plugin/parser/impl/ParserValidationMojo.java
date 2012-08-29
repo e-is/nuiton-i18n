@@ -154,6 +154,7 @@ public class ParserValidationMojo extends AbstractParserXmlMojo {
         return new XmlFileParser(getLog(),
                                  encoding,
                                  oldParser,
+                                 acceptPattern,
                                  showTouchedFiles,
                                  rules,
                                  xpath,

@@ -60,6 +60,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
+import java.util.regex.Pattern;
 
 /**
  * Abstract xml parser mojo.
@@ -166,7 +167,7 @@ public abstract class AbstractParserXmlMojo extends AbstractI18nParserMojo {
     }
 
     @Override
-    public final FileParser newFileParser() {
+    public final FileParser newFileParser(Pattern acceptPattern) {
 
         DocumentBuilder builder;
         try {
@@ -312,13 +313,14 @@ public abstract class AbstractParserXmlMojo extends AbstractI18nParserMojo {
         public XmlFileParser(Log log,
                              String encoding,
                              SortedProperties oldParser,
+                             Pattern acceptKeyPattern,
                              boolean showTouchedFiles,
                              String rules,
                              XPath xpath,
                              DocumentBuilder builder,
                              Map<String, String> namespaces,
                              boolean verbose) {
-            super(log, encoding, oldParser, showTouchedFiles);
+            super(log, encoding, oldParser, acceptKeyPattern, showTouchedFiles);
             this.xpath = xpath;
             this.rules = rules;
             this.builder = builder;
@@ -408,7 +410,7 @@ public abstract class AbstractParserXmlMojo extends AbstractI18nParserMojo {
 
             key = extract(key);
             if (key != null) {
-                setTouched(true);
+//                setTouched(true);
                 registerKey(key);
             }
         }

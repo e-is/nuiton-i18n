@@ -64,6 +64,7 @@ public class JavaFileParserTest {
                 log,
                 ENCODING,
                 oldParser,
+                null,
                 false) {
             @Override
             protected void registerKey(String key) {
