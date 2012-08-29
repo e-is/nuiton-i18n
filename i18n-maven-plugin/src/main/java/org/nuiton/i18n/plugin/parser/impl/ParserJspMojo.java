@@ -51,6 +51,7 @@ import java.io.IOException;
  *
  * @author tchemit <chemit@codelutin.com>
  * @since 2.0
+ * @deprecated since 2.5, hard to maintain jsp as valid xml docs. Will be removed soon
  */
 @Mojo(name = "parserJsp", defaultPhase = LifecyclePhase.GENERATE_RESOURCES)
 public class ParserJspMojo extends AbstractParserXmlMojo {
@@ -161,6 +162,7 @@ public class ParserJspMojo extends AbstractParserXmlMojo {
         return new XmlFileParser(getLog(),
                                  encoding,
                                  oldParser,
+                                 acceptPattern,
                                  showTouchedFiles,
                                  rules,
                                  xpath,

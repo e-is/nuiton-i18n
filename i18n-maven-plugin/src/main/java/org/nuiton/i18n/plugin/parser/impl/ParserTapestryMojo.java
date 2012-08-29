@@ -46,6 +46,7 @@ import java.io.InputStreamReader;
 import java.io.LineNumberReader;
 import java.util.HashSet;
 import java.util.Set;
+import java.util.regex.Pattern;
 
 /**
  * To parse Tapestry templates to detect new I18n keys, says content of patterns :
@@ -57,6 +58,7 @@ import java.util.Set;
  *
  * @author tchemit <chemit@codelutin.com>
  * @since 2.1
+ * @deprecated since 2.5, Not very usefull, since not very efficient, will be removed soon.
  */
 @Mojo(name = "parserTapestry", defaultPhase = LifecyclePhase.GENERATE_RESOURCES)
 public class ParserTapestryMojo extends AbstractI18nParserMojo {
@@ -73,7 +75,7 @@ public class ParserTapestryMojo extends AbstractI18nParserMojo {
 
     /**
      * Default included files to process (ant-like expression).
-     *
+     * <p/>
      * <strong>Note:</strong> default value is **\/*.tml
      *
      * @since 2.1
@@ -146,11 +148,12 @@ public class ParserTapestryMojo extends AbstractI18nParserMojo {
     }
 
     @Override
-    public FileParser newFileParser() {
+    public FileParser newFileParser(Pattern acceptPattern) {
 
         return new TapestryFileParser(getLog(),
                                       encoding,
                                       oldParser,
+                                      acceptPattern,
                                       isShowTouchedFiles()
         );
     }
@@ -161,8 +164,9 @@ public class ParserTapestryMojo extends AbstractI18nParserMojo {
         public TapestryFileParser(Log log,
                                   String encoding,
                                   SortedProperties oldParser,
+                                  Pattern acceptKeyPattern,
                                   boolean showTouchedFiles) {
-            super(log, encoding, oldParser, showTouchedFiles);
+            super(log, encoding, oldParser, acceptKeyPattern, showTouchedFiles);
         }
 
 
@@ -222,8 +226,8 @@ public class ParserTapestryMojo extends AbstractI18nParserMojo {
                 return;
             }
 
-            // one key found in file, so file is marked as touched
-            setTouched(true);
+//            // one key found in file, so file is marked as touched
+//            setTouched(true);
             // Found a i18n key, register it.
             if (getLog().isDebugEnabled()) {
                 getLog().debug(file.getName() + " detected key = " + key);
