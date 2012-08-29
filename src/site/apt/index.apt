@@ -58,6 +58,24 @@ Quoi de neuf dans la version 2.5
 
   Pensez à mettre à jour vos pom.
 
+* Ajout d'un parseur pour les jsp de struts2
+
+  Ce nouveau parseur scan les fichier jsp et extrait toutes les clefs
+  contenues dans des attributs text name='xxx' ou label='xxx' ou %{getText("xxx".
+
+  Malheureusement il n'est pas possible de faire mieux que ça et il se peut
+  alors de récupérer trop de clefs. Pour limiter cet effet indésirable il est
+  possible d'utiliser le nouveau paramètre <acceptKeyformat> qui permet de
+  limiter les clefs remontées.
+
+  De toute manière il ne faut pas oublier qu'une bnne pratique est de toujours
+  utiliser un prefixe commun à toutes les clefs de traduction (donc le pattern
+  doit rester simple à écrire).
+
+* Ajout d'un paramètre <acceptKeyFormat> sur les goals de type parser
+
+  Cela permet de limiter les clefs entrantes (ce qui est nécessaire pour le
+  parseur struts2...)
 
 Quoi de neuf dans la version 2.4
 
