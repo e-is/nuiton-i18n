@@ -271,6 +271,7 @@
                   <report>issue-tracking</report>
                   <report>license</report>
                   <report>scm</report>
+                  <report>dependency-info</report>
                   <report>dependencies</report>
                   <report>dependency-convergence</report>
                   <report>plugin-management</report>
