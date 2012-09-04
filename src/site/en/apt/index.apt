@@ -62,7 +62,7 @@ What's new in 2.5 version
 * Add a struts2 jsp parser
 
   this new parseur scan jsp files to extract keys which match these forms:
-  text name='xxx' or label='xxx' or %{getText("xxx".
+  text name='xxx' or label='xxx' or %\{getText("xxx".
 
   Unfortunatly, we can't do better than this, and still we detects too much keys.
   To avoid this problem we had a new paramter (see next section) to restrict

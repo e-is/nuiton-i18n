@@ -61,7 +61,7 @@ Quoi de neuf dans la version 2.5
 * Ajout d'un parseur pour les jsp de struts2
 
   Ce nouveau parseur scan les fichier jsp et extrait toutes les clefs
-  contenues dans des attributs text name='xxx' ou label='xxx' ou %{getText("xxx".
+  contenues dans des attributs text name='xxx' ou label='xxx' ou %\{getText("xxx".
 
   Malheureusement il n'est pas possible de faire mieux que ça et il se peut
   alors de récupérer trop de clefs. Pour limiter cet effet indésirable il est

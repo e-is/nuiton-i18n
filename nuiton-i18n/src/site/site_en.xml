@@ -28,51 +28,36 @@
 
   <bannerLeft>
     <name>${project.name}</name>
-    <href>index.html</href>
+    <href>./index.html</href>
   </bannerLeft>
 
-  <bannerRight>
-    <src>http://www.codelutin.com/images/lutinorange-codelutin.png</src>
-    <href>http://www.codelutin.com</href>
-  </bannerRight>
-
-  <skin>
-    <groupId>org.apache.maven.skins</groupId>
-    <artifactId>maven-fluido-skin</artifactId>
-    <version>1.2.1</version>
-  </skin>
-
-  <custom>
-    <fluidoSkin>
-      <topBarEnabled>true</topBarEnabled>
-      <googleSearch/>
-      <sideBarEnabled>false</sideBarEnabled>
-      <searchEnabled>true</searchEnabled>
-      <sourceLineNumbersEnabled>true</sourceLineNumbersEnabled>
-    </fluidoSkin>
-  </custom>
-
-  <publishDate position="right" format="dd/MM/yyyy"/>
-  <version position="right"/>
-
-  <poweredBy>
-    <logo href="http://maven.apache.org" name="Maven"
-          img="${project.url}/images/logos/maven-feather.png"/>
-  </poweredBy>
-
   <body>
+
+    <head>
+      <script type="text/javascript"
+              src="http://maven-site.chorem.org/public/js/mavenpom-site.js">
+      </script>
+
+      <link rel="stylesheet" type="text/css"
+            href="http://maven-site.chorem.org/public/css/mavenpom-site.css"/>
+    </head>
 
     <breadcrumbs>
       <item name="${project.name}" href="index.html"/>
     </breadcrumbs>
 
-    <links>
+    <!--links>
       <item name="[fr" href="../index.html"/>
-      <item name="en]" href="index.html"/>
-    </links>
+      <item name="en]" href="./index.html"/>
+    </links-->
 
     <menu name="Project Parent">
-        <item name="I18n" href="../../en/index.html"/>
+      <item name="I18n" href="../../en/index.html"/>
+    </menu>
+
+    <menu name="Language">
+      <item name="Version Française" href="../index.html"/>
+      <item name="English Version" href="./index.html"/>
     </menu>
 
     <menu name="User">
@@ -94,10 +79,6 @@
     <menu ref="reports"/>
 
     <footer>
-
-      <script type="text/javascript"
-              src="http://maven-site.nuiton.org/public/js/maven-site-nuiton.org.js">
-      </script>
 
       <div id='projectMetas'
            projectversion='${project.version}'

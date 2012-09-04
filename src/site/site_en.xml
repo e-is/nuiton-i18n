@@ -39,14 +39,14 @@
   <skin>
     <groupId>org.apache.maven.skins</groupId>
     <artifactId>maven-fluido-skin</artifactId>
-    <version>1.2.1</version>
+    <version>1.3.0</version>
   </skin>
 
   <custom>
     <fluidoSkin>
-      <topBarEnabled>true</topBarEnabled>
+      <topBarEnabled>false</topBarEnabled>
       <googleSearch/>
-      <sideBarEnabled>false</sideBarEnabled>
+      <sideBarEnabled>true</sideBarEnabled>
       <searchEnabled>true</searchEnabled>
       <sourceLineNumbersEnabled>true</sourceLineNumbersEnabled>
     </fluidoSkin>
@@ -62,13 +62,22 @@
 
   <body>
 
+    <head>
+      <script type="text/javascript"
+              src="http://maven-site.chorem.org/public/js/mavenpom-site.js">
+      </script>
+
+      <link rel="stylesheet" type="text/css"
+            href="http://maven-site.chorem.org/public/css/mavenpom-site.css"/>
+    </head>
+
     <breadcrumbs>
       <item name="${project.name}" href="index.html"/>
     </breadcrumbs>
 
     <menu name="Language">
-      <item name="French" href="../index.html"/>
-      <item name="English" href="index.html"/>
+      <item name="Version Française" href="../index.html"/>
+      <item name="English Version" href="./index.html"/>
     </menu>
 
     <links>
@@ -96,19 +105,17 @@
       <item name="Extend Initializer" href="extendInitializer.html"/>
     </menu>
 
-    <menu name="Modules">
+    <menu ref="modules"/>
+
+    <!--menu name="Modules">
       <item name="I18n :: Api" href="../nuiton-i18n/en/index.html"/>
       <item name="I18n :: Maven Plugin"
             href="../maven-i18n-plugin/en/index.html"/>
-    </menu>
+    </menu-->
 
     <menu ref="reports"/>
 
     <footer>
-
-      <script type="text/javascript"
-              src="http://maven-site.nuiton.org/public/js/maven-site-nuiton.org.js">
-      </script>
 
       <div id='projectMetas'
            projectversion='${project.version}'
