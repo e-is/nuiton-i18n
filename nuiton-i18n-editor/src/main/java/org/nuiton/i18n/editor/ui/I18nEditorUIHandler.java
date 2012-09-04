@@ -526,7 +526,7 @@ public class I18nEditorUIHandler {
 
         ConfigUIModel model = builder.flushModel();
 
-        ConfigUIHelper configUIHelper = new ConfigUIHelper(null);
+        ConfigUIHelper configUIHelper = new ConfigUIHelper(context.getConfig());
         ConfigUI configUI = configUIHelper.buildUI(ui, "default");
 //                context, model, "i18neditor.config.category.ui");
 
