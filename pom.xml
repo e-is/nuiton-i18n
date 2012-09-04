@@ -232,7 +232,6 @@
 
       <modules>
         <module>nuiton-i18n-editor</module>
-        <module>ant-i18n-task</module>
       </modules>
     </profile>
 
