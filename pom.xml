@@ -199,8 +199,7 @@
     <projectId>i18n</projectId>
 
     <processorVersion>1.2.1</processorVersion>
-    <helperPluginVersion>1.4</helperPluginVersion>
-    
+
     <!--Multilanguage maven-site -->
     <locales>fr,en</locales>
 
