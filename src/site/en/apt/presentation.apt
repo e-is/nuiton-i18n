@@ -22,6 +22,11 @@
 ~~ <http://www.gnu.org/licenses/lgpl-3.0.html>.
 ~~ #L%
 ~~~
+
+   ---
+Presentation
+   ---
+
 Presentation
 
   The Nuiton I18n library works quite simply. The string to translate are only

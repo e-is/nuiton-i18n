@@ -22,6 +22,12 @@
 ~~ <http://www.gnu.org/licenses/lgpl-3.0.html>.
 ~~ #L%
 ~~~
+
+   ---
+Tutorial of an application using Nuiton I18n and a library using Nuiton I18n
+itself (use Maven)
+   ---
+
 Tutorial of an application using Nuiton I18n and a library using Nuiton I18n
 itself (use Maven)
 

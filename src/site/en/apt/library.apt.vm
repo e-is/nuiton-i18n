@@ -22,6 +22,11 @@
 ~~ <http://www.gnu.org/licenses/lgpl-3.0.html>.
 ~~ #L%
 ~~~
+
+   ---
+Library using Nuiton I18n tutorial (using Maven)
+   ---
+
 Library using Nuiton I18n tutorial (using Maven)
 
 * Why a different tutorial for a library and a final application ?
