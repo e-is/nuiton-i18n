@@ -1,4 +1,6 @@
 # Règles pour la validation XWorks
 
 //validators/field/field-validator/message
+//validators/field/field-validator/message/@key
 //validators/validator/message
+//validators/validator/message/@key
