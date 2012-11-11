@@ -33,7 +33,7 @@
   <parent>
     <groupId>org.nuiton</groupId>
     <artifactId>mavenpom4redmineAndCentral</artifactId>
-    <version>3.4.3</version>
+    <version>3.4.4-SNAPSHOT</version>
   </parent>
 
   <artifactId>i18n</artifactId>
@@ -137,7 +137,6 @@
     <!-- pour un muli module on doit fixer le projectId -->
     <projectId>i18n</projectId>
 
-    <helperPluginVersion>2.0-SNAPSHOT</helperPluginVersion>
     <processorVersion>1.2.1</processorVersion>
 
     <!--Multilanguage maven-site -->
@@ -225,7 +224,6 @@
         </plugins>
       </reporting>
     </profile>
-
 
   </profiles>
 </project>
