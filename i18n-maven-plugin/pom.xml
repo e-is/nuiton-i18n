@@ -51,7 +51,7 @@
 
     <dependency>
       <groupId>org.nuiton</groupId>
-      <artifactId>helper-maven-plugin</artifactId>
+      <artifactId>helper-maven-plugin-api</artifactId>
     </dependency>
 
     <dependency>
@@ -60,8 +60,8 @@
     </dependency>
 
     <dependency>
-      <groupId>commons-lang</groupId>
-      <artifactId>commons-lang</artifactId>
+      <groupId>org.apache.commons</groupId>
+      <artifactId>commons-lang3</artifactId>
     </dependency>
 
     <dependency>
@@ -213,6 +213,7 @@
                   <report>issue-tracking</report>
                   <report>license</report>
                   <report>scm</report>
+                  <report>dependency-info</report>
                   <report>dependencies</report>
                   <report>dependency-convergence</report>
                   <report>plugin-management</report>
@@ -254,7 +255,7 @@
                 <tagletArtifact>
                   <groupId>org.codehaus.plexus</groupId>
                   <artifactId>plexus-component-javadoc</artifactId>
-                  <version>1.5.5</version>
+                  <version>${plexusComponentJavadocVersion}</version>
                 </tagletArtifact>
               </tagletArtifacts>
             </configuration>
