@@ -154,7 +154,7 @@
     <developerConnection>
       scm:svn:http://svn.nuiton.org/svn/i18n/trunk
     </developerConnection>
-    <url>http://www.nuiton.org/repositories/browse/i18n/trunk</url>
+    <url>http://nuiton.org/projects/i18n/repository/show/trunk</url>
   </scm>
 
   <distributionManagement>
