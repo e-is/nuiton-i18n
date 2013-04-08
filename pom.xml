@@ -37,7 +37,7 @@
   </parent>
 
   <artifactId>i18n</artifactId>
-  <version>2.6-SNAPSHOT</version>
+  <version>2.5.1-SNAPSHOT</version>
 
   <modules>
     <module>nuiton-i18n</module>
