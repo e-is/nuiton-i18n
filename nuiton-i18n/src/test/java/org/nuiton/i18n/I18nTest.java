@@ -26,7 +26,7 @@ package org.nuiton.i18n;
 
 import org.junit.After;
 import org.junit.Assert;
-import org.junit.BeforeClass;
+import org.junit.Before;
 import org.junit.Test;
 import org.nuiton.i18n.format.MessageFormatI18nMessageFormatter;
 import org.nuiton.i18n.init.DefaultI18nInitializer;
@@ -43,10 +43,10 @@ import java.util.Locale;
  */
 public class I18nTest {
 
-    static DefaultI18nInitializer initializer;
+    DefaultI18nInitializer initializer;
 
-    @BeforeClass
-    public static void beforeClass() {
+    @Before
+    public void beforeClass() {
 
         initializer = new DefaultI18nInitializer(
                 I18nStoreTest.class.getSimpleName());
