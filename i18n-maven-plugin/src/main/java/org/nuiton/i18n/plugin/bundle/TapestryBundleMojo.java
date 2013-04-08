@@ -25,6 +25,10 @@
 
 package org.nuiton.i18n.plugin.bundle;
 
+import org.apache.maven.plugins.annotations.Execute;
+import org.apache.maven.plugins.annotations.LifecyclePhase;
+import org.apache.maven.plugins.annotations.Mojo;
+import org.apache.maven.plugins.annotations.ResolutionScope;
 import org.nuiton.i18n.bundle.I18nBundleEntry;
 import org.nuiton.i18n.bundle.I18nBundleUtil;
 import org.nuiton.io.SortedProperties;
@@ -47,16 +51,16 @@ import java.util.Map;
  * (or removed since the {@code bundle} mojo do the same with more options)...
  *
  * @author tchemit <chemit@codelutin.com>
- * @goal tapestry-bundle
- * @phase generate-resources
- * @execute goal=collect-i18n-artifacts
- * @requiresProject true
- * @requiresDependencyResolution runtime
  * @since 1.2
  * @deprecated since 2.4, will not be replaced, use the simple {@code bundle}
  *             goal instead
  */
 @Deprecated
+@Mojo(name = "tapestry-bundle",
+      defaultPhase = LifecyclePhase.GENERATE_RESOURCES,
+      requiresProject = true,
+      requiresDependencyResolution = ResolutionScope.RUNTIME)
+@Execute(goal = "collect-i18n-artifacts")
 public class TapestryBundleMojo extends AbstractMakeI18nBundleMojo {
 
     @Override
