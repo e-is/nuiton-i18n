@@ -115,7 +115,7 @@ public class BundleMojo extends AbstractMakeI18nBundleMojo {
     protected File bundleCsvFile;
 
     /**
-     * Char separator used when generating the csf bundle file if parameter
+     * Char separator used when generating the csv bundle file if parameter
      * {@link #generateCsvFile} is on.
      *
      * @since 2.5
@@ -149,6 +149,10 @@ public class BundleMojo extends AbstractMakeI18nBundleMojo {
         // add root bundle directory as resources of the project
 
         addResourceDir(bundleOutputDir, "**/*.properties");
+
+        if (generateCsvFile) {
+            addResourceDir(bundleOutputDir, "**/*.csv");
+        }
 
         if (StringUtils.isNotEmpty(bundleFormatConverter)) {
 
@@ -395,8 +399,9 @@ public class BundleMojo extends AbstractMakeI18nBundleMojo {
                 for (Locale locale : locales) {
                     SortedProperties properties = bundlesByLocale.get(locale);
                     Object value = properties.get(key);
-                    builder.append(bundleCsvSeparator);
+                    builder.append(bundleCsvSeparator).append("\"");
                     builder.append(value == null ? "" : value);
+                    builder.append("\"");
                 }
                 writer.write(builder.toString());
             }
