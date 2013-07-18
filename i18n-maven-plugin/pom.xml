@@ -21,10 +21,8 @@
   #L%
   -->
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
-
   <modelVersion>4.0.0</modelVersion>
-
-  <!-- ************************************************************* -->
+<!-- ************************************************************* -->
   <!-- *** POM Relationships *************************************** -->
   <!-- ************************************************************* -->
   <parent>
@@ -34,7 +32,19 @@
   </parent>
 
   <groupId>org.nuiton.i18n</groupId>
-  <artifactId>i18n-maven-plugin</artifactId>
+  <artifactId>i18n-maven-plugin</artifactId><!-- ************************************************************* -->
+  <!-- *** Build Settings ****************************************** -->
+  <!-- ************************************************************* -->
+  <packaging>maven-plugin</packaging>
+<!-- ************************************************************* -->
+  <!-- *** Project Information ************************************* -->
+  <!-- ************************************************************* -->
+  <name>I18n :: Maven Plugin</name>
+  <description>
+    Maven plugin to deal with i18n stuff in a project, mainly base on the
+    nuiton-i18n api (but not only).
+  </description>
+  <inceptionYear>2007</inceptionYear>
 
   <dependencies>
 
@@ -135,22 +145,6 @@
 
   </dependencies>
 
-  <!-- ************************************************************* -->
-  <!-- *** Project Information ************************************* -->
-  <!-- ************************************************************* -->
-  <name>I18n :: Maven Plugin</name>
-  <description>
-    Maven plugin to deal with i18n stuff in a project, mainly base on the
-    nuiton-i18n api (but not only).
-  </description>
-  <inceptionYear>2007</inceptionYear>
-
-  <!-- ************************************************************* -->
-  <!-- *** Build Settings ****************************************** -->
-  <!-- ************************************************************* -->
-
-  <packaging>maven-plugin</packaging>
-
   <build>
     <plugins>
 
@@ -184,6 +178,7 @@
 
     </plugins>
   </build>
+
   <profiles>
 
   <!-- perform only on a release stage when using the maven-release-plugin -->
@@ -311,5 +306,4 @@
       </build>
     </profile>
   </profiles>
-
 </project>
