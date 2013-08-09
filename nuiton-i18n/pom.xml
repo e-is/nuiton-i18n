@@ -20,11 +20,11 @@
   <http://www.gnu.org/licenses/lgpl-3.0.html>.
   #L%
   -->
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
-<!-- ************************************************************* -->
-  <!-- *** POM Relationships *************************************** -->
-  <!-- ************************************************************* -->
+
   <parent>
     <groupId>org.nuiton</groupId>
     <artifactId>i18n</artifactId>
@@ -33,15 +33,10 @@
 
   <groupId>org.nuiton.i18n</groupId>
   <artifactId>nuiton-i18n</artifactId>
-<!-- ************************************************************* -->
-  <!-- *** Project Information ************************************* -->
-  <!-- ************************************************************* -->
   <name>I18n :: Api</name>
   <description>Api of i18n system</description>
   <inceptionYear>2004</inceptionYear>
-<!-- ************************************************************* -->
-  <!-- *** Build Settings ****************************************** -->
-  <!-- ************************************************************* -->
+
   <properties>
 
     <!-- extra files to include in release -->
@@ -83,9 +78,7 @@
     </dependency>
 
   </dependencies>
-<!-- ************************************************************* -->
-  <!-- *** Build Environment  ************************************** -->
-  <!-- ************************************************************* -->
+
   <profiles>
 
     <!-- make assemblies at release time -->

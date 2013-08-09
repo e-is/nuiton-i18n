@@ -23,25 +23,20 @@
   <http://www.gnu.org/licenses/lgpl-3.0.html>.
   #L%
   -->
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
-<!-- ************************************************************* -->
-  <!-- *** POM Relationships *************************************** -->
-  <!-- ************************************************************* -->
+
   <parent>
     <groupId>org.nuiton</groupId>
     <artifactId>mavenpom4redmineAndCentral</artifactId>
-    <version>3.4.13</version>
+    <version>4.0</version>
   </parent>
 
   <artifactId>i18n</artifactId>
-  <version>2.5.3-SNAPSHOT</version><!-- ************************************************************* -->
-  <!-- *** Build Settings ****************************************** -->
-  <!-- ************************************************************* -->
+  <version>2.5.3-SNAPSHOT</version>
   <packaging>pom</packaging>
-<!-- ************************************************************* -->
-  <!-- *** Project Information ************************************* -->
-  <!-- ************************************************************* -->
   <name>I18n</name>
   <description>Nuiton i18n tools</description>
   <url>http://maven-site.nuiton.org/i18n</url>
@@ -51,11 +46,7 @@
     <module>nuiton-i18n</module>
     <module>i18n-maven-plugin</module>
   </modules>
-<!-- ************************************************************* -->
-  <!-- *** Build Environment  ************************************** -->
-  <!-- ************************************************************* -->
 
-  <!-- Source control management. -->
   <scm>
     <connection>scm:svn:http://svn.nuiton.org/svn/i18n/trunk</connection>
     <developerConnection>
