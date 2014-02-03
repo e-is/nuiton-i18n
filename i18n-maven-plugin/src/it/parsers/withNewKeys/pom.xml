@@ -89,23 +89,7 @@
               <goal>parserJava</goal>
               <goal>parserGWTJava</goal>
               <goal>parserValidation</goal>
-              <goal>parserTapestry</goal>
             </goals>
-          </execution>
-          <execution>
-            <id>jsp</id>
-            <goals>
-              <goal>parserJsp</goal>
-            </goals>
-            <configuration>
-              <userRulesFiles>
-                <file>${basedir}/src/main/i18n/jsp.rules</file>
-              </userRulesFiles>
-              <namespaces>
-                <s>http://java.sun.com/xml/ns/j2ee/web-jsptaglibrary_2_0.xsd</s>
-                <jsp>http://java.sun.com/JSP/Page</jsp>
-              </namespaces>
-            </configuration>
           </execution>
           <execution>
             <id>first-gen</id>
@@ -120,7 +104,6 @@
               <goal>parserJava</goal>
               <goal>parserGWTJava</goal>
               <goal>parserValidation</goal>
-              <goal>parserTapestry</goal>
               <goal>gen</goal>
             </goals>
             <phase>compile</phase>

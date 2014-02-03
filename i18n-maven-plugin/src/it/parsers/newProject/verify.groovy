@@ -48,12 +48,6 @@ assert checkKeysInFile('target/generated-sources/i18n/java.getter',
 assert checkKeysInFile('target/generated-sources/i18n/validation.getter',
                        ['validationGetter.key1=', 'validationGetter.key2='])
 
-assert checkKeysInFile('target/generated-sources/i18n/jsp.getter',
-                       ['jspGetter.key1=', 'jspGetter.key2='])
-
-assert checkKeysInFile('target/generated-sources/i18n/tapestry.getter',
-                       ['tmlGetter.key1=', 'tmlGetter.key2='])
-
 assert checkKeysInFile('target/generated-sources/i18n/gwt-java.getter',
                        ['gwtJavaGetter.key1=', 'gwtJavaGetter.key2=', 'gwtJavaGetter.key3='])
 
@@ -61,8 +55,6 @@ assert checkKeysInFile('target/generated-sources/i18n/parsers-newProject_fr_FR.p
                        [
                        'javaGetter.key1=', 'javaGetter.key2=', 'javaGetter.key3=',
                        'validationGetter.key1=', 'validationGetter.key2=',
-                       'jspGetter.key1=', 'jspGetter.key2=',
-                       'tmlGetter.key1=', 'tmlGetter.key2=',
                        'gwtJavaGetter.key1=', 'gwtJavaGetter.key2=', 'gwtJavaGetter.key3='
                        ])
 
@@ -70,8 +62,6 @@ assert checkKeysInFile('target/generated-sources/i18n/parsers-newProject_en_GB.p
                        [
                        'javaGetter.key1=', 'javaGetter.key2=', 'javaGetter.key3=',
                        'validationGetter.key1=', 'validationGetter.key2=',
-                       'jspGetter.key1=', 'jspGetter.key2=',
-                       'tmlGetter.key1=', 'tmlGetter.key2=',
                        'gwtJavaGetter.key1=', 'gwtJavaGetter.key2=', 'gwtJavaGetter.key3='
                        ])
 

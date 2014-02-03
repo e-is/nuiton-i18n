@@ -50,12 +50,6 @@ assert checkKeysInFile('target/generated-sources/i18n/java.getter',
 assert checkKeysInFile('target/generated-sources/i18n/validation.getter',
                        ['validationGetter.key1=', 'validationGetter.key2=', 'validationGetter.key3='])
 
-assert checkKeysInFile('target/generated-sources/i18n/jsp.getter',
-                       ['jspGetter.key1=', 'jspGetter.key2='])
-
-assert checkKeysInFile('target/generated-sources/i18n/tapestry.getter',
-                       ['tmlGetter.key1=', 'tmlGetter.key2='])
-
 assert checkKeysInFile('target/generated-sources/i18n/gwt-java.getter',
                        ['gwtJavaGetter.key1=', 'gwtJavaGetter.key2=', 'gwtJavaGetter.key3='])
 
@@ -64,8 +58,6 @@ assert checkKeysInFile('target/generated-sources/i18n/parsers-withNewKeys_fr_FR.
                        'javaGetter.key1=', 'javaGetter.key2=', 'javaGetter.key3=',
                        'javaGetter.old.key1=', 'javaGetter.old.key2=',
                        'validationGetter.key1=', 'validationGetter.key2=', 'validationGetter.key3=',
-                       'jspGetter.key1=', 'jspGetter.key2=',
-                       'tmlGetter.key1=', 'tmlGetter.key2=',
                        'gwtJavaGetter.key1=', 'gwtJavaGetter.key2=', 'gwtJavaGetter.key3='
                        ])
 
@@ -73,72 +65,7 @@ assert checkKeysInFile('target/generated-sources/i18n/parsers-withNewKeys_en_GB.
                        [
                        'javaGetter.key1=', 'javaGetter.key2=', 'javaGetter.key3=',
                        'validationGetter.key1=', 'validationGetter.key2=',
-                       'jspGetter.key1=', 'jspGetter.key2=',
-                       'tmlGetter.key1=', 'tmlGetter.key2=',
                        'gwtJavaGetter.key1=', 'gwtJavaGetter.key2=', 'gwtJavaGetter.key3='
                        ])
-//
-//file = new File(basedir, 'target/generated-sources/i18n/java.getter');
-//assert file.exists();
-//
-//content = file.text;
-////assert content.contains( 'javaGetter.old.key1=' );
-////assert content.contains( 'javaGetter.old.key2=' );
-//assert content.contains( 'javaGetter.key1=' );
-//assert content.contains( 'javaGetter.key2=' );
-//assert content.contains( 'javaGetter.key3=' );
-
-//file = new File(basedir, 'target/generated-sources/i18n/validation.getter');
-//assert file.exists();
-//
-//content = file.text;
-//assert content.contains( 'validationGetter.key1=' );
-//assert content.contains( 'validationGetter.key2=' );
-//assert content.contains( 'validationGetter.key3=' );
-
-//file = new File(basedir, 'target/generated-sources/i18n/jsp.getter');
-//assert file.exists();
-//
-//content = file.text;
-//assert content.contains( 'jspGetter.key1=' );
-//assert content.contains( 'jspGetter.key2=' );
-//
-//
-//file = new File(basedir, 'target/generated-sources/i18n/tapestry.getter');
-//assert file.exists();
-//
-//content = file.text;
-//assert content.contains( 'tmlGetter.key1=' );
-//assert content.contains( 'tmlGetter.key2=' );
-
-//file = new File(basedir, 'target/generated-sources/i18n/gwt-java.getter');
-//assert file.exists();
-//
-//content = file.text;
-//assert content.contains( 'gwtJavaGetter.key1=' );
-//assert content.contains( 'gwtJavaGetter.key2=' );
-//assert content.contains( 'gwtJavaGetter.key3=' );
-
-//file = new File(basedir, 'src/main/resources/i18n/parsers-withNewKeys_fr_FR.properties');
-//assert file.exists();
-//
-//content = file.text;
-//assert content.contains('javaGetter.old.key1=');
-//assert content.contains('javaGetter.old.key2=');
-//assert content.contains('javaGetter.key1=');
-//assert content.contains('javaGetter.key2=');
-//assert content.contains('javaGetter.key3=');
-//assert content.contains('validationGetter.key1=');
-//assert content.contains('validationGetter.key2=');
-//assert content.contains('validationGetter.key3=');
-//assert content.contains('jspGetter.key1=');
-//assert content.contains('jspGetter.key2=');
-//
-//assert content.contains('tmlGetter.key1=');
-//assert content.contains('tmlGetter.key2=');
-//
-//assert content.contains('gwtJavaGetter.key1=');
-//assert content.contains('gwtJavaGetter.key2=');
-//assert content.contains('gwtJavaGetter.key3=');
 
 return true;

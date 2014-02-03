@@ -35,7 +35,7 @@
       <repositories>
         <repository>
           <id>local.central</id>
-          <url>file:///@localRepository@</url>
+          <url>file:///@localRepositoryUrl@</url>
           <releases>
             <enabled>true</enabled>
           </releases>
@@ -47,7 +47,7 @@
       <pluginRepositories>
         <pluginRepository>
           <id>local.central</id>
-          <url>file:///@localRepository@</url>
+          <url>file:///@localRepositoryUrl@</url>
           <releases>
             <enabled>true</enabled>
           </releases>
