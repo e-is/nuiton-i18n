@@ -24,6 +24,7 @@
  */
 package org.nuiton.i18n.plugin.parser.impl;
 
+import org.apache.commons.io.FileUtils;
 import org.apache.maven.plugin.logging.SystemStreamLog;
 import org.junit.After;
 import org.junit.Assert;
@@ -84,61 +85,145 @@ public class JavaFileParserTest {
     @Test
     public void getKeys() throws IOException {
 
-        File file = new File("getKeys");
-        String line;
+        String classContent = "" +
+                              "package org.nuiton.i18n;" +
+                              "import org.nuiton.i18n.I18n;" +
+                              "import static org.nuiton.i18n.I18n.t;" +
+                              "class TestFuctionN {" +
+                              "String key = I18n.t(\"a\");" +
+                              "String key2 = org.nuiton.i18n.t(\"b\");" +
+                              "String key3 = t(\"c\");" +
+                              "String key4 = t(" +
+                              "\"d\");" +
+                              "String key5 = tt(\"e\");" +
+                              "String t(String n) { return null; }" +
+                              "}";
 
-        line = "_(\"myKey\");";
-        parseLine(file, line, "myKey");
+        File file = new File(FileUtils.getTempDirectory(), "getKeys");
+        FileUtils.write(file, classContent);
 
-        line = "_(\"MyKey\"   ";
-        parseLine(file, line, "MyKey");
+//        String line;
 
-        line = " blabla  _(\"myKey2\");";
-        parseLine(file, line, "myKey2");
+//        line = "n(\"a\");";
+        parseLine(file, new String[]{"e"}, "a", "b", "c", "d");
 
-        line = " blabla  \n somewhere else..." +
-               "_(\"myKey3\");";
-        parseLine(file, line, "myKey3");
+//        File file = new File("getKeys");
+//        String line;
+//
+//        line = "t(\"myKey\");";
+//        parseLine(file, line, "myKey");
+//
+//        line = "t(\"MyKey\"   ";
+//        parseLine(file, line, "MyKey");
+//
+//        line = " blabla  t(\"myKey2\");";
+//        parseLine(file, line, "myKey2");
+//
+//        line = " blabla  \n somewhere else..." +
+//               "t(\"myKey3\");";
+//        parseLine(file, line, "myKey3");
     }
 
     @Test
     public void getKeys2() throws IOException {
 
-        String line;
-        File file = new File("getKeys2");
+        String classContent = "" +
+                              "package org.nuiton.i18n;" +
+                              "import org.nuiton.i18n.I18n;" +
+                              "import static org.nuiton.i18n.I18n.n;" +
+                              "class TestFuctionN {" +
+                              "String key = I18n.n(\"a\");" +
+                              "String key2 = org.nuiton.i18n.n(\"b\");" +
+                              "String key3 = n(\"c\");" +
+                              "String key4 = n(" +
+                              "\"d\");" +
+                              "String key5 = nn(\"e\");" +
+                              "String nn(String n) { return null; }" +
+                              "}";
 
-        line = "n_(\"myKey\");";
-        parseLine(file, line, "myKey");
+        File file = new File(FileUtils.getTempDirectory(), "getKeys2");
+        FileUtils.write(file, classContent);
 
-        line = "n_(\"MyKey\"   ";
-        parseLine(file, line, "MyKey");
+//        String line;
 
-        line = " blabla  n_(\"myKey2\");";
-        parseLine(file, line, "myKey2");
+//        line = "n(\"a\");";
+        parseLine(file, new String[]{"e"}, "a", "b", "c", "d");
 
-        line = " blabla  \n somewhere else..." +
-               "n_(\"myKey3\");";
-        parseLine(file, line, "myKey3");
+//        line = ".n(\"b\");";
+//        parseLine(file, line, "b");
+//
+//        line = " n(\"c\");";
+//        parseLine(file, line, "c");
+//
+//        line = "aan(\"d\");";
+//        parseBadLine(file, line, "d");
+//
+//        line = "aa n(\"e\");";
+//        parseLine(file, line, "e");
+//
+//        line = "n(\"f\"   ";
+//        parseLine(file, line, "f");
+//
+//        line = " blabla  n(\"g\");";
+//        parseLine(file, line, "g");
+//
+//        line = " blabla  \n somewhere else..." +
+//               "n(\"h\");";
+//        parseLine(file, line, "h");
     }
 
     @Test
     public void getKeys3() throws IOException {
 
-        String line;
-        File file = new File("getKeys3");
+        String classContent = "" +
+                              "package org.nuiton.i18n;" +
+                              "import org.nuiton.i18n.I18n;" +
+                              "import java.util.Locale;" +
+                              "import static org.nuiton.i18n.I18n.l;" +
+                              "import static java.util.Locale.UK;" +
+                              "class TestFuctionN {" +
+                              "String key = I18n.l(Locale.UK, \"a\");" +
+                              "/*FIXME Can't detect this String key = I18n.l(UK, \"aa\");*/" +
+                              "String key2 = org.nuiton.i18n.l(Locale.UK, \"b\");" +
+                              "String key3 = l(Locale.UK, \"c\");" +
+                              "String key4 = l(Locale.UK, " +
+                              "\"d\");" +
+                              "String key5 = ll(java.util.Locale.UK, \"e\");" +
+                              "String t(String n) { return null; }" +
+                              "}";
 
-        line = "l_(Locale.UK, \"myKey\");";
-        parseLine(file, line, "myKey");
+        File file = new File(FileUtils.getTempDirectory(), "getKeys3");
+        FileUtils.write(file, classContent);
 
-        line = "l_(        Locale.UK ,                    \"MyKey\"";
-        parseLine(file, line, "MyKey");
+//        String line;
 
-        line = " blabla  l_(Locale.UK, \"myKey2\");";
-        parseLine(file, line, "myKey2");
+//        line = "n(\"a\");";
+        parseLine(file, new String[]{"e", "aa"}, "a", "b", "c", "d");
 
-        line = " blabla  \n somewhere else..." +
-               "l_(Locale.UK, \"myKey3\");";
-        parseLine(file, line, "myKey3");
+//        String line;
+//        File file = new File("getKeys3");
+//
+//        line = "l(Locale.UK, \"myKey\");";
+//        parseLine(file, line, "myKey");
+//
+//        line = ".l(Locale.UK, \"myKey\");";
+//        parseLine(file, line, "myKey");
+//
+//        line = " l(Locale.UK, \"myKey\");";
+//        parseLine(file, line, "myKey");
+//
+//        line = "al(Locale.UK, \"myKey\");";
+//        parseBadLine(file, line, "myKey");
+//
+//        line = "l(        Locale.UK ,                    \"MyKey\"";
+//        parseLine(file, line, "MyKey");
+//
+//        line = " blabla  l(Locale.UK, \"myKey2\");";
+//        parseLine(file, line, "myKey2");
+//
+//        line = " blabla  \n somewhere else..." +
+//               "l(Locale.UK, \"myKey3\");";
+//        parseLine(file, line, "myKey3");
     }
 
     protected void parseLine(File f, String line, String... expectedKeys) throws IOException {
@@ -148,6 +233,34 @@ public class JavaFileParserTest {
             Assert.assertTrue("Key " + expectedKey +
                               " was expected from line " + line,
                               detectedKeys.contains(expectedKey));
+        }
+    }
+
+    protected void parseLine(File f, String[] notExpectedKeys, String... expectedKeys) throws IOException {
+        parser.parseFile(f);
+
+        for (String expectedKey : expectedKeys) {
+
+            Assert.assertTrue("Key " + expectedKey +
+                              " was expected from file " + f,
+                              detectedKeys.contains(expectedKey));
+        }
+
+        for (String expectedKey : notExpectedKeys) {
+
+            Assert.assertFalse("Key " + expectedKey +
+                               " was NOT expected from file " + f,
+                               detectedKeys.contains(expectedKey));
+        }
+    }
+
+    protected void parseBadLine(File f, String line, String... expectedKeys) throws IOException {
+        parser.parseLine(f, line);
+        for (String expectedKey : expectedKeys) {
+
+            Assert.assertFalse("Key " + expectedKey +
+                               " was not expected from line " + line,
+                               detectedKeys.contains(expectedKey));
         }
     }
 }

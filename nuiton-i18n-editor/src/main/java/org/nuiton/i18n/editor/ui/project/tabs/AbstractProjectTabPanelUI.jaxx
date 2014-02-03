@@ -35,8 +35,8 @@ javax.swing.border.LineBorder
 javax.swing.JLabel
 java.awt.Color
 
-static org.nuiton.i18n.I18n.n_
-static org.nuiton.i18n.I18n._
+static n
+static t
 </import>
 
     <script><![CDATA[

@@ -67,7 +67,7 @@ public class I18nTest {
         // pas de traduction possible car l'initialiser n'est pas bon :)
 
         expected = "key.with.param";
-        actual = I18n._("key.with.param");
+        actual = I18n.t("key.with.param");
         Assert.assertEquals(expected, actual);
 
     }
@@ -82,10 +82,10 @@ public class I18nTest {
         // pas de traduction possible car l'initialiser n'est pas bon :)
 
         expected = "key.with.param";
-        actual = I18n.l_(Locale.FRANCE, "key.with.param");
+        actual = I18n.l(Locale.FRANCE, "key.with.param");
         Assert.assertEquals(expected, actual);
 
-        actual = I18n.l_(Locale.UK, "key.with.param");
+        actual = I18n.l(Locale.UK, "key.with.param");
         Assert.assertEquals(expected, actual);
 
     }
@@ -112,7 +112,7 @@ public class I18nTest {
         I18n.init(initializer, Locale.JAPAN);
 
         Assert.assertNotNull(I18n.store.resolver.getEncoding());
-        Assert.assertEquals("最初の", I18n._("key.one"));
+        Assert.assertEquals("最初の", I18n.t("key.one"));
     }
 
     @Test
@@ -127,11 +127,11 @@ public class I18nTest {
 //        I18n.getStore().setLanguage(Locale.FRANCE);
 
         expected = "Clé avec %s";
-        actual = I18n._("key.with.param");
+        actual = I18n.t("key.with.param");
         Assert.assertEquals(expected, actual);
 
         expected = "Clé avec param";
-        actual = I18n._("key.with.param", "param");
+        actual = I18n.t("key.with.param", "param");
         Assert.assertEquals(expected, actual);
 
         // passage en anglais
@@ -140,11 +140,11 @@ public class I18nTest {
 //        I18n.getStore().setLanguage(Locale.UK);
 
         expected = "Key with %s";
-        actual = I18n._("key.with.param");
+        actual = I18n.t("key.with.param");
         Assert.assertEquals(expected, actual);
 
         expected = "Key with param";
-        actual = I18n._("key.with.param", "param");
+        actual = I18n.t("key.with.param", "param");
         Assert.assertEquals(expected, actual);
 
         // passage langue inconnue
@@ -153,11 +153,11 @@ public class I18nTest {
 //        I18n.getStore().setLanguage(Locale.CHINA);
 
         expected = "key.with.param";
-        actual = I18n._("key.with.param");
+        actual = I18n.t("key.with.param");
         Assert.assertEquals(expected, actual);
 
         expected = "key.with.param";
-        actual = I18n._("key.with.param", "param");
+        actual = I18n.t("key.with.param", "param");
         Assert.assertEquals(expected, actual);
     }
 
@@ -172,11 +172,11 @@ public class I18nTest {
         I18n.init(initializer, null);
 
         expected = "Clé avec %s";
-        actual = I18n.l_(Locale.FRANCE, "key.with.param");
+        actual = I18n.l(Locale.FRANCE, "key.with.param");
         Assert.assertEquals(expected, actual);
 
         expected = "Clé avec param";
-        actual = I18n.l_(Locale.FRANCE, "key.with.param", "param");
+        actual = I18n.l(Locale.FRANCE, "key.with.param", "param");
         Assert.assertEquals(expected, actual);
 
         // en anglais
@@ -184,21 +184,21 @@ public class I18nTest {
 //        I18n.getStore().setLanguage(Locale.UK);
 
         expected = "Key with %s";
-        actual = I18n.l_(Locale.UK, "key.with.param");
+        actual = I18n.l(Locale.UK, "key.with.param");
         Assert.assertEquals(expected, actual);
 
         expected = "Key with param";
-        actual = I18n.l_(Locale.UK, "key.with.param", "param");
+        actual = I18n.l(Locale.UK, "key.with.param", "param");
         Assert.assertEquals(expected, actual);
 
         // dans une langue inconnue
 
         expected = "key.with.param";
-        actual = I18n.l_(Locale.CHINA, "key.with.param");
+        actual = I18n.l(Locale.CHINA, "key.with.param");
         Assert.assertEquals(expected, actual);
 
         expected = "key.with.param";
-        actual = I18n.l_(Locale.CHINA, "key.with.param", "param");
+        actual = I18n.l(Locale.CHINA, "key.with.param", "param");
         Assert.assertEquals(expected, actual);
     }
 
@@ -211,15 +211,15 @@ public class I18nTest {
         Date date = new GregorianCalendar(2011, 4, 5).getTime();
 
         String expected = "Key with 05-May-2011";
-        String actual = I18n.l_(Locale.UK, "key.with.date", date);
+        String actual = I18n.l(Locale.UK, "key.with.date", date);
         Assert.assertEquals(expected, actual);
 
         expected = "とキー 2011/05/05";
-        actual = I18n.l_(Locale.JAPAN, "key.with.date", date);
+        actual = I18n.l(Locale.JAPAN, "key.with.date", date);
         Assert.assertEquals(expected, actual);
 
         expected = "Clé avec 5 mai 2011";
-        actual = I18n.l_(Locale.FRANCE, "key.with.date", date);
+        actual = I18n.l(Locale.FRANCE, "key.with.date", date);
         Assert.assertEquals(expected, actual);
     }
 
@@ -232,7 +232,7 @@ public class I18nTest {
         I18n.init(initializer, Locale.FRANCE);
 
         String key = "youhou";
-        String text = I18n._(key);
+        String text = I18n.t(key);
         Assert.assertNotNull(text);
         Assert.assertEquals(key, text);
 
@@ -241,10 +241,10 @@ public class I18nTest {
         initializer.setMissingKeyReturnNull(true);
         I18n.init(initializer, Locale.FRANCE);
 
-        text = I18n._(key);
+        text = I18n.t(key);
         Assert.assertNull(text);
 
-        text = I18n._(key, 123);
+        text = I18n.t(key, 123);
         Assert.assertNull(text);
     }
 

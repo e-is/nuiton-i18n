@@ -29,7 +29,7 @@ jaxx.runtime.SwingUtil
 
 org.nuiton.i18n.editor.I18nEditorContext
 
-static org.nuiton.i18n.I18n._
+static t
     </import>
 
     <!-- la locale -->

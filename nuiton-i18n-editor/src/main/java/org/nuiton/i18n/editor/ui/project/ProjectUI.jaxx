@@ -55,8 +55,8 @@ javax.swing.JComponent
 java.awt.event.MouseAdapter
 java.awt.event.MouseEvent
 
-static org.nuiton.i18n.I18n.n_
-static org.nuiton.i18n.I18n._
+static n
+static t
 </import>
 
     <script><![CDATA[

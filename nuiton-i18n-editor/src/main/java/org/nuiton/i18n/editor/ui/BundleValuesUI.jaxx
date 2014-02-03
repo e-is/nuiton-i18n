@@ -35,7 +35,7 @@ org.nuiton.i18n.editor.ui.project.ProjectUIModel
 org.nuiton.i18n.editor.project.I18nProject
 org.nuiton.i18n.editor.project.AbstractI18nProject
 
-static org.nuiton.i18n.I18n._
+static t
 </import>
 
     <!-- les locales -->

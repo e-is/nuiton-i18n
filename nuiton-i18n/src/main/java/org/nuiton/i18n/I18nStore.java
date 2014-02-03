@@ -80,7 +80,7 @@ public class I18nStore {
      * Obtain the current language setted in the store.
      * <p/>
      * This language is used for all translations without locale information
-     * (says the method {@link I18n#_(String, Object...)}).
+     * (says the method {@link I18n#t(String, Object...)}).
      *
      * @return the current language or {@code null} if none is defined
      * @since 2.1
@@ -93,7 +93,7 @@ public class I18nStore {
      * Obtain the current locale setted in the store.
      * <p/>
      * This locale is coming from the current language and is used for all
-     * translations without locale information (says the method {@link I18n#_(String, Object...)}.
+     * translations without locale information (says the method {@link I18n#t(String, Object...)}.
      *
      * @return the current locale or {@code null} if no current language is setted
      * @since 2.1

@@ -181,7 +181,7 @@ finale ?
 -------------------------------------------------------------------------------
 package org.myOrganisation.myLibrary;
 
-import static org.nuiton.i18n.I18n._;
+import static org.nuiton.i18n.I18n.t;
 
 public class myLibrary {
 

@@ -32,8 +32,8 @@ package org.nuiton.i18n;
  */
 public interface MessageConstants {
 
-    String MESSAGE_1 = I18n._("message1");
+    String MESSAGE_1 = I18n.t("message1");
 
-    String MESSAGE_2 = I18n._("message2");
+    String MESSAGE_2 = I18n.t("message2");
 
 }

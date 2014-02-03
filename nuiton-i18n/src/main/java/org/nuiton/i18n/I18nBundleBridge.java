@@ -49,7 +49,7 @@ public class I18nBundleBridge extends ResourceBundle {
 
     @Override
     public Object handleGetObject(String key) {
-        return I18n._(key);
+        return I18n.t(key);
     }
 
 }

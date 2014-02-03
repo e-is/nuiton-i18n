@@ -59,13 +59,13 @@ public class I18nTest {
         I18n.setDefaultLocale(Locale.FRANCE);
 
         expected = FRENCH_HELLO;
-        actual = I18n._(I18n_KEY);
+        actual = I18n.t(I18n_KEY);
         Assert.assertEquals(expected, actual);
 
         I18n.setDefaultLocale(Locale.ENGLISH);
 
         expected = ENGLISH_HELLO;
-        actual = I18n._(I18n_KEY);
+        actual = I18n.t(I18n_KEY);
         Assert.assertEquals(expected, actual);
     }
 
@@ -75,11 +75,11 @@ public class I18nTest {
         String expected, actual;
 
         expected = FRENCH_HELLO;
-        actual = I18n.l_(Locale.FRANCE, I18n_KEY);
+        actual = I18n.l(Locale.FRANCE, I18n_KEY);
         Assert.assertEquals(expected, actual);
 
         expected = ENGLISH_HELLO;
-        actual = I18n.l_(Locale.UK, I18n_KEY);
+        actual = I18n.l(Locale.UK, I18n_KEY);
         Assert.assertEquals(expected, actual);
 
     }

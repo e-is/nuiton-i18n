@@ -46,7 +46,7 @@ import java.util.Locale;
  * the translation support with the init(String language) or init(String
  * language, String country), init(Localelocale) static methods in your main, (
  * eg: I18n.init("fr","FR") ) <li> call the translate static method for each
- * sentence, ( eg: I18n.l_("hello you !") ) <li> create a resource file for each
+ * sentence, ( eg: I18n.l("hello you !") ) <li> create a resource file for each
  * language following the naming convention given in the
  * java.util.ResourceBundle javadoc and translate all the sentence. </ul>
  *
@@ -153,7 +153,7 @@ public class I18n {
 
     /**
      * Sets the default locale used by I18n for the method
-     * {@link I18n#_(String, Object...)}.     *
+     * {@link I18n#t(String, Object...)}.     *
      * <p/>
      * As a side effect, it will also set this locale is the default locale in
      * the system (says the method {@link Locale#getDefault()} will return the
@@ -175,7 +175,7 @@ public class I18n {
     /**
      * Obtain the default locale setted in I18n. This very locale is used in
      * translation when no locale information is given
-     * (says in method {@link I18n#_(String, Object...)}.
+     * (says in method {@link I18n#t(String, Object...)}.
      * <p/>
      * <b>Note :</b> The I18n system must have been initialized by one of the
      * {@code init} method.
@@ -255,7 +255,7 @@ public class I18n {
      *         sinon.
      * @since 2.1
      */
-    public static String l_(Locale locale, String message, Object... args) {
+    public static String l(Locale locale, String message, Object... args) {
 
         checkInit();
 
@@ -286,7 +286,7 @@ public class I18n {
             } catch (Exception zzz) {
                 if (log.isWarnEnabled()) {
                     log.warn(
-                            _("nuitonutil.error.i18n.untranslated.message", message),
+                            t("nuitonutil.error.i18n.untranslated.message", message),
                             zzz);
                 }
                 return applyFilter(message);
@@ -302,7 +302,7 @@ public class I18n {
      * @return la traduction si possible ou la chaine passee en parametre
      *         sinon.
      */
-    public static String _(String message, Object... args) {
+    public static String t(String message, Object... args) {
 
         // if the key to translate is null, just return null
         if (message == null) {
@@ -313,7 +313,7 @@ public class I18n {
         Locale locale = getDefaultLocale();
 
         // translate with this locale
-        String result = l_(locale, message, args);
+        String result = l(locale, message, args);
         return result;
     }
 
@@ -325,7 +325,7 @@ public class I18n {
      * <p/>
      * Par exemple :
      * <pre>String key = "nuitonutils.key";
-     * String result = l_(key)</pre>
+     * String result = l(key)</pre>
      * fonctionnera, mais la chaine n'aura pas été marquée comme devant être
      * internationalisé.
      * <p/>
@@ -337,7 +337,7 @@ public class I18n {
      * @param args    les parametres pour le message.
      * @return le message passe en argument mais formatté avec les parametres
      */
-    public static String n_(String message, Object... args) {
+    public static String n(String message, Object... args) {
         if (args.length == 0) {
             return message;
         }
@@ -350,7 +350,7 @@ public class I18n {
         } catch (Exception eee) {
             if (log.isWarnEnabled()) {
                 log.warn(
-                        _("nuitonutil.error.i18n.unformated.message", message, Arrays.toString(args)),
+                        t("nuitonutil.error.i18n.unformated.message", message, Arrays.toString(args)),
                         eee);
             }
             return message;

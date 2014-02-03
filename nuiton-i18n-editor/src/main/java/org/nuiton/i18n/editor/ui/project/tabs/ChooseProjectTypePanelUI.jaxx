@@ -39,7 +39,7 @@ javax.swing.AbstractButton
 java.awt.GridBagConstraints
 java.awt.Insets
 
-static org.nuiton.i18n.I18n._
+static t
 </import>
 
     <script><![CDATA[

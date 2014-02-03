@@ -47,7 +47,7 @@ public class ReadTest {
                 new DefaultI18nInitializer("ResultBundle", null, "org/nuiton/");
         I18n.init(initializer, new Locale("ja", "JP"));
 
-        String message = I18n._(MessageConstants.HELLO);
+        String message = I18n.t(MessageConstants.HELLO);
 
         Assert.assertEquals("こんにちは世界", message);
     }
@@ -60,7 +60,7 @@ public class ReadTest {
                 new DefaultI18nInitializer("ResultBundle", null, "org/nuiton/");
         I18n.init(initializer, new Locale("fr", "FR"));
 
-        String message = I18n._(MessageConstants.HELLO);
+        String message = I18n.t(MessageConstants.HELLO);
 
         Assert.assertEquals("Salut à tous", message);
     }

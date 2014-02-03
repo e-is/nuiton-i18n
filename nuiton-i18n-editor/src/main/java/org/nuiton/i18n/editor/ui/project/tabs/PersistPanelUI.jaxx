@@ -37,7 +37,7 @@ org.nuiton.i18n.editor.project.AbstractI18nProject
 
 java.io.File
 
-static org.nuiton.i18n.I18n._
+static t
 </import>
 
     <script><![CDATA[

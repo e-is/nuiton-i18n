@@ -32,6 +32,6 @@ package org.nuiton.i18n;
  */
 public interface MessageConstants {
 
-    String HELLO = I18n.n_("hello");
+    String HELLO = I18n.n("hello");
 
 }

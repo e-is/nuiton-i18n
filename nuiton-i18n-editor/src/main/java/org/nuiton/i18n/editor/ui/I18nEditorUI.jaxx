@@ -46,7 +46,7 @@ javax.swing.event.TreeSelectionListener
 javax.swing.tree.TreeNode
 java.awt.Component
 
-static org.nuiton.i18n.I18n._
+static t
 </import>
 
     <script><![CDATA[

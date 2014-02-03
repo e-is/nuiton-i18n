@@ -37,8 +37,8 @@ Nuiton I18n Hello World
   La classe java correspondante ressemble à ça :
 
 ----------------------------------------------------------------------------
-import static org.nuiton.i18n.I18n._;
-import static org.nuiton.i18n.I18n.n_;
+import static org.nuiton.i18n.I18n.t;
+import static org.nuiton.i18n.I18n.n;
 
 class HelloWorld {
 

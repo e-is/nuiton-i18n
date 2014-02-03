@@ -57,7 +57,7 @@ public class ReadMessageFormatTest {
         I18n.init(initializer, Locale.FRANCE);
 
         String expected = "Message qui fait attention à la conversion de param";
-        String actual = I18n._("lib.property.message2", "param");
+        String actual = I18n.t("lib.property.message2", "param");
         Assert.assertEquals(expected, actual);
     }
 

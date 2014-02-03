@@ -25,6 +25,14 @@
 
 package org.nuiton.i18n.plugin.parser.impl;
 
+import japa.parser.JavaParser;
+import japa.parser.ParseException;
+import japa.parser.ast.CompilationUnit;
+import japa.parser.ast.expr.Expression;
+import japa.parser.ast.expr.MethodCallExpr;
+import japa.parser.ast.visitor.VoidVisitorAdapter;
+import org.apache.commons.io.FileUtils;
+import org.apache.commons.io.IOUtils;
 import org.apache.maven.plugin.logging.Log;
 import org.apache.maven.plugins.annotations.LifecyclePhase;
 import org.apache.maven.plugins.annotations.Mojo;
@@ -42,10 +50,6 @@ import org.nuiton.io.SortedProperties;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
-import java.io.InputStreamReader;
-import java.io.LineNumberReader;
-import java.util.List;
-import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
@@ -121,14 +125,6 @@ public class ParserJavaMojo extends AbstractI18nParserMojo {
 
     protected static class JavaFileParser extends AbstractFileParser {
 
-        /**
-         * Pattern used to detect i18n keys.
-         *
-         * @since 2.3
-         */
-        protected final Pattern i18nPattern =
-                Pattern.compile("(?:^_\\(\\s*\\\"|[^l]_\\(\\s*\\\"|l_\\([^,]+\\s*,\\s*\\\")(.*?)\"");
-
         public JavaFileParser(Log log,
                               String encoding,
                               SortedProperties oldParser,
@@ -137,49 +133,79 @@ public class ParserJavaMojo extends AbstractI18nParserMojo {
             super(log, encoding, oldParser, acceptKeyPattern, showTouchedFiles);
         }
 
-        public Pattern getI18nPattern() {
-            return i18nPattern;
-        }
-
         @Override
         public void parseFile(File file) throws IOException {
-            String line = null;
-            LineNumberReader lnr = new LineNumberReader(new InputStreamReader(
-                    new FileInputStream(file), getEncoding()));
+
+            CompilationUnit cu;
+            FileInputStream inputStream = FileUtils.openInputStream(file);
             try {
-                while ((line = lnr.readLine()) != null) {
-                    parseLine(file, line);
-                }
-            } catch (Exception e) {
-                if (line != null) {
-                    getLog().error(
-                            "could not parse line (" + lnr.getLineNumber() + ") '"
-                            + line + "' of file " + file);
-                }
+                // parse the file
+                cu = JavaParser.parse(inputStream);
+                inputStream.close();
+            } catch (ParseException e) {
                 throw new ParserException(e);
             } finally {
-                lnr.close();
+                IOUtils.closeQuietly(inputStream);
             }
+
+            // visit and print the methods names
+            new MethodVisitor(file).visit(cu, null);
         }
 
         @Override
         public void parseLine(File file, String line) throws IOException {
+        }
 
-            Matcher matcher = i18nPattern.matcher(line);
+        /**
+         * Simple visitor implementation for visiting MethodDeclaration nodes.
+         */
+        class MethodVisitor extends VoidVisitorAdapter<String> {
 
-            while (matcher.find()) {
+            protected final File file;
 
-                String key = matcher.group(1);
-                if (getLog().isDebugEnabled()) {
-                    getLog().debug(file.getName() + " detected key = " + key);
+            MethodVisitor(File file) {
+                this.file = file;
+            }
+
+            @Override
+            public void visit(MethodCallExpr n, String arg) {
+
+                if (n.getName().matches("[nt]?")) {
+                    if (n.getArgs().size() == 1) {
+                        String firstArgs = n.getArgs().get(0).toString();
+                        if (firstArgs.matches("^\"[^\"]+\"$")) {
+                            String key = firstArgs.substring(1).substring(0, firstArgs.length() - 2);
+                            if (getLog().isDebugEnabled()) {
+                                getLog().debug(file.getName() + " detected key = " + key);
+                            }
+                            ParserJavaMojo.JavaFileParser.this.registerKey(key);
+                        }
+
+                    }
                 }
-//                // one key found in file, so file is marked as touched
-//                setTouched(true);
+                if (n.getName().matches("[l]?")) {
+                    if (n.getArgs().size() == 2) {
+                        Expression arg1 = n.getArgs().get(0);
+                        Expression arg2 = n.getArgs().get(1);
+                        //FIXME tchemit-2014-02-03 We should test that the first args is Locale typed
+                        boolean accept = arg1.toString().contains("Locale");
+                        String keyParams = arg2.toString();
+                        boolean match = accept && keyParams.matches("^\"[^\"]+\"$");
 
-                // register key
-                registerKey(key);
+                        if (match) {
+                            String key = keyParams.substring(1).substring(0, keyParams.length() - 2);
+                            if (getLog().isDebugEnabled()) {
+                                getLog().debug(file.getName() + " detected key = " + key);
+                            }
+                            ParserJavaMojo.JavaFileParser.this.registerKey(key);
+                        }
+
+                    }
+                }
             }
         }
+
     }
+
 
 }
