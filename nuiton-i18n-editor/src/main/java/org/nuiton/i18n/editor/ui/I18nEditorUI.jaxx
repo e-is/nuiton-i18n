@@ -46,7 +46,7 @@ javax.swing.event.TreeSelectionListener
 javax.swing.tree.TreeNode
 java.awt.Component
 
-static t
+static org.nuiton.i18n.I18n.t
 </import>
 
     <script><![CDATA[
@@ -111,9 +111,9 @@ public void propertyChange(PropertyChangeEvent evt) {
 public String updateTitle(I18nProject p) {
     String txt = null;
     if (p==null) {
-        txt = _("i18neditor.title.noproject");
+        txt = t("i18neditor.title.noproject");
     } else {
-        txt = _("i18neditor.title", p.getName() + " - " + p.getStoreFile());
+        txt = t("i18neditor.title", p.getName() + " - " + p.getStoreFile());
     }
     return txt;
 }

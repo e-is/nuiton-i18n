@@ -21,10 +21,9 @@ package org.nuiton.i18n.editor.ui;
 import jaxx.runtime.JAXXContext;
 import jaxx.runtime.context.DefaultApplicationContext.AutoLoad;
 import jaxx.runtime.swing.AboutPanel;
-import jaxx.runtime.swing.editor.config.ConfigUI;
-import jaxx.runtime.swing.editor.config.ConfigUIHelper;
-import jaxx.runtime.swing.editor.config.model.ConfigUIModel;
-import jaxx.runtime.swing.editor.config.model.ConfigUIModelBuilder;
+import jaxx.runtime.swing.config.ConfigUIHelper;
+import jaxx.runtime.swing.config.model.ConfigUIModel;
+import jaxx.runtime.swing.config.model.ConfigUIModelBuilder;
 import jaxx.runtime.swing.wizard.WizardUILancher;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
@@ -63,8 +62,8 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
-import static org.nuiton.i18n.I18n._;
-import static org.nuiton.i18n.I18n.n_;
+import static org.nuiton.i18n.I18n.t;
+import static org.nuiton.i18n.I18n.n;
 import static org.nuiton.i18n.editor.I18nEditorConfig.Option;
 
 /** @author tchemit <chemit@codelutin.com> */
@@ -171,11 +170,11 @@ public class I18nEditorUIHandler {
         try {
 
             File f = ProjectUIModel.chooseFile(getUI(context),
-                                               _("i18neditor.title.choose.project"),
-                                               _("i18neditor.action.choose.project"),
+                                               t("i18neditor.title.choose.project"),
+                                               t("i18neditor.action.choose.project"),
                                                null,
                                                "^.+\\.i18nproject$",
-                                               _("i18neditor.action.choose.project.description"));
+                                               t("i18neditor.action.choose.project.description"));
             if (f == null) {
                 return;
             }
@@ -494,7 +493,7 @@ public class I18nEditorUIHandler {
 
 //        builder.registerCallBack(
 //                "application",
-//                n_("i18neditor.action.reload.application"),
+//                n("i18neditor.action.reload.application"),
 //                UIHelper.createActionIcon("reload-application"),
 //                reloadApplicationCallback
 //          );
@@ -504,30 +503,30 @@ public class I18nEditorUIHandler {
         builder.addOption(Option.TMP_DIRECTORY);
 //
 //        model.addCategory(
-//                n_("i18neditor.config.category.directories"),
-//                n_("i18neditor.config.category.directories.description"),
+//                n("i18neditor.config.category.directories"),
+//                n("i18neditor.config.category.directories.description"),
 //                Option.CONFIG_FILE,
 //                Option.PROJECTS_DIRECTORY,
 //                Option.TMP_DIRECTORY);
 
         builder.addCategory(
-                n_("i18neditor.config.category.ui"),
-                n_("i18neditor.config.category.ui.description")
+                n("i18neditor.config.category.ui"),
+                n("i18neditor.config.category.ui.description")
         );
 
         builder.addOption(Option.FULL_SCREEN);
         builder.addOption(Option.LOCALE);
 //
 //        model.addCategory(
-//                n_("i18neditor.config.category.ui"),
-//                n_("i18neditor.config.category.ui.description"),
+//                n("i18neditor.config.category.ui"),
+//                n("i18neditor.config.category.ui.description"),
 //                Option.FULL_SCREEN,
 //                Option.LOCALE);
 
         ConfigUIModel model = builder.flushModel();
 
         ConfigUIHelper configUIHelper = new ConfigUIHelper(context.getConfig());
-        ConfigUI configUI = configUIHelper.buildUI(ui, "default");
+//        ConfigUI configUI = configUIHelper.buildUI(ui, "default");
 //                context, model, "i18neditor.config.category.ui");
 
         configUIHelper.displayUI(ui, false);
@@ -596,8 +595,8 @@ public class I18nEditorUIHandler {
         I18nEditorUI ui = getUI(context);
 
         AboutPanel about = new AboutPanel(ui);
-        about.setTitle(_("i18neditor.title.about"));
-        about.setAboutText(_("i18neditor.about.message"));
+        about.setTitle(t("i18neditor.title.about"));
+        about.setAboutText(t("i18neditor.about.message"));
         about.setBottomText(context.getConfig().getCopyrightText());
 //        about.setIconPath("/icons/logo-OT_web.png");
         about.setLicenseFile("META-INF/nuiton-i18n-editor-LICENSE.txt");
@@ -610,16 +609,16 @@ public class I18nEditorUIHandler {
 
         I18nEditorUI ui = getUI(context);
 
-        String text = null;
+        String text;
         if (context.getProject() == null) {
-            text = _("i18neditor.message.no.project.loaded");
+            text = t("i18neditor.message.no.project.loaded");
         } else {
             text = context.getProject().toString();
         }
         JOptionPane.showMessageDialog(
                 ui,
                 text,
-                _("i18neditor.title.project.info"),
+                t("i18neditor.title.project.info"),
                 JOptionPane.INFORMATION_MESSAGE);
     }
 
@@ -731,7 +730,7 @@ public class I18nEditorUIHandler {
         for (String p : projects) {
             box.addItem(p);
         }
-        JOptionPane.showMessageDialog(getUI(context), box, _("i18neditor.choose.project.to.delete"), JOptionPane.INFORMATION_MESSAGE);
+        JOptionPane.showMessageDialog(getUI(context), box, t("i18neditor.choose.project.to.delete"), JOptionPane.INFORMATION_MESSAGE);
 
         String selectedProject = (String) box.getSelectedItem();
         if (!selectedProject.isEmpty()) {

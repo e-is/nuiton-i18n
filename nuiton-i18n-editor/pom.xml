@@ -52,6 +52,12 @@
       <version>${nuitonUtilsVersion}</version>
     </dependency>
 
+    <dependency>
+      <groupId>org.nuiton</groupId>
+      <artifactId>nuiton-config</artifactId>
+      <version>3.0-SNAPSHOT</version>
+    </dependency>
+
     <!--Jaxx-->
     <dependency>
       <groupId>org.nuiton.jaxx</groupId>
@@ -62,6 +68,12 @@
     <dependency>
       <groupId>org.nuiton.jaxx</groupId>
       <artifactId>jaxx-widgets</artifactId>
+      <version>${jaxxVersion}</version>
+    </dependency>
+
+    <dependency>
+      <groupId>org.nuiton.jaxx</groupId>
+      <artifactId>jaxx-config</artifactId>
       <version>${jaxxVersion}</version>
     </dependency>
 
@@ -93,8 +105,8 @@
     <!-- main class in jar -->
     <maven.jar.main.class>org.nuiton.i18n.editor.I18nEditor</maven.jar.main.class>
 
-    <jaxxVersion>2.5.5</jaxxVersion>
-    <nuitonUtilsVersion>1.2</nuitonUtilsVersion>
+    <jaxxVersion>2.8-SNAPSHOT</jaxxVersion>
+    <nuitonUtilsVersion>3.0-SNAPSHOT</nuitonUtilsVersion>
 
     <!-- default license to use  -->
     <license.licenseName>gpl_v3</license.licenseName>

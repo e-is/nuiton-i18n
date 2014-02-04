@@ -25,7 +25,7 @@ import org.nuiton.i18n.bundle.I18nBundleUtil;
 import org.nuiton.i18n.editor.project.AbstractI18nProjectProvider;
 import org.nuiton.i18n.editor.project.I18nProjectConfigurePanelUI;
 import org.nuiton.i18n.editor.ui.project.ProjectUIModel;
-import org.nuiton.util.ConverterUtil;
+import org.nuiton.util.converter.ConverterUtil;
 import org.nuiton.util.Resource;
 
 import java.io.File;
@@ -49,8 +49,8 @@ public class JarI18nProjectProvider extends AbstractI18nProjectProvider<JarI18nP
 
     public JarI18nProjectProvider() {
         super(JarI18nProject.class,
-                I18n.n_("i18neditor.project.type.jar"),
-                I18n.n_("i18neditor.project.type.jar.description"));
+                I18n.n("i18neditor.project.type.jar"),
+                I18n.n("i18neditor.project.type.jar.description"));
     }
 
     @Override

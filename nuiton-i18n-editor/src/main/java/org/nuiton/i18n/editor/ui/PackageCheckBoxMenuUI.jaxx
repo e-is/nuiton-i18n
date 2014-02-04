@@ -23,7 +23,7 @@
 
 <JCheckBoxMenuItem id='content'
                    text='{updateText(getUrl())}'
-                   toolTipText='{_("i18neditor.resource.name", getUrl())}'
+                   toolTipText='{t("i18neditor.resource.name", getUrl())}'
                    onItemStateChanged='updateState(event)'>
 
 <import>
@@ -31,7 +31,7 @@ org.nuiton.i18n.editor.I18nEditorContext
 java.util.Locale
 jaxx.runtime.JAXXContext
 
-static t
+static org.nuiton.i18n.I18n.t
 </import>
 
     <!-- le nom du bundle -->

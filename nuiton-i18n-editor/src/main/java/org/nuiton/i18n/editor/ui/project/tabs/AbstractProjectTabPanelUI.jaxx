@@ -35,8 +35,8 @@ javax.swing.border.LineBorder
 javax.swing.JLabel
 java.awt.Color
 
-static n
-static t
+static org.nuiton.i18n.I18n.n
+static org.nuiton.i18n.I18n.t
 </import>
 
     <script><![CDATA[
@@ -63,8 +63,8 @@ protected String getProgressString(int currentStep, int nbStep) {
     ProjectStep step = getStep();
     String txt = "";
     if (step != null) {
-        txt = n_("i18neditor.project.step.label");
-        txt = _(txt, currentStep + 1, nbStep, _(step.getLabel()));
+        txt = n("i18neditor.project.step.label");
+        txt = t(txt, currentStep + 1, nbStep, t(step.getLabel()));
     }
     return txt;
 }

@@ -32,7 +32,7 @@ org.nuiton.i18n.editor.project.I18nProjectProvider
 org.nuiton.i18n.editor.project.I18nProjectFactory
 org.nuiton.i18n.editor.project.I18nProjectConfigurePanelUI
 
-static t
+static org.nuiton.i18n.I18n.t
 </import>
 
     <script><![CDATA[
@@ -46,7 +46,7 @@ protected String updateContentLayout(I18nProjectProvider<?> projectType) {
 
 void $afterCompleteSetup() {
     if (getStep()!=null) {
-        setDescriptionText(_(getStep().getDescription()));
+        setDescriptionText(t(getStep().getDescription()));
     }
     for (I18nProjectProvider<?> p : I18nProjectFactory.getProviders()) {
         try {

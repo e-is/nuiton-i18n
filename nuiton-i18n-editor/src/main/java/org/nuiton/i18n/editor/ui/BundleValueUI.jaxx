@@ -29,7 +29,7 @@ jaxx.runtime.SwingUtil
 
 org.nuiton.i18n.editor.I18nEditorContext
 
-static t
+static org.nuiton.i18n.I18n.t
     </import>
 
     <!-- la locale -->
@@ -62,7 +62,7 @@ public void updateValue(String newValue) {
 protected String updateLabel(Locale l) {
     String result = null;
     if (l != null) {
-        result  = _("i18neditor.bundle.name", l.getDisplayName());
+        result  = t("i18neditor.bundle.name", l.getDisplayName());
     }
     return result;
 }

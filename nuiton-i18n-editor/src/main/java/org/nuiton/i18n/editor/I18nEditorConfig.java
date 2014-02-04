@@ -23,12 +23,13 @@ import java.io.InputStream;
 
 import jaxx.runtime.JAXXUtil;
 import jaxx.runtime.context.DefaultApplicationContext;
+import org.apache.commons.io.FileUtils;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
-import static org.nuiton.i18n.I18n._;
+import static org.nuiton.i18n.I18n.t;
 
-import org.nuiton.util.ApplicationConfig;
-import org.nuiton.util.FileUtil;
+import org.nuiton.config.ApplicationConfig;
+import org.nuiton.config.ConfigOptionDef;
 import org.nuiton.util.Version;
 
 import java.beans.PropertyChangeListener;
@@ -134,7 +135,13 @@ public class I18nEditorConfig extends ApplicationConfig {
         //FileUtil.setCurrentDirectory(getUserDirectory());
         getUserDirectory().mkdirs();
         // suppression du contenu du répertoire temporaire
-        FileUtil.deleteRecursively(getTmpDirectory());
+        try {
+            FileUtils.cleanDirectory(getTmpDirectory());
+        } catch (IOException e) {
+            if (log.isErrorEnabled()) {
+                log.error("Could not clean temporary directory",e);
+            }
+        }
 
         // initialisation des actions
         for (Action a : Action.values()) {
@@ -266,15 +273,15 @@ public class I18nEditorConfig extends ApplicationConfig {
     //////////////////////////////////////////////////
     // Toutes les options disponibles
     //////////////////////////////////////////////////
-    public enum Option implements OptionDef {
+    public enum Option implements ConfigOptionDef {
 
-        CONFIG_FILE(CONFIG_FILE_NAME, _("i18neditor.config.configFileName.description"), "nuitoni18neditor-config", String.class, true, true),
+        CONFIG_FILE(CONFIG_FILE_NAME, t("i18neditor.config.configFileName.description"), "nuitoni18neditor-config", String.class, true, true),
         // directories        
-        TMP_DIRECTORY("tmp.directory", _("i18neditor.config.defaultTmpDirectory.description"), getUserDirectory() + File.separator + "tmp", File.class, false, false),
-        PROJECTS_DIRECTORY("projects.directory", _("i18neditor.config.defaultProjectsDirectory.description"), getUserDirectory() + File.separator + "projects", File.class, false, false),
+        TMP_DIRECTORY("tmp.directory", t("i18neditor.config.defaultTmpDirectory.description"), getUserDirectory() + File.separator + "tmp", File.class, false, false),
+        PROJECTS_DIRECTORY("projects.directory", t("i18neditor.config.defaultProjectsDirectory.description"), getUserDirectory() + File.separator + "projects", File.class, false, false),
         // ui config
-        FULL_SCREEN("ui.fullscreen", _("i18neditor.config.ui.fullscreen"), "false", Boolean.class, false, false),
-        LOCALE("ui.locale", _("i18neditor.config.ui.locale"), Locale.FRANCE.toString(), Locale.class, false, false);
+        FULL_SCREEN("ui.fullscreen", t("i18neditor.config.ui.fullscreen"), "false", Boolean.class, false, false),
+        LOCALE("ui.locale", t("i18neditor.config.ui.locale"), Locale.FRANCE.toString(), Locale.class, false, false);
         public final String key;
         public final String description;
         public final String defaultValue;
@@ -294,6 +301,21 @@ public class I18nEditorConfig extends ApplicationConfig {
         @Override
         public boolean isFinal() {
             return _final;
+        }
+
+        @Override
+        public void setDefaultValue(String defaultValue) {
+
+        }
+
+        @Override
+        public void setTransient(boolean isTransient) {
+
+        }
+
+        @Override
+        public void setFinal(boolean isFinal) {
+
         }
 
         @Override
@@ -320,6 +342,8 @@ public class I18nEditorConfig extends ApplicationConfig {
         public Class<?> getType() {
             return type;
         }
+
+
     }
 
     public enum Step {
@@ -329,9 +353,9 @@ public class I18nEditorConfig extends ApplicationConfig {
 
     public enum Action {
 
-        HELP(_("i18neditor.action.commandline.help"), I18nEditor.class.getName() + "#help", "-h", "--help"),
-        CONFIGURE(_("i18neditor.action.commandline.configure"), I18nEditor.class.getName() + "#configure", "-c", "--configure"),
-        NO_MAIN_UI(_("i18neditor.action.commandline.disable.main.ui"), I18nEditor.class.getName() + "#disableMainUI", "-n", "--no-main");
+        HELP(t("i18neditor.action.commandline.help"), I18nEditor.class.getName() + "#help", "-h", "--help"),
+        CONFIGURE(t("i18neditor.action.commandline.configure"), I18nEditor.class.getName() + "#configure", "-c", "--configure"),
+        NO_MAIN_UI(t("i18neditor.action.commandline.disable.main.ui"), I18nEditor.class.getName() + "#disableMainUI", "-n", "--no-main");
         public String description;
         public String action;
         public String[] aliases;

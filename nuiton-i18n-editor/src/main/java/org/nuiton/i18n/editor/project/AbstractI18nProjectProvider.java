@@ -62,7 +62,7 @@ public abstract class AbstractI18nProjectProvider<P extends I18nProject> impleme
 
     @Override
     public String getDescription() {
-        return I18n._(description);
+        return I18n.t(description);
     }
 
     @Override

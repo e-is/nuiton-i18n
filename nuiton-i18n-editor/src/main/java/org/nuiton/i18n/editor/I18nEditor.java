@@ -34,7 +34,7 @@ import java.util.Arrays;
 import java.util.Date;
 import java.util.Locale;
 
-import static org.nuiton.i18n.I18n._;
+import static org.nuiton.i18n.I18n.t;
 
 /**
  * L'application.
@@ -65,7 +65,7 @@ public class I18nEditor {
 
             I18nEditorContext context = init(args);
 
-            log.info(_("i18neditor.init.context.done", StringUtil.convertTime(startingTime, System.nanoTime())));
+            log.info(t("i18neditor.init.context.done", StringUtil.convertTime(startingTime, System.nanoTime())));
 
             JAXXUtil.checkJAXXContextEntry(context, JAXXUtil.newContextEntryDef(I18nEditorConfig.class));
 
@@ -81,7 +81,7 @@ public class I18nEditor {
 
                 final I18nEditorUI ui = uiHandler.initUI(context, config.isFullScreen());
 
-                log.info(_("i18neditor.init.ui.done"));
+                log.info(t("i18neditor.init.ui.done"));
 
                 SwingUtilities.invokeLater(new Runnable() {
 
@@ -122,7 +122,7 @@ public class I18nEditor {
 
                     // force to kill main thread
 
-                    log.info(_("i18neditor.init.closed", new Date()));
+                    log.info(t("i18neditor.init.closed", new Date()));
                     Runtime.getRuntime().halt(0);
                 } catch (Exception ex) {
                     log.error("error while closing " + ex.getMessage(), ex);
@@ -141,16 +141,16 @@ public class I18nEditor {
         // init i18n
         I18n.init(new DefaultI18nInitializer("nuiton-i18n-editor-i18n"), config.getLocale());
 
-        log.info(_("i18neditor.message.config.loaded", config.getVersion()));
+        log.info(t("i18neditor.message.config.loaded", config.getVersion()));
 
         // prepare ui look&feel and load ui properties
         try {
             SwingUtil.initNimbusLoookAndFeel();
         } catch (Exception e) {
             // could not find nimbus look-and-feel
-            log.warn(_("i18neditor.warning.nimbus.landf"));
+            log.warn(t("i18neditor.warning.nimbus.landf"));
         } catch (Throwable e) {
-            log.warn(_("i18neditor.warning.no.ui"), e);
+            log.warn(t("i18neditor.warning.no.ui"), e);
             // pas d'environnement d'ui
             config.setCanUseUI(false);
         }
@@ -169,7 +169,7 @@ public class I18nEditor {
     public void help() {
         I18nEditorContext context = I18nEditorContext.get();
         I18nEditorConfig config = context.getConfig();
-        System.out.println(I18n._("i18neditor.message.help.usage", config.getVersion()));
+        System.out.println(I18n.t("i18neditor.message.help.usage", config.getVersion()));
         System.out.println("Options (set with --option <key> <value>:");
         for (I18nEditorConfig.Option o : I18nEditorConfig.Option.values()) {
             System.out.println("\t" + o.key + "(" + o.defaultValue + "):" + o.description);

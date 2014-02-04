@@ -36,8 +36,8 @@ public class SelectBundlesTableModel extends AbstractTableModel {
 
     private static final long serialVersionUID = 1L;
     protected static final String[] COLUMN_NAMES = {
-        I18n.n_("i18neditor.createproject.common.select"),
-        I18n.n_("i18neditor.createproject.url")
+        I18n.n("i18neditor.createproject.common.select"),
+        I18n.n("i18neditor.createproject.url")
     };
     protected static final Class<?>[] COLUMN_CLASSES = {
         Boolean.class,

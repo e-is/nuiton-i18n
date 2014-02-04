@@ -55,8 +55,8 @@ javax.swing.JComponent
 java.awt.event.MouseAdapter
 java.awt.event.MouseEvent
 
-static n
-static t
+static org.nuiton.i18n.I18n.n
+static org.nuiton.i18n.I18n.t
 </import>
 
     <script><![CDATA[
@@ -220,10 +220,10 @@ void $afterCompleteSetup() {
     SwingUtil.fixTableColumnWidth(table, 0, 20);
 
     SwingUtil.setI18nTableHeaderRenderer(table,
-            n_("i18neditor.createProject.table.bundles.select"),
-            n_("i18neditor.createProject.table.bundles.select.tip"),
-            n_("i18neditor.createProject.table.bundles.url"),
-            n_("i18neditor.createProject.table.bundles.url.tip"));
+            n("i18neditor.createProject.table.bundles.select"),
+            n("i18neditor.createProject.table.bundles.select.tip"),
+            n("i18neditor.createProject.table.bundles.url"),
+            n("i18neditor.createProject.table.bundles.url.tip"));
 
     DefaultTableCellRenderer renderer = new DefaultTableCellRenderer();
 

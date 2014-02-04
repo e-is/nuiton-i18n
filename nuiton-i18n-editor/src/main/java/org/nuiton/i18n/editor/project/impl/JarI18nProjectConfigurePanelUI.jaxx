@@ -58,11 +58,11 @@ public JarI18nProject getProject() {
 public void chooseJarSource() {
     File f = model.chooseFile (
                 this,
-                _("i18neditor.title.choose.jar.source"),
-                _("i18neditor.action.choose.jar.source"),
+                t("i18neditor.title.choose.jar.source"),
+                t("i18neditor.action.choose.jar.source"),
                 getProject().getJarSource(),
                 "^.+\\.jar$",
-                _("i18neditor.action.choose.jar.source.description"));
+                t("i18neditor.action.choose.jar.source.description"));
     getProject().setJarSource(f);
 }
 ]]>

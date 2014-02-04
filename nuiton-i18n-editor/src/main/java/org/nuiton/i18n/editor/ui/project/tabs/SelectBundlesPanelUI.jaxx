@@ -31,7 +31,7 @@ org.nuiton.i18n.editor.ui.project.ProjectUIModel
 org.nuiton.i18n.editor.ui.project.ProjectStep
 org.nuiton.i18n.editor.ui.project.SelectBundlesTableModel
 
-static t
+static org.nuiton.i18n.I18n.t
 </import>
 
     <script><![CDATA[
@@ -39,7 +39,7 @@ static t
 
 void $afterCompleteSetup() {
     if (getStep() != null) {
-        setDescriptionText(_(getStep().getDescription()));
+        setDescriptionText(t(getStep().getDescription()));
     }
 }
 ]]>

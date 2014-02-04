@@ -29,7 +29,7 @@ java.awt.Color
 
 org.nuiton.i18n.editor.I18nEditorContext
 
-static t
+static org.nuiton.i18n.I18n.t
 </import>
 
     <String id='bundle'/>

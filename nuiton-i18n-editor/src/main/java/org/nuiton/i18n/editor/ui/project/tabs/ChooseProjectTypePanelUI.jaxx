@@ -39,7 +39,7 @@ javax.swing.AbstractButton
 java.awt.GridBagConstraints
 java.awt.Insets
 
-static t
+static org.nuiton.i18n.I18n.t
 </import>
 
     <script><![CDATA[
@@ -54,8 +54,8 @@ void $afterCompleteSetup() {
         b.setName(name);
         b.putClientProperty("$buttonGroup", mode);
         mode.add(b);
-        b.setText(_(p.getLabel()));
-        b.setToolTipText(_(p.getDescription()));
+        b.setText(t(p.getLabel()));
+        b.setToolTipText(t(p.getDescription()));
         b.putClientProperty("$value", p);
         mode.updateSelectedValue();
         content.add(b, new GridBagConstraints(0, index++, 1, 1, 1.0, 0.0, 10, 1, new Insets(3, 3, 3, 3), 0, 0));
@@ -70,7 +70,7 @@ void $afterCompleteSetup() {
                 log.info("new project type : " + newMode);
                 AbstractButton c = mode.getButton(newMode);
                 c.setSelected(true);
-                setDescriptionText(_(newMode.getDescription()));
+                setDescriptionText(t(newMode.getDescription()));
             }
         }
     });

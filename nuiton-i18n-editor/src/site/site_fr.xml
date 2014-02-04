@@ -18,7 +18,7 @@
     </bannerRight>
 
     <poweredBy>
-        <logo href="http://maven-site.nuiton.org/jaxx" name="JAXX" img="images/jaxx-logo.png"/>
+        <logo href="${mavenpomSiteCommonResourcesUrl}/jaxx" name="JAXX" img="images/jaxx-logo.png"/>
         <logo href="http://jrst.labs.libre-entreprise.org/jrst" name="JRst"
               img="images/jrst-logo.png"/>
 

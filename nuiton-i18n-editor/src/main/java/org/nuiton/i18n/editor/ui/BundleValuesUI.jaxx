@@ -35,7 +35,7 @@ org.nuiton.i18n.editor.ui.project.ProjectUIModel
 org.nuiton.i18n.editor.project.I18nProject
 org.nuiton.i18n.editor.project.AbstractI18nProject
 
-static t
+static org.nuiton.i18n.I18n.t
 </import>
 
     <!-- les locales -->
@@ -55,7 +55,7 @@ protected String updateTitle(String l) {
         if (index > -1) {
             l = l.substring(index + 1);
         }
-        result = _("i18neditor.package.name", l);
+        result = t("i18neditor.package.name", l);
     }
     return result;
 }

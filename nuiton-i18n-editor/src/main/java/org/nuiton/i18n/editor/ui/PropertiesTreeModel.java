@@ -22,7 +22,7 @@ import java.io.Serializable;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.nuiton.i18n.editor.I18nEditorContext;
-import static org.nuiton.i18n.I18n._;
+import static org.nuiton.i18n.I18n.t;
 
 /**
  * Modèle de l'arbre des propriétés. Le modèle permet de sructurer les propriétés
@@ -60,7 +60,7 @@ public class PropertiesTreeModel extends DefaultTreeModel {
 
         // Création de la racine (qui n'est jamais affichee)
         PropertieNode r = new PropertieNode("");
-//        PropertieNode r = new PropertieNode(list.length == 0 ? _("i18neditor.no.keys") : I18nEditorContext.ROOT_NAME);
+//        PropertieNode r = new PropertieNode(list.length == 0 ? t("i18neditor.no.keys") : I18nEditorContext.ROOT_NAME);
         setRoot(r);
         setMode(mode);
     }
@@ -144,7 +144,7 @@ public class PropertiesTreeModel extends DefaultTreeModel {
         }
         if (keys == null || keys.length == 0) {
             // pas de clef a reconstruire
-            PropertieNode r2 = new PropertieNode(_("i18neditor.no.keys"));
+            PropertieNode r2 = new PropertieNode(t("i18neditor.no.keys"));
             r.add(r2);
             // on notifie que le modele a ete reconstruit
             nodeStructureChanged(root);

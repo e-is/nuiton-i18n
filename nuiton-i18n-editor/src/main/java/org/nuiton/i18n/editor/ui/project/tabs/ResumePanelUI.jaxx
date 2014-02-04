@@ -31,14 +31,14 @@ org.nuiton.i18n.editor.project.AbstractI18nProject
 
 javax.swing.JLabel
 
-static t
+static org.nuiton.i18n.I18n.t
 </import>
 
     <script><![CDATA[
 
 void $afterCompleteSetup() {
     if (getStep()!=null) {
-        setDescriptionText(_(getStep().getDescription()));
+        setDescriptionText(t(getStep().getDescription()));
     }
 }
 
@@ -51,7 +51,7 @@ String computeReport(ProjectUIModel model, ProjectStep step) {
     <JPanel id='content'
             constraints='BorderLayout.CENTER'
             layout='{new BorderLayout()}'>
-        <JScrollPane columnHeaderView='{new JLabel(_("i18neditor.common.resume"))}'
+        <JScrollPane columnHeaderView='{new JLabel(t("i18neditor.common.resume"))}'
                      constraints='BorderLayout.CENTER'>
             <JTextArea id='resume'
                        text='{computeReport(model, model.getStep())}'
