@@ -35,11 +35,11 @@
 
     <head>
       <script type="text/javascript"
-              src="http://maven-site.chorem.org/public/js/mavenpom-site.js">
+              src="${mavenpomSiteCommonResourcesUrl}/public/js/mavenpom-site.js">
       </script>
 
       <link rel="stylesheet" type="text/css"
-            href="http://maven-site.chorem.org/public/css/mavenpom-site.css"/>
+            href="${mavenpomSiteCommonResourcesUrl}/public/css/mavenpom-site.css"/>
     </head>
 
     <breadcrumbs>
@@ -78,7 +78,7 @@
 
     <footer>
 
-      <div id='projectMetas'
+      <div id='projectMetas' locale='fr'
            projectversion='${project.version}'
            platform='${project.platform}'
            projectid='${project.projectId}'
@@ -87,7 +87,8 @@
            scmwebeditorurl='${project.scmwebeditorUrl}'
            siteSourcesType='${project.siteSourcesType}'
            piwikEnabled='${project.piwikEnabled}'
-           piwikId='${project.piwikId}'>
+           piwikId='${project.piwikId}'
+           scmwebeditor_skipDefaultFiles="true">
       </div>
     </footer>
 

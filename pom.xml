@@ -82,6 +82,11 @@
         <artifactId>antlr4-runtime</artifactId>
         <version>${antlrVersion}</version>
       </dependency>
+      <dependency>
+        <groupId>org.antlr</groupId>
+        <artifactId>antlr4-annotations</artifactId>
+        <version>${antlrVersion}</version>
+      </dependency>
 
       <dependency>
         <groupId>org.nuiton.processor</groupId>
