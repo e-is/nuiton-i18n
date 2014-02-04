@@ -25,13 +25,11 @@
 
 package org.nuiton.i18n.plugin.parser.impl;
 
-import japa.parser.JavaParser;
-import japa.parser.ParseException;
-import japa.parser.ast.CompilationUnit;
-import japa.parser.ast.expr.Expression;
-import japa.parser.ast.expr.MethodCallExpr;
-import japa.parser.ast.visitor.VoidVisitorAdapter;
-import org.apache.commons.io.FileUtils;
+import org.antlr.v4.runtime.ANTLRInputStream;
+import org.antlr.v4.runtime.CommonTokenStream;
+import org.antlr.v4.runtime.TokenStream;
+import org.antlr.v4.runtime.misc.NotNull;
+import org.antlr.v4.runtime.tree.ParseTree;
 import org.apache.commons.io.IOUtils;
 import org.apache.maven.plugin.logging.Log;
 import org.apache.maven.plugins.annotations.LifecyclePhase;
@@ -43,6 +41,9 @@ import org.nuiton.i18n.plugin.parser.FileParser;
 import org.nuiton.i18n.plugin.parser.I18nSourceEntry;
 import org.nuiton.i18n.plugin.parser.ParserException;
 import org.nuiton.i18n.plugin.parser.SourceEntry;
+import org.nuiton.i18n.plugin.parser.java.JavaBaseVisitor;
+import org.nuiton.i18n.plugin.parser.java.JavaLexer;
+import org.nuiton.i18n.plugin.parser.java.JavaParser;
 import org.nuiton.io.FileUpdater;
 import org.nuiton.io.FileUpdaterHelper;
 import org.nuiton.io.SortedProperties;
@@ -50,6 +51,10 @@ import org.nuiton.io.SortedProperties;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.Reader;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.regex.Pattern;
 
 /**
@@ -136,43 +141,61 @@ public class ParserJavaMojo extends AbstractI18nParserMojo {
         @Override
         public void parseFile(File file) throws IOException {
 
-            CompilationUnit cu;
-            FileInputStream inputStream = FileUtils.openInputStream(file);
+            Reader inputStream = new InputStreamReader(new FileInputStream(file), "UTF-8");
             try {
                 // parse the file
-                cu = JavaParser.parse(inputStream);
+                TokenStream tokenStream = new CommonTokenStream(new JavaLexer(new ANTLRInputStream(inputStream)));
+                JavaParser parser = new JavaParser(tokenStream);
+
+                JavaParser.CompilationUnitContext compilationUnitContext = parser.compilationUnit();
+                compilationUnitContext.accept(new JavaParserVisitor(file));
                 inputStream.close();
-            } catch (ParseException e) {
+            } catch (Exception e) {
                 throw new ParserException(e);
             } finally {
                 IOUtils.closeQuietly(inputStream);
             }
-
-            // visit and print the methods names
-            new MethodVisitor(file).visit(cu, null);
         }
 
         @Override
         public void parseLine(File file, String line) throws IOException {
         }
 
-        /**
-         * Simple visitor implementation for visiting MethodDeclaration nodes.
-         */
-        class MethodVisitor extends VoidVisitorAdapter<String> {
+        protected class JavaParserVisitor extends JavaBaseVisitor<Void> {
+
+            protected final Set<String> simpleI18nMethodPrefix;
+
+            protected final Set<String> complexI18nMethodPrefix;
 
             protected final File file;
 
-            MethodVisitor(File file) {
+            private JavaParserVisitor(File file) {
                 this.file = file;
+                simpleI18nMethodPrefix = new HashSet<String>();
+                complexI18nMethodPrefix = new HashSet<String>();
+                simpleI18nMethodPrefix.add("org.nuiton.i18n.I18n.n");
+                simpleI18nMethodPrefix.add("org.nuiton.i18n.I18n.t");
+                simpleI18nMethodPrefix.add("I18n.n");
+                simpleI18nMethodPrefix.add("I18n.t");
+                simpleI18nMethodPrefix.add("n");
+                simpleI18nMethodPrefix.add("t");
+                complexI18nMethodPrefix.add("org.nuiton.i18n.I18n.l");
+                complexI18nMethodPrefix.add("I18n.l");
+                complexI18nMethodPrefix.add("l");
             }
 
             @Override
-            public void visit(MethodCallExpr n, String arg) {
+            public Void visitExpression(@NotNull JavaParser.ExpressionContext ctx) {
 
-                if (n.getName().matches("[nt]?")) {
-                    if (n.getArgs().size() == 1) {
-                        String firstArgs = n.getArgs().get(0).toString();
+                boolean match = false;
+                if (ctx.getChildCount() > 2) {
+                    ParseTree child = ctx.getChild(0);
+                    String childText = child.getText();
+                    if (simpleI18nMethodPrefix.contains(childText)) {
+
+                        // key is argument 1 of child 2
+                        JavaParser.ExpressionListContext arguments = (JavaParser.ExpressionListContext) ctx.getChild(2);
+                        String firstArgs = arguments.getChild(0).getText();
                         if (firstArgs.matches("^\"[^\"]+\"$")) {
                             String key = firstArgs.substring(1).substring(0, firstArgs.length() - 2);
                             if (getLog().isDebugEnabled()) {
@@ -180,31 +203,30 @@ public class ParserJavaMojo extends AbstractI18nParserMojo {
                             }
                             ParserJavaMojo.JavaFileParser.this.registerKey(key);
                         }
+                        match = true;
+                    } else if (complexI18nMethodPrefix.contains(childText)) {
 
-                    }
-                }
-                if (n.getName().matches("[l]?")) {
-                    if (n.getArgs().size() == 2) {
-                        Expression arg1 = n.getArgs().get(0);
-                        Expression arg2 = n.getArgs().get(1);
-                        //FIXME tchemit-2014-02-03 We should test that the first args is Locale typed
-                        boolean accept = arg1.toString().contains("Locale");
-                        String keyParams = arg2.toString();
-                        boolean match = accept && keyParams.matches("^\"[^\"]+\"$");
-
-                        if (match) {
-                            String key = keyParams.substring(1).substring(0, keyParams.length() - 2);
+                        // key is argument 2 of child 2
+                        JavaParser.ExpressionListContext arguments = (JavaParser.ExpressionListContext) ctx.getChild(2);
+                        String firstArgs = arguments.getChild(2).getText();
+                        if (firstArgs.matches("^\"[^\"]+\"$")) {
+                            String key = firstArgs.substring(1).substring(0, firstArgs.length() - 2);
                             if (getLog().isDebugEnabled()) {
                                 getLog().debug(file.getName() + " detected key = " + key);
                             }
                             ParserJavaMojo.JavaFileParser.this.registerKey(key);
                         }
-
+                        match = true;
                     }
                 }
+                Void aVoid = null;
+                if (!match) {
+                    // continue visit
+                    aVoid = super.visitExpression(ctx);
+                }
+                return aVoid;
             }
         }
-
     }
 
 

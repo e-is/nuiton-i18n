@@ -24,6 +24,12 @@
  */
 package org.nuiton.i18n.plugin.parser.impl;
 
+import org.antlr.v4.runtime.ANTLRInputStream;
+import org.antlr.v4.runtime.CommonTokenStream;
+import org.antlr.v4.runtime.TokenStream;
+import org.antlr.v4.runtime.misc.NotNull;
+import org.antlr.v4.runtime.tree.ParseTree;
+import org.apache.commons.io.IOUtils;
 import org.apache.maven.plugin.logging.Log;
 import org.apache.maven.plugins.annotations.LifecyclePhase;
 import org.apache.maven.plugins.annotations.Mojo;
@@ -34,18 +40,19 @@ import org.nuiton.i18n.plugin.parser.FileParser;
 import org.nuiton.i18n.plugin.parser.I18nSourceEntry;
 import org.nuiton.i18n.plugin.parser.ParserException;
 import org.nuiton.i18n.plugin.parser.SourceEntry;
+import org.nuiton.i18n.plugin.parser.java.JavaBaseVisitor;
+import org.nuiton.i18n.plugin.parser.java.JavaLexer;
+import org.nuiton.i18n.plugin.parser.java.JavaParser;
 import org.nuiton.io.FileUpdater;
 import org.nuiton.io.MirroredFileUpdater;
 import org.nuiton.io.SortedProperties;
-import org.nuiton.processor.ProcessorUtil;
 
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStreamReader;
-import java.io.LineNumberReader;
+import java.io.Reader;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
 import java.util.regex.Pattern;
 
@@ -154,7 +161,7 @@ public class ParserGWTJavaMojo extends AbstractI18nParserMojo {
         );
     }
 
-    protected class GWTJavaFileParser extends AbstractFileParser {
+    protected static class GWTJavaFileParser extends AbstractFileParser {
 
 
         public GWTJavaFileParser(Log log,
@@ -162,121 +169,93 @@ public class ParserGWTJavaMojo extends AbstractI18nParserMojo {
                                  SortedProperties oldParser,
                                  Pattern acceptKeyPattern,
                                  boolean showTouchedFiles) {
-            super(log, encoding, oldParser, acceptKeyPattern,showTouchedFiles);
+            super(log, encoding, oldParser, acceptKeyPattern, showTouchedFiles);
         }
 
 
-        protected File prepareFile(File file) throws IOException {
-
-            // clean the jsp to make it xml
-
-            File result = entryUpdater.getMirrorFile(file);
-            if (isVerbose()) {
-                getLog().info("Will process [" + file + "] to " + result);
-            }
-            try {
-                createDirectoryIfNecessary(result.getParentFile());
-            } catch (IOException e) {
-                // don't care about it...
-            }
-            GWTJavaProcessor processor = new GWTJavaProcessor();
-            processor.setVerbose(isVerbose());
-            processor.process(file, result, getEncoding());
-            return result;
-        }
+//        protected File prepareFile(File file) throws IOException {
+//
+//            // clean the jsp to make it xml
+//
+//            File result = entryUpdater.getMirrorFile(file);
+//            if (isVerbose()) {
+//                getLog().info("Will process [" + file + "] to " + result);
+//            }
+//            try {
+//                createDirectoryIfNecessary(result.getParentFile());
+//            } catch (IOException e) {
+//                // don't care about it...
+//            }
+//            GWTJavaProcessor processor = new GWTJavaProcessor();
+//            processor.setVerbose(isVerbose());
+//            processor.process(file, result, getEncoding());
+//            return result;
+//        }
 
         @Override
         public void parseFile(File file) throws IOException {
 
-            // clean the jsp to make it xml
-
-            File processedFile = prepareFile(file);
-
-            // process file to obtain
-            String line = null;
-            LineNumberReader lnr = new LineNumberReader(new InputStreamReader(
-                    new FileInputStream(processedFile), getEncoding()));
+            Reader inputStream = new InputStreamReader(new FileInputStream(file), "UTF-8");
             try {
-                while ((line = lnr.readLine()) != null) {
-                    parseLine(processedFile, line);
-                }
+                // parse the file
+                TokenStream tokenStream = new CommonTokenStream(new JavaLexer(new ANTLRInputStream(inputStream)));
+                JavaParser parser = new JavaParser(tokenStream);
+
+                JavaParser.CompilationUnitContext compilationUnitContext = parser.compilationUnit();
+                compilationUnitContext.accept(new JavaParserVisitor(file));
+                inputStream.close();
             } catch (Exception e) {
-                if (line != null) {
-                    getLog().error(
-                            "could not parse line (" + lnr.getLineNumber() + ") '"
-                            + line + "' of file " + file);
-                }
                 throw new ParserException(e);
             } finally {
-                lnr.close();
+                IOUtils.closeQuietly(inputStream);
             }
         }
 
         @Override
         public void parseLine(File file, String line) throws IOException {
-
-            String key = line.trim();
-
-            if (key.isEmpty()) {
-                // no key detected on this line
-                return;
-            }
-
-//            // one key found in file, so file is marked as touched
-//            setTouched(true);
-            // Found a i18n key, register it.
-            if (getLog().isDebugEnabled()) {
-                getLog().debug(file.getName() + " detected key = " + key);
-            }
-            registerKey(key);
-        }
-    }
-
-    /**
-     * To Extract i18n keys from GWT java files.
-     * <p/>
-     * Says keep content only of those patterns :
-     * <ul>
-     * <li>{@code @Key("XXX")}</li>
-     * <li>{@code @LocalizableResource.Key("XXX")}</li>
-     * <li>{@code @com.google.gwt.i18n.client.LocalizableResource.Key("XXX")}</li>
-     * </ul>
-     *
-     * @author tchemit <chemit@codelutin.com>
-     * @since 2.1
-     */
-    public static class GWTJavaProcessor extends ProcessorHelper.AbstractParserProcessor {
-
-        protected ProcessorUtil.FragmentExtractor filter1 =
-                new ProcessorUtil.FragmentExtractor(
-                        "@Key(\"",
-                        "\")"
-                );
-
-        protected ProcessorUtil.FragmentExtractor filter2 =
-                new ProcessorUtil.FragmentExtractor(
-                        "@LocalizableResource.Key(\"",
-                        "\")"
-                );
-
-        protected ProcessorUtil.FragmentExtractor filter3 =
-                new ProcessorUtil.FragmentExtractor(
-                        "@com.google.gwt.i18n.client.LocalizableResource.Key(\"",
-                        "\")"
-                );
-
-
-        @Override
-        public void process(File filein,
-                            File fileout,
-                            String encoding) throws IOException {
-
-            Set<String> keys = new HashSet<String>();
-            extractKeys(filter1, filein, encoding, verbose, keys);
-            extractKeys(filter2, filein, encoding, verbose, keys);
-            extractKeys(filter3, filein, encoding, verbose, keys);
-            saveKeysToFile(fileout, keys);
         }
 
+        protected class JavaParserVisitor extends JavaBaseVisitor<Void> {
+
+            protected final Set<String> annotationPrefix;
+
+            protected final File file;
+
+            private JavaParserVisitor(File file) {
+                this.file = file;
+                annotationPrefix = new HashSet<String>();
+                annotationPrefix.add("Key");
+                annotationPrefix.add("LocalizableResource.Key");
+                annotationPrefix.add("com.google.gwt.i18n.client.LocalizableResource.Key");
+            }
+
+            @Override
+            public Void visitAnnotation(@NotNull JavaParser.AnnotationContext ctx) {
+                boolean match = false;
+                if (ctx.getChildCount() > 3) {
+                    ParseTree child = ctx.getChild(1);
+                    String childText = child.getText();
+                    if (annotationPrefix.contains(childText)) {
+
+                        // key is argument 1 of child 2
+                        String firstArgs = ctx.getChild(3).getText();
+                        if (firstArgs.matches("^\"[^\"]+\"$")) {
+                            String key = firstArgs.substring(1).substring(0, firstArgs.length() - 2);
+                            if (getLog().isDebugEnabled()) {
+                                getLog().debug(file.getName() + " detected key = " + key);
+                            }
+                            ParserGWTJavaMojo.GWTJavaFileParser.this.registerKey(key);
+                        }
+                        match = true;
+                    }
+                }
+                Void aVoid = null;
+                if (!match) {
+                    // continue visit
+                    aVoid = super.visitAnnotation(ctx);
+                }
+                return aVoid;
+            }
+        }
     }
 }

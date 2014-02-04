@@ -35,11 +35,11 @@
 
     <head>
       <script type="text/javascript"
-              src="http://maven-site.chorem.org/public/js/mavenpom-site.js">
+              src="${mavenpomSiteCommonResourcesUrl}/public/js/mavenpom-site.js">
       </script>
 
       <link rel="stylesheet" type="text/css"
-            href="http://maven-site.chorem.org/public/css/mavenpom-site.css"/>
+            href="${mavenpomSiteCommonResourcesUrl}/public/css/mavenpom-site.css"/>
     </head>
 
     <breadcrumbs>
@@ -64,8 +64,7 @@
       <item name="Parser Goals" href="plugin-info.html">
         <item name="parserJava" href="parserJava-mojo.html"/>
         <item name="parserXml" href="parserXml-mojo.html"/>
-        <item name="parserJsp" href="parserJsp-mojo.html"/>
-        <item name="parserTapestry" href="parserTapestry-mojo.html"/>
+        <item name="parserStruts2" href="parserStruts2-mojo.html"/>
         <item name="parserGWTJava" href="parserGWTJava-mojo.html"/>
         <item name="parserValidation" href="parserValidation-mojo.html"/>
         <item name="get" href="get-mojo.html"/>
@@ -86,7 +85,7 @@
 
     <footer>
 
-      <div id='projectMetas'
+      <div id='projectMetas' locale='fr'
            projectversion='${project.version}'
            platform='${project.platform}'
            projectid='${project.projectId}'
@@ -95,7 +94,9 @@
            scmwebeditorurl='${project.scmwebeditorUrl}'
            siteSourcesType='${project.siteSourcesType}'
            piwikEnabled='${project.piwikEnabled}'
-           piwikId='${project.piwikId}'>
+           piwikId='${project.piwikId}'
+           scmwebeditor_skipDefaultFiles="true">
+        <!--scmwebeditor_vmFiles=",library.html,"-->
       </div>
     </footer>
 

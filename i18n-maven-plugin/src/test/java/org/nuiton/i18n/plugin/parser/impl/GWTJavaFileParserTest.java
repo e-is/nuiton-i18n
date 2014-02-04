@@ -1,0 +1,98 @@
+package org.nuiton.i18n.plugin.parser.impl;
+
+import org.apache.commons.io.FileUtils;
+import org.apache.maven.plugin.logging.SystemStreamLog;
+import org.junit.After;
+import org.junit.Assert;
+import org.junit.Before;
+import org.junit.Test;
+import org.nuiton.io.SortedProperties;
+
+import java.io.File;
+import java.io.IOException;
+import java.util.HashSet;
+import java.util.Set;
+
+/**
+ * Created on 2/4/14.
+ *
+ * @author Tony Chemit <chemit@codelutin.com>
+ * @since 3.0
+ */
+public class GWTJavaFileParserTest {
+
+    public static final String ENCODING = "utf-8";
+
+    protected static final SystemStreamLog log = new SystemStreamLog();
+
+    protected ParserGWTJavaMojo.GWTJavaFileParser parser;
+
+    protected SortedProperties oldParser;
+
+    protected Set<String> detectedKeys;
+
+    @Before
+    public void setUp() throws Exception {
+        oldParser = new SortedProperties(ENCODING);
+
+        parser = new ParserGWTJavaMojo.GWTJavaFileParser(
+                log,
+                ENCODING,
+                oldParser,
+                null,
+                false) {
+            @Override
+            protected void registerKey(String key) {
+                detectedKeys.add(key);
+            }
+        };
+        detectedKeys = new HashSet<String>();
+    }
+
+
+    @After
+    public void tearDown() throws Exception {
+        detectedKeys.clear();
+        detectedKeys = null;
+        parser = null;
+    }
+
+    @Test
+    public void testParseFile() throws Exception {
+        String classContent = "" +
+                              "package org.nuiton.i18n;\n" +
+                              "import org.nuiton.i18n.I18n;\n" +
+                              "import static org.nuiton.i18n.I18n.t;\n" +
+                              "class TestFuctionN {\n" +
+                              "@Key(\"a\") String key;\n" +
+                              "@   LocalizableResource.Key(\"b\") String key2;\n" +
+                              "@com.google.gwt.i18n.client.LocalizableResource.Key(\"c\") String key3;\n" +
+                              "@KKey(\"d\") String key4;\n" +
+                              "//@KKey(\"e\") String key4;\n" +
+                              "/*@KKey(\"f\") String key4;*/\n" +
+                              "}";
+
+        File file = new File(FileUtils.getTempDirectory(), "getKeys");
+        FileUtils.write(file, classContent);
+
+        parseFile(file, new String[]{"d","e","f"}, "a", "b", "c");
+    }
+
+    protected void parseFile(File f, String[] notExpectedKeys, String... expectedKeys) throws IOException {
+        parser.parseFile(f);
+
+        for (String expectedKey : expectedKeys) {
+
+            Assert.assertTrue("Key " + expectedKey +
+                              " was expected from file " + f,
+                              detectedKeys.contains(expectedKey));
+        }
+
+        for (String expectedKey : notExpectedKeys) {
+
+            Assert.assertFalse("Key " + expectedKey +
+                               " was NOT expected from file " + f,
+                               detectedKeys.contains(expectedKey));
+        }
+    }
+}

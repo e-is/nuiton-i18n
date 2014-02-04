@@ -54,9 +54,8 @@
     </dependency>
 
     <dependency>
-      <groupId>com.google.code.javaparser</groupId>
-      <artifactId>javaparser</artifactId>
-      <version>1.0.8</version>
+      <groupId>org.antlr</groupId>
+      <artifactId>antlr4-runtime</artifactId>
     </dependency>
 
     <dependency>
@@ -306,6 +305,41 @@
                 <phase>integration-test</phase>
               </execution>
             </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+
+    <profile>
+      <id>generate-java-parser</id>
+
+      <build>
+        <defaultGoal>generate-sources</defaultGoal>
+        <plugins>
+          <plugin>
+            <groupId>org.antlr</groupId>
+            <artifactId>antlr4-maven-plugin</artifactId>
+            <version>4.1</version>
+            <executions>
+              <execution>
+                <goals>
+                  <goal>antlr4</goal>
+                </goals>
+                <phase>generate-sources</phase>
+                <configuration>
+                  <encoding>UTF-8</encoding>
+                  <listener>true</listener>
+                  <visitor>true</visitor>
+                  <sourceDirectory>${project.basedir}/src/main/antlr4</sourceDirectory>
+                  <outputDirectory>${project.basedir}/src/main/java/org/nuiton/i18n/plugin/parser/java</outputDirectory>
+                  <arguments>
+                    <argument>-package</argument>
+                    <argument>org.nuiton.i18n.plugin.parser.java</argument>
+                  </arguments>
+                </configuration>
+              </execution>
+            </executions>
+
           </plugin>
         </plugins>
       </build>

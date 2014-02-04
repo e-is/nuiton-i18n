@@ -39,7 +39,7 @@
   <skin>
     <groupId>org.apache.maven.skins</groupId>
     <artifactId>maven-fluido-skin</artifactId>
-    <version>1.3.0</version>
+    <version>${fluidoSkinVersion}</version>
   </skin>
 
   <custom>
@@ -64,11 +64,11 @@
 
     <head>
       <script type="text/javascript"
-              src="http://maven-site.chorem.org/public/js/mavenpom-site.js">
+              src="${mavenpomSiteCommonResourcesUrl}/public/js/mavenpom-site.js">
       </script>
 
       <link rel="stylesheet" type="text/css"
-            href="http://maven-site.chorem.org/public/css/mavenpom-site.css"/>
+            href="${mavenpomSiteCommonResourcesUrl}/public/css/mavenpom-site.css"/>
     </head>
 
     <breadcrumbs>
@@ -81,7 +81,7 @@
     </menu>
 
     <links>
-      <item name="nuiton.org" href="http://www.nuiton.org"/>
+      <item name="nuiton.org" href="https://nuiton.org"/>
       <item name="CodeLutin" href="http://codelutin.com"/>
       <item name="Libre-Entreprise" href="http://www.libre-entreprise.org/"/>
       <!--item name="[fr" href="../index.html" />
@@ -91,6 +91,7 @@
     <menu name="User">
       <item name="Home" href="index.html"/>
       <item name="Presentation" href="presentation.html"/>
+      <item name="Migrate" href="migrate.html"/>
       <item name="Best Practices" href="bestPractices.html"/>
       <item name="Use with GWT" href="gwt.html"/>
     </menu>
@@ -107,17 +108,11 @@
 
     <menu ref="modules"/>
 
-    <!--menu name="Modules">
-      <item name="I18n :: Api" href="../nuiton-i18n/en/index.html"/>
-      <item name="I18n :: Maven Plugin"
-            href="../maven-i18n-plugin/en/index.html"/>
-    </menu-->
-
     <menu ref="reports"/>
 
     <footer>
 
-      <div id='projectMetas'
+      <div id='projectMetas' locale='en'
            projectversion='${project.version}'
            platform='${project.platform}'
            projectid='${project.projectId}'
@@ -126,7 +121,9 @@
            scmwebeditorurl='${project.scmwebeditorUrl}'
            siteSourcesType='${project.siteSourcesType}'
            piwikEnabled='${project.piwikEnabled}'
-           piwikId='${project.piwikId}'>
+           piwikId='${project.piwikId}'
+           scmwebeditor_vmFiles=",library.html,"
+           scmwebeditor_skipDefaultFiles="true">
       </div>
     </footer>
   </body>
