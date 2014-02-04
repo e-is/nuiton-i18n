@@ -56,6 +56,16 @@ System.out.println(I18n._("This text will be translated"));
 
   - {{{./maven-i18n-plugin/index.html}I18n Maven Plugin}}
 
+What's new in 3.0 version
+
+* Compatibility 1.8
+
+  To be compatible with java 1.8, some methods of the class <I18n> were renamed ({{{./migrate.html}Migration guide}}).
+
+* Remove some deprecated mojos
+
+  Mojo jsp and tapestry were removed.
+
 What's new in 2.5 version
 
 * Plugin was renamed to i18n-maven-plugin.

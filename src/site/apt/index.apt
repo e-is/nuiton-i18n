@@ -53,7 +53,16 @@ System.out.println(I18n._("This text will be translated"));
 
   - {{{./maven-i18n-plugin/index.html}I18n Maven Plugin}}
 
-  - {{{./ant-i18n-task/index.html}I18n Ant task}} (ce module a été désactivé depuis la version 2.0)
+Quoi de neuf dans la version 3.0
+
+* Compatibilité 1.8
+
+  Pour être compatible avec java 1.8, des méthodes de la classe I18n ont été renommées
+  ({{{./migrate.html}Guide de migration}}).
+
+* Suppression de mojos obsolètes
+
+  Les mojo jsp et tapestry ont été supprimés.
 
 Quoi de neuf dans la version 2.5
 
