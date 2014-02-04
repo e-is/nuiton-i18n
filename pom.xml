@@ -31,7 +31,7 @@
   <parent>
     <groupId>org.nuiton</groupId>
     <artifactId>mavenpom4redmineAndCentral</artifactId>
-    <version>4.6</version>
+    <version>4.7</version>
   </parent>
 
   <artifactId>i18n</artifactId>
@@ -39,7 +39,7 @@
   <packaging>pom</packaging>
   <name>I18n</name>
   <description>Nuiton i18n tools</description>
-  <url>http://maven-site.nuiton.org/i18n</url>
+  <url>https://maven-site.nuiton.org/i18n</url>
   <inceptionYear>2008</inceptionYear>
 
   <modules>
