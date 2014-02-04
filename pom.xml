@@ -33,7 +33,7 @@
   </parent>
 
   <artifactId>i18n</artifactId>
-  <version>3.0</version>
+  <version>3.1-SNAPSHOT</version>
   <packaging>pom</packaging>
   <name>I18n</name>
   <description>Nuiton i18n tools</description>
@@ -46,11 +46,11 @@
   </modules>
 
   <scm>
-    <connection>scm:svn:https://nuiton.org/svn/i18n/tags/i18n-3.0</connection>
+    <connection>scm:svn:https://nuiton.org/svn/i18n/trunk</connection>
     <developerConnection>
-      scm:svn:https://nuiton.org/svn/i18n/tags/i18n-3.0
+      scm:svn:https://nuiton.org/svn/i18n/trunk
     </developerConnection>
-    <url>https://nuiton.org/projects/i18n/repository/show/tags/i18n-3.0</url>
+    <url>https://nuiton.org/projects/i18n/repository/show/trunk</url>
   </scm>
   <distributionManagement>
     <site>
