@@ -185,10 +185,15 @@ public class ParserJavaMojo extends AbstractI18nParserMojo {
             }
 
             @Override
+            public Void visitStatementExpression(@NotNull JavaParser.StatementExpressionContext ctx) {
+                return super.visitStatementExpression(ctx);
+            }
+
+            @Override
             public Void visitExpression(@NotNull JavaParser.ExpressionContext ctx) {
 
                 boolean match = false;
-                if (ctx.getChildCount() > 2) {
+                if (ctx.getChildCount() > 2 && ctx.getChild(2) instanceof JavaParser.ExpressionListContext) {
                     ParseTree child = ctx.getChild(0);
                     String childText = child.getText();
                     if (simpleI18nMethodPrefix.contains(childText)) {
