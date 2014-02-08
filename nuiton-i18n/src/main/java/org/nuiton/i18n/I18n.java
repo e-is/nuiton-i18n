@@ -62,8 +62,8 @@ public class I18n {
      * I18n initializer,
      *
      * @deprecated since 2.1, will be removed in version 3.0, in stead use the
-     *             method {@link I18n#init(I18nInitializer, Locale)} which
-     *             will pass directly the initializer to the store.
+     * method {@link I18n#init(I18nInitializer, Locale)} which
+     * will pass directly the initializer to the store.
      */
     @Deprecated
     protected static I18nInitializer initializer;
@@ -222,7 +222,7 @@ public class I18n {
      * Look into the {@link I18nLanguage} associated to the {@code locale} if
      * the given {@code message} can be found.
      *
-     * @param locale the locale to be used to get the I18nLanguage
+     * @param locale  the locale to be used to get the I18nLanguage
      * @param message the message to check presence
      * @return true/false whether the message is present for the given locale
      * @since 2.4.1
@@ -252,7 +252,23 @@ public class I18n {
      * @param message message formate avec {@link I18nMessageFormatter}
      * @param args    les parametres pour le message.
      * @return la traduction si possible ou la chaine passee en parametre
-     *         sinon.
+     * sinon.
+     * @since 2.1
+     * @deprecated since 2.9, and is removed in 3.0
+     */
+    @Deprecated
+    public static String l_(Locale locale, String message, Object... args) {
+        return l(locale, message, args);
+    }
+
+    /**
+     * Retourne la chaine traduite si possible dans la locale demandée.
+     *
+     * @param locale  la locale dans lequel on souhaite la traduction
+     * @param message message formate avec {@link I18nMessageFormatter}
+     * @param args    les parametres pour le message.
+     * @return la traduction si possible ou la chaine passee en parametre
+     * sinon.
      * @since 2.1
      */
     public static String l(Locale locale, String message, Object... args) {
@@ -300,7 +316,21 @@ public class I18n {
      * @param message message formate avec {@link I18nMessageFormatter}
      * @param args    les parametres pour le message.
      * @return la traduction si possible ou la chaine passee en parametre
-     *         sinon.
+     * sinon.
+     * @deprecated since 2.9, and is removed in 3.0
+     */
+    @Deprecated
+    public static String t_(String message, Object... args) {
+        return t(message, args);
+    }
+
+    /**
+     * Retourne la chaine traduite si possible.
+     *
+     * @param message message formate avec {@link I18nMessageFormatter}
+     * @param args    les parametres pour le message.
+     * @return la traduction si possible ou la chaine passee en parametre
+     * sinon.
      */
     public static String t(String message, Object... args) {
 
@@ -315,6 +345,32 @@ public class I18n {
         // translate with this locale
         String result = l(locale, message, args);
         return result;
+    }
+
+    /**
+     * Retourne la chaine passée en argument.
+     * <p/>
+     * Utile surtout pour collecter les chaines et ne pas les traduires à leur
+     * apparition.
+     * <p/>
+     * Par exemple :
+     * <pre>String key = "nuitonutils.key";
+     * String result = l(key)</pre>
+     * fonctionnera, mais la chaine n'aura pas été marquée comme devant être
+     * internationalisé.
+     * <p/>
+     * Tres utile par exemple, pour crée des objets non internationnalisé, et
+     * devant être traduit seulement à leur lecture suivant la locale du lecteur
+     * et non du créateur.
+     *
+     * @param message message formate avec {@link I18nMessageFormatter}
+     * @param args    les parametres pour le message.
+     * @return le message passe en argument mais formatté avec les parametres
+     * @deprecated since 2.9, and is removed in 3.0
+     */
+    @Deprecated
+    public static String n_(String message, Object... args) {
+        return n(message, args);
     }
 
     /**
@@ -405,7 +461,7 @@ public class I18n {
      * with the default locale of the store.
      *
      * @return the current language of the store, or the default one if store is
-     *         not init.
+     * not init.
      */
     protected static I18nLanguage getCurrentLanguage() {
         I18nLanguage language = getLanguage(null);
