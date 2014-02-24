@@ -63,7 +63,7 @@ done
   For jaxx application, apply also this:
 
 -------------------------------------------------------------------------
-for f in $(find -name "*.css")  ; do \
+for f in $(find -name *.jaxx -o -name *.css)  ; do \
   echo $f ; \
   sed  -i -e 's/n_(/n(/g' $f ; \
   sed  -i -e 's/l_(/l(/g' $f ; \
