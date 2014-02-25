@@ -29,7 +29,7 @@
   <parent>
     <groupId>org.nuiton</groupId>
     <artifactId>mavenpom4redmineAndCentral</artifactId>
-    <version>5.0-SNAPSHOT</version>
+    <version>5.0</version>
   </parent>
 
   <artifactId>i18n</artifactId>
@@ -37,7 +37,7 @@
   <packaging>pom</packaging>
   <name>I18n</name>
   <description>Nuiton i18n tools</description>
-  <url>https://maven-site.nuiton.org/i18n</url>
+  <url>https://doc.nuiton.org/i18n</url>
   <inceptionYear>2008</inceptionYear>
 
   <modules>
@@ -46,15 +46,15 @@
   </modules>
 
   <scm>
-    <connection>scm:svn:https://nuiton.org/svn/i18n/trunk</connection>
+    <connection>scm:svn:https://svn.nuiton.org/i18n/trunk</connection>
     <developerConnection>
-      scm:svn:https://nuiton.org/svn/i18n/trunk
+      scm:svn:https://svn.nuiton.org/i18n/trunk
     </developerConnection>
-    <url>https://nuiton.org/projects/i18n/repository/show/trunk</url>
+    <url>https://forge.nuiton.org/projects/i18n/repository/show/trunk</url>
   </scm>
   <distributionManagement>
     <site>
-      <id>${platform}</id>
+      <id>doc.${platform}</id>
       <url>${our.site.repository}/${projectId}</url>
     </site>
   </distributionManagement>
