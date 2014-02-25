@@ -254,7 +254,7 @@ public class I18n {
      * @return la traduction si possible ou la chaine passee en parametre
      * sinon.
      * @since 2.1
-     * @deprecated since 2.9, and is removed in 3.0
+     * @deprecated since 2.9, will be removed soon or later, prefer use now method {@link #l(Locale, String, Object...)}
      */
     @Deprecated
     public static String l_(Locale locale, String message, Object... args) {
@@ -317,10 +317,11 @@ public class I18n {
      * @param args    les parametres pour le message.
      * @return la traduction si possible ou la chaine passee en parametre
      * sinon.
-     * @deprecated since 2.9, and is removed in 3.0
+     * @deprecated since 2.9, will be removed soon or later (hopes before Java SE 9), as part of syntax
+     *             keyword for lambda functions. Prefer use now method {@link #t(String, Object...)}
      */
     @Deprecated
-    public static String t_(String message, Object... args) {
+    public static String _(String message, Object... args) {
         return t(message, args);
     }
 
@@ -366,7 +367,7 @@ public class I18n {
      * @param message message formate avec {@link I18nMessageFormatter}
      * @param args    les parametres pour le message.
      * @return le message passe en argument mais formatté avec les parametres
-     * @deprecated since 2.9, and is removed in 3.0
+     * @deprecated since 2.9, will be removed soon or later, prefer use now method {@link #n(String, Object...)}
      */
     @Deprecated
     public static String n_(String message, Object... args) {
