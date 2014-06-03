@@ -549,7 +549,13 @@ public class I18nBundleUtil {
 
     protected static List<URL> getURLsFromJar(URL incomingURL, File jarfile) {
 
-        String pattern = getSearchBundlePattern();
+
+        /**
+         * fix ano-1812
+         * use this fixed pattern instead of getSearchBundlePattern() because ZipEntry.getName() always use 'linux' path description
+         */
+        String pattern = ".*i18n/.+\\.properties";
+        
         try {
             ZipInputStream zis = new ZipInputStream(new FileInputStream(jarfile));
             try {
