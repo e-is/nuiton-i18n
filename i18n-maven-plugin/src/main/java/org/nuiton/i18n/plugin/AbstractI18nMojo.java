@@ -25,7 +25,6 @@
 
 package org.nuiton.i18n.plugin;
 
-import org.apache.maven.plugins.annotations.Component;
 import org.apache.maven.plugins.annotations.Parameter;
 import org.apache.maven.project.MavenProject;
 import org.nuiton.i18n.I18nUtil;
@@ -59,7 +58,7 @@ public abstract class AbstractI18nMojo extends AbstractPlugin implements PluginW
      *
      * @since 1.0.2
      */
-    @Component
+    @Parameter(defaultValue = "${project}", readonly = true)
     protected MavenProject project;
 
     /**
