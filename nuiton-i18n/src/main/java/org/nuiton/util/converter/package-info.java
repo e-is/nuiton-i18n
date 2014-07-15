@@ -22,6 +22,7 @@
  * <http://www.gnu.org/licenses/lgpl-3.0.html>.
  * #L%
  */
+@Deprecated
 package org.nuiton.util.converter;
 /**
  * This package contains some converters. The very package is used by the

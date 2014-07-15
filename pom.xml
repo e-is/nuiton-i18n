@@ -29,7 +29,7 @@
   <parent>
     <groupId>org.nuiton</groupId>
     <artifactId>mavenpom4redmineAndCentral</artifactId>
-    <version>5.0.8</version>
+    <version>5.1-SNAPSHOT</version>
   </parent>
 
   <artifactId>i18n</artifactId>
@@ -54,8 +54,8 @@
   </scm>
   <distributionManagement>
     <site>
-      <id>doc.${platform}</id>
-      <url>${our.site.repository}/${projectId}</url>
+      <id>${siteDeployId}</id>
+      <url>${siteDeployUrl}</url>
     </site>
   </distributionManagement>
 
@@ -90,6 +90,12 @@
         <groupId>org.nuiton.processor</groupId>
         <artifactId>nuiton-processor</artifactId>
         <version>${processorVersion}</version>
+      </dependency>
+
+      <dependency>
+        <groupId>org.nuiton</groupId>
+        <artifactId>nuiton-converter</artifactId>
+        <version>1.0-SNAPSHOT</version>
       </dependency>
 
       <dependency>
