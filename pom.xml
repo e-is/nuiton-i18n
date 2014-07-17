@@ -46,11 +46,11 @@
   </modules>
 
   <scm>
-    <connection>scm:svn:https://svn.nuiton.org/i18n/trunk</connection>
+    <connection>scm:git:http://git.nuiton.org/i18n.git</connection>
     <developerConnection>
-      scm:svn:https://svn.nuiton.org/i18n/trunk
+      scm:git:https://git.nuiton.org/i18n.git
     </developerConnection>
-    <url>https://forge.nuiton.org/projects/i18n/repository/show/trunk</url>
+    <url>https://gitweb.nuiton.org/i18n.git</url>
   </scm>
   <distributionManagement>
     <site>
