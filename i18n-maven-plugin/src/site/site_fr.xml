@@ -34,12 +34,9 @@
   <body>
 
     <head>
-      <script type="text/javascript"
-              src="${mavenpomSiteCommonResourcesUrl}/public/js/mavenpom-site.js">
-      </script>
 
       <link rel="stylesheet" type="text/css"
-            href="${mavenpomSiteCommonResourcesUrl}/public/css/mavenpom-site.css"/>
+            href="${siteCommonResourcesUrl}/public/css/mavenpom-site.css"/>
     </head>
 
     <breadcrumbs>
@@ -82,23 +79,6 @@
     </menu>
 
     <menu ref="reports"/>
-
-    <footer>
-
-      <div id='projectMetas' locale='fr'
-           projectversion='${project.version}'
-           platform='${project.platform}'
-           projectid='${project.projectId}'
-           scm='${project.scm.developerConnection}'
-           scmwebeditorenabled='${project.scmwebeditorEnabled}'
-           scmwebeditorurl='${project.scmwebeditorUrl}'
-           siteSourcesType='${project.siteSourcesType}'
-           piwikEnabled='${project.piwikEnabled}'
-           piwikId='${project.piwikId}'
-           scmwebeditor_skipDefaultFiles="true">
-        <!--scmwebeditor_vmFiles=",library.html,"-->
-      </div>
-    </footer>
 
   </body>
 </project>

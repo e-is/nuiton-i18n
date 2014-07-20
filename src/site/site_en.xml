@@ -49,6 +49,10 @@
       <sideBarEnabled>true</sideBarEnabled>
       <searchEnabled>true</searchEnabled>
       <sourceLineNumbersEnabled>true</sourceLineNumbersEnabled>
+      <piwik>
+        <piwikUrl>http://piwik.codelutin.com</piwikUrl>
+        <idsite>${project.piwikId}</idsite>
+      </piwik>
     </fluidoSkin>
   </custom>
 
@@ -63,16 +67,15 @@
   <body>
 
     <head>
-      <script type="text/javascript"
-              src="${mavenpomSiteCommonResourcesUrl}/public/js/mavenpom-site.js">
-      </script>
 
       <link rel="stylesheet" type="text/css"
-            href="${mavenpomSiteCommonResourcesUrl}/public/css/mavenpom-site.css"/>
+            href="${siteCommonResourcesUrl}/public/css/mavenpom-site.css"/>
     </head>
 
     <breadcrumbs>
       <item name="${project.name}" href="index.html"/>
+      <item name="${project.version}"
+            href="${project.url}/${siteDeployClassifier}/index.html"/>
     </breadcrumbs>
 
     <menu name="Language">
