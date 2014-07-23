@@ -36,34 +36,6 @@
     <href>http://www.codelutin.com</href>
   </bannerRight>
 
-  <skin>
-    <groupId>org.apache.maven.skins</groupId>
-    <artifactId>maven-fluido-skin</artifactId>
-    <version>${fluidoSkinVersion}</version>
-  </skin>
-
-  <custom>
-    <fluidoSkin>
-      <topBarEnabled>false</topBarEnabled>
-      <googleSearch/>
-      <sideBarEnabled>true</sideBarEnabled>
-      <searchEnabled>true</searchEnabled>
-      <sourceLineNumbersEnabled>true</sourceLineNumbersEnabled>
-      <piwik>
-        <piwikUrl>http://piwik.codelutin.com</piwikUrl>
-        <idsite>${project.piwikId}</idsite>
-      </piwik>
-    </fluidoSkin>
-  </custom>
-
-  <publishDate position="right" format="dd/MM/yyyy"/>
-  <version position="right"/>
-
-  <poweredBy>
-    <logo href="http://maven.apache.org" name="Maven"
-          img="${siteCommonResourcesUrl}/images/logos/maven-feather.png"/>
-  </poweredBy>
-
   <body>
 
     <head>
