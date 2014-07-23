@@ -28,12 +28,12 @@
 
   <parent>
     <groupId>org.nuiton</groupId>
-    <artifactId>mavenpom4redmineAndCentral</artifactId>
-    <version>5.0.6</version>
+    <artifactId>nuitonpom</artifactId>
+    <version>1.2</version>
   </parent>
 
   <artifactId>i18n</artifactId>
-  <version>3.1</version>
+  <version>3.2</version>
   <packaging>pom</packaging>
   <name>I18n</name>
   <description>Nuiton i18n tools</description>
@@ -46,34 +46,80 @@
   </modules>
 
   <scm>
-    <connection>scm:svn:https://svn.nuiton.org/i18n/tags/i18n-3.1</connection>
+    <connection>scm:git:http://git.nuiton.org/i18n.git</connection>
     <developerConnection>
-      scm:svn:https://svn.nuiton.org/i18n/tags/i18n-3.1
+      scm:git:https://git.nuiton.org/i18n.git
     </developerConnection>
-    <url>https://forge.nuiton.org/projects/i18n/repository/show/tags/i18n-3.1</url>
+    <url>https://gitweb.nuiton.org/i18n.git</url>
   </scm>
+
   <distributionManagement>
     <site>
-      <id>doc.${platform}</id>
-      <url>${our.site.repository}/${projectId}</url>
+      <id>${site.server}</id>
+      <url>${site.url}</url>
     </site>
   </distributionManagement>
 
   <properties>
 
-    <!-- pour un muli module on doit fixer le projectId -->
     <projectId>i18n</projectId>
 
     <processorVersion>1.3</processorVersion>
-    <antlrVersion>4.2</antlrVersion>
+    <antlrVersion>4.3</antlrVersion>
 
     <!--Multilanguage maven-site -->
     <locales>fr,en</locales>
+
+    <mavenVersion>2.2.1</mavenVersion>
 
   </properties>
 
   <dependencyManagement>
     <dependencies>
+
+      <dependency>
+        <groupId>org.apache.commons</groupId>
+        <artifactId>commons-collections4</artifactId>
+        <version>4.0</version>
+      </dependency>
+
+      <dependency>
+        <groupId>org.apache.commons</groupId>
+        <artifactId>commons-lang3</artifactId>
+        <version>3.3.2</version>
+      </dependency>
+
+      <dependency>
+        <groupId>commons-io</groupId>
+        <artifactId>commons-io</artifactId>
+        <version>2.4</version>
+      </dependency>
+
+      <dependency>
+        <groupId>commons-logging</groupId>
+        <artifactId>commons-logging</artifactId>
+        <version>1.2</version>
+      </dependency>
+
+      <dependency>
+        <groupId>commons-beanutils</groupId>
+        <artifactId>commons-beanutils</artifactId>
+        <version>1.9.2</version>
+      </dependency>
+
+      <dependency>
+        <groupId>junit</groupId>
+        <artifactId>junit</artifactId>
+        <version>4.11</version>
+        <scope>test</scope>
+      </dependency>
+
+      <dependency>
+        <groupId>log4j</groupId>
+        <artifactId>log4j</artifactId>
+        <version>1.2.17</version>
+        <scope>provided</scope>
+      </dependency>
 
       <dependency>
         <groupId>org.antlr</groupId>
@@ -90,6 +136,12 @@
         <groupId>org.nuiton.processor</groupId>
         <artifactId>nuiton-processor</artifactId>
         <version>${processorVersion}</version>
+      </dependency>
+
+      <dependency>
+        <groupId>org.nuiton</groupId>
+        <artifactId>nuiton-converter</artifactId>
+        <version>1.0</version>
       </dependency>
 
       <dependency>
@@ -144,7 +196,7 @@
       <dependency>
         <groupId>org.apache.struts.xwork</groupId>
         <artifactId>xwork-core</artifactId>
-        <version>2.3.16</version>
+        <version>2.3.16.3</version>
       </dependency>
 
       <dependency>
@@ -205,29 +257,6 @@
             <version>${coberturaPluginVersion}</version>
           </plugin>
 
-          <plugin>
-            <artifactId>maven-project-info-reports-plugin</artifactId>
-            <version>${projectInfoReportsPluginVersion}</version>
-            <reportSets>
-              <reportSet>
-                <reports>
-                  <report>project-team</report>
-                  <report>mailing-list</report>
-                  <report>cim</report>
-                  <report>issue-tracking</report>
-                  <report>license</report>
-                  <report>scm</report>
-                  <report>dependency-info</report>
-                  <report>dependencies</report>
-                  <report>dependency-convergence</report>
-                  <report>plugin-management</report>
-                  <report>plugins</report>
-                  <report>dependency-management</report>
-                  <report>summary</report>
-                </reports>
-              </reportSet>
-            </reportSets>
-          </plugin>
         </plugins>
       </reporting>
     </profile>

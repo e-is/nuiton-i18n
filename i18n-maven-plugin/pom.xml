@@ -25,7 +25,7 @@
   <parent>
     <groupId>org.nuiton</groupId>
     <artifactId>i18n</artifactId>
-    <version>3.1</version>
+    <version>3.2</version>
   </parent>
 
   <groupId>org.nuiton.i18n</groupId>
@@ -200,30 +200,6 @@
       <reporting>
 
         <plugins>
-
-          <plugin>
-            <artifactId>maven-project-info-reports-plugin</artifactId>
-            <version>${projectInfoReportsPluginVersion}</version>
-            <reportSets>
-              <reportSet>
-                <reports>
-                  <report>project-team</report>
-                  <report>mailing-list</report>
-                  <report>cim</report>
-                  <report>issue-tracking</report>
-                  <report>license</report>
-                  <report>scm</report>
-                  <report>dependency-info</report>
-                  <report>dependencies</report>
-                  <report>dependency-convergence</report>
-                  <report>plugin-management</report>
-                  <report>plugins</report>
-                  <report>dependency-management</report>
-                  <report>summary</report>
-                </reports>
-              </reportSet>
-            </reportSets>
-          </plugin>
 
           <plugin>
             <artifactId>maven-plugin-plugin</artifactId>

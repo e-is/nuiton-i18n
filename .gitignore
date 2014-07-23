@@ -1,0 +1,13 @@
+/atlassian-ide-plugin.xml
+/target
+/.idea
+/*.ipr
+/*.iws
+/*.iml
+/*~
+/*/*~
+/*/target
+/*/*.ipr
+/*/*.iws
+/*/*.iml
+

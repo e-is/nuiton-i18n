@@ -34,12 +34,9 @@
   <body>
 
     <head>
-      <script type="text/javascript"
-              src="${mavenpomSiteCommonResourcesUrl}/public/js/mavenpom-site.js">
-      </script>
 
       <link rel="stylesheet" type="text/css"
-            href="${mavenpomSiteCommonResourcesUrl}/public/css/mavenpom-site.css"/>
+            href="${siteCommonResourcesUrl}/public/css/mavenpom-site.css"/>
     </head>
 
     <breadcrumbs>
@@ -60,39 +57,7 @@
       <item name="English Version" href="./index.html"/>
     </menu>
 
-    <menu name="User">
-      <item name="Home" href="index.html"/>
-    </menu>
-
-    <menu name="Downloads">
-      <item
-        href="${repository.home.url}/org/nuiton/i18n/${project.artifactId}/${project.version}/${project.build.finalName}.jar"
-        name="Librairie (jar)"/>
-      <item
-        href="${repository.home.url}/org/nuiton/i18n/${project.artifactId}/${project.version}/${project.build.finalName}-javadoc.jar"
-        name="Javadoc (jar)"/>
-      <item
-        href="${repository.home.url}/org/nuiton/i18n/${project.artifactId}/${project.version}/${project.build.finalName}-sources.jar"
-        name="Sources (jar)"/>
-    </menu>
-
     <menu ref="reports"/>
-
-    <footer>
-
-      <div id='projectMetas' locale='en'
-           projectversion='${project.version}'
-           platform='${project.platform}'
-           projectid='${project.projectId}'
-           scm='${project.scm.developerConnection}'
-           scmwebeditorenabled='${project.scmwebeditorEnabled}'
-           scmwebeditorurl='${project.scmwebeditorUrl}'
-           siteSourcesType='${project.siteSourcesType}'
-           piwikEnabled='${project.piwikEnabled}'
-           piwikId='${project.piwikId}'
-           scmwebeditor_skipDefaultFiles="true">
-      </div>
-    </footer>
 
   </body>
 </project>

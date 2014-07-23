@@ -35,6 +35,7 @@ import java.util.Locale;
  *
  * @author tchemit <chemit@codelutin.com>
  */
+@Deprecated
 public class LocaleConverterTest extends TestCase {
 
     String toConvert;
