@@ -57,22 +57,6 @@
       <item name="English Version" href="./index.html"/>
     </menu>
 
-    <menu name="User">
-      <item name="Home" href="index.html"/>
-    </menu>
-
-    <menu name="Downloads">
-      <item
-        href="${repository.home.url}/org/nuiton/i18n/${project.artifactId}/${project.version}/${project.build.finalName}.jar"
-        name="Librairie (jar)"/>
-      <item
-        href="${repository.home.url}/org/nuiton/i18n/${project.artifactId}/${project.version}/${project.build.finalName}-javadoc.jar"
-        name="Javadoc (jar)"/>
-      <item
-        href="${repository.home.url}/org/nuiton/i18n/${project.artifactId}/${project.version}/${project.build.finalName}-sources.jar"
-        name="Sources (jar)"/>
-    </menu>
-
     <menu ref="reports"/>
 
   </body>

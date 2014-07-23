@@ -27,9 +27,9 @@ package org.nuiton.i18n;
 
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
+import org.nuiton.converter.ConverterUtil;
 import org.nuiton.i18n.format.I18nMessageFormatter;
 import org.nuiton.i18n.format.StringFormatI18nMessageFormatter;
-import org.nuiton.util.converter.LocaleConverter;
 
 import java.io.File;
 import java.io.IOException;
@@ -39,7 +39,6 @@ import java.net.URISyntaxException;
 import java.net.URL;
 import java.net.URLClassLoader;
 import java.nio.charset.Charset;
-import java.text.MessageFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -84,12 +83,11 @@ public class I18nUtil {
     public static Locale[] parseLocales(String str) throws IllegalArgumentException {
         List<Locale> result = new ArrayList<Locale>();
         String[] bundlesToUse = str.split(",");
-        LocaleConverter converter = new LocaleConverter();
         for (int i = 0, j = bundlesToUse.length; i < j; i++) {
             String s = bundlesToUse[i].trim();
             // on devrait verifier que le bundle existe
             try {
-                Locale l = (Locale) converter.convert(Locale.class, s);
+                Locale l = (Locale) ConverterUtil.convert(Locale.class, s);
                 result.add(l);
             } catch (Exception e) {
                 throw new IllegalArgumentException("bundle " + s +
@@ -106,7 +104,7 @@ public class I18nUtil {
             return newLocale(null, null);
         }
         try {
-            return (Locale) new LocaleConverter().convert(Locale.class, str);
+            return ConverterUtil.convert(Locale.class, str);
         } catch (Exception e) {
             if (log.isWarnEnabled()) {
                 log.warn("could not load locale '" + str +

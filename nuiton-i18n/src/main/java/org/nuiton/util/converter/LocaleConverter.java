@@ -42,7 +42,7 @@ import static org.apache.commons.logging.LogFactory.getLog;
  *
  * @author tchemit <chemit@codelutin.com>
  * @since 2.0.1
- * @deprecated since 3.2 use instead {@link org.nuiton.converter.LocaleConverter} (<strong>Note:</strong> This converter is no more loaded by the {@link ConverterUtil#initConverters()})
+ * @deprecated since 3.2 use instead {@link org.nuiton.converter.LocaleConverter} (<strong>Note:</strong> This converter is no more loaded by the {@link org.nuiton.converter.ConverterUtil#initConverters()})
  */
 @Deprecated
 public class LocaleConverter implements Converter {

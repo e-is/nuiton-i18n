@@ -45,6 +45,11 @@
   <dependencies>
 
     <dependency>
+      <groupId>org.nuiton</groupId>
+      <artifactId>nuiton-converter</artifactId>
+    </dependency>
+
+    <dependency>
       <groupId>commons-logging</groupId>
       <artifactId>commons-logging</artifactId>
     </dependency>

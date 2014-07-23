@@ -55,10 +55,6 @@
       <item name="English Version" href="./en/index.html"/>
     </menu>
 
-    <menu name="Utilisateur">
-      <item name="Accueil" href="index.html"/>
-    </menu>
-
     <menu ref="reports"/>
 
   </body>

@@ -61,7 +61,7 @@
 
   <poweredBy>
     <logo href="http://maven.apache.org" name="Maven"
-          img="${project.url}/images/logos/maven-feather.png"/>
+          img="${siteCommonResourcesUrl}/images/logos/maven-feather.png"/>
   </poweredBy>
 
   <body>
@@ -84,7 +84,7 @@
     </menu>
 
     <links>
-      <item name="nuiton.org" href="https://nuiton.org"/>
+      <item name="nuiton.org" href="https://forge.nuiton.org"/>
       <item name="CodeLutin" href="http://codelutin.com"/>
       <item name="Libre-Entreprise" href="http://www.libre-entreprise.org/"/>
       <!--item name="[fr" href="../index.html" />
@@ -92,8 +92,8 @@
     </links>
 
     <menu name="User">
-      <item name="Home" href="index.html"/>
       <item name="Presentation" href="presentation.html"/>
+      <item name="History" href="history.html"/>
       <item name="Migrate" href="migrate.html"/>
       <item name="Best Practices" href="bestPractices.html"/>
       <item name="Use with GWT" href="gwt.html"/>
