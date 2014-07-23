@@ -47,7 +47,7 @@
     <breadcrumbs>
       <item name="${project.name}" href="${project.url}/index.html"/>
       <item name="${project.version}"
-            href="${project.url}/${siteDeployClassifier}/index.html"/>
+            href="${project.url}/${siteDeployClassifier}/en/index.html"/>
     </breadcrumbs>
 
     <menu name="Language">
