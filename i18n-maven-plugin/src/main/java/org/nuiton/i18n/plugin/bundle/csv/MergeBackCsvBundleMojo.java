@@ -5,6 +5,7 @@ import org.apache.commons.io.FileUtils;
 import org.apache.commons.io.IOUtils;
 import org.apache.maven.plugins.annotations.LifecyclePhase;
 import org.apache.maven.plugins.annotations.Mojo;
+import org.apache.maven.plugins.annotations.Parameter;
 import org.apache.maven.plugins.annotations.ResolutionScope;
 import org.nuiton.csv.Import;
 import org.nuiton.io.SortedProperties;
@@ -29,6 +30,16 @@ import java.util.Locale;
       requiresDependencyResolution = ResolutionScope.RUNTIME)
 public class MergeBackCsvBundleMojo extends AbstractCsvBundleMojo {
 
+    /**
+     * To accept to add new keys in the original i18n bundle.
+     * <p/>
+     * The option is {@code false} by default, since merging operation should not add any new keys.
+     *
+     * @since 3.3
+     */
+    @Parameter(property = "i18n.mergeNewKeys", defaultValue = "false")
+    protected boolean mergeNewKeys;
+
     @Override
     protected void doAction() throws Exception {
 
@@ -39,6 +50,8 @@ public class MergeBackCsvBundleMojo extends AbstractCsvBundleMojo {
             getLog().info("config - merge directory : " + src);
 
         }
+
+        // load i18n csv file
 
         LinkedList<I18nBundleModelRow> rows;
 
@@ -55,6 +68,8 @@ public class MergeBackCsvBundleMojo extends AbstractCsvBundleMojo {
             IOUtils.closeQuietly(inputStream);
         }
 
+        // start the merge
+
         for (Locale locale : locales) {
 
             File bundleFile = getI18nFile(src,
@@ -69,12 +84,21 @@ public class MergeBackCsvBundleMojo extends AbstractCsvBundleMojo {
 
             // push back values from csv file
             for (I18nBundleModelRow row : rows) {
-                properties.put(row.getKey(), row.getLocaleValue(locale));
+
+                String key = row.getKey();
+
+                boolean keyIsPresent = properties.containsKey(key);
+                if (mergeNewKeys || keyIsPresent) {
+
+                    properties.put(key, row.getLocaleValue(locale));
+                }
+
             }
 
             if (!isSilent()) {
                 getLog().info(String.format("Merge locale bundle %s in %s", locale, bundleFile));
             }
+
             properties.store(bundleFile);
 
         }
