@@ -19,10 +19,10 @@ import java.util.TreeMap;
 
 /**
  * To generate a csv file from the full bundle of the module.
- *
+ * <p/>
  * The csv file will have a first column with i18n keys, and a
  * column for each locale defined in {@link #locales}.
- *
+ * <p/>
  * Created on 7/26/14.
  *
  * @author Tony Chemit - chemit@codelutin.com
@@ -68,7 +68,7 @@ public class GenerateCsvBundleMojo extends AbstractCsvBundleMojo {
      *
      * @since 1.0.0
      */
-    @Parameter(property = "i18n.bundleOutputDir", defaultValue = "${basedir}/target/generated-sources/resources", required = true)
+    @Parameter(property = "i18n.bundleOutputDir", defaultValue = "${project.build.directory}/generated-sources/resources", required = true)
     protected File bundleOutputDir;
 
     /**
@@ -90,6 +90,14 @@ public class GenerateCsvBundleMojo extends AbstractCsvBundleMojo {
      */
     @Parameter(property = "i18n.bundleOutputPackage", defaultValue = "META-INF", required = true)
     protected String bundleOutputPackage;
+
+    /**
+     * To add the generated csv file in the classpath.
+     *
+     * @since 3.3
+     */
+    @Parameter(property = "i18n.addInClassPath", defaultValue = "true")
+    protected boolean addInClassPath;
 
     /**
      * The definitive directory where to generate the bundles (includes the
@@ -132,6 +140,14 @@ public class GenerateCsvBundleMojo extends AbstractCsvBundleMojo {
                 getLog().debug("Use as output encoding the default one : " +
                                bundleOutputEncoding);
             }
+        }
+
+        if (addInClassPath) {
+
+            if (isVerbose()) {
+                getLog().info("Will add **/*.csv in classpath");
+            }
+            addResourceDir(bundleOutputDir, "**/*.csv");
         }
     }
 
