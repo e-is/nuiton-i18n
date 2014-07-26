@@ -100,8 +100,10 @@ public class BundleMojo extends AbstractMakeI18nBundleMojo {
      * Useful to translate from a language to another one.
      *
      * @since 2.5
+     * @deprecated since 3.3, prefer use the new mojo generate-csv-bundle instead
      */
     @Parameter(property = "i18n.generateCsvFile", defaultValue = "false")
+    @Deprecated
     protected boolean generateCsvFile;
 
     /**
@@ -109,9 +111,11 @@ public class BundleMojo extends AbstractMakeI18nBundleMojo {
      * {@link #generateCsvFile} is on.
      *
      * @since 2.5
+     * @deprecated since 3.3, prefer use the new mojo generate-csv-bundle instead
      */
     @Parameter(property = "i18n.bundleCsvFile",
                defaultValue = "${basedir}/target/${project.artifactId}-i18n.csv")
+    @Deprecated
     protected File bundleCsvFile;
 
     /**
@@ -119,8 +123,10 @@ public class BundleMojo extends AbstractMakeI18nBundleMojo {
      * {@link #generateCsvFile} is on.
      *
      * @since 2.5
+     * @deprecated since 3.3, prefer use the new mojo generate-csv-bundle instead
      */
     @Parameter(property = "i18n.bundleCsvSeparator", defaultValue = "\t")
+    @Deprecated
     protected String bundleCsvSeparator;
 
     /**
@@ -151,6 +157,12 @@ public class BundleMojo extends AbstractMakeI18nBundleMojo {
         addResourceDir(bundleOutputDir, "**/*.properties");
 
         if (generateCsvFile) {
+            getLog().warn("");
+            getLog().warn("--------------------------------------------------------------------------------------------");
+            getLog().warn("Please use now the i18n:generate-csv-bundle mojo.");
+            getLog().warn("The csv bundle generation will be removed from this mojo soon.");
+            getLog().warn("--------------------------------------------------------------------------------------------");
+            getLog().warn("");
             addResourceDir(bundleOutputDir, "**/*.csv");
         }
 
