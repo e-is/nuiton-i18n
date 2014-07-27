@@ -25,9 +25,11 @@
 
 package org.nuiton.i18n.plugin.bundle;
 
+import org.apache.commons.io.FileUtils;
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.maven.plugin.MojoExecutionException;
+import org.apache.maven.plugin.MojoFailureException;
 import org.apache.maven.plugins.annotations.Component;
 import org.apache.maven.plugins.annotations.Execute;
 import org.apache.maven.plugins.annotations.LifecyclePhase;
@@ -37,6 +39,7 @@ import org.apache.maven.plugins.annotations.ResolutionScope;
 import org.nuiton.i18n.bundle.I18nBundleEntry;
 import org.nuiton.i18n.bundle.I18nBundleUtil;
 import org.nuiton.i18n.init.DefaultI18nInitializer;
+import org.nuiton.i18n.plugin.I18nUtil;
 import org.nuiton.io.SortedProperties;
 import org.nuiton.plugin.PluginHelper;
 
@@ -49,6 +52,7 @@ import java.nio.charset.Charset;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -57,6 +61,7 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Properties;
 import java.util.Set;
+import java.util.SortedSet;
 
 /**
  * Generate an aggregate i18n bundle for all dependencies of the project.
@@ -80,7 +85,116 @@ import java.util.Set;
       requiresProject = true,
       requiresDependencyResolution = ResolutionScope.RUNTIME)
 @Execute(goal = "collect-i18n-artifacts")
-public class BundleMojo extends AbstractMakeI18nBundleMojo {
+public class BundleMojo extends AbstractI18nBundleMojo {
+
+    /**
+     * Encoding used to load any i18n property files.
+     * <p/>
+     * If not defined, will use the {@link #encoding} parameter.
+     *
+     * @since 2.4
+     */
+    @Parameter(property = "i18n.bundleInputEncoding")
+    protected String bundleInputEncoding;
+
+    /**
+     * Encoding used to write any i18n property files.
+     * <p/>
+     * If not defined, will use the {@link #encoding} parameter.
+     *
+     * @since 2.4
+     */
+    @Parameter(property = "i18n.bundleOutputEncoding")
+    protected String bundleOutputEncoding;
+
+    /**
+     * Root directory where to generate aggregated bundles (this directory will
+     * be added as resources of the project).
+     *
+     * @since 1.0.0
+     */
+    @Parameter(property = "i18n.bundleOutputDir", defaultValue = "${basedir}/target/generated-sources/resources", required = true)
+    protected File bundleOutputDir;
+
+    /**
+     * Package name  of the generate aggregated bundles.
+     * <p/>
+     * <strong>Note:</strong> By default we use the <code>META-INF</code> package
+     * since it is the favorite package of <code>I18n</code> runtime initializer.
+     * <p/>
+     * The package name is dotted as it will be stored as folder like in Java
+     * language.
+     * <p/>
+     * Example :
+     * <pre>
+     *     package name : foo.bar
+     *     directory    : foo/bar
+     * </pre>
+     *
+     * @since 2.3.2
+     */
+    @Parameter(property = "i18n.bundleOutputPackage", defaultValue = "META-INF", required = true)
+    protected String bundleOutputPackage;
+
+    /**
+     * Name of the bundle to generate.
+     *
+     * @since 1.0.2
+     */
+    @Parameter(property = "i18n.bundleOutputName", defaultValue = "${project.artifactId}-i18n", required = true)
+    protected String bundleOutputName;
+
+    /**
+     * A flag to generate a bundle with the first locale defined as a default
+     * bundle (with no locale specialization).
+     *
+     * @since 2.1
+     */
+    @Parameter(property = "i18n.generateDefaultLocale", defaultValue = "false")
+    protected boolean generateDefaultLocale;
+
+    /**
+     * A flag to check that bundles are complete (no missing i18n translations).
+     * <p/>
+     * <b>Note :</b> This behaviour will be activated is {@link #failsIfWarning} is on.
+     *
+     * @since 1.0.0
+     */
+    @Parameter(property = "i18n.checkBundle", defaultValue = "true")
+    protected boolean checkBundle;
+
+    /**
+     * A flag to show missing i18n translation.
+     * <p/>
+     * <b>Note :</b> Need the {@link #checkBundle} to be activated).
+     *
+     * @since 1.0.0
+     */
+    @Parameter(property = "i18n.showEmpty", defaultValue = "false")
+    protected boolean showEmpty;
+
+    /**
+     * A flag to make the build fails if there is some warnings while generating
+     * bundle, says when it misses some translations.
+     * <p/>
+     * <b>Note :</b> This parameter should be used in a release profile to
+     * ensure bundles are complete.
+     *
+     * @since 2.0
+     */
+    @Parameter(property = "i18n.failsIfWarning", defaultValue = "false")
+    protected boolean failsIfWarning;
+
+    /** to keep all none translated i18n keys by locale. */
+    protected Map<Locale, SortedSet<String>> unsafeMapping;
+
+    /**
+     * The definitive directory where to generate the bundles (includes the
+     * package of bundle).
+     *
+     * @since 2.3.2
+     */
+    protected File outputFolder;
 
     /**
      * A flag to generate the i18n definition file.
@@ -100,8 +214,10 @@ public class BundleMojo extends AbstractMakeI18nBundleMojo {
      * Useful to translate from a language to another one.
      *
      * @since 2.5
+     * @deprecated since 3.3, prefer use the new mojo generate-csv-bundle instead
      */
     @Parameter(property = "i18n.generateCsvFile", defaultValue = "false")
+    @Deprecated
     protected boolean generateCsvFile;
 
     /**
@@ -109,9 +225,11 @@ public class BundleMojo extends AbstractMakeI18nBundleMojo {
      * {@link #generateCsvFile} is on.
      *
      * @since 2.5
+     * @deprecated since 3.3, prefer use the new mojo generate-csv-bundle instead
      */
     @Parameter(property = "i18n.bundleCsvFile",
                defaultValue = "${basedir}/target/${project.artifactId}-i18n.csv")
+    @Deprecated
     protected File bundleCsvFile;
 
     /**
@@ -119,8 +237,10 @@ public class BundleMojo extends AbstractMakeI18nBundleMojo {
      * {@link #generateCsvFile} is on.
      *
      * @since 2.5
+     * @deprecated since 3.3, prefer use the new mojo generate-csv-bundle instead
      */
     @Parameter(property = "i18n.bundleCsvSeparator", defaultValue = "\t")
+    @Deprecated
     protected String bundleCsvSeparator;
 
     /**
@@ -146,11 +266,58 @@ public class BundleMojo extends AbstractMakeI18nBundleMojo {
     public void init() throws Exception {
         super.init();
 
+        if (failsIfWarning) {
+
+            // check bundle if wants to fail on unsafe bundles
+            checkBundle = true;
+
+            unsafeMapping = new HashMap<Locale, SortedSet<String>>();
+        } else {
+            unsafeMapping = null;
+        }
+
+        // get the definitive folder where to generate bundles (including
+        // bundle package)
+
+        outputFolder = getBundleOutputFolder();
+
+        if (isVerbose()) {
+            getLog().info("Will generates bundles in " + outputFolder);
+        }
+        createDirectoryIfNecessary(outputFolder);
+
+        if (StringUtils.isEmpty(bundleInputEncoding)) {
+
+            // use the default encoding
+            bundleInputEncoding = getEncoding();
+            if (getLog().isDebugEnabled()) {
+                getLog().debug("Use as input encoding the default one : " +
+                               bundleInputEncoding);
+            }
+        }
+
+        if (StringUtils.isEmpty(bundleOutputEncoding)) {
+
+            // use the default encoding
+            bundleOutputEncoding = getEncoding();
+
+            if (getLog().isDebugEnabled()) {
+                getLog().debug("Use as output encoding the default one : " +
+                               bundleOutputEncoding);
+            }
+        }
+
         // add root bundle directory as resources of the project
 
         addResourceDir(bundleOutputDir, "**/*.properties");
 
         if (generateCsvFile) {
+            getLog().warn("");
+            getLog().warn("--------------------------------------------------------------------------------------------");
+            getLog().warn("Please use now the i18n:generate-csv-bundle mojo.");
+            getLog().warn("The csv bundle generation will be removed from this mojo soon.");
+            getLog().warn("--------------------------------------------------------------------------------------------");
+            getLog().warn("");
             addResourceDir(bundleOutputDir, "**/*.csv");
         }
 
@@ -200,10 +367,10 @@ public class BundleMojo extends AbstractMakeI18nBundleMojo {
 
             long t0 = System.nanoTime();
 
-            File bundleOut = getI18nFile(outputFolder,
-                                         bundleOutputName,
-                                         locale,
-                                         false
+            File bundleOut = I18nUtil.getI18nFile(outputFolder,
+                                                  bundleOutputName,
+                                                  locale,
+                                                  false
             );
 
             SortedProperties propertiesOut =
@@ -293,12 +460,11 @@ public class BundleMojo extends AbstractMakeI18nBundleMojo {
         }
     }
 
-    @Override
     protected File getBundleFile(File root,
                                  String artifactId,
                                  Locale locale,
                                  boolean create) throws IOException {
-        return getI18nFile(root, artifactId, locale, create);
+        return I18nUtil.getI18nFile(root, artifactId, locale, create);
     }
 
     protected void generateDefinitionFile(String version,
@@ -415,4 +581,69 @@ public class BundleMojo extends AbstractMakeI18nBundleMojo {
         }
     }
 
+    protected void failsIfWarning() throws MojoFailureException {
+        if (!failsIfWarning) {
+
+            // no check
+            return;
+        }
+
+        if (unsafeMapping != null && !unsafeMapping.isEmpty()) {
+
+            // there is at least one not complete bundle, faisl the build
+            throw new MojoFailureException(
+                    "Bundles for locale(s) " + unsafeMapping.keySet() +
+                    " are not complete. Use the -Di18n.showEmpty to see " +
+                    "missing translations.");
+        }
+    }
+
+    /**
+     * Generates the default bundle, says the bundle with no locale specialized.
+     * <p/>
+     * This bundle is a copy of the bundle of the first locale (which in fact
+     * is considered as the main locale).
+     *
+     * @throws IOException if any IO problem while the copy.
+     * @since 2.1
+     */
+    protected void generateDefaultBundle() throws IOException {
+
+        File bundleFirstLocale = getBundleFile(outputFolder,
+                                               bundleOutputName,
+                                               locales[0],
+                                               false
+        );
+
+        File bundleWithoutLocale = getBundleFile(outputFolder,
+                                                 bundleOutputName,
+                                                 null,
+                                                 false
+        );
+
+        if (!isSilent()) {
+            getLog().info("Generate default bundle at " + bundleWithoutLocale);
+        }
+
+        FileUtils.copyFile(bundleFirstLocale, bundleWithoutLocale);
+    }
+
+    protected File getBundleOutputFolder() {
+        File result = bundleOutputDir;
+        if (StringUtils.isNotEmpty(bundleOutputPackage)) {
+            String[] paths = bundleOutputPackage.split("\\.");
+            for (String path : paths) {
+                result = new File(result, path);
+            }
+        }
+        return result;
+    }
+
+    public String getBundleOutputEncoding() {
+        return bundleOutputEncoding;
+    }
+
+    public String getBundleInputEncoding() {
+        return bundleInputEncoding;
+    }
 }

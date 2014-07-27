@@ -43,7 +43,29 @@ import java.util.Locale;
  */
 @Mojo(name = "gen", defaultPhase = LifecyclePhase.GENERATE_RESOURCES)
 @Execute(goal = "get")
-public class GenerateMojo extends AbstractI18nMojo {
+public class GenerateMojo extends AbstractI18nGenerateMojo {
+
+    /** Directory where to find project i18n files. */
+    @Parameter(property = "i18n.src", defaultValue = "${basedir}/src/main/resources/i18n", required = true)
+    protected File src;
+
+    /**
+     * To update generated files to user i18n files.
+     * <p/>
+     * <b>Note :</b> By default, this is active, in order to have a project uptodate
+     * with last i18n bundles detected.
+     */
+    @Parameter(property = "i18n.genSrc", defaultValue = "true")
+    protected boolean genSrc;
+
+    /**
+     * Strict mode to only keep in user i18n detected i18n keys and remove obsolete keys.
+     * <p/>
+     * <b>Note :</b> By default not active. Use this with care since it can
+     * delete keys. Moreover if this flag is activated, then all files will be parsed.
+     */
+    @Parameter(property = "i18n.strictMode", defaultValue = "false")
+    protected boolean strictMode;
 
     /**
      * A flag to check that bundles are complete (no missing i18n translations).
@@ -81,11 +103,12 @@ public class GenerateMojo extends AbstractI18nMojo {
 
     @Override
     protected boolean checkSkip() {
+        boolean result = true;
         if (!needGeneration()) {
             getLog().info("No getter detected - all files are up to date.");
-            return false;
+            result = false;
         }
-        return true;
+        return result;
     }
 
     @Override
@@ -100,9 +123,9 @@ public class GenerateMojo extends AbstractI18nMojo {
                 getLog().info("prepare bundle for locale " + locale);
             }
             // Merge
-            File bundleSrc = getI18nFile(src, artifactId, locale, false);
-            File bundleOut = getI18nFile(out, artifactId, locale, false);
-            File bundleGetterOut = getI18nFile(
+            File bundleSrc = I18nUtil.getI18nFile(src, artifactId, locale, false);
+            File bundleOut = I18nUtil.getI18nFile(out, artifactId, locale, false);
+            File bundleGetterOut = I18nUtil.getI18nFile(
                     out, artifactId + GetterMojo.FROM_GETTERS, locale, false);
 
             SortedProperties propertiesSrc = new SortedProperties(encoding);

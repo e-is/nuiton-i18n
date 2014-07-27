@@ -39,10 +39,10 @@ import java.util.Locale;
 /**
  * Recupere les différents fichiers des parsers en un fichier de proprietes.
  *
- * @author julien
+ * @author Julien Ruchaud - ruchaud@codelutin.com
  */
 @Mojo(name = "get", defaultPhase = LifecyclePhase.GENERATE_RESOURCES)
-public class GetterMojo extends AbstractI18nMojo {
+public class GetterMojo extends AbstractI18nGenerateMojo {
 
     /**
      * To keep generated getter files.
@@ -57,11 +57,13 @@ public class GetterMojo extends AbstractI18nMojo {
     @Override
     protected boolean checkSkip() {
 
+        boolean result = true;
+
         if (!needGeneration()) {
             getLog().info("No getter detected - all files are up to date.");
-            return false;
+            result = false;
         }
-        return true;
+        return result;
     }
 
     @Override
@@ -69,7 +71,7 @@ public class GetterMojo extends AbstractI18nMojo {
 
         if (!silent) {
             getLog().info("config - basedir : " + out.getAbsolutePath());
-            getLog().info("config - locales     : " + Arrays.toString(locales));
+            getLog().info("config - locales : " + Arrays.toString(locales));
         }
 
         File bundleGetters = new File(out.getAbsoluteFile(),
@@ -118,7 +120,7 @@ public class GetterMojo extends AbstractI18nMojo {
             if (getLog().isDebugEnabled()) {
                 getLog().debug("generate bundle for locale " + locale);
             }
-            File bundleOut = getI18nFile(out, artifactId + FROM_GETTERS, locale, false);
+            File bundleOut = I18nUtil.getI18nFile(out, artifactId + FROM_GETTERS, locale, false);
             copyFile(bundleGetters, bundleOut);
             if (!silent && verbose) {
                 getLog().info("generate bundle " + locale);
