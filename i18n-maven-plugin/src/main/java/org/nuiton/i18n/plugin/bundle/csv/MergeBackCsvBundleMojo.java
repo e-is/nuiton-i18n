@@ -8,6 +8,7 @@ import org.apache.maven.plugins.annotations.Mojo;
 import org.apache.maven.plugins.annotations.Parameter;
 import org.apache.maven.plugins.annotations.ResolutionScope;
 import org.nuiton.csv.Import;
+import org.nuiton.i18n.plugin.I18nUtil;
 import org.nuiton.io.SortedProperties;
 
 import java.io.File;
@@ -34,11 +35,27 @@ public class MergeBackCsvBundleMojo extends AbstractCsvBundleMojo {
      * To accept to add new keys in the original i18n bundle.
      * <p/>
      * The option is {@code false} by default, since merging operation should not add any new keys.
-     *
-     * @since 3.3
      */
     @Parameter(property = "i18n.mergeNewKeys", defaultValue = "false")
     protected boolean mergeNewKeys;
+
+    /** Directory where to find project i18n files. */
+    @Parameter(property = "i18n.src", defaultValue = "${project.basedir}/src/main/resources/i18n", required = true)
+    protected File src;
+
+    /**
+     * Name to use as prefix of generated files.
+     * <p/>
+     * <strong>Note :</strong> By default, use the artifact id.
+     */
+    @Parameter(property = "i18n.artifactId", defaultValue = "${project.artifactId}", readonly = true)
+    protected String artifactId;
+
+    /**
+     * Location of the csv file to split.
+     */
+    @Parameter(property = "i18n.bundleCsvFile", required = true)
+    protected File bundleCsvFile;
 
     @Override
     protected void doAction() throws Exception {
@@ -72,10 +89,10 @@ public class MergeBackCsvBundleMojo extends AbstractCsvBundleMojo {
 
         for (Locale locale : locales) {
 
-            File bundleFile = getI18nFile(src,
-                                          artifactId,
-                                          locale,
-                                          false);
+            File bundleFile = I18nUtil.getI18nFile(src,
+                                                   artifactId,
+                                                   locale,
+                                                   false);
 
             SortedProperties properties = new SortedProperties(encoding);
 

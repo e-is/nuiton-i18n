@@ -68,6 +68,10 @@ import java.util.Map;
       requiresDependencyResolution = ResolutionScope.RUNTIME)
 public class CollectI18nArtifactsMojo extends AbstractI18nBundleMojo {
 
+    /** Directory where to find project i18n files. */
+    @Parameter(property = "i18n.src", defaultValue = "${basedir}/src/main/resources/i18n", required = true)
+    protected File src;
+
     /**
      * Local Repository.
      *

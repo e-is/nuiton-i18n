@@ -50,9 +50,6 @@ import java.util.TreeSet;
  */
 public abstract class AbstractI18nMojo extends AbstractPlugin implements PluginWithEncoding {
 
-    /** Le nombre de getters détectés pendant le cycle de vie du build. */
-    private static int NB_GETTER_FILES;
-
     /**
      * Dependance du projet.
      *
@@ -60,14 +57,6 @@ public abstract class AbstractI18nMojo extends AbstractPlugin implements PluginW
      */
     @Parameter(defaultValue = "${project}", readonly = true)
     protected MavenProject project;
-
-    /**
-     * Name to use as prefix of generated files.
-     * <p/>
-     * <b>Note :</b> By default, use the artifact id.
-     */
-    @Parameter(property = "i18n.artifactId", defaultValue = "${project.artifactId}", readonly = true)
-    protected String artifactId;
 
     /**
      * Locales to treate, separated by comma.
@@ -78,26 +67,9 @@ public abstract class AbstractI18nMojo extends AbstractPlugin implements PluginW
     @Parameter(property = "i18n.bundles", defaultValue = "fr_FR,en_GB", required = true)
     protected String bundles;
 
-    /** Directory where to find project i18n files. */
-    @Parameter(property = "i18n.src", defaultValue = "${basedir}/src/main/resources/i18n", required = true)
-    protected File src;
-
-    /** Directory where to generate i18n files. */
-    @Parameter(property = "i18n.out", defaultValue = "${basedir}/target/generated-sources/i18n", required = true)
-    protected File out;
-
     /** Encoding used to load and store properties. */
     @Parameter(property = "i18n.encoding", defaultValue = "${project.build.sourceEncoding}", required = true)
     protected String encoding;
-
-    /**
-     * To update generated files to user i18n files.
-     * <p/>
-     * <b>Note :</b> By default, this is active, in order to have a project uptodate
-     * with last i18n bundles detected.
-     */
-    @Parameter(property = "i18n.genSrc", defaultValue = "true")
-    protected boolean genSrc;
 
     /**
      * Verbose flag.
@@ -115,15 +87,6 @@ public abstract class AbstractI18nMojo extends AbstractPlugin implements PluginW
     @Parameter(property = "i18n.silent", defaultValue = "false")
     protected boolean silent;
 
-    /**
-     * Strict mode to only keep in user i18n detected i18n keys and remove obsolete keys.
-     * <p/>
-     * <b>Note :</b> By default not active. Use this with care since it can
-     * delete keys. Moreover if this flag is activated, then all files will be parsed.
-     */
-    @Parameter(property = "i18n.strictMode", defaultValue = "false")
-    protected boolean strictMode;
-
     /** locales to process */
     protected Locale[] locales;
 
@@ -132,7 +95,8 @@ public abstract class AbstractI18nMojo extends AbstractPlugin implements PluginW
     protected boolean checkPackaging() {
 
         // nothing to do on a pom module
-        return !acceptPackaging(Packaging.pom);
+        boolean result = !acceptPackaging(Packaging.pom);
+        return result;
     }
 
     @Override
@@ -146,73 +110,8 @@ public abstract class AbstractI18nMojo extends AbstractPlugin implements PluginW
         locales = I18nUtil.parseLocales(bundles);
         if (locales == null || locales.length == 0) {
             throw new IllegalStateException(
-                    "Il faut au moins une locale declaree (utiliser " +
-                    "la propriete 'bundles')");
+                    "You need at least one locale, please fill the 'bundles' property.");
         }
-    }
-
-    public String getArtifactId() {
-        return artifactId;
-    }
-
-    /**
-     * @return {@code true} si des getters ont etes enregistres pendant le
-     *         cycle de vie, {@code false} sinon.
-     */
-    protected boolean needGeneration() {
-        boolean needGeneration = NB_GETTER_FILES > 0;
-        return needGeneration;
-    }
-
-    /**
-     * Prend en compte qu'un getter a été détecté.
-     * <p/>
-     * Cela veut dire qu'un goal de parser a détecté des clefs. Il faudra donc
-     * activer les goal get et gen.
-     */
-    protected void addGetter() {
-        NB_GETTER_FILES++;
-    }
-
-    /**
-     * @param root       le repertoire ou sont stockes les fichiers i18n
-     * @param artifactId le nom de l'artifact
-     * @param locale     le nom de la locale (peut-être nulle)
-     * @param create     {@code true} pour creer le fichier si non present
-     * @return le fichier i18n
-     * @throws IOException si probleme lors de la creation du fichier
-     */
-    public File getI18nFile(File root,
-                            String artifactId,
-                            Locale locale,
-                            boolean create) throws IOException {
-        String path = root.getAbsolutePath() + File.separatorChar + artifactId;
-        if (locale != null) {
-            path += "_" + locale.toString();
-        }
-        path += ".properties";
-        File file = new File(path);
-        if (create && !file.exists()) {
-            createNewFile(file);
-        }
-        return file;
-    }
-
-    /**
-     * @param root   le repertoire ou sont stockes les fichiers getter
-     * @param getter le nom du getter
-     * @param create {@code true} pour creer le fichier si non present
-     * @return le fichier i18n
-     * @throws IOException si probleme lors de la creation du fichier
-     */
-    public File getGetterFile(File root, String getter, boolean create)
-            throws IOException {
-        File file = new File(
-                root.getAbsolutePath() + File.separatorChar + getter);
-        if (create && !file.exists()) {
-            createNewFile(file);
-        }
-        return file;
     }
 
     protected void checkBundle(Locale locale,
@@ -299,10 +198,6 @@ public abstract class AbstractI18nMojo extends AbstractPlugin implements PluginW
 
     public boolean isSilent() {
         return silent;
-    }
-
-    public boolean isStrictMode() {
-        return strictMode;
     }
 
     @Override

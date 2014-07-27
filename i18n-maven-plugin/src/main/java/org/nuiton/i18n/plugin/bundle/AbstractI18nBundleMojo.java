@@ -27,6 +27,7 @@ package org.nuiton.i18n.plugin.bundle;
 
 import org.apache.maven.plugins.annotations.Parameter;
 import org.nuiton.i18n.plugin.AbstractI18nMojo;
+import org.nuiton.i18n.plugin.I18nUtil;
 
 import java.io.File;
 import java.io.IOException;
@@ -83,8 +84,8 @@ public abstract class AbstractI18nBundleMojo extends AbstractI18nMojo {
      */
     protected File getCollectOutputFile(Locale locale, boolean create)
             throws IOException {
-        File bundleOut = getI18nFile(collectOutputDir, collectOutputName,
-                                     locale, create);
+        File bundleOut = I18nUtil.getI18nFile(collectOutputDir, collectOutputName,
+                                              locale, create);
         return bundleOut;
     }
 

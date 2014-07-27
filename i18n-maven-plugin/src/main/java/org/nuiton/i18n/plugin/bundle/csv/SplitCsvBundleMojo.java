@@ -8,6 +8,7 @@ import org.apache.maven.plugins.annotations.Mojo;
 import org.apache.maven.plugins.annotations.Parameter;
 import org.apache.maven.plugins.annotations.ResolutionScope;
 import org.nuiton.csv.Import;
+import org.nuiton.i18n.plugin.I18nUtil;
 import org.nuiton.io.SortedProperties;
 
 import java.io.File;
@@ -35,8 +36,6 @@ public class SplitCsvBundleMojo extends AbstractCsvBundleMojo {
 
     /**
      * Name of the bundle to generate.
-     *
-     * @since 1.0.2
      */
     @Parameter(property = "i18n.bundleOutputName", defaultValue = "${project.artifactId}-i18n", required = true)
     protected String bundleOutputName;
@@ -44,17 +43,29 @@ public class SplitCsvBundleMojo extends AbstractCsvBundleMojo {
     /**
      * Root directory where to generate aggregated bundles (this directory will
      * be added as resources of the project).
-     *
-     * @since 1.0.0
      */
     @Parameter(property = "i18n.bundleOutputDir", defaultValue = "${project.build.directory}", required = true)
     protected File bundleOutputDir;
+
+    /**
+     * Name to use as prefix of generated files.
+     * <p/>
+     * <string>Note :</string> By default, use the artifact id.
+     */
+    @Parameter(property = "i18n.artifactId", defaultValue = "${project.artifactId}", readonly = true)
+    protected String artifactId;
+
+    /**
+     * Location of the csv file to split.
+     */
+    @Parameter(property = "i18n.bundleCsvFile", required = true)
+    protected File bundleCsvFile;
 
     @Override
     protected void doAction() throws Exception {
 
         if (!silent) {
-            getLog().info("config - locales     : " + Arrays.toString(locales));
+            getLog().info("config - locales          : " + Arrays.toString(locales));
             getLog().info("config - bundle directory : " + bundleOutputDir);
             getLog().info("config - bundle name      : " + bundleOutputName);
             getLog().info("config - csv separator    : " + bundleCsvSeparator);
@@ -79,10 +90,10 @@ public class SplitCsvBundleMojo extends AbstractCsvBundleMojo {
 
         for (Locale locale : locales) {
 
-            File bundleFile = getI18nFile(bundleOutputDir,
-                                          artifactId,
-                                          locale,
-                                          false);
+            File bundleFile = I18nUtil.getI18nFile(bundleOutputDir,
+                                                   artifactId,
+                                                   locale,
+                                                   false);
 
             SortedProperties properties = new SortedProperties(encoding);
 
