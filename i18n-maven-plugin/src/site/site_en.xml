@@ -43,18 +43,12 @@
       <item name="${project.name}" href="./index.html"/>
     </breadcrumbs>
 
-    <!--links>
-      <item name="[fr" href="../index.html"/>
-      <item name="en]" href="index.html"/>
-    </links-->
-
     <menu name="Project Parent">
         <item name="I18n" href="../../en/index.html"/>
     </menu>
 
     <menu name="Language">
       <item name="Version Française" href="../index.html"/>
-      <item name="English Version" href="./index.html"/>
     </menu>
 
     <menu name="User">
@@ -70,10 +64,13 @@
         <item name="gen" href="gen-mojo.html"/>
       </item>
       <item name="Bundle Goals" href="plugin-info.html">
-        <item name="collect-i18n-artifacts"
-              href="collect-i18n-artifacts-mojo.html"/>
+        <item name="collect-i18n-artifacts" href="collect-i18n-artifacts-mojo.html"/>
         <item name="bundle" href="bundle-mojo.html"/>
-        <item name="tapestry-bundle" href="tapestry-bundle-mojo.html"/>
+      </item>
+      <item name="Csv Bundle Goals" href="plugin-info.html">
+        <item name="generate-csv-bundle" href="generate-csv-bundle-mojo.html"/>
+        <item name="split-csv-bundle" href="split-csv-bundle-mojo.html"/>
+        <item name="merge-back-csv-bundle" href="merge-back-csv-bundle-mojo.html"/>
       </item>
       <item name="Other Goals" href="plugin-info.html">
         <item name="help" href="help-mojo.html"/>

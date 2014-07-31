@@ -52,15 +52,12 @@
 
     <menu name="Language">
       <item name="Version Française" href="../index.html"/>
-      <item name="English Version" href="./index.html"/>
     </menu>
 
     <links>
       <item name="nuiton.org" href="https://forge.nuiton.org"/>
       <item name="CodeLutin" href="http://codelutin.com"/>
       <item name="Libre-Entreprise" href="http://www.libre-entreprise.org/"/>
-      <!--item name="[fr" href="../index.html" />
-      <item name="en]" href="index.html" /-->
     </links>
 
     <menu name="User">
