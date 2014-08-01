@@ -26,7 +26,8 @@
 package org.nuiton.i18n.plugin.parser;
 
 import org.apache.maven.plugins.annotations.Parameter;
-import org.nuiton.i18n.plugin.AbstractI18nMojo;
+import org.nuiton.i18n.plugin.AbstractI18nGenerateMojo;
+import org.nuiton.i18n.plugin.I18nUtil;
 import org.nuiton.io.FileUpdater;
 import org.nuiton.io.SortedProperties;
 import org.nuiton.plugin.PluginHelper;
@@ -41,7 +42,7 @@ import java.util.regex.Pattern;
  *
  * @author tchemit <chemit@codelutin.com>
  */
-public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements I18nParserConfiguration {
+public abstract class AbstractI18nParserMojo extends AbstractI18nGenerateMojo implements I18nParserConfiguration {
 
     /** @return the outGetter to use for the instance (java.getter,...) */
     protected abstract String getOutGetter();
@@ -67,6 +68,19 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
      * @return a new file updater to detects files to treate
      */
     public abstract FileUpdater newFileUpdater(SourceEntry entry);
+
+    /** Directory where to find project i18n files. */
+    @Parameter(property = "i18n.src", defaultValue = "${basedir}/src/main/resources/i18n", required = true)
+    protected File src;
+
+    /**
+     * Strict mode to only keep in user i18n detected i18n keys and remove obsolete keys.
+     * <p/>
+     * <b>Note :</b> By default not active. Use this with care since it can
+     * delete keys. Moreover if this flag is activated, then all files will be parsed.
+     */
+    @Parameter(property = "i18n.strictMode", defaultValue = "false")
+    protected boolean strictMode;
 
     /** Build directory (used to know if files in sources are up-to-date). */
     @Parameter(property = "i18n.cp", defaultValue = "${basedir}/target/classes")
@@ -112,7 +126,7 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
 
     /**
      * A regex pattern to accept incoming keys.
-     *
+     * <p/>
      * Only incoming keys which match the pattern will be kept.
      *
      * @since 2.5
@@ -132,10 +146,10 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
 
     ParserExecutor parserExecutor;
 
-    @Override
-    public boolean isStrictMode() {
-        return strictMode;
-    }
+//    @Override
+//    public boolean isStrictMode() {
+//        return strictMode;
+//    }
 
     public boolean isForce() {
         return force;
@@ -210,7 +224,7 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
         // Anciennes cles disponnibles
         //fixme : pourquoi on utilise un bundle precis ? le premier ici,
         // je ne comprends pas
-        File oldLanguageFile = getI18nFile(src, artifactId, locales[0], true);
+        File oldLanguageFile = I18nUtil.getI18nFile(src, artifactId, locales[0], true);
 
         oldLanguage.load(oldLanguageFile);
 
@@ -297,6 +311,10 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nMojo implements
     @Override
     public SortedProperties getResult() {
         return result;
+    }
+
+    public boolean isStrictMode() {
+        return strictMode;
     }
 
     /**

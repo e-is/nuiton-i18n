@@ -54,6 +54,12 @@ Goals Overview
 
   * {{{./tapestry-bundle-mojo.html} i18n:tapestry-bundle}} generate unique i18n bundle for tapestry application.
 
+  * {{{./generate-csv-bunle-mojo.html} i18n:help}} generate a single csv file with i18n sentences for some locales.
+
+  * {{{./split-csv-bunle-mojo.html} i18n:help}} split back a csv i18n file into i18n bundle files (one file for each locale)
+
+  * {{{./merge-back-csv-bunle-mojo.html} i18n:help}} merge back a csv i18n file into i18n bundle files
+
   * {{{./help-mojo.html} i18n:help}} display help.
 
 Usage

@@ -231,6 +231,36 @@ mymodule/
 </plugin>
 -----------------------------------------------------------------------------
 
+Csv Bundle (since 3.3)
+
+* Generate a csv bundle
+
+  You can generate a single csv file with the bundles via the generate-csv-bundle (after a bundle invocation).
+
+-----------------------------------------------------------------------------
+<plugin>
+    <groupId>org.nuiton.i18n</groupId>
+    <artifactId>i18n-maven-plugin</artifactId>
+    <executions>
+        <execution>
+            <goals>
+                <goal>bundle</goal>
+                <goal>generate-csv-bundle</goal>
+            </goals>
+        </execution>
+    </executions>
+</plugin>
+-----------------------------------------------------------------------------
+
+  You can then give the csv file to people to edit it.
+
+* Split or merge a csv bundle
+
+  Having them the csv file filled by people you can then split it back to some i18n bundle files with
+  the <<split-csv-bundle>> mojo.
+
+  Event better you can merge it back to the i18n files of a module using the <<merge-back-csv-bundle>> mojo.
+
 And there is more for you!
 
   There is some other interesting properties in the plugin, for example it is

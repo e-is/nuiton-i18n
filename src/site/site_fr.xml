@@ -45,7 +45,7 @@
     </head>
 
     <breadcrumbs>
-      <item name="${project.name}" href="index.html"/>
+      <item name="${project.name}" href="${project.url}/index.html"/>
       <item name="${project.version}"
             href="${project.url}/${siteDeployClassifier}/index.html"/>
     </breadcrumbs>
@@ -57,7 +57,6 @@
     </links>
 
     <menu name="Langue">
-      <item name="Version Française" href="./index.html"/>
       <item name="English Version" href="./en/index.html"/>
     </menu>
 

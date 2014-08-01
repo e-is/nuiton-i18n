@@ -33,25 +33,13 @@
 
   <body>
 
-    <head>
-
-      <link rel="stylesheet" type="text/css"
-            href="${siteCommonResourcesUrl}/public/css/mavenpom-site.css"/>
-    </head>
-
     <breadcrumbs>
       <item name="${project.name}" href="index.html"/>
     </breadcrumbs>
 
-    <!--links>
-      <item name="[fr" href="index.html"/>
-      <item name="en]" href="en/index.html"/>
-    </links-->
-
     <menu ref="parent"/>
 
     <menu name="Language">
-      <item name="Version Française" href="./index.html"/>
       <item name="English Version" href="./en/index.html"/>
     </menu>
 

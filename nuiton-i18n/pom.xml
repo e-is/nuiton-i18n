@@ -26,7 +26,7 @@
   <parent>
     <groupId>org.nuiton</groupId>
     <artifactId>i18n</artifactId>
-    <version>3.2</version>
+    <version>3.3</version>
   </parent>
 
   <groupId>org.nuiton.i18n</groupId>
@@ -121,5 +121,35 @@
 
       </build>
     </profile>
+
+    <profile>
+      <id>reporting</id>
+      <activation>
+        <property>
+          <name>performRelease</name>
+          <value>true</value>
+        </property>
+      </activation>
+
+      <reporting>
+        <plugins>
+
+          <plugin>
+            <artifactId>maven-project-info-reports-plugin</artifactId>
+            <version>${projectInfoReportsPluginVersion}</version>
+            <reportSets>
+              <reportSet>
+                <reports>
+                  <report>index</report>
+                </reports>
+              </reportSet>
+            </reportSets>
+          </plugin>
+
+        </plugins>
+      </reporting>
+
+    </profile>
+
   </profiles>
 </project>
