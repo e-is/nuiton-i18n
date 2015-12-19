@@ -29,7 +29,7 @@
   <parent>
     <groupId>org.nuiton</groupId>
     <artifactId>nuitonpom</artifactId>
-    <version>1.2</version>
+    <version>5</version>
   </parent>
 
   <artifactId>i18n</artifactId>
@@ -37,7 +37,7 @@
   <packaging>pom</packaging>
   <name>I18n</name>
   <description>Nuiton i18n tools</description>
-  <url>https://doc.nuiton.org/i18n</url>
+  <url>https://i18n.nuiton.org</url>
   <inceptionYear>2008</inceptionYear>
 
   <modules>
@@ -46,11 +46,9 @@
   </modules>
 
   <scm>
-    <connection>scm:git:http://git.nuiton.org/i18n.git</connection>
-    <developerConnection>
-      scm:git:https://git.nuiton.org/i18n.git
-    </developerConnection>
-    <url>https://gitweb.nuiton.org/i18n.git</url>
+    <connection>scm:git:git@gitlab.nuiton.org:nuiton/i18n.git</connection>
+    <developerConnection>scm:git:git@gitlab.nuiton.org:nuiton/i18n.git</developerConnection>
+    <url>https://gitlab.nuiton.org/nuiton/i18n</url>
   </scm>
 
   <distributionManagement>
@@ -71,6 +69,7 @@
     <locales>fr,en</locales>
 
     <mavenVersion>2.2.1</mavenVersion>
+    <pluginPluginVersion>3.2</pluginPluginVersion>
 
   </properties>
 

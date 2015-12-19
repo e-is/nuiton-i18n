@@ -38,16 +38,9 @@
 
   <body>
 
-    <head>
-
-      <link rel="stylesheet" type="text/css"
-            href="${siteCommonResourcesUrl}/public/css/mavenpom-site.css"/>
-    </head>
-
     <breadcrumbs>
       <item name="${project.name}" href="${project.url}/index.html"/>
-      <item name="${project.version}"
-            href="${project.url}/${siteDeployClassifier}/en/index.html"/>
+      <item name="${project.version}" href="${project.url}/${siteDeployClassifier}/en/index.html"/>
     </breadcrumbs>
 
     <menu name="Language">
@@ -83,20 +76,11 @@
     <menu ref="reports"/>
 
     <footer>
-
-      <div id='projectMetas' locale='en'
-           projectversion='${project.version}'
-           platform='${project.platform}'
-           projectid='${project.projectId}'
-           scm='${project.scm.developerConnection}'
-           scmwebeditorenabled='${project.scmwebeditorEnabled}'
-           scmwebeditorurl='${project.scmwebeditorUrl}'
-           siteSourcesType='${project.siteSourcesType}'
-           piwikEnabled='${project.piwikEnabled}'
-           piwikId='${project.piwikId}'
-           scmwebeditor_vmFiles=",library.html,"
-           scmwebeditor_skipDefaultFiles="true">
-      </div>
+      <div id='mavenProjectProperties' locale='en'
+           projectId='${project.projectId}'
+           version='${project.siteDeployClassifier}'
+           sourcesType='${project.siteSourcesType}'
+           scmwebeditor_vmFiles=',library,'/>
     </footer>
   </body>
 </project>
