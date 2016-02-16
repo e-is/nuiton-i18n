@@ -5,7 +5,7 @@
  * $Id$
  * $HeadURL$
  * %%
- * Copyright (C) 2004 - 2010 CodeLutin
+ * Copyright (C) 2004 - 2016 CodeLutin
  * %%
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License as 
@@ -48,12 +48,12 @@ import java.util.regex.Pattern;
  * Scopes are inclusives, in a search of entries, eg the search of
  * <code>en_GB</code> will include <code>en</code> scope...
  * <p/>
- * The {@link #patternAll} is the searching pattern of bundle of the scope.
+ * The {@code #patternAll} is the searching pattern of bundle of the scope.
  * <p/>
- * The method {@link #getMatcher(String)}  obtain from the {@link #patternAll}
+ * The method {@link #getMatcher(String)}  obtain from the {@code #patternAll}
  * the matcher for a bundle path.
  * <p/>
- * The method {@link #getLocale(Matcher)} obtain from the {@link #patternAll}
+ * The method {@link #getLocale(Matcher)} obtain from the {@code #patternAll}
  * matched in a bundle path, the corresponding locale.
  * <p/>
  * The class offer also a static method {@link #valueOf(Locale)}  to obtain the
