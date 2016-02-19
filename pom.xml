@@ -129,7 +129,7 @@
       <dependency>
         <groupId>org.nuiton</groupId>
         <artifactId>nuiton-csv</artifactId>
-        <version>3.0-rc-1</version>
+        <version>3.0-rc-5</version>
       </dependency>
 
       <dependency>
