@@ -160,6 +160,39 @@ public class JavaFileParserTest {
     }
 
     /**
+     * This is a special case for non affectation on "l(Locale.FRENCH, \"javaGetter.key3\");".
+     * @throws IOException
+     */
+    @Test
+    public void getKeys4() throws IOException {
+
+        String classContent = "" +
+                              "package org.nuiton.i18n.test;" +
+
+                              "import java.util.Locale;" +
+
+                              "import static org.nuiton.i18n.I18n.t;" +
+                              "import static org.nuiton.i18n.I18n.n;" +
+                              "import static org.nuiton.i18n.I18n.l;" +
+
+                              "public class MyBean {" +
+
+                              "    protected String field1 = n(\"javaGetter.key1\");" +
+
+                              "    protected String field2 = t(\"javaGetter.key2\");" +
+
+                              "    public void method() {" +
+                              "        l(Locale.FRENCH, \"javaGetter.key3\");" +
+                              "    }" +
+                              "}";
+
+        File file = new File(FileUtils.getTempDirectory(), "getKeys4");
+        FileUtils.write(file, classContent);
+
+        parseLine(file, new String[]{}, "javaGetter.key1", "javaGetter.key3", "javaGetter.key3");
+    }
+
+    /**
      * Test que la synthax java 8 est supportée.
      * @throws IOException 
      */

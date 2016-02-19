@@ -51,6 +51,7 @@ import org.nuiton.i18n.plugin.parser.java.Java8Lexer;
 import org.nuiton.i18n.plugin.parser.java.Java8Parser;
 import org.nuiton.i18n.plugin.parser.java.Java8Parser.ArgumentListContext;
 import org.nuiton.i18n.plugin.parser.java.Java8Parser.ExpressionContext;
+import org.nuiton.i18n.plugin.parser.java.Java8Parser.ExpressionStatementContext;
 import org.nuiton.i18n.plugin.parser.java.Java8Parser.LambdaBodyContext;
 import org.nuiton.i18n.plugin.parser.java.Java8Parser.LambdaExpressionContext;
 import org.nuiton.i18n.plugin.parser.java.Java8Parser.MethodInvocationContext;
@@ -192,48 +193,6 @@ public class ParserJavaMojo extends AbstractI18nParserMojo {
                 complexI18nMethodPrefix.add("I18n.l");
                 complexI18nMethodPrefix.add("l");
             }
-
-            /*@Override
-            public Void visitExpression(Java8Parser.ExpressionContext ctx) {
-
-                boolean match = false;
-                if (ctx.getChildCount() > 2 && ctx.getChild(2) instanceof Java8Parser.ExpressionContext) {
-                    ParseTree child = ctx.getChild(0);
-                    String childText = child.getText();
-                    if (simpleI18nMethodPrefix.contains(childText)) {
-                        // key is argument 1 of child 2
-                        Java8Parser.ExpressionContext arguments = (Java8Parser.ExpressionContext) ctx.getChild(2);
-                        String firstArgs = arguments.getChild(0).getText();
-                        if (firstArgs.matches("^\"[^\"]+\"$")) {
-                            String key = firstArgs.substring(1).substring(0, firstArgs.length() - 2);
-                            if (getLog().isDebugEnabled()) {
-                                getLog().debug(file.getName() + " detected key = " + key);
-                            }
-                            ParserJavaMojo.JavaFileParser.this.registerKey(key);
-                        }
-                        match = true;
-                    } else if (complexI18nMethodPrefix.contains(childText)) {
-
-                        // key is argument 2 of child 2
-                        Java8Parser.ExpressionContext arguments = (Java8Parser.ExpressionContext) ctx.getChild(2);
-                        String firstArgs = arguments.getChild(2).getText();
-                        if (firstArgs.matches("^\"[^\"]+\"$")) {
-                            String key = firstArgs.substring(1).substring(0, firstArgs.length() - 2);
-                            if (getLog().isDebugEnabled()) {
-                                getLog().debug(file.getName() + " detected key = " + key);
-                            }
-                            ParserJavaMojo.JavaFileParser.this.registerKey(key);
-                        }
-                        match = true;
-                    }
-                }
-                Void aVoid = null;
-                if (!match) {
-                    // continue visit
-                    aVoid = super.visitExpression(ctx);
-                }
-                return aVoid;
-            }*/
             
             @Override
             public Void visitMethodInvocation_lfno_primary(MethodInvocation_lfno_primaryContext ctx) {
@@ -242,7 +201,31 @@ public class ParserJavaMojo extends AbstractI18nParserMojo {
                 MethodNameContext mnc = ctx.methodName();
                 TerminalNode tn = ctx.Identifier();
                 TypeNameContext tnc = ctx.typeName();
-
+                
+                Void aVoid = null;
+                if (!visitMethod(list, mnc, tn, tnc)) {
+                    // continue visit
+                    aVoid = super.visitMethodInvocation_lfno_primary(ctx);
+                }
+                return aVoid;
+            }
+            
+            @Override
+            public Void visitMethodInvocation(MethodInvocationContext ctx) {
+                ArgumentListContext list = ctx.argumentList();
+                MethodNameContext mnc = ctx.methodName();
+                TerminalNode tn = ctx.Identifier();
+                TypeNameContext tnc = ctx.typeName();
+                
+                Void aVoid = null;
+                if (!visitMethod(list, mnc, tn, tnc)) {
+                    // continue visit
+                    aVoid = super.visitMethodInvocation(ctx);
+                }
+                return aVoid;
+            }
+            
+            protected boolean visitMethod(ArgumentListContext list, MethodNameContext mnc, TerminalNode tn, TypeNameContext tnc) {
                 String methodName = mnc != null ? mnc.getText() :
                     tnc.getText() + "." + tn.getText();
 
@@ -274,12 +257,7 @@ public class ParserJavaMojo extends AbstractI18nParserMojo {
                     }
                 }
 
-                Void aVoid = null;
-                if (!match) {
-                    // continue visit
-                    aVoid = super.visitMethodInvocation_lfno_primary(ctx);
-                }
-                return aVoid;
+                return match;
             }
         }
     }

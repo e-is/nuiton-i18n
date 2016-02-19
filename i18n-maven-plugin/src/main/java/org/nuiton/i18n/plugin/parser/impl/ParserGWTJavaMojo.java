@@ -234,6 +234,7 @@ public class ParserGWTJavaMojo extends AbstractI18nParserMojo {
                 boolean match = false;
                 
                 TypeNameContext typeName = ctx.typeName();
+                System.out.println("typeName " + typeName);
                 String childText = typeName.getText();
                 if (annotationPrefix.contains(childText)) {
                     // key is argument 1 of child 2
