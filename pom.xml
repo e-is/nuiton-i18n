@@ -69,7 +69,7 @@
     <locales>fr,en</locales>
 
     <mavenVersion>2.2.1</mavenVersion>
-    <pluginPluginVersion>3.2</pluginPluginVersion>
+    <pluginPluginVersion>3.4</pluginPluginVersion>
 
   </properties>
 
