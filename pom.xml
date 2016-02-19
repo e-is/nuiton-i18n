@@ -6,7 +6,7 @@
   $Id$
   $HeadURL$
   %%
-  Copyright (C) 2008 - 2010 CodeLutin
+  Copyright (C) 2008 - 2016 CodeLutin
   %%
   This program is free software: you can redistribute it and/or modify
   it under the terms of the GNU Lesser General Public License as
@@ -79,7 +79,7 @@
       <dependency>
         <groupId>com.google.guava</groupId>
         <artifactId>guava</artifactId>
-        <version>17.0</version>
+        <version>19.0</version>
       </dependency>
       
       <dependency>
