@@ -63,7 +63,7 @@
     <projectId>i18n</projectId>
 
     <processorVersion>1.3</processorVersion>
-    <antlrVersion>4.3</antlrVersion>
+    <antlrVersion>4.5.2-1</antlrVersion>
 
     <!--Multilanguage maven-site -->
     <locales>fr,en</locales>
@@ -137,11 +137,11 @@
         <artifactId>antlr4-runtime</artifactId>
         <version>${antlrVersion}</version>
       </dependency>
-      <dependency>
+      <!-- <dependency>
         <groupId>org.antlr</groupId>
         <artifactId>antlr4-annotations</artifactId>
         <version>${antlrVersion}</version>
-      </dependency>
+      </dependency> -->
 
       <dependency>
         <groupId>org.nuiton.processor</groupId>

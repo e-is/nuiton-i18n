@@ -5,7 +5,7 @@
  * $Id$
  * $HeadURL$
  * %%
- * Copyright (C) 2007 - 2010 CodeLutin, Tony Chemit
+ * Copyright (C) 2007 - 2016 CodeLutin, Tony Chemit
  * %%
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License as 
@@ -25,11 +25,16 @@
 
 package org.nuiton.i18n.plugin.parser.impl;
 
+import java.io.File;
+import java.io.IOException;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.regex.Pattern;
+
 import org.antlr.v4.runtime.ANTLRInputStream;
 import org.antlr.v4.runtime.CommonTokenStream;
 import org.antlr.v4.runtime.TokenStream;
-import org.antlr.v4.runtime.misc.NotNull;
-import org.antlr.v4.runtime.tree.ParseTree;
+import org.antlr.v4.runtime.tree.TerminalNode;
 import org.apache.commons.io.FileUtils;
 import org.apache.maven.plugin.logging.Log;
 import org.apache.maven.plugins.annotations.LifecyclePhase;
@@ -41,18 +46,20 @@ import org.nuiton.i18n.plugin.parser.FileParser;
 import org.nuiton.i18n.plugin.parser.I18nSourceEntry;
 import org.nuiton.i18n.plugin.parser.ParserException;
 import org.nuiton.i18n.plugin.parser.SourceEntry;
-import org.nuiton.i18n.plugin.parser.java.JavaBaseVisitor;
-import org.nuiton.i18n.plugin.parser.java.JavaLexer;
-import org.nuiton.i18n.plugin.parser.java.JavaParser;
+import org.nuiton.i18n.plugin.parser.java.Java8BaseVisitor;
+import org.nuiton.i18n.plugin.parser.java.Java8Lexer;
+import org.nuiton.i18n.plugin.parser.java.Java8Parser;
+import org.nuiton.i18n.plugin.parser.java.Java8Parser.ArgumentListContext;
+import org.nuiton.i18n.plugin.parser.java.Java8Parser.ExpressionContext;
+import org.nuiton.i18n.plugin.parser.java.Java8Parser.LambdaBodyContext;
+import org.nuiton.i18n.plugin.parser.java.Java8Parser.LambdaExpressionContext;
+import org.nuiton.i18n.plugin.parser.java.Java8Parser.MethodInvocationContext;
+import org.nuiton.i18n.plugin.parser.java.Java8Parser.MethodInvocation_lfno_primaryContext;
+import org.nuiton.i18n.plugin.parser.java.Java8Parser.MethodNameContext;
+import org.nuiton.i18n.plugin.parser.java.Java8Parser.TypeNameContext;
 import org.nuiton.io.FileUpdater;
 import org.nuiton.io.FileUpdaterHelper;
 import org.nuiton.io.SortedProperties;
-
-import java.io.File;
-import java.io.IOException;
-import java.util.HashSet;
-import java.util.Set;
-import java.util.regex.Pattern;
 
 /**
  * To parse java files to detect new i18n keys.
@@ -146,10 +153,10 @@ public class ParserJavaMojo extends AbstractI18nParserMojo {
 
                 try {
 
-                    TokenStream tokenStream = new CommonTokenStream(new JavaLexer(new ANTLRInputStream(content)));
-                    JavaParser parser = new JavaParser(tokenStream);
+                    TokenStream tokenStream = new CommonTokenStream(new Java8Lexer(new ANTLRInputStream(content)));
+                    Java8Parser parser = new Java8Parser(tokenStream);
 
-                    JavaParser.CompilationUnitContext compilationUnitContext = parser.compilationUnit();
+                    Java8Parser.CompilationUnitContext compilationUnitContext = parser.compilationUnit();
                     compilationUnitContext.accept(new JavaParserVisitor(file));
 
                 } catch (Exception e) {
@@ -163,7 +170,7 @@ public class ParserJavaMojo extends AbstractI18nParserMojo {
         public void parseLine(File file, String line) throws IOException {
         }
 
-        protected class JavaParserVisitor extends JavaBaseVisitor<Void> {
+        protected class JavaParserVisitor extends Java8BaseVisitor<Void> {
 
             protected final Set<String> simpleI18nMethodPrefix;
 
@@ -186,22 +193,16 @@ public class ParserJavaMojo extends AbstractI18nParserMojo {
                 complexI18nMethodPrefix.add("l");
             }
 
-            @Override
-            public Void visitStatementExpression(@NotNull JavaParser.StatementExpressionContext ctx) {
-                return super.visitStatementExpression(ctx);
-            }
-
-            @Override
-            public Void visitExpression(@NotNull JavaParser.ExpressionContext ctx) {
+            /*@Override
+            public Void visitExpression(Java8Parser.ExpressionContext ctx) {
 
                 boolean match = false;
-                if (ctx.getChildCount() > 2 && ctx.getChild(2) instanceof JavaParser.ExpressionListContext) {
+                if (ctx.getChildCount() > 2 && ctx.getChild(2) instanceof Java8Parser.ExpressionContext) {
                     ParseTree child = ctx.getChild(0);
                     String childText = child.getText();
                     if (simpleI18nMethodPrefix.contains(childText)) {
-
                         // key is argument 1 of child 2
-                        JavaParser.ExpressionListContext arguments = (JavaParser.ExpressionListContext) ctx.getChild(2);
+                        Java8Parser.ExpressionContext arguments = (Java8Parser.ExpressionContext) ctx.getChild(2);
                         String firstArgs = arguments.getChild(0).getText();
                         if (firstArgs.matches("^\"[^\"]+\"$")) {
                             String key = firstArgs.substring(1).substring(0, firstArgs.length() - 2);
@@ -214,7 +215,7 @@ public class ParserJavaMojo extends AbstractI18nParserMojo {
                     } else if (complexI18nMethodPrefix.contains(childText)) {
 
                         // key is argument 2 of child 2
-                        JavaParser.ExpressionListContext arguments = (JavaParser.ExpressionListContext) ctx.getChild(2);
+                        Java8Parser.ExpressionContext arguments = (Java8Parser.ExpressionContext) ctx.getChild(2);
                         String firstArgs = arguments.getChild(2).getText();
                         if (firstArgs.matches("^\"[^\"]+\"$")) {
                             String key = firstArgs.substring(1).substring(0, firstArgs.length() - 2);
@@ -232,9 +233,54 @@ public class ParserJavaMojo extends AbstractI18nParserMojo {
                     aVoid = super.visitExpression(ctx);
                 }
                 return aVoid;
+            }*/
+            
+            @Override
+            public Void visitMethodInvocation_lfno_primary(MethodInvocation_lfno_primaryContext ctx) {
+
+                ArgumentListContext list = ctx.argumentList();
+                MethodNameContext mnc = ctx.methodName();
+                TerminalNode tn = ctx.Identifier();
+                TypeNameContext tnc = ctx.typeName();
+
+                String methodName = mnc != null ? mnc.getText() :
+                    tnc.getText() + "." + tn.getText();
+
+                boolean match = false;
+                if (simpleI18nMethodPrefix.contains(methodName)) {
+                    // key is argument 1 of child 2
+                    ExpressionContext argument = list.expression(0);
+                    String firstArgs = argument.getText();
+                    if (firstArgs.matches("^\"[^\"]+\"$")) {
+                        String key = firstArgs.substring(1).substring(0, firstArgs.length() - 2);
+                        if (getLog().isDebugEnabled()) {
+                            getLog().debug(file.getName() + " detected key = " + key);
+                        }
+                        ParserJavaMojo.JavaFileParser.this.registerKey(key);
+                        match = true;
+                    }
+                    
+                } else if (complexI18nMethodPrefix.contains(methodName)) {
+                    // key is argument 2 of child 2
+                    ExpressionContext argument = list.expression(1);
+                    String firstArgs = argument.getText();
+                    if (firstArgs.matches("^\"[^\"]+\"$")) {
+                        String key = firstArgs.substring(1).substring(0, firstArgs.length() - 2);
+                        if (getLog().isDebugEnabled()) {
+                            getLog().debug(file.getName() + " detected key = " + key);
+                        }
+                        ParserJavaMojo.JavaFileParser.this.registerKey(key);
+                        match = true;
+                    }
+                }
+
+                Void aVoid = null;
+                if (!match) {
+                    // continue visit
+                    aVoid = super.visitMethodInvocation_lfno_primary(ctx);
+                }
+                return aVoid;
             }
         }
     }
-
-
 }

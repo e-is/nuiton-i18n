@@ -5,7 +5,7 @@
  * $Id$
  * $HeadURL$
  * %%
- * Copyright (C) 2007 - 2011 CodeLutin
+ * Copyright (C) 2007 - 2016 CodeLutin
  * %%
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License as 
@@ -32,10 +32,15 @@ import org.junit.Before;
 import org.junit.Test;
 import org.nuiton.io.SortedProperties;
 
+import static org.nuiton.i18n.I18n.t;
+
 import java.io.File;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
+import java.util.function.Consumer;
 
 /**
  * Tests the class {@link ParserJavaMojo.JavaFileParser}
@@ -152,6 +157,55 @@ public class JavaFileParserTest {
         FileUtils.write(file, classContent);
 
         parseLine(file, new String[]{"e", "aa"}, "a", "b", "c", "d");
+    }
+
+    /**
+     * Test que la synthax java 8 est supportée.
+     * @throws IOException 
+     */
+    @Test
+    public void getJava8Keys() throws IOException {
+        String classContent = "" +
+            "package org.nuiton.i18n;" +
+            "import org.nuiton.i18n.I18n;" +
+            "class TestFuction8 {" +
+            "   public static void main() {" +
+            "       List<String> test = new ArrayList<>();" +
+            "       test.removeIf(s -> s.isEmpty());" +
+            "       test.forEach(s -> t(s));" +
+            "       test.forEach((s) -> t(\"new string found\", s));" +
+            "       test.forEach(s -> t(\"new string found 2\"));" +
+            "" +
+            "       Consumer<String> translator = s -> t(\"new string in consumer\");" +
+            "       test.forEach(translator);" +
+            "   }" +
+            "}";
+        
+        File file = new File(FileUtils.getTempDirectory(), "getJava8Keys");
+        FileUtils.write(file, classContent);
+
+        parseLine(file, new String[]{"s"}, "new string found", "new string found 2", "new string in consumer");
+    }
+
+    /**
+     * Test que l'enchainement de deux appels t(t("")) est bien détecté.
+     * @throws IOException 
+     */
+    @Test
+    public void getDoubleTKeys() throws IOException {
+        String classContent = "" +
+            "package org.nuiton.i18n;" +
+            "import org.nuiton.i18n.I18n;" +
+            "class TestFuction8 {" +
+            "   public static void main() {" +
+            "       System.out.println(t(t(\"test deux t\"), \"no\"));" +
+            "   }" +
+            "}";
+            
+        File file = new File(FileUtils.getTempDirectory(), "getDoubleTKeys");
+        FileUtils.write(file, classContent);
+
+        parseLine(file, new String[]{"no"}, "test deux t");
     }
 
     protected void parseLine(File f, String[] notExpectedKeys, String... expectedKeys) throws IOException {
