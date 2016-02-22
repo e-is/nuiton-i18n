@@ -32,8 +32,12 @@ import java.util.Set;
 import java.util.regex.Pattern;
 
 import org.antlr.v4.runtime.ANTLRInputStream;
+import org.antlr.v4.runtime.BailErrorStrategy;
 import org.antlr.v4.runtime.CommonTokenStream;
+import org.antlr.v4.runtime.DefaultErrorStrategy;
 import org.antlr.v4.runtime.TokenStream;
+import org.antlr.v4.runtime.atn.PredictionMode;
+import org.antlr.v4.runtime.misc.ParseCancellationException;
 import org.antlr.v4.runtime.tree.TerminalNode;
 import org.apache.commons.io.FileUtils;
 import org.apache.maven.plugin.logging.Log;
@@ -51,9 +55,6 @@ import org.nuiton.i18n.plugin.parser.java.Java8Lexer;
 import org.nuiton.i18n.plugin.parser.java.Java8Parser;
 import org.nuiton.i18n.plugin.parser.java.Java8Parser.ArgumentListContext;
 import org.nuiton.i18n.plugin.parser.java.Java8Parser.ExpressionContext;
-import org.nuiton.i18n.plugin.parser.java.Java8Parser.ExpressionStatementContext;
-import org.nuiton.i18n.plugin.parser.java.Java8Parser.LambdaBodyContext;
-import org.nuiton.i18n.plugin.parser.java.Java8Parser.LambdaExpressionContext;
 import org.nuiton.i18n.plugin.parser.java.Java8Parser.MethodInvocationContext;
 import org.nuiton.i18n.plugin.parser.java.Java8Parser.MethodInvocation_lfno_primaryContext;
 import org.nuiton.i18n.plugin.parser.java.Java8Parser.MethodNameContext;
@@ -152,15 +153,31 @@ public class ParserJavaMojo extends AbstractI18nParserMojo {
             // quick check if there is a org.nuiton.i18n.I18n match in content to avoid a costy parsing
             if (content.contains("org.nuiton.i18n.I18n")) {
 
+                TokenStream tokenStream = new CommonTokenStream(new Java8Lexer(new ANTLRInputStream(content)));
+                Java8Parser parser = new Java8Parser(tokenStream);
+
                 try {
 
-                    TokenStream tokenStream = new CommonTokenStream(new Java8Lexer(new ANTLRInputStream(content)));
-                    Java8Parser parser = new Java8Parser(tokenStream);
+                    // see http://stackoverflow.com/a/32918434/2038100
+                    //parser.setErrorHandler(new BailErrorStrategy());
+                    //parser.getInterpreter().setPredictionMode(PredictionMode.SLL);
+                    //parser.getInterpreter().tail_call_preserves_sll = false;
+                    parser.getInterpreter().enable_global_context_dfa = true;
 
                     Java8Parser.CompilationUnitContext compilationUnitContext = parser.compilationUnit();
                     compilationUnitContext.accept(new JavaParserVisitor(file));
 
-                } catch (Exception e) {
+                } /*catch (ParseCancellationException e) {
+                    // see http://stackoverflow.com/a/32918434/2038100
+                    parser.setErrorHandler(new DefaultErrorStrategy());
+                    parser.getInterpreter().setPredictionMode(PredictionMode.LL);
+                    // parser.getInterpreter().tail_call_preserves_sll = false;
+                    // parser.getInterpreter().enable_global_context_dfa = true;
+
+                    Java8Parser.CompilationUnitContext compilationUnitContext = parser.compilationUnit();
+                    compilationUnitContext.accept(new JavaParserVisitor(file));
+
+                } */catch (Exception e) {
                     throw new ParserException(e);
                 }
                 

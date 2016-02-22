@@ -1,4 +1,4 @@
-// Generated from i18n-maven-plugin/src/main/antlr4/Java8.g4 by ANTLR 4.5.2
+// Generated from Java8.g4 by ANTLR 4.5
 package org.nuiton.i18n.plugin.parser.java;
 
 /*
@@ -34,13 +34,7 @@ import java.util.List;
 import java.util.Iterator;
 import java.util.ArrayList;
 
-@SuppressWarnings({"all", "warnings", "unchecked", "unused", "cast"})
 public class Java8Parser extends Parser {
-	static { RuntimeMetaData.checkVersion("4.5.2", RuntimeMetaData.VERSION); }
-
-	protected static final DFA[] _decisionToDFA;
-	protected static final PredictionContextCache _sharedContextCache =
-		new PredictionContextCache();
 	public static final int
 		ABSTRACT=1, ASSERT=2, BOOLEAN=3, BREAK=4, BYTE=5, CASE=6, CATCH=7, CHAR=8, 
 		CLASS=9, CONST=10, CONTINUE=11, DEFAULT=12, DO=13, DOUBLE=14, ELSE=15, 
@@ -277,7 +271,7 @@ public class Java8Parser extends Parser {
 	}
 
 	@Override
-
+	@NotNull
 	public Vocabulary getVocabulary() {
 		return VOCABULARY;
 	}
@@ -291,12 +285,9 @@ public class Java8Parser extends Parser {
 	@Override
 	public String getSerializedATN() { return _serializedATN; }
 
-	@Override
-	public ATN getATN() { return _ATN; }
-
 	public Java8Parser(TokenStream input) {
 		super(input);
-		_interp = new ParserATNSimulator(this,_ATN,_decisionToDFA,_sharedContextCache);
+		_interp = new ParserATNSimulator(this,_ATN);
 	}
 	public static class LiteralContext extends ParserRuleContext {
 		public TerminalNode IntegerLiteral() { return getToken(Java8Parser.IntegerLiteral, 0); }
@@ -310,12 +301,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_literal; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitLiteral(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitLiteral(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final LiteralContext literal() throws RecognitionException {
 		LiteralContext _localctx = new LiteralContext(_ctx, getState());
 		enterRule(_localctx, 0, RULE_literal);
@@ -355,18 +347,18 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_type; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitType(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitType(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final TypeContext type() throws RecognitionException {
 		TypeContext _localctx = new TypeContext(_ctx, getState());
 		enterRule(_localctx, 2, RULE_type);
 		try {
 			setState(478);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,0,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -399,7 +391,7 @@ public class Java8Parser extends Parser {
 		public NumericTypeContext numericType() {
 			return getRuleContext(NumericTypeContext.class,0);
 		}
-		public List<AnnotationContext> annotation() {
+		public List<? extends AnnotationContext> annotation() {
 			return getRuleContexts(AnnotationContext.class);
 		}
 		public AnnotationContext annotation(int i) {
@@ -410,19 +402,19 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_primitiveType; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitPrimitiveType(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitPrimitiveType(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final PrimitiveTypeContext primitiveType() throws RecognitionException {
 		PrimitiveTypeContext _localctx = new PrimitiveTypeContext(_ctx, getState());
 		enterRule(_localctx, 4, RULE_primitiveType);
 		int _la;
 		try {
 			setState(494);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,3,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -491,12 +483,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_numericType; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitNumericType(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitNumericType(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final NumericTypeContext numericType() throws RecognitionException {
 		NumericTypeContext _localctx = new NumericTypeContext(_ctx, getState());
 		enterRule(_localctx, 6, RULE_numericType);
@@ -543,12 +536,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_integralType; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitIntegralType(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitIntegralType(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final IntegralTypeContext integralType() throws RecognitionException {
 		IntegralTypeContext _localctx = new IntegralTypeContext(_ctx, getState());
 		enterRule(_localctx, 8, RULE_integralType);
@@ -582,12 +576,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_floatingPointType; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitFloatingPointType(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitFloatingPointType(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final FloatingPointTypeContext floatingPointType() throws RecognitionException {
 		FloatingPointTypeContext _localctx = new FloatingPointTypeContext(_ctx, getState());
 		enterRule(_localctx, 10, RULE_floatingPointType);
@@ -630,18 +625,18 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_referenceType; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitReferenceType(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitReferenceType(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ReferenceTypeContext referenceType() throws RecognitionException {
 		ReferenceTypeContext _localctx = new ReferenceTypeContext(_ctx, getState());
 		enterRule(_localctx, 12, RULE_referenceType);
 		try {
 			setState(507);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,5,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -684,13 +679,13 @@ public class Java8Parser extends Parser {
 		public InterfaceType_lfno_classOrInterfaceTypeContext interfaceType_lfno_classOrInterfaceType() {
 			return getRuleContext(InterfaceType_lfno_classOrInterfaceTypeContext.class,0);
 		}
-		public List<ClassType_lf_classOrInterfaceTypeContext> classType_lf_classOrInterfaceType() {
+		public List<? extends ClassType_lf_classOrInterfaceTypeContext> classType_lf_classOrInterfaceType() {
 			return getRuleContexts(ClassType_lf_classOrInterfaceTypeContext.class);
 		}
 		public ClassType_lf_classOrInterfaceTypeContext classType_lf_classOrInterfaceType(int i) {
 			return getRuleContext(ClassType_lf_classOrInterfaceTypeContext.class,i);
 		}
-		public List<InterfaceType_lf_classOrInterfaceTypeContext> interfaceType_lf_classOrInterfaceType() {
+		public List<? extends InterfaceType_lf_classOrInterfaceTypeContext> interfaceType_lf_classOrInterfaceType() {
 			return getRuleContexts(InterfaceType_lf_classOrInterfaceTypeContext.class);
 		}
 		public InterfaceType_lf_classOrInterfaceTypeContext interfaceType_lf_classOrInterfaceType(int i) {
@@ -701,12 +696,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_classOrInterfaceType; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitClassOrInterfaceType(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitClassOrInterfaceType(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ClassOrInterfaceTypeContext classOrInterfaceType() throws RecognitionException {
 		ClassOrInterfaceTypeContext _localctx = new ClassOrInterfaceTypeContext(_ctx, getState());
 		enterRule(_localctx, 14, RULE_classOrInterfaceType);
@@ -715,7 +711,6 @@ public class Java8Parser extends Parser {
 			enterOuterAlt(_localctx, 1);
 			{
 			setState(511);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,6,_ctx) ) {
 			case 1:
 				{
@@ -737,7 +732,6 @@ public class Java8Parser extends Parser {
 				if ( _alt==1 ) {
 					{
 					setState(515);
-					_errHandler.sync(this);
 					switch ( getInterpreter().adaptivePredict(_input,7,_ctx) ) {
 					case 1:
 						{
@@ -773,7 +767,7 @@ public class Java8Parser extends Parser {
 
 	public static class ClassTypeContext extends ParserRuleContext {
 		public TerminalNode Identifier() { return getToken(Java8Parser.Identifier, 0); }
-		public List<AnnotationContext> annotation() {
+		public List<? extends AnnotationContext> annotation() {
 			return getRuleContexts(AnnotationContext.class);
 		}
 		public AnnotationContext annotation(int i) {
@@ -790,19 +784,19 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_classType; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitClassType(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitClassType(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ClassTypeContext classType() throws RecognitionException {
 		ClassTypeContext _localctx = new ClassTypeContext(_ctx, getState());
 		enterRule(_localctx, 16, RULE_classType);
 		int _la;
 		try {
 			setState(542);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,13,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -883,7 +877,7 @@ public class Java8Parser extends Parser {
 
 	public static class ClassType_lf_classOrInterfaceTypeContext extends ParserRuleContext {
 		public TerminalNode Identifier() { return getToken(Java8Parser.Identifier, 0); }
-		public List<AnnotationContext> annotation() {
+		public List<? extends AnnotationContext> annotation() {
 			return getRuleContexts(AnnotationContext.class);
 		}
 		public AnnotationContext annotation(int i) {
@@ -897,12 +891,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_classType_lf_classOrInterfaceType; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitClassType_lf_classOrInterfaceType(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitClassType_lf_classOrInterfaceType(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ClassType_lf_classOrInterfaceTypeContext classType_lf_classOrInterfaceType() throws RecognitionException {
 		ClassType_lf_classOrInterfaceTypeContext _localctx = new ClassType_lf_classOrInterfaceTypeContext(_ctx, getState());
 		enterRule(_localctx, 18, RULE_classType_lf_classOrInterfaceType);
@@ -929,7 +924,6 @@ public class Java8Parser extends Parser {
 			setState(551);
 			match(Identifier);
 			setState(553);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,15,_ctx) ) {
 			case 1:
 				{
@@ -953,7 +947,7 @@ public class Java8Parser extends Parser {
 
 	public static class ClassType_lfno_classOrInterfaceTypeContext extends ParserRuleContext {
 		public TerminalNode Identifier() { return getToken(Java8Parser.Identifier, 0); }
-		public List<AnnotationContext> annotation() {
+		public List<? extends AnnotationContext> annotation() {
 			return getRuleContexts(AnnotationContext.class);
 		}
 		public AnnotationContext annotation(int i) {
@@ -967,12 +961,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_classType_lfno_classOrInterfaceType; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitClassType_lfno_classOrInterfaceType(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitClassType_lfno_classOrInterfaceType(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ClassType_lfno_classOrInterfaceTypeContext classType_lfno_classOrInterfaceType() throws RecognitionException {
 		ClassType_lfno_classOrInterfaceTypeContext _localctx = new ClassType_lfno_classOrInterfaceTypeContext(_ctx, getState());
 		enterRule(_localctx, 20, RULE_classType_lfno_classOrInterfaceType);
@@ -997,7 +992,6 @@ public class Java8Parser extends Parser {
 			setState(561);
 			match(Identifier);
 			setState(563);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,17,_ctx) ) {
 			case 1:
 				{
@@ -1028,12 +1022,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_interfaceType; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitInterfaceType(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitInterfaceType(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final InterfaceTypeContext interfaceType() throws RecognitionException {
 		InterfaceTypeContext _localctx = new InterfaceTypeContext(_ctx, getState());
 		enterRule(_localctx, 22, RULE_interfaceType);
@@ -1064,12 +1059,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_interfaceType_lf_classOrInterfaceType; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitInterfaceType_lf_classOrInterfaceType(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitInterfaceType_lf_classOrInterfaceType(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final InterfaceType_lf_classOrInterfaceTypeContext interfaceType_lf_classOrInterfaceType() throws RecognitionException {
 		InterfaceType_lf_classOrInterfaceTypeContext _localctx = new InterfaceType_lf_classOrInterfaceTypeContext(_ctx, getState());
 		enterRule(_localctx, 24, RULE_interfaceType_lf_classOrInterfaceType);
@@ -1100,12 +1096,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_interfaceType_lfno_classOrInterfaceType; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitInterfaceType_lfno_classOrInterfaceType(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitInterfaceType_lfno_classOrInterfaceType(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final InterfaceType_lfno_classOrInterfaceTypeContext interfaceType_lfno_classOrInterfaceType() throws RecognitionException {
 		InterfaceType_lfno_classOrInterfaceTypeContext _localctx = new InterfaceType_lfno_classOrInterfaceTypeContext(_ctx, getState());
 		enterRule(_localctx, 26, RULE_interfaceType_lfno_classOrInterfaceType);
@@ -1129,7 +1126,7 @@ public class Java8Parser extends Parser {
 
 	public static class TypeVariableContext extends ParserRuleContext {
 		public TerminalNode Identifier() { return getToken(Java8Parser.Identifier, 0); }
-		public List<AnnotationContext> annotation() {
+		public List<? extends AnnotationContext> annotation() {
 			return getRuleContexts(AnnotationContext.class);
 		}
 		public AnnotationContext annotation(int i) {
@@ -1140,12 +1137,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_typeVariable; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitTypeVariable(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitTypeVariable(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final TypeVariableContext typeVariable() throws RecognitionException {
 		TypeVariableContext _localctx = new TypeVariableContext(_ctx, getState());
 		enterRule(_localctx, 28, RULE_typeVariable);
@@ -1200,18 +1198,18 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_arrayType; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitArrayType(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitArrayType(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ArrayTypeContext arrayType() throws RecognitionException {
 		ArrayTypeContext _localctx = new ArrayTypeContext(_ctx, getState());
 		enterRule(_localctx, 30, RULE_arrayType);
 		try {
 			setState(588);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,19,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -1254,7 +1252,7 @@ public class Java8Parser extends Parser {
 	}
 
 	public static class DimsContext extends ParserRuleContext {
-		public List<AnnotationContext> annotation() {
+		public List<? extends AnnotationContext> annotation() {
 			return getRuleContexts(AnnotationContext.class);
 		}
 		public AnnotationContext annotation(int i) {
@@ -1265,12 +1263,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_dims; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitDims(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitDims(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final DimsContext dims() throws RecognitionException {
 		DimsContext _localctx = new DimsContext(_ctx, getState());
 		enterRule(_localctx, 32, RULE_dims);
@@ -1344,7 +1343,7 @@ public class Java8Parser extends Parser {
 
 	public static class TypeParameterContext extends ParserRuleContext {
 		public TerminalNode Identifier() { return getToken(Java8Parser.Identifier, 0); }
-		public List<TypeParameterModifierContext> typeParameterModifier() {
+		public List<? extends TypeParameterModifierContext> typeParameterModifier() {
 			return getRuleContexts(TypeParameterModifierContext.class);
 		}
 		public TypeParameterModifierContext typeParameterModifier(int i) {
@@ -1358,12 +1357,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_typeParameter; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitTypeParameter(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitTypeParameter(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final TypeParameterContext typeParameter() throws RecognitionException {
 		TypeParameterContext _localctx = new TypeParameterContext(_ctx, getState());
 		enterRule(_localctx, 34, RULE_typeParameter);
@@ -1418,12 +1418,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_typeParameterModifier; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitTypeParameterModifier(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitTypeParameterModifier(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final TypeParameterModifierContext typeParameterModifier() throws RecognitionException {
 		TypeParameterModifierContext _localctx = new TypeParameterModifierContext(_ctx, getState());
 		enterRule(_localctx, 36, RULE_typeParameterModifier);
@@ -1452,7 +1453,7 @@ public class Java8Parser extends Parser {
 		public ClassOrInterfaceTypeContext classOrInterfaceType() {
 			return getRuleContext(ClassOrInterfaceTypeContext.class,0);
 		}
-		public List<AdditionalBoundContext> additionalBound() {
+		public List<? extends AdditionalBoundContext> additionalBound() {
 			return getRuleContexts(AdditionalBoundContext.class);
 		}
 		public AdditionalBoundContext additionalBound(int i) {
@@ -1463,19 +1464,19 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_typeBound; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitTypeBound(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitTypeBound(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final TypeBoundContext typeBound() throws RecognitionException {
 		TypeBoundContext _localctx = new TypeBoundContext(_ctx, getState());
 		enterRule(_localctx, 38, RULE_typeBound);
 		int _la;
 		try {
 			setState(633);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,26,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -1531,12 +1532,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_additionalBound; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitAdditionalBound(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitAdditionalBound(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final AdditionalBoundContext additionalBound() throws RecognitionException {
 		AdditionalBoundContext _localctx = new AdditionalBoundContext(_ctx, getState());
 		enterRule(_localctx, 40, RULE_additionalBound);
@@ -1569,12 +1571,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_typeArguments; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitTypeArguments(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitTypeArguments(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final TypeArgumentsContext typeArguments() throws RecognitionException {
 		TypeArgumentsContext _localctx = new TypeArgumentsContext(_ctx, getState());
 		enterRule(_localctx, 42, RULE_typeArguments);
@@ -1601,7 +1604,7 @@ public class Java8Parser extends Parser {
 	}
 
 	public static class TypeArgumentListContext extends ParserRuleContext {
-		public List<TypeArgumentContext> typeArgument() {
+		public List<? extends TypeArgumentContext> typeArgument() {
 			return getRuleContexts(TypeArgumentContext.class);
 		}
 		public TypeArgumentContext typeArgument(int i) {
@@ -1612,12 +1615,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_typeArgumentList; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitTypeArgumentList(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitTypeArgumentList(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final TypeArgumentListContext typeArgumentList() throws RecognitionException {
 		TypeArgumentListContext _localctx = new TypeArgumentListContext(_ctx, getState());
 		enterRule(_localctx, 44, RULE_typeArgumentList);
@@ -1668,18 +1672,18 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_typeArgument; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitTypeArgument(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitTypeArgument(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final TypeArgumentContext typeArgument() throws RecognitionException {
 		TypeArgumentContext _localctx = new TypeArgumentContext(_ctx, getState());
 		enterRule(_localctx, 46, RULE_typeArgument);
 		try {
 			setState(652);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,28,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -1709,7 +1713,7 @@ public class Java8Parser extends Parser {
 	}
 
 	public static class WildcardContext extends ParserRuleContext {
-		public List<AnnotationContext> annotation() {
+		public List<? extends AnnotationContext> annotation() {
 			return getRuleContexts(AnnotationContext.class);
 		}
 		public AnnotationContext annotation(int i) {
@@ -1723,12 +1727,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_wildcard; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitWildcard(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitWildcard(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final WildcardContext wildcard() throws RecognitionException {
 		WildcardContext _localctx = new WildcardContext(_ctx, getState());
 		enterRule(_localctx, 48, RULE_wildcard);
@@ -1783,12 +1788,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_wildcardBounds; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitWildcardBounds(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitWildcardBounds(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final WildcardBoundsContext wildcardBounds() throws RecognitionException {
 		WildcardBoundsContext _localctx = new WildcardBoundsContext(_ctx, getState());
 		enterRule(_localctx, 50, RULE_wildcardBounds);
@@ -1838,12 +1844,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_packageName; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitPackageName(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitPackageName(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final PackageNameContext packageName() throws RecognitionException {
 		return packageName(0);
 	}
@@ -1911,18 +1918,18 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_typeName; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitTypeName(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitTypeName(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final TypeNameContext typeName() throws RecognitionException {
 		TypeNameContext _localctx = new TypeNameContext(_ctx, getState());
 		enterRule(_localctx, 54, RULE_typeName);
 		try {
 			setState(686);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,33,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -1965,12 +1972,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_packageOrTypeName; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitPackageOrTypeName(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitPackageOrTypeName(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final PackageOrTypeNameContext packageOrTypeName() throws RecognitionException {
 		return packageOrTypeName(0);
 	}
@@ -2038,18 +2046,18 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_expressionName; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitExpressionName(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitExpressionName(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ExpressionNameContext expressionName() throws RecognitionException {
 		ExpressionNameContext _localctx = new ExpressionNameContext(_ctx, getState());
 		enterRule(_localctx, 58, RULE_expressionName);
 		try {
 			setState(704);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,35,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -2089,12 +2097,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_methodName; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitMethodName(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitMethodName(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final MethodNameContext methodName() throws RecognitionException {
 		MethodNameContext _localctx = new MethodNameContext(_ctx, getState());
 		enterRule(_localctx, 60, RULE_methodName);
@@ -2126,12 +2135,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_ambiguousName; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitAmbiguousName(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitAmbiguousName(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final AmbiguousNameContext ambiguousName() throws RecognitionException {
 		return ambiguousName(0);
 	}
@@ -2194,13 +2204,13 @@ public class Java8Parser extends Parser {
 		public PackageDeclarationContext packageDeclaration() {
 			return getRuleContext(PackageDeclarationContext.class,0);
 		}
-		public List<ImportDeclarationContext> importDeclaration() {
+		public List<? extends ImportDeclarationContext> importDeclaration() {
 			return getRuleContexts(ImportDeclarationContext.class);
 		}
 		public ImportDeclarationContext importDeclaration(int i) {
 			return getRuleContext(ImportDeclarationContext.class,i);
 		}
-		public List<TypeDeclarationContext> typeDeclaration() {
+		public List<? extends TypeDeclarationContext> typeDeclaration() {
 			return getRuleContexts(TypeDeclarationContext.class);
 		}
 		public TypeDeclarationContext typeDeclaration(int i) {
@@ -2211,12 +2221,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_compilationUnit; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitCompilationUnit(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitCompilationUnit(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final CompilationUnitContext compilationUnit() throws RecognitionException {
 		CompilationUnitContext _localctx = new CompilationUnitContext(_ctx, getState());
 		enterRule(_localctx, 64, RULE_compilationUnit);
@@ -2225,7 +2236,6 @@ public class Java8Parser extends Parser {
 			enterOuterAlt(_localctx, 1);
 			{
 			setState(720);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,37,_ctx) ) {
 			case 1:
 				{
@@ -2278,11 +2288,11 @@ public class Java8Parser extends Parser {
 	}
 
 	public static class PackageDeclarationContext extends ParserRuleContext {
-		public List<TerminalNode> Identifier() { return getTokens(Java8Parser.Identifier); }
+		public List<? extends TerminalNode> Identifier() { return getTokens(Java8Parser.Identifier); }
 		public TerminalNode Identifier(int i) {
 			return getToken(Java8Parser.Identifier, i);
 		}
-		public List<PackageModifierContext> packageModifier() {
+		public List<? extends PackageModifierContext> packageModifier() {
 			return getRuleContexts(PackageModifierContext.class);
 		}
 		public PackageModifierContext packageModifier(int i) {
@@ -2293,12 +2303,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_packageDeclaration; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitPackageDeclaration(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitPackageDeclaration(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final PackageDeclarationContext packageDeclaration() throws RecognitionException {
 		PackageDeclarationContext _localctx = new PackageDeclarationContext(_ctx, getState());
 		enterRule(_localctx, 66, RULE_packageDeclaration);
@@ -2364,12 +2375,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_packageModifier; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitPackageModifier(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitPackageModifier(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final PackageModifierContext packageModifier() throws RecognitionException {
 		PackageModifierContext _localctx = new PackageModifierContext(_ctx, getState());
 		enterRule(_localctx, 68, RULE_packageModifier);
@@ -2409,18 +2421,18 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_importDeclaration; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitImportDeclaration(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitImportDeclaration(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ImportDeclarationContext importDeclaration() throws RecognitionException {
 		ImportDeclarationContext _localctx = new ImportDeclarationContext(_ctx, getState());
 		enterRule(_localctx, 70, RULE_importDeclaration);
 		try {
 			setState(759);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,42,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -2472,12 +2484,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_singleTypeImportDeclaration; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitSingleTypeImportDeclaration(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitSingleTypeImportDeclaration(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final SingleTypeImportDeclarationContext singleTypeImportDeclaration() throws RecognitionException {
 		SingleTypeImportDeclarationContext _localctx = new SingleTypeImportDeclarationContext(_ctx, getState());
 		enterRule(_localctx, 72, RULE_singleTypeImportDeclaration);
@@ -2512,12 +2525,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_typeImportOnDemandDeclaration; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitTypeImportOnDemandDeclaration(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitTypeImportOnDemandDeclaration(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final TypeImportOnDemandDeclarationContext typeImportOnDemandDeclaration() throws RecognitionException {
 		TypeImportOnDemandDeclarationContext _localctx = new TypeImportOnDemandDeclarationContext(_ctx, getState());
 		enterRule(_localctx, 74, RULE_typeImportOnDemandDeclaration);
@@ -2557,12 +2571,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_singleStaticImportDeclaration; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitSingleStaticImportDeclaration(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitSingleStaticImportDeclaration(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final SingleStaticImportDeclarationContext singleStaticImportDeclaration() throws RecognitionException {
 		SingleStaticImportDeclarationContext _localctx = new SingleStaticImportDeclarationContext(_ctx, getState());
 		enterRule(_localctx, 76, RULE_singleStaticImportDeclaration);
@@ -2603,12 +2618,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_staticImportOnDemandDeclaration; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitStaticImportOnDemandDeclaration(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitStaticImportOnDemandDeclaration(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final StaticImportOnDemandDeclarationContext staticImportOnDemandDeclaration() throws RecognitionException {
 		StaticImportOnDemandDeclarationContext _localctx = new StaticImportOnDemandDeclarationContext(_ctx, getState());
 		enterRule(_localctx, 78, RULE_staticImportOnDemandDeclaration);
@@ -2652,18 +2668,18 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_typeDeclaration; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitTypeDeclaration(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitTypeDeclaration(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final TypeDeclarationContext typeDeclaration() throws RecognitionException {
 		TypeDeclarationContext _localctx = new TypeDeclarationContext(_ctx, getState());
 		enterRule(_localctx, 80, RULE_typeDeclaration);
 		try {
 			setState(788);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,43,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -2711,18 +2727,18 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_classDeclaration; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitClassDeclaration(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitClassDeclaration(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ClassDeclarationContext classDeclaration() throws RecognitionException {
 		ClassDeclarationContext _localctx = new ClassDeclarationContext(_ctx, getState());
 		enterRule(_localctx, 82, RULE_classDeclaration);
 		try {
 			setState(792);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,44,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -2756,7 +2772,7 @@ public class Java8Parser extends Parser {
 		public ClassBodyContext classBody() {
 			return getRuleContext(ClassBodyContext.class,0);
 		}
-		public List<ClassModifierContext> classModifier() {
+		public List<? extends ClassModifierContext> classModifier() {
 			return getRuleContexts(ClassModifierContext.class);
 		}
 		public ClassModifierContext classModifier(int i) {
@@ -2776,12 +2792,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_normalClassDeclaration; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitNormalClassDeclaration(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitNormalClassDeclaration(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final NormalClassDeclarationContext normalClassDeclaration() throws RecognitionException {
 		NormalClassDeclarationContext _localctx = new NormalClassDeclarationContext(_ctx, getState());
 		enterRule(_localctx, 84, RULE_normalClassDeclaration);
@@ -2858,12 +2875,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_classModifier; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitClassModifier(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitClassModifier(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ClassModifierContext classModifier() throws RecognitionException {
 		ClassModifierContext _localctx = new ClassModifierContext(_ctx, getState());
 		enterRule(_localctx, 86, RULE_classModifier);
@@ -2950,12 +2968,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_typeParameters; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitTypeParameters(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitTypeParameters(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final TypeParametersContext typeParameters() throws RecognitionException {
 		TypeParametersContext _localctx = new TypeParametersContext(_ctx, getState());
 		enterRule(_localctx, 88, RULE_typeParameters);
@@ -2982,7 +3001,7 @@ public class Java8Parser extends Parser {
 	}
 
 	public static class TypeParameterListContext extends ParserRuleContext {
-		public List<TypeParameterContext> typeParameter() {
+		public List<? extends TypeParameterContext> typeParameter() {
 			return getRuleContexts(TypeParameterContext.class);
 		}
 		public TypeParameterContext typeParameter(int i) {
@@ -2993,12 +3012,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_typeParameterList; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitTypeParameterList(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitTypeParameterList(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final TypeParameterListContext typeParameterList() throws RecognitionException {
 		TypeParameterListContext _localctx = new TypeParameterListContext(_ctx, getState());
 		enterRule(_localctx, 90, RULE_typeParameterList);
@@ -3046,12 +3066,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_superclass; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitSuperclass(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitSuperclass(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final SuperclassContext superclass() throws RecognitionException {
 		SuperclassContext _localctx = new SuperclassContext(_ctx, getState());
 		enterRule(_localctx, 92, RULE_superclass);
@@ -3084,12 +3105,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_superinterfaces; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitSuperinterfaces(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitSuperinterfaces(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final SuperinterfacesContext superinterfaces() throws RecognitionException {
 		SuperinterfacesContext _localctx = new SuperinterfacesContext(_ctx, getState());
 		enterRule(_localctx, 94, RULE_superinterfaces);
@@ -3114,7 +3136,7 @@ public class Java8Parser extends Parser {
 	}
 
 	public static class InterfaceTypeListContext extends ParserRuleContext {
-		public List<InterfaceTypeContext> interfaceType() {
+		public List<? extends InterfaceTypeContext> interfaceType() {
 			return getRuleContexts(InterfaceTypeContext.class);
 		}
 		public InterfaceTypeContext interfaceType(int i) {
@@ -3125,12 +3147,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_interfaceTypeList; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitInterfaceTypeList(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitInterfaceTypeList(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final InterfaceTypeListContext interfaceTypeList() throws RecognitionException {
 		InterfaceTypeListContext _localctx = new InterfaceTypeListContext(_ctx, getState());
 		enterRule(_localctx, 96, RULE_interfaceTypeList);
@@ -3170,7 +3193,7 @@ public class Java8Parser extends Parser {
 	}
 
 	public static class ClassBodyContext extends ParserRuleContext {
-		public List<ClassBodyDeclarationContext> classBodyDeclaration() {
+		public List<? extends ClassBodyDeclarationContext> classBodyDeclaration() {
 			return getRuleContexts(ClassBodyDeclarationContext.class);
 		}
 		public ClassBodyDeclarationContext classBodyDeclaration(int i) {
@@ -3181,12 +3204,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_classBody; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitClassBody(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitClassBody(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ClassBodyContext classBody() throws RecognitionException {
 		ClassBodyContext _localctx = new ClassBodyContext(_ctx, getState());
 		enterRule(_localctx, 98, RULE_classBody);
@@ -3243,18 +3267,18 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_classBodyDeclaration; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitClassBodyDeclaration(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitClassBodyDeclaration(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ClassBodyDeclarationContext classBodyDeclaration() throws RecognitionException {
 		ClassBodyDeclarationContext _localctx = new ClassBodyDeclarationContext(_ctx, getState());
 		enterRule(_localctx, 100, RULE_classBodyDeclaration);
 		try {
 			setState(862);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,53,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -3315,18 +3339,18 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_classMemberDeclaration; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitClassMemberDeclaration(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitClassMemberDeclaration(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ClassMemberDeclarationContext classMemberDeclaration() throws RecognitionException {
 		ClassMemberDeclarationContext _localctx = new ClassMemberDeclarationContext(_ctx, getState());
 		enterRule(_localctx, 102, RULE_classMemberDeclaration);
 		try {
 			setState(869);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,54,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -3383,7 +3407,7 @@ public class Java8Parser extends Parser {
 		public VariableDeclaratorListContext variableDeclaratorList() {
 			return getRuleContext(VariableDeclaratorListContext.class,0);
 		}
-		public List<FieldModifierContext> fieldModifier() {
+		public List<? extends FieldModifierContext> fieldModifier() {
 			return getRuleContexts(FieldModifierContext.class);
 		}
 		public FieldModifierContext fieldModifier(int i) {
@@ -3394,12 +3418,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_fieldDeclaration; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitFieldDeclaration(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitFieldDeclaration(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final FieldDeclarationContext fieldDeclaration() throws RecognitionException {
 		FieldDeclarationContext _localctx = new FieldDeclarationContext(_ctx, getState());
 		enterRule(_localctx, 104, RULE_fieldDeclaration);
@@ -3449,12 +3474,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_fieldModifier; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitFieldModifier(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitFieldModifier(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final FieldModifierContext fieldModifier() throws RecognitionException {
 		FieldModifierContext _localctx = new FieldModifierContext(_ctx, getState());
 		enterRule(_localctx, 106, RULE_fieldModifier);
@@ -3533,7 +3559,7 @@ public class Java8Parser extends Parser {
 	}
 
 	public static class VariableDeclaratorListContext extends ParserRuleContext {
-		public List<VariableDeclaratorContext> variableDeclarator() {
+		public List<? extends VariableDeclaratorContext> variableDeclarator() {
 			return getRuleContexts(VariableDeclaratorContext.class);
 		}
 		public VariableDeclaratorContext variableDeclarator(int i) {
@@ -3544,12 +3570,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_variableDeclaratorList; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitVariableDeclaratorList(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitVariableDeclaratorList(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final VariableDeclaratorListContext variableDeclaratorList() throws RecognitionException {
 		VariableDeclaratorListContext _localctx = new VariableDeclaratorListContext(_ctx, getState());
 		enterRule(_localctx, 108, RULE_variableDeclaratorList);
@@ -3600,12 +3627,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_variableDeclarator; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitVariableDeclarator(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitVariableDeclarator(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final VariableDeclaratorContext variableDeclarator() throws RecognitionException {
 		VariableDeclaratorContext _localctx = new VariableDeclaratorContext(_ctx, getState());
 		enterRule(_localctx, 110, RULE_variableDeclarator);
@@ -3649,12 +3677,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_variableDeclaratorId; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitVariableDeclaratorId(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitVariableDeclaratorId(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final VariableDeclaratorIdContext variableDeclaratorId() throws RecognitionException {
 		VariableDeclaratorIdContext _localctx = new VariableDeclaratorIdContext(_ctx, getState());
 		enterRule(_localctx, 112, RULE_variableDeclaratorId);
@@ -3698,12 +3727,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_variableInitializer; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitVariableInitializer(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitVariableInitializer(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final VariableInitializerContext variableInitializer() throws RecognitionException {
 		VariableInitializerContext _localctx = new VariableInitializerContext(_ctx, getState());
 		enterRule(_localctx, 114, RULE_variableInitializer);
@@ -3777,18 +3807,18 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_unannType; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitUnannType(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitUnannType(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final UnannTypeContext unannType() throws RecognitionException {
 		UnannTypeContext _localctx = new UnannTypeContext(_ctx, getState());
 		enterRule(_localctx, 116, RULE_unannType);
 		try {
 			setState(914);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,61,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -3826,12 +3856,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_unannPrimitiveType; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitUnannPrimitiveType(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitUnannPrimitiveType(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final UnannPrimitiveTypeContext unannPrimitiveType() throws RecognitionException {
 		UnannPrimitiveTypeContext _localctx = new UnannPrimitiveTypeContext(_ctx, getState());
 		enterRule(_localctx, 118, RULE_unannPrimitiveType);
@@ -3888,18 +3919,18 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_unannReferenceType; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitUnannReferenceType(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitUnannReferenceType(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final UnannReferenceTypeContext unannReferenceType() throws RecognitionException {
 		UnannReferenceTypeContext _localctx = new UnannReferenceTypeContext(_ctx, getState());
 		enterRule(_localctx, 120, RULE_unannReferenceType);
 		try {
 			setState(923);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,63,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -3942,13 +3973,13 @@ public class Java8Parser extends Parser {
 		public UnannInterfaceType_lfno_unannClassOrInterfaceTypeContext unannInterfaceType_lfno_unannClassOrInterfaceType() {
 			return getRuleContext(UnannInterfaceType_lfno_unannClassOrInterfaceTypeContext.class,0);
 		}
-		public List<UnannClassType_lf_unannClassOrInterfaceTypeContext> unannClassType_lf_unannClassOrInterfaceType() {
+		public List<? extends UnannClassType_lf_unannClassOrInterfaceTypeContext> unannClassType_lf_unannClassOrInterfaceType() {
 			return getRuleContexts(UnannClassType_lf_unannClassOrInterfaceTypeContext.class);
 		}
 		public UnannClassType_lf_unannClassOrInterfaceTypeContext unannClassType_lf_unannClassOrInterfaceType(int i) {
 			return getRuleContext(UnannClassType_lf_unannClassOrInterfaceTypeContext.class,i);
 		}
-		public List<UnannInterfaceType_lf_unannClassOrInterfaceTypeContext> unannInterfaceType_lf_unannClassOrInterfaceType() {
+		public List<? extends UnannInterfaceType_lf_unannClassOrInterfaceTypeContext> unannInterfaceType_lf_unannClassOrInterfaceType() {
 			return getRuleContexts(UnannInterfaceType_lf_unannClassOrInterfaceTypeContext.class);
 		}
 		public UnannInterfaceType_lf_unannClassOrInterfaceTypeContext unannInterfaceType_lf_unannClassOrInterfaceType(int i) {
@@ -3959,12 +3990,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_unannClassOrInterfaceType; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitUnannClassOrInterfaceType(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitUnannClassOrInterfaceType(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final UnannClassOrInterfaceTypeContext unannClassOrInterfaceType() throws RecognitionException {
 		UnannClassOrInterfaceTypeContext _localctx = new UnannClassOrInterfaceTypeContext(_ctx, getState());
 		enterRule(_localctx, 122, RULE_unannClassOrInterfaceType);
@@ -3973,7 +4005,6 @@ public class Java8Parser extends Parser {
 			enterOuterAlt(_localctx, 1);
 			{
 			setState(927);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,64,_ctx) ) {
 			case 1:
 				{
@@ -3995,7 +4026,6 @@ public class Java8Parser extends Parser {
 				if ( _alt==1 ) {
 					{
 					setState(931);
-					_errHandler.sync(this);
 					switch ( getInterpreter().adaptivePredict(_input,65,_ctx) ) {
 					case 1:
 						{
@@ -4037,7 +4067,7 @@ public class Java8Parser extends Parser {
 		public UnannClassOrInterfaceTypeContext unannClassOrInterfaceType() {
 			return getRuleContext(UnannClassOrInterfaceTypeContext.class,0);
 		}
-		public List<AnnotationContext> annotation() {
+		public List<? extends AnnotationContext> annotation() {
 			return getRuleContexts(AnnotationContext.class);
 		}
 		public AnnotationContext annotation(int i) {
@@ -4048,19 +4078,19 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_unannClassType; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitUnannClassType(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitUnannClassType(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final UnannClassTypeContext unannClassType() throws RecognitionException {
 		UnannClassTypeContext _localctx = new UnannClassTypeContext(_ctx, getState());
 		enterRule(_localctx, 124, RULE_unannClassType);
 		int _la;
 		try {
 			setState(952);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,70,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -4127,7 +4157,7 @@ public class Java8Parser extends Parser {
 
 	public static class UnannClassType_lf_unannClassOrInterfaceTypeContext extends ParserRuleContext {
 		public TerminalNode Identifier() { return getToken(Java8Parser.Identifier, 0); }
-		public List<AnnotationContext> annotation() {
+		public List<? extends AnnotationContext> annotation() {
 			return getRuleContexts(AnnotationContext.class);
 		}
 		public AnnotationContext annotation(int i) {
@@ -4141,12 +4171,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_unannClassType_lf_unannClassOrInterfaceType; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitUnannClassType_lf_unannClassOrInterfaceType(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitUnannClassType_lf_unannClassOrInterfaceType(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final UnannClassType_lf_unannClassOrInterfaceTypeContext unannClassType_lf_unannClassOrInterfaceType() throws RecognitionException {
 		UnannClassType_lf_unannClassOrInterfaceTypeContext _localctx = new UnannClassType_lf_unannClassOrInterfaceTypeContext(_ctx, getState());
 		enterRule(_localctx, 126, RULE_unannClassType_lf_unannClassOrInterfaceType);
@@ -4204,12 +4235,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_unannClassType_lfno_unannClassOrInterfaceType; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitUnannClassType_lfno_unannClassOrInterfaceType(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitUnannClassType_lfno_unannClassOrInterfaceType(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final UnannClassType_lfno_unannClassOrInterfaceTypeContext unannClassType_lfno_unannClassOrInterfaceType() throws RecognitionException {
 		UnannClassType_lfno_unannClassOrInterfaceTypeContext _localctx = new UnannClassType_lfno_unannClassOrInterfaceTypeContext(_ctx, getState());
 		enterRule(_localctx, 128, RULE_unannClassType_lfno_unannClassOrInterfaceType);
@@ -4250,12 +4282,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_unannInterfaceType; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitUnannInterfaceType(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitUnannInterfaceType(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final UnannInterfaceTypeContext unannInterfaceType() throws RecognitionException {
 		UnannInterfaceTypeContext _localctx = new UnannInterfaceTypeContext(_ctx, getState());
 		enterRule(_localctx, 130, RULE_unannInterfaceType);
@@ -4286,12 +4319,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_unannInterfaceType_lf_unannClassOrInterfaceType; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitUnannInterfaceType_lf_unannClassOrInterfaceType(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitUnannInterfaceType_lf_unannClassOrInterfaceType(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final UnannInterfaceType_lf_unannClassOrInterfaceTypeContext unannInterfaceType_lf_unannClassOrInterfaceType() throws RecognitionException {
 		UnannInterfaceType_lf_unannClassOrInterfaceTypeContext _localctx = new UnannInterfaceType_lf_unannClassOrInterfaceTypeContext(_ctx, getState());
 		enterRule(_localctx, 132, RULE_unannInterfaceType_lf_unannClassOrInterfaceType);
@@ -4322,12 +4356,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_unannInterfaceType_lfno_unannClassOrInterfaceType; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitUnannInterfaceType_lfno_unannClassOrInterfaceType(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitUnannInterfaceType_lfno_unannClassOrInterfaceType(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final UnannInterfaceType_lfno_unannClassOrInterfaceTypeContext unannInterfaceType_lfno_unannClassOrInterfaceType() throws RecognitionException {
 		UnannInterfaceType_lfno_unannClassOrInterfaceTypeContext _localctx = new UnannInterfaceType_lfno_unannClassOrInterfaceTypeContext(_ctx, getState());
 		enterRule(_localctx, 134, RULE_unannInterfaceType_lfno_unannClassOrInterfaceType);
@@ -4356,12 +4391,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_unannTypeVariable; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitUnannTypeVariable(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitUnannTypeVariable(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final UnannTypeVariableContext unannTypeVariable() throws RecognitionException {
 		UnannTypeVariableContext _localctx = new UnannTypeVariableContext(_ctx, getState());
 		enterRule(_localctx, 136, RULE_unannTypeVariable);
@@ -4401,18 +4437,18 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_unannArrayType; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitUnannArrayType(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitUnannArrayType(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final UnannArrayTypeContext unannArrayType() throws RecognitionException {
 		UnannArrayTypeContext _localctx = new UnannArrayTypeContext(_ctx, getState());
 		enterRule(_localctx, 138, RULE_unannArrayType);
 		try {
 			setState(986);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,74,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -4461,7 +4497,7 @@ public class Java8Parser extends Parser {
 		public MethodBodyContext methodBody() {
 			return getRuleContext(MethodBodyContext.class,0);
 		}
-		public List<MethodModifierContext> methodModifier() {
+		public List<? extends MethodModifierContext> methodModifier() {
 			return getRuleContexts(MethodModifierContext.class);
 		}
 		public MethodModifierContext methodModifier(int i) {
@@ -4472,12 +4508,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_methodDeclaration; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitMethodDeclaration(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitMethodDeclaration(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final MethodDeclarationContext methodDeclaration() throws RecognitionException {
 		MethodDeclarationContext _localctx = new MethodDeclarationContext(_ctx, getState());
 		enterRule(_localctx, 140, RULE_methodDeclaration);
@@ -4525,12 +4562,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_methodModifier; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitMethodModifier(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitMethodModifier(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final MethodModifierContext methodModifier() throws RecognitionException {
 		MethodModifierContext _localctx = new MethodModifierContext(_ctx, getState());
 		enterRule(_localctx, 142, RULE_methodModifier);
@@ -4635,7 +4673,7 @@ public class Java8Parser extends Parser {
 		public TypeParametersContext typeParameters() {
 			return getRuleContext(TypeParametersContext.class,0);
 		}
-		public List<AnnotationContext> annotation() {
+		public List<? extends AnnotationContext> annotation() {
 			return getRuleContexts(AnnotationContext.class);
 		}
 		public AnnotationContext annotation(int i) {
@@ -4646,12 +4684,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_methodHeader; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitMethodHeader(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitMethodHeader(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final MethodHeaderContext methodHeader() throws RecognitionException {
 		MethodHeaderContext _localctx = new MethodHeaderContext(_ctx, getState());
 		enterRule(_localctx, 144, RULE_methodHeader);
@@ -4744,12 +4783,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_result; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitResult(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitResult(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ResultContext result() throws RecognitionException {
 		ResultContext _localctx = new ResultContext(_ctx, getState());
 		enterRule(_localctx, 146, RULE_result);
@@ -4806,12 +4846,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_methodDeclarator; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitMethodDeclarator(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitMethodDeclarator(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final MethodDeclaratorContext methodDeclarator() throws RecognitionException {
 		MethodDeclaratorContext _localctx = new MethodDeclaratorContext(_ctx, getState());
 		enterRule(_localctx, 148, RULE_methodDeclarator);
@@ -4868,18 +4909,18 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_formalParameterList; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitFormalParameterList(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitFormalParameterList(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final FormalParameterListContext formalParameterList() throws RecognitionException {
 		FormalParameterListContext _localctx = new FormalParameterListContext(_ctx, getState());
 		enterRule(_localctx, 150, RULE_formalParameterList);
 		try {
 			setState(1046);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,84,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -4913,7 +4954,7 @@ public class Java8Parser extends Parser {
 	}
 
 	public static class FormalParametersContext extends ParserRuleContext {
-		public List<FormalParameterContext> formalParameter() {
+		public List<? extends FormalParameterContext> formalParameter() {
 			return getRuleContexts(FormalParameterContext.class);
 		}
 		public FormalParameterContext formalParameter(int i) {
@@ -4927,19 +4968,19 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_formalParameters; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitFormalParameters(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitFormalParameters(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final FormalParametersContext formalParameters() throws RecognitionException {
 		FormalParametersContext _localctx = new FormalParametersContext(_ctx, getState());
 		enterRule(_localctx, 152, RULE_formalParameters);
 		try {
 			int _alt;
 			setState(1064);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,87,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -5011,7 +5052,7 @@ public class Java8Parser extends Parser {
 		public VariableDeclaratorIdContext variableDeclaratorId() {
 			return getRuleContext(VariableDeclaratorIdContext.class,0);
 		}
-		public List<VariableModifierContext> variableModifier() {
+		public List<? extends VariableModifierContext> variableModifier() {
 			return getRuleContexts(VariableModifierContext.class);
 		}
 		public VariableModifierContext variableModifier(int i) {
@@ -5022,12 +5063,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_formalParameter; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitFormalParameter(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitFormalParameter(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final FormalParameterContext formalParameter() throws RecognitionException {
 		FormalParameterContext _localctx = new FormalParameterContext(_ctx, getState());
 		enterRule(_localctx, 154, RULE_formalParameter);
@@ -5075,12 +5117,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_variableModifier; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitVariableModifier(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitVariableModifier(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final VariableModifierContext variableModifier() throws RecognitionException {
 		VariableModifierContext _localctx = new VariableModifierContext(_ctx, getState());
 		enterRule(_localctx, 156, RULE_variableModifier);
@@ -5123,13 +5166,13 @@ public class Java8Parser extends Parser {
 		public VariableDeclaratorIdContext variableDeclaratorId() {
 			return getRuleContext(VariableDeclaratorIdContext.class,0);
 		}
-		public List<VariableModifierContext> variableModifier() {
+		public List<? extends VariableModifierContext> variableModifier() {
 			return getRuleContexts(VariableModifierContext.class);
 		}
 		public VariableModifierContext variableModifier(int i) {
 			return getRuleContext(VariableModifierContext.class,i);
 		}
-		public List<AnnotationContext> annotation() {
+		public List<? extends AnnotationContext> annotation() {
 			return getRuleContexts(AnnotationContext.class);
 		}
 		public AnnotationContext annotation(int i) {
@@ -5143,19 +5186,19 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_lastFormalParameter; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitLastFormalParameter(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitLastFormalParameter(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final LastFormalParameterContext lastFormalParameter() throws RecognitionException {
 		LastFormalParameterContext _localctx = new LastFormalParameterContext(_ctx, getState());
 		enterRule(_localctx, 158, RULE_lastFormalParameter);
 		int _la;
 		try {
 			setState(1096);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,92,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -5220,7 +5263,7 @@ public class Java8Parser extends Parser {
 		public UnannTypeContext unannType() {
 			return getRuleContext(UnannTypeContext.class,0);
 		}
-		public List<AnnotationContext> annotation() {
+		public List<? extends AnnotationContext> annotation() {
 			return getRuleContexts(AnnotationContext.class);
 		}
 		public AnnotationContext annotation(int i) {
@@ -5232,12 +5275,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_receiverParameter; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitReceiverParameter(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitReceiverParameter(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ReceiverParameterContext receiverParameter() throws RecognitionException {
 		ReceiverParameterContext _localctx = new ReceiverParameterContext(_ctx, getState());
 		enterRule(_localctx, 160, RULE_receiverParameter);
@@ -5296,12 +5340,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_throws_; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitThrows_(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitThrows_(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final Throws_Context throws_() throws RecognitionException {
 		Throws_Context _localctx = new Throws_Context(_ctx, getState());
 		enterRule(_localctx, 162, RULE_throws_);
@@ -5326,7 +5371,7 @@ public class Java8Parser extends Parser {
 	}
 
 	public static class ExceptionTypeListContext extends ParserRuleContext {
-		public List<ExceptionTypeContext> exceptionType() {
+		public List<? extends ExceptionTypeContext> exceptionType() {
 			return getRuleContexts(ExceptionTypeContext.class);
 		}
 		public ExceptionTypeContext exceptionType(int i) {
@@ -5337,12 +5382,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_exceptionTypeList; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitExceptionTypeList(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitExceptionTypeList(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ExceptionTypeListContext exceptionTypeList() throws RecognitionException {
 		ExceptionTypeListContext _localctx = new ExceptionTypeListContext(_ctx, getState());
 		enterRule(_localctx, 164, RULE_exceptionTypeList);
@@ -5393,18 +5439,18 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_exceptionType; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitExceptionType(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitExceptionType(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ExceptionTypeContext exceptionType() throws RecognitionException {
 		ExceptionTypeContext _localctx = new ExceptionTypeContext(_ctx, getState());
 		enterRule(_localctx, 166, RULE_exceptionType);
 		try {
 			setState(1124);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,96,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -5442,12 +5488,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_methodBody; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitMethodBody(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitMethodBody(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final MethodBodyContext methodBody() throws RecognitionException {
 		MethodBodyContext _localctx = new MethodBodyContext(_ctx, getState());
 		enterRule(_localctx, 168, RULE_methodBody);
@@ -5492,12 +5539,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_instanceInitializer; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitInstanceInitializer(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitInstanceInitializer(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final InstanceInitializerContext instanceInitializer() throws RecognitionException {
 		InstanceInitializerContext _localctx = new InstanceInitializerContext(_ctx, getState());
 		enterRule(_localctx, 170, RULE_instanceInitializer);
@@ -5528,12 +5576,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_staticInitializer; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitStaticInitializer(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitStaticInitializer(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final StaticInitializerContext staticInitializer() throws RecognitionException {
 		StaticInitializerContext _localctx = new StaticInitializerContext(_ctx, getState());
 		enterRule(_localctx, 172, RULE_staticInitializer);
@@ -5564,7 +5613,7 @@ public class Java8Parser extends Parser {
 		public ConstructorBodyContext constructorBody() {
 			return getRuleContext(ConstructorBodyContext.class,0);
 		}
-		public List<ConstructorModifierContext> constructorModifier() {
+		public List<? extends ConstructorModifierContext> constructorModifier() {
 			return getRuleContexts(ConstructorModifierContext.class);
 		}
 		public ConstructorModifierContext constructorModifier(int i) {
@@ -5578,12 +5627,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_constructorDeclaration; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitConstructorDeclaration(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitConstructorDeclaration(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ConstructorDeclarationContext constructorDeclaration() throws RecognitionException {
 		ConstructorDeclarationContext _localctx = new ConstructorDeclarationContext(_ctx, getState());
 		enterRule(_localctx, 174, RULE_constructorDeclaration);
@@ -5640,12 +5690,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_constructorModifier; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitConstructorModifier(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitConstructorModifier(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ConstructorModifierContext constructorModifier() throws RecognitionException {
 		ConstructorModifierContext _localctx = new ConstructorModifierContext(_ctx, getState());
 		enterRule(_localctx, 176, RULE_constructorModifier);
@@ -5710,12 +5761,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_constructorDeclarator; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitConstructorDeclarator(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitConstructorDeclarator(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ConstructorDeclaratorContext constructorDeclarator() throws RecognitionException {
 		ConstructorDeclaratorContext _localctx = new ConstructorDeclaratorContext(_ctx, getState());
 		enterRule(_localctx, 178, RULE_constructorDeclarator);
@@ -5767,12 +5819,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_simpleTypeName; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitSimpleTypeName(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitSimpleTypeName(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final SimpleTypeNameContext simpleTypeName() throws RecognitionException {
 		SimpleTypeNameContext _localctx = new SimpleTypeNameContext(_ctx, getState());
 		enterRule(_localctx, 180, RULE_simpleTypeName);
@@ -5806,12 +5859,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_constructorBody; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitConstructorBody(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitConstructorBody(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ConstructorBodyContext constructorBody() throws RecognitionException {
 		ConstructorBodyContext _localctx = new ConstructorBodyContext(_ctx, getState());
 		enterRule(_localctx, 182, RULE_constructorBody);
@@ -5822,7 +5876,6 @@ public class Java8Parser extends Parser {
 			setState(1165);
 			match(LBRACE);
 			setState(1167);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,103,_ctx) ) {
 			case 1:
 				{
@@ -5873,19 +5926,19 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_explicitConstructorInvocation; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitExplicitConstructorInvocation(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitExplicitConstructorInvocation(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ExplicitConstructorInvocationContext explicitConstructorInvocation() throws RecognitionException {
 		ExplicitConstructorInvocationContext _localctx = new ExplicitConstructorInvocationContext(_ctx, getState());
 		enterRule(_localctx, 184, RULE_explicitConstructorInvocation);
 		int _la;
 		try {
 			setState(1220);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,113,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -6037,7 +6090,7 @@ public class Java8Parser extends Parser {
 		public EnumBodyContext enumBody() {
 			return getRuleContext(EnumBodyContext.class,0);
 		}
-		public List<ClassModifierContext> classModifier() {
+		public List<? extends ClassModifierContext> classModifier() {
 			return getRuleContexts(ClassModifierContext.class);
 		}
 		public ClassModifierContext classModifier(int i) {
@@ -6051,12 +6104,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_enumDeclaration; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitEnumDeclaration(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitEnumDeclaration(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final EnumDeclarationContext enumDeclaration() throws RecognitionException {
 		EnumDeclarationContext _localctx = new EnumDeclarationContext(_ctx, getState());
 		enterRule(_localctx, 186, RULE_enumDeclaration);
@@ -6118,12 +6172,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_enumBody; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitEnumBody(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitEnumBody(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final EnumBodyContext enumBody() throws RecognitionException {
 		EnumBodyContext _localctx = new EnumBodyContext(_ctx, getState());
 		enterRule(_localctx, 188, RULE_enumBody);
@@ -6176,7 +6231,7 @@ public class Java8Parser extends Parser {
 	}
 
 	public static class EnumConstantListContext extends ParserRuleContext {
-		public List<EnumConstantContext> enumConstant() {
+		public List<? extends EnumConstantContext> enumConstant() {
 			return getRuleContexts(EnumConstantContext.class);
 		}
 		public EnumConstantContext enumConstant(int i) {
@@ -6187,12 +6242,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_enumConstantList; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitEnumConstantList(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitEnumConstantList(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final EnumConstantListContext enumConstantList() throws RecognitionException {
 		EnumConstantListContext _localctx = new EnumConstantListContext(_ctx, getState());
 		enterRule(_localctx, 190, RULE_enumConstantList);
@@ -6235,7 +6291,7 @@ public class Java8Parser extends Parser {
 
 	public static class EnumConstantContext extends ParserRuleContext {
 		public TerminalNode Identifier() { return getToken(Java8Parser.Identifier, 0); }
-		public List<EnumConstantModifierContext> enumConstantModifier() {
+		public List<? extends EnumConstantModifierContext> enumConstantModifier() {
 			return getRuleContexts(EnumConstantModifierContext.class);
 		}
 		public EnumConstantModifierContext enumConstantModifier(int i) {
@@ -6252,12 +6308,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_enumConstant; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitEnumConstant(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitEnumConstant(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final EnumConstantContext enumConstant() throws RecognitionException {
 		EnumConstantContext _localctx = new EnumConstantContext(_ctx, getState());
 		enterRule(_localctx, 192, RULE_enumConstant);
@@ -6332,12 +6389,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_enumConstantModifier; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitEnumConstantModifier(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitEnumConstantModifier(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final EnumConstantModifierContext enumConstantModifier() throws RecognitionException {
 		EnumConstantModifierContext _localctx = new EnumConstantModifierContext(_ctx, getState());
 		enterRule(_localctx, 194, RULE_enumConstantModifier);
@@ -6360,7 +6418,7 @@ public class Java8Parser extends Parser {
 	}
 
 	public static class EnumBodyDeclarationsContext extends ParserRuleContext {
-		public List<ClassBodyDeclarationContext> classBodyDeclaration() {
+		public List<? extends ClassBodyDeclarationContext> classBodyDeclaration() {
 			return getRuleContexts(ClassBodyDeclarationContext.class);
 		}
 		public ClassBodyDeclarationContext classBodyDeclaration(int i) {
@@ -6371,12 +6429,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_enumBodyDeclarations; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitEnumBodyDeclarations(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitEnumBodyDeclarations(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final EnumBodyDeclarationsContext enumBodyDeclarations() throws RecognitionException {
 		EnumBodyDeclarationsContext _localctx = new EnumBodyDeclarationsContext(_ctx, getState());
 		enterRule(_localctx, 196, RULE_enumBodyDeclarations);
@@ -6425,18 +6484,18 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_interfaceDeclaration; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitInterfaceDeclaration(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitInterfaceDeclaration(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final InterfaceDeclarationContext interfaceDeclaration() throws RecognitionException {
 		InterfaceDeclarationContext _localctx = new InterfaceDeclarationContext(_ctx, getState());
 		enterRule(_localctx, 198, RULE_interfaceDeclaration);
 		try {
 			setState(1283);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,125,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -6470,7 +6529,7 @@ public class Java8Parser extends Parser {
 		public InterfaceBodyContext interfaceBody() {
 			return getRuleContext(InterfaceBodyContext.class,0);
 		}
-		public List<InterfaceModifierContext> interfaceModifier() {
+		public List<? extends InterfaceModifierContext> interfaceModifier() {
 			return getRuleContexts(InterfaceModifierContext.class);
 		}
 		public InterfaceModifierContext interfaceModifier(int i) {
@@ -6487,12 +6546,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_normalInterfaceDeclaration; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitNormalInterfaceDeclaration(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitNormalInterfaceDeclaration(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final NormalInterfaceDeclarationContext normalInterfaceDeclaration() throws RecognitionException {
 		NormalInterfaceDeclarationContext _localctx = new NormalInterfaceDeclarationContext(_ctx, getState());
 		enterRule(_localctx, 200, RULE_normalInterfaceDeclaration);
@@ -6560,12 +6620,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_interfaceModifier; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitInterfaceModifier(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitInterfaceModifier(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final InterfaceModifierContext interfaceModifier() throws RecognitionException {
 		InterfaceModifierContext _localctx = new InterfaceModifierContext(_ctx, getState());
 		enterRule(_localctx, 202, RULE_interfaceModifier);
@@ -6645,12 +6706,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_extendsInterfaces; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitExtendsInterfaces(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitExtendsInterfaces(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ExtendsInterfacesContext extendsInterfaces() throws RecognitionException {
 		ExtendsInterfacesContext _localctx = new ExtendsInterfacesContext(_ctx, getState());
 		enterRule(_localctx, 204, RULE_extendsInterfaces);
@@ -6675,7 +6737,7 @@ public class Java8Parser extends Parser {
 	}
 
 	public static class InterfaceBodyContext extends ParserRuleContext {
-		public List<InterfaceMemberDeclarationContext> interfaceMemberDeclaration() {
+		public List<? extends InterfaceMemberDeclarationContext> interfaceMemberDeclaration() {
 			return getRuleContexts(InterfaceMemberDeclarationContext.class);
 		}
 		public InterfaceMemberDeclarationContext interfaceMemberDeclaration(int i) {
@@ -6686,12 +6748,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_interfaceBody; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitInterfaceBody(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitInterfaceBody(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final InterfaceBodyContext interfaceBody() throws RecognitionException {
 		InterfaceBodyContext _localctx = new InterfaceBodyContext(_ctx, getState());
 		enterRule(_localctx, 206, RULE_interfaceBody);
@@ -6748,18 +6811,18 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_interfaceMemberDeclaration; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitInterfaceMemberDeclaration(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitInterfaceMemberDeclaration(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final InterfaceMemberDeclarationContext interfaceMemberDeclaration() throws RecognitionException {
 		InterfaceMemberDeclarationContext _localctx = new InterfaceMemberDeclarationContext(_ctx, getState());
 		enterRule(_localctx, 208, RULE_interfaceMemberDeclaration);
 		try {
 			setState(1327);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,131,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -6816,7 +6879,7 @@ public class Java8Parser extends Parser {
 		public VariableDeclaratorListContext variableDeclaratorList() {
 			return getRuleContext(VariableDeclaratorListContext.class,0);
 		}
-		public List<ConstantModifierContext> constantModifier() {
+		public List<? extends ConstantModifierContext> constantModifier() {
 			return getRuleContexts(ConstantModifierContext.class);
 		}
 		public ConstantModifierContext constantModifier(int i) {
@@ -6827,12 +6890,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_constantDeclaration; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitConstantDeclaration(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitConstantDeclaration(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ConstantDeclarationContext constantDeclaration() throws RecognitionException {
 		ConstantDeclarationContext _localctx = new ConstantDeclarationContext(_ctx, getState());
 		enterRule(_localctx, 210, RULE_constantDeclaration);
@@ -6882,12 +6946,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_constantModifier; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitConstantModifier(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitConstantModifier(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ConstantModifierContext constantModifier() throws RecognitionException {
 		ConstantModifierContext _localctx = new ConstantModifierContext(_ctx, getState());
 		enterRule(_localctx, 212, RULE_constantModifier);
@@ -6944,7 +7009,7 @@ public class Java8Parser extends Parser {
 		public MethodBodyContext methodBody() {
 			return getRuleContext(MethodBodyContext.class,0);
 		}
-		public List<InterfaceMethodModifierContext> interfaceMethodModifier() {
+		public List<? extends InterfaceMethodModifierContext> interfaceMethodModifier() {
 			return getRuleContexts(InterfaceMethodModifierContext.class);
 		}
 		public InterfaceMethodModifierContext interfaceMethodModifier(int i) {
@@ -6955,12 +7020,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_interfaceMethodDeclaration; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitInterfaceMethodDeclaration(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitInterfaceMethodDeclaration(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final InterfaceMethodDeclarationContext interfaceMethodDeclaration() throws RecognitionException {
 		InterfaceMethodDeclarationContext _localctx = new InterfaceMethodDeclarationContext(_ctx, getState());
 		enterRule(_localctx, 214, RULE_interfaceMethodDeclaration);
@@ -7008,12 +7074,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_interfaceMethodModifier; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitInterfaceMethodModifier(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitInterfaceMethodModifier(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final InterfaceMethodModifierContext interfaceMethodModifier() throws RecognitionException {
 		InterfaceMethodModifierContext _localctx = new InterfaceMethodModifierContext(_ctx, getState());
 		enterRule(_localctx, 216, RULE_interfaceMethodModifier);
@@ -7082,7 +7149,7 @@ public class Java8Parser extends Parser {
 		public AnnotationTypeBodyContext annotationTypeBody() {
 			return getRuleContext(AnnotationTypeBodyContext.class,0);
 		}
-		public List<InterfaceModifierContext> interfaceModifier() {
+		public List<? extends InterfaceModifierContext> interfaceModifier() {
 			return getRuleContexts(InterfaceModifierContext.class);
 		}
 		public InterfaceModifierContext interfaceModifier(int i) {
@@ -7093,12 +7160,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_annotationTypeDeclaration; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitAnnotationTypeDeclaration(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitAnnotationTypeDeclaration(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final AnnotationTypeDeclarationContext annotationTypeDeclaration() throws RecognitionException {
 		AnnotationTypeDeclarationContext _localctx = new AnnotationTypeDeclarationContext(_ctx, getState());
 		enterRule(_localctx, 218, RULE_annotationTypeDeclaration);
@@ -7144,7 +7212,7 @@ public class Java8Parser extends Parser {
 	}
 
 	public static class AnnotationTypeBodyContext extends ParserRuleContext {
-		public List<AnnotationTypeMemberDeclarationContext> annotationTypeMemberDeclaration() {
+		public List<? extends AnnotationTypeMemberDeclarationContext> annotationTypeMemberDeclaration() {
 			return getRuleContexts(AnnotationTypeMemberDeclarationContext.class);
 		}
 		public AnnotationTypeMemberDeclarationContext annotationTypeMemberDeclaration(int i) {
@@ -7155,12 +7223,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_annotationTypeBody; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitAnnotationTypeBody(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitAnnotationTypeBody(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final AnnotationTypeBodyContext annotationTypeBody() throws RecognitionException {
 		AnnotationTypeBodyContext _localctx = new AnnotationTypeBodyContext(_ctx, getState());
 		enterRule(_localctx, 220, RULE_annotationTypeBody);
@@ -7217,18 +7286,18 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_annotationTypeMemberDeclaration; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitAnnotationTypeMemberDeclaration(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitAnnotationTypeMemberDeclaration(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final AnnotationTypeMemberDeclarationContext annotationTypeMemberDeclaration() throws RecognitionException {
 		AnnotationTypeMemberDeclarationContext _localctx = new AnnotationTypeMemberDeclarationContext(_ctx, getState());
 		enterRule(_localctx, 222, RULE_annotationTypeMemberDeclaration);
 		try {
 			setState(1387);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,138,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -7283,7 +7352,7 @@ public class Java8Parser extends Parser {
 			return getRuleContext(UnannTypeContext.class,0);
 		}
 		public TerminalNode Identifier() { return getToken(Java8Parser.Identifier, 0); }
-		public List<AnnotationTypeElementModifierContext> annotationTypeElementModifier() {
+		public List<? extends AnnotationTypeElementModifierContext> annotationTypeElementModifier() {
 			return getRuleContexts(AnnotationTypeElementModifierContext.class);
 		}
 		public AnnotationTypeElementModifierContext annotationTypeElementModifier(int i) {
@@ -7300,12 +7369,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_annotationTypeElementDeclaration; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitAnnotationTypeElementDeclaration(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitAnnotationTypeElementDeclaration(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final AnnotationTypeElementDeclarationContext annotationTypeElementDeclaration() throws RecognitionException {
 		AnnotationTypeElementDeclarationContext _localctx = new AnnotationTypeElementDeclarationContext(_ctx, getState());
 		enterRule(_localctx, 224, RULE_annotationTypeElementDeclaration);
@@ -7377,12 +7447,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_annotationTypeElementModifier; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitAnnotationTypeElementModifier(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitAnnotationTypeElementModifier(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final AnnotationTypeElementModifierContext annotationTypeElementModifier() throws RecognitionException {
 		AnnotationTypeElementModifierContext _localctx = new AnnotationTypeElementModifierContext(_ctx, getState());
 		enterRule(_localctx, 226, RULE_annotationTypeElementModifier);
@@ -7434,12 +7505,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_defaultValue; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitDefaultValue(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitDefaultValue(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final DefaultValueContext defaultValue() throws RecognitionException {
 		DefaultValueContext _localctx = new DefaultValueContext(_ctx, getState());
 		enterRule(_localctx, 228, RULE_defaultValue);
@@ -7478,18 +7550,18 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_annotation; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitAnnotation(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitAnnotation(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final AnnotationContext annotation() throws RecognitionException {
 		AnnotationContext _localctx = new AnnotationContext(_ctx, getState());
 		enterRule(_localctx, 230, RULE_annotation);
 		try {
 			setState(1418);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,143,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -7537,12 +7609,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_normalAnnotation; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitNormalAnnotation(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitNormalAnnotation(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final NormalAnnotationContext normalAnnotation() throws RecognitionException {
 		NormalAnnotationContext _localctx = new NormalAnnotationContext(_ctx, getState());
 		enterRule(_localctx, 232, RULE_normalAnnotation);
@@ -7581,7 +7654,7 @@ public class Java8Parser extends Parser {
 	}
 
 	public static class ElementValuePairListContext extends ParserRuleContext {
-		public List<ElementValuePairContext> elementValuePair() {
+		public List<? extends ElementValuePairContext> elementValuePair() {
 			return getRuleContexts(ElementValuePairContext.class);
 		}
 		public ElementValuePairContext elementValuePair(int i) {
@@ -7592,12 +7665,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_elementValuePairList; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitElementValuePairList(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitElementValuePairList(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ElementValuePairListContext elementValuePairList() throws RecognitionException {
 		ElementValuePairListContext _localctx = new ElementValuePairListContext(_ctx, getState());
 		enterRule(_localctx, 234, RULE_elementValuePairList);
@@ -7646,12 +7720,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_elementValuePair; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitElementValuePair(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitElementValuePair(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ElementValuePairContext elementValuePair() throws RecognitionException {
 		ElementValuePairContext _localctx = new ElementValuePairContext(_ctx, getState());
 		enterRule(_localctx, 236, RULE_elementValuePair);
@@ -7692,18 +7767,18 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_elementValue; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitElementValue(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitElementValue(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ElementValueContext elementValue() throws RecognitionException {
 		ElementValueContext _localctx = new ElementValueContext(_ctx, getState());
 		enterRule(_localctx, 238, RULE_elementValue);
 		try {
 			setState(1443);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,146,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -7748,12 +7823,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_elementValueArrayInitializer; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitElementValueArrayInitializer(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitElementValueArrayInitializer(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ElementValueArrayInitializerContext elementValueArrayInitializer() throws RecognitionException {
 		ElementValueArrayInitializerContext _localctx = new ElementValueArrayInitializerContext(_ctx, getState());
 		enterRule(_localctx, 240, RULE_elementValueArrayInitializer);
@@ -7797,7 +7873,7 @@ public class Java8Parser extends Parser {
 	}
 
 	public static class ElementValueListContext extends ParserRuleContext {
-		public List<ElementValueContext> elementValue() {
+		public List<? extends ElementValueContext> elementValue() {
 			return getRuleContexts(ElementValueContext.class);
 		}
 		public ElementValueContext elementValue(int i) {
@@ -7808,12 +7884,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_elementValueList; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitElementValueList(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitElementValueList(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ElementValueListContext elementValueList() throws RecognitionException {
 		ElementValueListContext _localctx = new ElementValueListContext(_ctx, getState());
 		enterRule(_localctx, 242, RULE_elementValueList);
@@ -7863,12 +7940,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_markerAnnotation; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitMarkerAnnotation(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitMarkerAnnotation(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final MarkerAnnotationContext markerAnnotation() throws RecognitionException {
 		MarkerAnnotationContext _localctx = new MarkerAnnotationContext(_ctx, getState());
 		enterRule(_localctx, 244, RULE_markerAnnotation);
@@ -7904,12 +7982,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_singleElementAnnotation; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitSingleElementAnnotation(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitSingleElementAnnotation(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final SingleElementAnnotationContext singleElementAnnotation() throws RecognitionException {
 		SingleElementAnnotationContext _localctx = new SingleElementAnnotationContext(_ctx, getState());
 		enterRule(_localctx, 246, RULE_singleElementAnnotation);
@@ -7948,12 +8027,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_arrayInitializer; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitArrayInitializer(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitArrayInitializer(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ArrayInitializerContext arrayInitializer() throws RecognitionException {
 		ArrayInitializerContext _localctx = new ArrayInitializerContext(_ctx, getState());
 		enterRule(_localctx, 248, RULE_arrayInitializer);
@@ -7997,7 +8077,7 @@ public class Java8Parser extends Parser {
 	}
 
 	public static class VariableInitializerListContext extends ParserRuleContext {
-		public List<VariableInitializerContext> variableInitializer() {
+		public List<? extends VariableInitializerContext> variableInitializer() {
 			return getRuleContexts(VariableInitializerContext.class);
 		}
 		public VariableInitializerContext variableInitializer(int i) {
@@ -8008,12 +8088,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_variableInitializerList; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitVariableInitializerList(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitVariableInitializerList(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final VariableInitializerListContext variableInitializerList() throws RecognitionException {
 		VariableInitializerListContext _localctx = new VariableInitializerListContext(_ctx, getState());
 		enterRule(_localctx, 250, RULE_variableInitializerList);
@@ -8063,12 +8144,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_block; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitBlock(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitBlock(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final BlockContext block() throws RecognitionException {
 		BlockContext _localctx = new BlockContext(_ctx, getState());
 		enterRule(_localctx, 252, RULE_block);
@@ -8103,7 +8185,7 @@ public class Java8Parser extends Parser {
 	}
 
 	public static class BlockStatementsContext extends ParserRuleContext {
-		public List<BlockStatementContext> blockStatement() {
+		public List<? extends BlockStatementContext> blockStatement() {
 			return getRuleContexts(BlockStatementContext.class);
 		}
 		public BlockStatementContext blockStatement(int i) {
@@ -8114,12 +8196,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_blockStatements; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitBlockStatements(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitBlockStatements(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final BlockStatementsContext blockStatements() throws RecognitionException {
 		BlockStatementsContext _localctx = new BlockStatementsContext(_ctx, getState());
 		enterRule(_localctx, 254, RULE_blockStatements);
@@ -8171,18 +8254,18 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_blockStatement; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitBlockStatement(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitBlockStatement(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final BlockStatementContext blockStatement() throws RecognitionException {
 		BlockStatementContext _localctx = new BlockStatementContext(_ctx, getState());
 		enterRule(_localctx, 256, RULE_blockStatement);
 		try {
 			setState(1504);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,155,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -8227,12 +8310,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_localVariableDeclarationStatement; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitLocalVariableDeclarationStatement(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitLocalVariableDeclarationStatement(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final LocalVariableDeclarationStatementContext localVariableDeclarationStatement() throws RecognitionException {
 		LocalVariableDeclarationStatementContext _localctx = new LocalVariableDeclarationStatementContext(_ctx, getState());
 		enterRule(_localctx, 258, RULE_localVariableDeclarationStatement);
@@ -8263,7 +8347,7 @@ public class Java8Parser extends Parser {
 		public VariableDeclaratorListContext variableDeclaratorList() {
 			return getRuleContext(VariableDeclaratorListContext.class,0);
 		}
-		public List<VariableModifierContext> variableModifier() {
+		public List<? extends VariableModifierContext> variableModifier() {
 			return getRuleContexts(VariableModifierContext.class);
 		}
 		public VariableModifierContext variableModifier(int i) {
@@ -8274,12 +8358,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_localVariableDeclaration; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitLocalVariableDeclaration(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitLocalVariableDeclaration(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final LocalVariableDeclarationContext localVariableDeclaration() throws RecognitionException {
 		LocalVariableDeclarationContext _localctx = new LocalVariableDeclarationContext(_ctx, getState());
 		enterRule(_localctx, 260, RULE_localVariableDeclaration);
@@ -8342,18 +8427,18 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_statement; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitStatement(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitStatement(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final StatementContext statement() throws RecognitionException {
 		StatementContext _localctx = new StatementContext(_ctx, getState());
 		enterRule(_localctx, 262, RULE_statement);
 		try {
 			setState(1524);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,157,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -8431,18 +8516,18 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_statementNoShortIf; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitStatementNoShortIf(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitStatementNoShortIf(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final StatementNoShortIfContext statementNoShortIf() throws RecognitionException {
 		StatementNoShortIfContext _localctx = new StatementNoShortIfContext(_ctx, getState());
 		enterRule(_localctx, 264, RULE_statementNoShortIf);
 		try {
 			setState(1531);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,158,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -8534,12 +8619,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_statementWithoutTrailingSubstatement; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitStatementWithoutTrailingSubstatement(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitStatementWithoutTrailingSubstatement(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final StatementWithoutTrailingSubstatementContext statementWithoutTrailingSubstatement() throws RecognitionException {
 		StatementWithoutTrailingSubstatementContext _localctx = new StatementWithoutTrailingSubstatementContext(_ctx, getState());
 		enterRule(_localctx, 266, RULE_statementWithoutTrailingSubstatement);
@@ -8673,12 +8759,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_emptyStatement; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitEmptyStatement(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitEmptyStatement(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final EmptyStatementContext emptyStatement() throws RecognitionException {
 		EmptyStatementContext _localctx = new EmptyStatementContext(_ctx, getState());
 		enterRule(_localctx, 268, RULE_emptyStatement);
@@ -8710,12 +8797,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_labeledStatement; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitLabeledStatement(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitLabeledStatement(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final LabeledStatementContext labeledStatement() throws RecognitionException {
 		LabeledStatementContext _localctx = new LabeledStatementContext(_ctx, getState());
 		enterRule(_localctx, 270, RULE_labeledStatement);
@@ -8751,12 +8839,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_labeledStatementNoShortIf; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitLabeledStatementNoShortIf(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitLabeledStatementNoShortIf(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final LabeledStatementNoShortIfContext labeledStatementNoShortIf() throws RecognitionException {
 		LabeledStatementNoShortIfContext _localctx = new LabeledStatementNoShortIfContext(_ctx, getState());
 		enterRule(_localctx, 272, RULE_labeledStatementNoShortIf);
@@ -8791,12 +8880,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_expressionStatement; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitExpressionStatement(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitExpressionStatement(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ExpressionStatementContext expressionStatement() throws RecognitionException {
 		ExpressionStatementContext _localctx = new ExpressionStatementContext(_ctx, getState());
 		enterRule(_localctx, 274, RULE_expressionStatement);
@@ -8847,18 +8937,18 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_statementExpression; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitStatementExpression(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitStatementExpression(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final StatementExpressionContext statementExpression() throws RecognitionException {
 		StatementExpressionContext _localctx = new StatementExpressionContext(_ctx, getState());
 		enterRule(_localctx, 276, RULE_statementExpression);
 		try {
 			setState(1567);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,160,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -8934,12 +9024,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_ifThenStatement; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitIfThenStatement(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitIfThenStatement(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final IfThenStatementContext ifThenStatement() throws RecognitionException {
 		IfThenStatementContext _localctx = new IfThenStatementContext(_ctx, getState());
 		enterRule(_localctx, 278, RULE_ifThenStatement);
@@ -8984,12 +9075,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_ifThenElseStatement; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitIfThenElseStatement(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitIfThenElseStatement(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final IfThenElseStatementContext ifThenElseStatement() throws RecognitionException {
 		IfThenElseStatementContext _localctx = new IfThenElseStatementContext(_ctx, getState());
 		enterRule(_localctx, 280, RULE_ifThenElseStatement);
@@ -9027,7 +9119,7 @@ public class Java8Parser extends Parser {
 		public ExpressionContext expression() {
 			return getRuleContext(ExpressionContext.class,0);
 		}
-		public List<StatementNoShortIfContext> statementNoShortIf() {
+		public List<? extends StatementNoShortIfContext> statementNoShortIf() {
 			return getRuleContexts(StatementNoShortIfContext.class);
 		}
 		public StatementNoShortIfContext statementNoShortIf(int i) {
@@ -9038,12 +9130,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_ifThenElseStatementNoShortIf; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitIfThenElseStatementNoShortIf(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitIfThenElseStatementNoShortIf(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final IfThenElseStatementNoShortIfContext ifThenElseStatementNoShortIf() throws RecognitionException {
 		IfThenElseStatementNoShortIfContext _localctx = new IfThenElseStatementNoShortIfContext(_ctx, getState());
 		enterRule(_localctx, 282, RULE_ifThenElseStatementNoShortIf);
@@ -9078,7 +9171,7 @@ public class Java8Parser extends Parser {
 	}
 
 	public static class AssertStatementContext extends ParserRuleContext {
-		public List<ExpressionContext> expression() {
+		public List<? extends ExpressionContext> expression() {
 			return getRuleContexts(ExpressionContext.class);
 		}
 		public ExpressionContext expression(int i) {
@@ -9089,18 +9182,18 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_assertStatement; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitAssertStatement(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitAssertStatement(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final AssertStatementContext assertStatement() throws RecognitionException {
 		AssertStatementContext _localctx = new AssertStatementContext(_ctx, getState());
 		enterRule(_localctx, 284, RULE_assertStatement);
 		try {
 			setState(1601);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,161,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -9153,12 +9246,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_switchStatement; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitSwitchStatement(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitSwitchStatement(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final SwitchStatementContext switchStatement() throws RecognitionException {
 		SwitchStatementContext _localctx = new SwitchStatementContext(_ctx, getState());
 		enterRule(_localctx, 286, RULE_switchStatement);
@@ -9189,13 +9283,13 @@ public class Java8Parser extends Parser {
 	}
 
 	public static class SwitchBlockContext extends ParserRuleContext {
-		public List<SwitchBlockStatementGroupContext> switchBlockStatementGroup() {
+		public List<? extends SwitchBlockStatementGroupContext> switchBlockStatementGroup() {
 			return getRuleContexts(SwitchBlockStatementGroupContext.class);
 		}
 		public SwitchBlockStatementGroupContext switchBlockStatementGroup(int i) {
 			return getRuleContext(SwitchBlockStatementGroupContext.class,i);
 		}
-		public List<SwitchLabelContext> switchLabel() {
+		public List<? extends SwitchLabelContext> switchLabel() {
 			return getRuleContexts(SwitchLabelContext.class);
 		}
 		public SwitchLabelContext switchLabel(int i) {
@@ -9206,12 +9300,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_switchBlock; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitSwitchBlock(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitSwitchBlock(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final SwitchBlockContext switchBlock() throws RecognitionException {
 		SwitchBlockContext _localctx = new SwitchBlockContext(_ctx, getState());
 		enterRule(_localctx, 288, RULE_switchBlock);
@@ -9279,12 +9374,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_switchBlockStatementGroup; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitSwitchBlockStatementGroup(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitSwitchBlockStatementGroup(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final SwitchBlockStatementGroupContext switchBlockStatementGroup() throws RecognitionException {
 		SwitchBlockStatementGroupContext _localctx = new SwitchBlockStatementGroupContext(_ctx, getState());
 		enterRule(_localctx, 290, RULE_switchBlockStatementGroup);
@@ -9309,7 +9405,7 @@ public class Java8Parser extends Parser {
 	}
 
 	public static class SwitchLabelsContext extends ParserRuleContext {
-		public List<SwitchLabelContext> switchLabel() {
+		public List<? extends SwitchLabelContext> switchLabel() {
 			return getRuleContexts(SwitchLabelContext.class);
 		}
 		public SwitchLabelContext switchLabel(int i) {
@@ -9320,12 +9416,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_switchLabels; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitSwitchLabels(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitSwitchLabels(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final SwitchLabelsContext switchLabels() throws RecognitionException {
 		SwitchLabelsContext _localctx = new SwitchLabelsContext(_ctx, getState());
 		enterRule(_localctx, 292, RULE_switchLabels);
@@ -9374,18 +9471,18 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_switchLabel; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitSwitchLabel(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitSwitchLabel(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final SwitchLabelContext switchLabel() throws RecognitionException {
 		SwitchLabelContext _localctx = new SwitchLabelContext(_ctx, getState());
 		enterRule(_localctx, 294, RULE_switchLabel);
 		try {
 			setState(1644);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,165,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -9438,12 +9535,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_enumConstantName; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitEnumConstantName(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitEnumConstantName(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final EnumConstantNameContext enumConstantName() throws RecognitionException {
 		EnumConstantNameContext _localctx = new EnumConstantNameContext(_ctx, getState());
 		enterRule(_localctx, 296, RULE_enumConstantName);
@@ -9477,12 +9575,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_whileStatement; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitWhileStatement(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitWhileStatement(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final WhileStatementContext whileStatement() throws RecognitionException {
 		WhileStatementContext _localctx = new WhileStatementContext(_ctx, getState());
 		enterRule(_localctx, 298, RULE_whileStatement);
@@ -9524,12 +9623,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_whileStatementNoShortIf; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitWhileStatementNoShortIf(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitWhileStatementNoShortIf(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final WhileStatementNoShortIfContext whileStatementNoShortIf() throws RecognitionException {
 		WhileStatementNoShortIfContext _localctx = new WhileStatementNoShortIfContext(_ctx, getState());
 		enterRule(_localctx, 300, RULE_whileStatementNoShortIf);
@@ -9571,12 +9671,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_doStatement; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitDoStatement(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitDoStatement(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final DoStatementContext doStatement() throws RecognitionException {
 		DoStatementContext _localctx = new DoStatementContext(_ctx, getState());
 		enterRule(_localctx, 302, RULE_doStatement);
@@ -9622,18 +9723,18 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_forStatement; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitForStatement(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitForStatement(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ForStatementContext forStatement() throws RecognitionException {
 		ForStatementContext _localctx = new ForStatementContext(_ctx, getState());
 		enterRule(_localctx, 304, RULE_forStatement);
 		try {
 			setState(1670);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,166,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -9674,18 +9775,18 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_forStatementNoShortIf; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitForStatementNoShortIf(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitForStatementNoShortIf(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ForStatementNoShortIfContext forStatementNoShortIf() throws RecognitionException {
 		ForStatementNoShortIfContext _localctx = new ForStatementNoShortIfContext(_ctx, getState());
 		enterRule(_localctx, 306, RULE_forStatementNoShortIf);
 		try {
 			setState(1674);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,167,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -9732,12 +9833,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_basicForStatement; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitBasicForStatement(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitBasicForStatement(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final BasicForStatementContext basicForStatement() throws RecognitionException {
 		BasicForStatementContext _localctx = new BasicForStatementContext(_ctx, getState());
 		enterRule(_localctx, 308, RULE_basicForStatement);
@@ -9815,12 +9917,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_basicForStatementNoShortIf; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitBasicForStatementNoShortIf(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitBasicForStatementNoShortIf(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final BasicForStatementNoShortIfContext basicForStatementNoShortIf() throws RecognitionException {
 		BasicForStatementNoShortIfContext _localctx = new BasicForStatementNoShortIfContext(_ctx, getState());
 		enterRule(_localctx, 310, RULE_basicForStatementNoShortIf);
@@ -9892,18 +9995,18 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_forInit; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitForInit(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitForInit(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ForInitContext forInit() throws RecognitionException {
 		ForInitContext _localctx = new ForInitContext(_ctx, getState());
 		enterRule(_localctx, 312, RULE_forInit);
 		try {
 			setState(1710);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,174,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -9941,12 +10044,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_forUpdate; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitForUpdate(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitForUpdate(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ForUpdateContext forUpdate() throws RecognitionException {
 		ForUpdateContext _localctx = new ForUpdateContext(_ctx, getState());
 		enterRule(_localctx, 314, RULE_forUpdate);
@@ -9969,7 +10073,7 @@ public class Java8Parser extends Parser {
 	}
 
 	public static class StatementExpressionListContext extends ParserRuleContext {
-		public List<StatementExpressionContext> statementExpression() {
+		public List<? extends StatementExpressionContext> statementExpression() {
 			return getRuleContexts(StatementExpressionContext.class);
 		}
 		public StatementExpressionContext statementExpression(int i) {
@@ -9980,12 +10084,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_statementExpressionList; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitStatementExpressionList(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitStatementExpressionList(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final StatementExpressionListContext statementExpressionList() throws RecognitionException {
 		StatementExpressionListContext _localctx = new StatementExpressionListContext(_ctx, getState());
 		enterRule(_localctx, 316, RULE_statementExpressionList);
@@ -10037,7 +10142,7 @@ public class Java8Parser extends Parser {
 		public StatementContext statement() {
 			return getRuleContext(StatementContext.class,0);
 		}
-		public List<VariableModifierContext> variableModifier() {
+		public List<? extends VariableModifierContext> variableModifier() {
 			return getRuleContexts(VariableModifierContext.class);
 		}
 		public VariableModifierContext variableModifier(int i) {
@@ -10048,12 +10153,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_enhancedForStatement; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitEnhancedForStatement(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitEnhancedForStatement(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final EnhancedForStatementContext enhancedForStatement() throws RecognitionException {
 		EnhancedForStatementContext _localctx = new EnhancedForStatementContext(_ctx, getState());
 		enterRule(_localctx, 318, RULE_enhancedForStatement);
@@ -10117,7 +10223,7 @@ public class Java8Parser extends Parser {
 		public StatementNoShortIfContext statementNoShortIf() {
 			return getRuleContext(StatementNoShortIfContext.class,0);
 		}
-		public List<VariableModifierContext> variableModifier() {
+		public List<? extends VariableModifierContext> variableModifier() {
 			return getRuleContexts(VariableModifierContext.class);
 		}
 		public VariableModifierContext variableModifier(int i) {
@@ -10128,12 +10234,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_enhancedForStatementNoShortIf; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitEnhancedForStatementNoShortIf(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitEnhancedForStatementNoShortIf(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final EnhancedForStatementNoShortIfContext enhancedForStatementNoShortIf() throws RecognitionException {
 		EnhancedForStatementNoShortIfContext _localctx = new EnhancedForStatementNoShortIfContext(_ctx, getState());
 		enterRule(_localctx, 320, RULE_enhancedForStatementNoShortIf);
@@ -10191,12 +10298,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_breakStatement; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitBreakStatement(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitBreakStatement(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final BreakStatementContext breakStatement() throws RecognitionException {
 		BreakStatementContext _localctx = new BreakStatementContext(_ctx, getState());
 		enterRule(_localctx, 322, RULE_breakStatement);
@@ -10237,12 +10345,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_continueStatement; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitContinueStatement(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitContinueStatement(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ContinueStatementContext continueStatement() throws RecognitionException {
 		ContinueStatementContext _localctx = new ContinueStatementContext(_ctx, getState());
 		enterRule(_localctx, 324, RULE_continueStatement);
@@ -10285,12 +10394,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_returnStatement; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitReturnStatement(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitReturnStatement(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ReturnStatementContext returnStatement() throws RecognitionException {
 		ReturnStatementContext _localctx = new ReturnStatementContext(_ctx, getState());
 		enterRule(_localctx, 326, RULE_returnStatement);
@@ -10333,12 +10443,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_throwStatement; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitThrowStatement(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitThrowStatement(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ThrowStatementContext throwStatement() throws RecognitionException {
 		ThrowStatementContext _localctx = new ThrowStatementContext(_ctx, getState());
 		enterRule(_localctx, 328, RULE_throwStatement);
@@ -10376,12 +10487,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_synchronizedStatement; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitSynchronizedStatement(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitSynchronizedStatement(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final SynchronizedStatementContext synchronizedStatement() throws RecognitionException {
 		SynchronizedStatementContext _localctx = new SynchronizedStatementContext(_ctx, getState());
 		enterRule(_localctx, 330, RULE_synchronizedStatement);
@@ -10429,19 +10541,19 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_tryStatement; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitTryStatement(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitTryStatement(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final TryStatementContext tryStatement() throws RecognitionException {
 		TryStatementContext _localctx = new TryStatementContext(_ctx, getState());
 		enterRule(_localctx, 332, RULE_tryStatement);
 		int _la;
 		try {
 			setState(1792);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,182,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -10495,7 +10607,7 @@ public class Java8Parser extends Parser {
 	}
 
 	public static class CatchesContext extends ParserRuleContext {
-		public List<CatchClauseContext> catchClause() {
+		public List<? extends CatchClauseContext> catchClause() {
 			return getRuleContexts(CatchClauseContext.class);
 		}
 		public CatchClauseContext catchClause(int i) {
@@ -10506,12 +10618,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_catches; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitCatches(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitCatches(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final CatchesContext catches() throws RecognitionException {
 		CatchesContext _localctx = new CatchesContext(_ctx, getState());
 		enterRule(_localctx, 334, RULE_catches);
@@ -10560,12 +10673,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_catchClause; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitCatchClause(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitCatchClause(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final CatchClauseContext catchClause() throws RecognitionException {
 		CatchClauseContext _localctx = new CatchClauseContext(_ctx, getState());
 		enterRule(_localctx, 336, RULE_catchClause);
@@ -10602,7 +10716,7 @@ public class Java8Parser extends Parser {
 		public VariableDeclaratorIdContext variableDeclaratorId() {
 			return getRuleContext(VariableDeclaratorIdContext.class,0);
 		}
-		public List<VariableModifierContext> variableModifier() {
+		public List<? extends VariableModifierContext> variableModifier() {
 			return getRuleContexts(VariableModifierContext.class);
 		}
 		public VariableModifierContext variableModifier(int i) {
@@ -10613,12 +10727,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_catchFormalParameter; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitCatchFormalParameter(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitCatchFormalParameter(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final CatchFormalParameterContext catchFormalParameter() throws RecognitionException {
 		CatchFormalParameterContext _localctx = new CatchFormalParameterContext(_ctx, getState());
 		enterRule(_localctx, 338, RULE_catchFormalParameter);
@@ -10661,7 +10776,7 @@ public class Java8Parser extends Parser {
 		public UnannClassTypeContext unannClassType() {
 			return getRuleContext(UnannClassTypeContext.class,0);
 		}
-		public List<ClassTypeContext> classType() {
+		public List<? extends ClassTypeContext> classType() {
 			return getRuleContexts(ClassTypeContext.class);
 		}
 		public ClassTypeContext classType(int i) {
@@ -10672,12 +10787,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_catchType; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitCatchType(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitCatchType(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final CatchTypeContext catchType() throws RecognitionException {
 		CatchTypeContext _localctx = new CatchTypeContext(_ctx, getState());
 		enterRule(_localctx, 340, RULE_catchType);
@@ -10725,12 +10841,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_finally_; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitFinally_(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitFinally_(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final Finally_Context finally_() throws RecognitionException {
 		Finally_Context _localctx = new Finally_Context(_ctx, getState());
 		enterRule(_localctx, 342, RULE_finally_);
@@ -10772,12 +10889,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_tryWithResourcesStatement; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitTryWithResourcesStatement(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitTryWithResourcesStatement(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final TryWithResourcesStatementContext tryWithResourcesStatement() throws RecognitionException {
 		TryWithResourcesStatementContext _localctx = new TryWithResourcesStatementContext(_ctx, getState());
 		enterRule(_localctx, 344, RULE_tryWithResourcesStatement);
@@ -10831,12 +10949,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_resourceSpecification; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitResourceSpecification(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitResourceSpecification(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ResourceSpecificationContext resourceSpecification() throws RecognitionException {
 		ResourceSpecificationContext _localctx = new ResourceSpecificationContext(_ctx, getState());
 		enterRule(_localctx, 346, RULE_resourceSpecification);
@@ -10873,7 +10992,7 @@ public class Java8Parser extends Parser {
 	}
 
 	public static class ResourceListContext extends ParserRuleContext {
-		public List<ResourceContext> resource() {
+		public List<? extends ResourceContext> resource() {
 			return getRuleContexts(ResourceContext.class);
 		}
 		public ResourceContext resource(int i) {
@@ -10884,12 +11003,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_resourceList; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitResourceList(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitResourceList(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ResourceListContext resourceList() throws RecognitionException {
 		ResourceListContext _localctx = new ResourceListContext(_ctx, getState());
 		enterRule(_localctx, 348, RULE_resourceList);
@@ -10940,7 +11060,7 @@ public class Java8Parser extends Parser {
 		public ExpressionContext expression() {
 			return getRuleContext(ExpressionContext.class,0);
 		}
-		public List<VariableModifierContext> variableModifier() {
+		public List<? extends VariableModifierContext> variableModifier() {
 			return getRuleContexts(VariableModifierContext.class);
 		}
 		public VariableModifierContext variableModifier(int i) {
@@ -10951,12 +11071,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_resource; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitResource(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitResource(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ResourceContext resource() throws RecognitionException {
 		ResourceContext _localctx = new ResourceContext(_ctx, getState());
 		enterRule(_localctx, 350, RULE_resource);
@@ -11006,7 +11127,7 @@ public class Java8Parser extends Parser {
 		public ArrayCreationExpressionContext arrayCreationExpression() {
 			return getRuleContext(ArrayCreationExpressionContext.class,0);
 		}
-		public List<PrimaryNoNewArray_lf_primaryContext> primaryNoNewArray_lf_primary() {
+		public List<? extends PrimaryNoNewArray_lf_primaryContext> primaryNoNewArray_lf_primary() {
 			return getRuleContexts(PrimaryNoNewArray_lf_primaryContext.class);
 		}
 		public PrimaryNoNewArray_lf_primaryContext primaryNoNewArray_lf_primary(int i) {
@@ -11017,12 +11138,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_primary; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitPrimary(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitPrimary(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final PrimaryContext primary() throws RecognitionException {
 		PrimaryContext _localctx = new PrimaryContext(_ctx, getState());
 		enterRule(_localctx, 352, RULE_primary);
@@ -11031,7 +11153,6 @@ public class Java8Parser extends Parser {
 			enterOuterAlt(_localctx, 1);
 			{
 			setState(1864);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,191,_ctx) ) {
 			case 1:
 				{
@@ -11105,19 +11226,19 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_primaryNoNewArray; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitPrimaryNoNewArray(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitPrimaryNoNewArray(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final PrimaryNoNewArrayContext primaryNoNewArray() throws RecognitionException {
 		PrimaryNoNewArrayContext _localctx = new PrimaryNoNewArrayContext(_ctx, getState());
 		enterRule(_localctx, 354, RULE_primaryNoNewArray);
 		int _la;
 		try {
 			setState(1901);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,194,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -11247,12 +11368,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_primaryNoNewArray_lf_arrayAccess; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitPrimaryNoNewArray_lf_arrayAccess(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitPrimaryNoNewArray_lf_arrayAccess(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final PrimaryNoNewArray_lf_arrayAccessContext primaryNoNewArray_lf_arrayAccess() throws RecognitionException {
 		PrimaryNoNewArray_lf_arrayAccessContext _localctx = new PrimaryNoNewArray_lf_arrayAccessContext(_ctx, getState());
 		enterRule(_localctx, 356, RULE_primaryNoNewArray_lf_arrayAccess);
@@ -11299,19 +11421,19 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_primaryNoNewArray_lfno_arrayAccess; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitPrimaryNoNewArray_lfno_arrayAccess(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitPrimaryNoNewArray_lfno_arrayAccess(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final PrimaryNoNewArray_lfno_arrayAccessContext primaryNoNewArray_lfno_arrayAccess() throws RecognitionException {
 		PrimaryNoNewArray_lfno_arrayAccessContext _localctx = new PrimaryNoNewArray_lfno_arrayAccessContext(_ctx, getState());
 		enterRule(_localctx, 358, RULE_primaryNoNewArray_lfno_arrayAccess);
 		int _la;
 		try {
 			setState(1933);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,196,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -11449,18 +11571,18 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_primaryNoNewArray_lf_primary; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitPrimaryNoNewArray_lf_primary(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitPrimaryNoNewArray_lf_primary(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final PrimaryNoNewArray_lf_primaryContext primaryNoNewArray_lf_primary() throws RecognitionException {
 		PrimaryNoNewArray_lf_primaryContext _localctx = new PrimaryNoNewArray_lf_primaryContext(_ctx, getState());
 		enterRule(_localctx, 360, RULE_primaryNoNewArray_lf_primary);
 		try {
 			setState(1940);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,197,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -11516,12 +11638,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_primaryNoNewArray_lf_primary_lf_arrayAccess_lf_primary; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitPrimaryNoNewArray_lf_primary_lf_arrayAccess_lf_primary(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitPrimaryNoNewArray_lf_primary_lf_arrayAccess_lf_primary(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final PrimaryNoNewArray_lf_primary_lf_arrayAccess_lf_primaryContext primaryNoNewArray_lf_primary_lf_arrayAccess_lf_primary() throws RecognitionException {
 		PrimaryNoNewArray_lf_primary_lf_arrayAccess_lf_primaryContext _localctx = new PrimaryNoNewArray_lf_primary_lf_arrayAccess_lf_primaryContext(_ctx, getState());
 		enterRule(_localctx, 362, RULE_primaryNoNewArray_lf_primary_lf_arrayAccess_lf_primary);
@@ -11559,18 +11682,18 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_primaryNoNewArray_lf_primary_lfno_arrayAccess_lf_primary; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitPrimaryNoNewArray_lf_primary_lfno_arrayAccess_lf_primary(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitPrimaryNoNewArray_lf_primary_lfno_arrayAccess_lf_primary(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final PrimaryNoNewArray_lf_primary_lfno_arrayAccess_lf_primaryContext primaryNoNewArray_lf_primary_lfno_arrayAccess_lf_primary() throws RecognitionException {
 		PrimaryNoNewArray_lf_primary_lfno_arrayAccess_lf_primaryContext _localctx = new PrimaryNoNewArray_lf_primary_lfno_arrayAccess_lf_primaryContext(_ctx, getState());
 		enterRule(_localctx, 364, RULE_primaryNoNewArray_lf_primary_lfno_arrayAccess_lf_primary);
 		try {
 			setState(1948);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,198,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -11646,19 +11769,19 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_primaryNoNewArray_lfno_primary; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitPrimaryNoNewArray_lfno_primary(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitPrimaryNoNewArray_lfno_primary(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final PrimaryNoNewArray_lfno_primaryContext primaryNoNewArray_lfno_primary() throws RecognitionException {
 		PrimaryNoNewArray_lfno_primaryContext _localctx = new PrimaryNoNewArray_lfno_primaryContext(_ctx, getState());
 		enterRule(_localctx, 366, RULE_primaryNoNewArray_lfno_primary);
 		int _la;
 		try {
 			setState(1990);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,201,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -11815,12 +11938,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_primaryNoNewArray_lfno_primary_lf_arrayAccess_lfno_primary; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitPrimaryNoNewArray_lfno_primary_lf_arrayAccess_lfno_primary(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitPrimaryNoNewArray_lfno_primary_lf_arrayAccess_lfno_primary(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final PrimaryNoNewArray_lfno_primary_lf_arrayAccess_lfno_primaryContext primaryNoNewArray_lfno_primary_lf_arrayAccess_lfno_primary() throws RecognitionException {
 		PrimaryNoNewArray_lfno_primary_lf_arrayAccess_lfno_primaryContext _localctx = new PrimaryNoNewArray_lfno_primary_lf_arrayAccess_lfno_primaryContext(_ctx, getState());
 		enterRule(_localctx, 368, RULE_primaryNoNewArray_lfno_primary_lf_arrayAccess_lfno_primary);
@@ -11870,19 +11994,19 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_primaryNoNewArray_lfno_primary_lfno_arrayAccess_lfno_primary; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitPrimaryNoNewArray_lfno_primary_lfno_arrayAccess_lfno_primary(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitPrimaryNoNewArray_lfno_primary_lfno_arrayAccess_lfno_primary(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final PrimaryNoNewArray_lfno_primary_lfno_arrayAccess_lfno_primaryContext primaryNoNewArray_lfno_primary_lfno_arrayAccess_lfno_primary() throws RecognitionException {
 		PrimaryNoNewArray_lfno_primary_lfno_arrayAccess_lfno_primaryContext _localctx = new PrimaryNoNewArray_lfno_primary_lfno_arrayAccess_lfno_primaryContext(_ctx, getState());
 		enterRule(_localctx, 370, RULE_primaryNoNewArray_lfno_primary_lfno_arrayAccess_lfno_primary);
 		int _la;
 		try {
 			setState(2033);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,204,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -12027,14 +12151,14 @@ public class Java8Parser extends Parser {
 	}
 
 	public static class ClassInstanceCreationExpressionContext extends ParserRuleContext {
-		public List<TerminalNode> Identifier() { return getTokens(Java8Parser.Identifier); }
+		public List<? extends TerminalNode> Identifier() { return getTokens(Java8Parser.Identifier); }
 		public TerminalNode Identifier(int i) {
 			return getToken(Java8Parser.Identifier, i);
 		}
 		public TypeArgumentsContext typeArguments() {
 			return getRuleContext(TypeArgumentsContext.class,0);
 		}
-		public List<AnnotationContext> annotation() {
+		public List<? extends AnnotationContext> annotation() {
 			return getRuleContexts(AnnotationContext.class);
 		}
 		public AnnotationContext annotation(int i) {
@@ -12060,19 +12184,19 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_classInstanceCreationExpression; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitClassInstanceCreationExpression(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitClassInstanceCreationExpression(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ClassInstanceCreationExpressionContext classInstanceCreationExpression() throws RecognitionException {
 		ClassInstanceCreationExpressionContext _localctx = new ClassInstanceCreationExpressionContext(_ctx, getState());
 		enterRule(_localctx, 372, RULE_classInstanceCreationExpression);
 		int _la;
 		try {
 			setState(2118);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,222,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -12319,7 +12443,7 @@ public class Java8Parser extends Parser {
 		public TypeArgumentsContext typeArguments() {
 			return getRuleContext(TypeArgumentsContext.class,0);
 		}
-		public List<AnnotationContext> annotation() {
+		public List<? extends AnnotationContext> annotation() {
 			return getRuleContexts(AnnotationContext.class);
 		}
 		public AnnotationContext annotation(int i) {
@@ -12339,12 +12463,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_classInstanceCreationExpression_lf_primary; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitClassInstanceCreationExpression_lf_primary(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitClassInstanceCreationExpression_lf_primary(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ClassInstanceCreationExpression_lf_primaryContext classInstanceCreationExpression_lf_primary() throws RecognitionException {
 		ClassInstanceCreationExpression_lf_primaryContext _localctx = new ClassInstanceCreationExpression_lf_primaryContext(_ctx, getState());
 		enterRule(_localctx, 374, RULE_classInstanceCreationExpression_lf_primary);
@@ -12404,7 +12529,6 @@ public class Java8Parser extends Parser {
 			setState(2139);
 			match(RPAREN);
 			setState(2141);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,227,_ctx) ) {
 			case 1:
 				{
@@ -12427,14 +12551,14 @@ public class Java8Parser extends Parser {
 	}
 
 	public static class ClassInstanceCreationExpression_lfno_primaryContext extends ParserRuleContext {
-		public List<TerminalNode> Identifier() { return getTokens(Java8Parser.Identifier); }
+		public List<? extends TerminalNode> Identifier() { return getTokens(Java8Parser.Identifier); }
 		public TerminalNode Identifier(int i) {
 			return getToken(Java8Parser.Identifier, i);
 		}
 		public TypeArgumentsContext typeArguments() {
 			return getRuleContext(TypeArgumentsContext.class,0);
 		}
-		public List<AnnotationContext> annotation() {
+		public List<? extends AnnotationContext> annotation() {
 			return getRuleContexts(AnnotationContext.class);
 		}
 		public AnnotationContext annotation(int i) {
@@ -12457,12 +12581,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_classInstanceCreationExpression_lfno_primary; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitClassInstanceCreationExpression_lfno_primary(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitClassInstanceCreationExpression_lfno_primary(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ClassInstanceCreationExpression_lfno_primaryContext classInstanceCreationExpression_lfno_primary() throws RecognitionException {
 		ClassInstanceCreationExpression_lfno_primaryContext _localctx = new ClassInstanceCreationExpression_lfno_primaryContext(_ctx, getState());
 		enterRule(_localctx, 376, RULE_classInstanceCreationExpression_lfno_primary);
@@ -12553,7 +12678,6 @@ public class Java8Parser extends Parser {
 				setState(2174);
 				match(RPAREN);
 				setState(2176);
-				_errHandler.sync(this);
 				switch ( getInterpreter().adaptivePredict(_input,234,_ctx) ) {
 				case 1:
 					{
@@ -12621,7 +12745,6 @@ public class Java8Parser extends Parser {
 				setState(2198);
 				match(RPAREN);
 				setState(2200);
-				_errHandler.sync(this);
 				switch ( getInterpreter().adaptivePredict(_input,239,_ctx) ) {
 				case 1:
 					{
@@ -12656,18 +12779,18 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_typeArgumentsOrDiamond; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitTypeArgumentsOrDiamond(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitTypeArgumentsOrDiamond(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final TypeArgumentsOrDiamondContext typeArgumentsOrDiamond() throws RecognitionException {
 		TypeArgumentsOrDiamondContext _localctx = new TypeArgumentsOrDiamondContext(_ctx, getState());
 		enterRule(_localctx, 378, RULE_typeArgumentsOrDiamond);
 		try {
 			setState(2207);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,241,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -12711,18 +12834,18 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_fieldAccess; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitFieldAccess(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitFieldAccess(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final FieldAccessContext fieldAccess() throws RecognitionException {
 		FieldAccessContext _localctx = new FieldAccessContext(_ctx, getState());
 		enterRule(_localctx, 380, RULE_fieldAccess);
 		try {
 			setState(2222);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,242,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -12781,12 +12904,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_fieldAccess_lf_primary; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitFieldAccess_lf_primary(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitFieldAccess_lf_primary(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final FieldAccess_lf_primaryContext fieldAccess_lf_primary() throws RecognitionException {
 		FieldAccess_lf_primaryContext _localctx = new FieldAccess_lf_primaryContext(_ctx, getState());
 		enterRule(_localctx, 382, RULE_fieldAccess_lf_primary);
@@ -12820,12 +12944,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_fieldAccess_lfno_primary; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitFieldAccess_lfno_primary(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitFieldAccess_lfno_primary(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final FieldAccess_lfno_primaryContext fieldAccess_lfno_primary() throws RecognitionException {
 		FieldAccess_lfno_primaryContext _localctx = new FieldAccess_lfno_primaryContext(_ctx, getState());
 		enterRule(_localctx, 384, RULE_fieldAccess_lfno_primary);
@@ -12877,7 +13002,7 @@ public class Java8Parser extends Parser {
 		public ExpressionNameContext expressionName() {
 			return getRuleContext(ExpressionNameContext.class,0);
 		}
-		public List<ExpressionContext> expression() {
+		public List<? extends ExpressionContext> expression() {
 			return getRuleContexts(ExpressionContext.class);
 		}
 		public ExpressionContext expression(int i) {
@@ -12886,7 +13011,7 @@ public class Java8Parser extends Parser {
 		public PrimaryNoNewArray_lfno_arrayAccessContext primaryNoNewArray_lfno_arrayAccess() {
 			return getRuleContext(PrimaryNoNewArray_lfno_arrayAccessContext.class,0);
 		}
-		public List<PrimaryNoNewArray_lf_arrayAccessContext> primaryNoNewArray_lf_arrayAccess() {
+		public List<? extends PrimaryNoNewArray_lf_arrayAccessContext> primaryNoNewArray_lf_arrayAccess() {
 			return getRuleContexts(PrimaryNoNewArray_lf_arrayAccessContext.class);
 		}
 		public PrimaryNoNewArray_lf_arrayAccessContext primaryNoNewArray_lf_arrayAccess(int i) {
@@ -12897,12 +13022,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_arrayAccess; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitArrayAccess(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitArrayAccess(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ArrayAccessContext arrayAccess() throws RecognitionException {
 		ArrayAccessContext _localctx = new ArrayAccessContext(_ctx, getState());
 		enterRule(_localctx, 386, RULE_arrayAccess);
@@ -12911,7 +13037,6 @@ public class Java8Parser extends Parser {
 			enterOuterAlt(_localctx, 1);
 			{
 			setState(2248);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,244,_ctx) ) {
 			case 1:
 				{
@@ -12975,13 +13100,13 @@ public class Java8Parser extends Parser {
 		public PrimaryNoNewArray_lf_primary_lfno_arrayAccess_lf_primaryContext primaryNoNewArray_lf_primary_lfno_arrayAccess_lf_primary() {
 			return getRuleContext(PrimaryNoNewArray_lf_primary_lfno_arrayAccess_lf_primaryContext.class,0);
 		}
-		public List<ExpressionContext> expression() {
+		public List<? extends ExpressionContext> expression() {
 			return getRuleContexts(ExpressionContext.class);
 		}
 		public ExpressionContext expression(int i) {
 			return getRuleContext(ExpressionContext.class,i);
 		}
-		public List<PrimaryNoNewArray_lf_primary_lf_arrayAccess_lf_primaryContext> primaryNoNewArray_lf_primary_lf_arrayAccess_lf_primary() {
+		public List<? extends PrimaryNoNewArray_lf_primary_lf_arrayAccess_lf_primaryContext> primaryNoNewArray_lf_primary_lf_arrayAccess_lf_primary() {
 			return getRuleContexts(PrimaryNoNewArray_lf_primary_lf_arrayAccess_lf_primaryContext.class);
 		}
 		public PrimaryNoNewArray_lf_primary_lf_arrayAccess_lf_primaryContext primaryNoNewArray_lf_primary_lf_arrayAccess_lf_primary(int i) {
@@ -12992,12 +13117,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_arrayAccess_lf_primary; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitArrayAccess_lf_primary(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitArrayAccess_lf_primary(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ArrayAccess_lf_primaryContext arrayAccess_lf_primary() throws RecognitionException {
 		ArrayAccess_lf_primaryContext _localctx = new ArrayAccess_lf_primaryContext(_ctx, getState());
 		enterRule(_localctx, 388, RULE_arrayAccess_lf_primary);
@@ -13054,7 +13180,7 @@ public class Java8Parser extends Parser {
 		public ExpressionNameContext expressionName() {
 			return getRuleContext(ExpressionNameContext.class,0);
 		}
-		public List<ExpressionContext> expression() {
+		public List<? extends ExpressionContext> expression() {
 			return getRuleContexts(ExpressionContext.class);
 		}
 		public ExpressionContext expression(int i) {
@@ -13063,7 +13189,7 @@ public class Java8Parser extends Parser {
 		public PrimaryNoNewArray_lfno_primary_lfno_arrayAccess_lfno_primaryContext primaryNoNewArray_lfno_primary_lfno_arrayAccess_lfno_primary() {
 			return getRuleContext(PrimaryNoNewArray_lfno_primary_lfno_arrayAccess_lfno_primaryContext.class,0);
 		}
-		public List<PrimaryNoNewArray_lfno_primary_lf_arrayAccess_lfno_primaryContext> primaryNoNewArray_lfno_primary_lf_arrayAccess_lfno_primary() {
+		public List<? extends PrimaryNoNewArray_lfno_primary_lf_arrayAccess_lfno_primaryContext> primaryNoNewArray_lfno_primary_lf_arrayAccess_lfno_primary() {
 			return getRuleContexts(PrimaryNoNewArray_lfno_primary_lf_arrayAccess_lfno_primaryContext.class);
 		}
 		public PrimaryNoNewArray_lfno_primary_lf_arrayAccess_lfno_primaryContext primaryNoNewArray_lfno_primary_lf_arrayAccess_lfno_primary(int i) {
@@ -13074,12 +13200,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_arrayAccess_lfno_primary; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitArrayAccess_lfno_primary(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitArrayAccess_lfno_primary(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ArrayAccess_lfno_primaryContext arrayAccess_lfno_primary() throws RecognitionException {
 		ArrayAccess_lfno_primaryContext _localctx = new ArrayAccess_lfno_primaryContext(_ctx, getState());
 		enterRule(_localctx, 390, RULE_arrayAccess_lfno_primary);
@@ -13088,7 +13215,6 @@ public class Java8Parser extends Parser {
 			enterOuterAlt(_localctx, 1);
 			{
 			setState(2285);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,247,_ctx) ) {
 			case 1:
 				{
@@ -13175,19 +13301,19 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_methodInvocation; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitMethodInvocation(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitMethodInvocation(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final MethodInvocationContext methodInvocation() throws RecognitionException {
 		MethodInvocationContext _localctx = new MethodInvocationContext(_ctx, getState());
 		enterRule(_localctx, 392, RULE_methodInvocation);
 		int _la;
 		try {
 			setState(2365);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,260,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -13404,12 +13530,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_methodInvocation_lf_primary; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitMethodInvocation_lf_primary(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitMethodInvocation_lf_primary(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final MethodInvocation_lf_primaryContext methodInvocation_lf_primary() throws RecognitionException {
 		MethodInvocation_lf_primaryContext _localctx = new MethodInvocation_lf_primaryContext(_ctx, getState());
 		enterRule(_localctx, 394, RULE_methodInvocation_lf_primary);
@@ -13478,19 +13605,19 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_methodInvocation_lfno_primary; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitMethodInvocation_lfno_primary(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitMethodInvocation_lfno_primary(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final MethodInvocation_lfno_primaryContext methodInvocation_lfno_primary() throws RecognitionException {
 		MethodInvocation_lfno_primaryContext _localctx = new MethodInvocation_lfno_primaryContext(_ctx, getState());
 		enterRule(_localctx, 396, RULE_methodInvocation_lfno_primary);
 		int _la;
 		try {
 			setState(2434);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,272,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -13662,7 +13789,7 @@ public class Java8Parser extends Parser {
 	}
 
 	public static class ArgumentListContext extends ParserRuleContext {
-		public List<ExpressionContext> expression() {
+		public List<? extends ExpressionContext> expression() {
 			return getRuleContexts(ExpressionContext.class);
 		}
 		public ExpressionContext expression(int i) {
@@ -13673,12 +13800,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_argumentList; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitArgumentList(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitArgumentList(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ArgumentListContext argumentList() throws RecognitionException {
 		ArgumentListContext _localctx = new ArgumentListContext(_ctx, getState());
 		enterRule(_localctx, 398, RULE_argumentList);
@@ -13745,19 +13873,19 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_methodReference; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitMethodReference(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitMethodReference(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final MethodReferenceContext methodReference() throws RecognitionException {
 		MethodReferenceContext _localctx = new MethodReferenceContext(_ctx, getState());
 		enterRule(_localctx, 400, RULE_methodReference);
 		int _la;
 		try {
 			setState(2491);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,280,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -13917,12 +14045,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_methodReference_lf_primary; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitMethodReference_lf_primary(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitMethodReference_lf_primary(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final MethodReference_lf_primaryContext methodReference_lf_primary() throws RecognitionException {
 		MethodReference_lf_primaryContext _localctx = new MethodReference_lf_primaryContext(_ctx, getState());
 		enterRule(_localctx, 402, RULE_methodReference_lf_primary);
@@ -13981,19 +14110,19 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_methodReference_lfno_primary; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitMethodReference_lfno_primary(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitMethodReference_lfno_primary(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final MethodReference_lfno_primaryContext methodReference_lfno_primary() throws RecognitionException {
 		MethodReference_lfno_primaryContext _localctx = new MethodReference_lfno_primaryContext(_ctx, getState());
 		enterRule(_localctx, 404, RULE_methodReference_lfno_primary);
 		int _la;
 		try {
 			setState(2539);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,287,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -14144,18 +14273,18 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_arrayCreationExpression; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitArrayCreationExpression(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitArrayCreationExpression(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ArrayCreationExpressionContext arrayCreationExpression() throws RecognitionException {
 		ArrayCreationExpressionContext _localctx = new ArrayCreationExpressionContext(_ctx, getState());
 		enterRule(_localctx, 406, RULE_arrayCreationExpression);
 		try {
 			setState(2563);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,290,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -14167,7 +14296,6 @@ public class Java8Parser extends Parser {
 				setState(2543);
 				dimExprs();
 				setState(2545);
-				_errHandler.sync(this);
 				switch ( getInterpreter().adaptivePredict(_input,288,_ctx) ) {
 				case 1:
 					{
@@ -14188,7 +14316,6 @@ public class Java8Parser extends Parser {
 				setState(2549);
 				dimExprs();
 				setState(2551);
-				_errHandler.sync(this);
 				switch ( getInterpreter().adaptivePredict(_input,289,_ctx) ) {
 				case 1:
 					{
@@ -14239,7 +14366,7 @@ public class Java8Parser extends Parser {
 	}
 
 	public static class DimExprsContext extends ParserRuleContext {
-		public List<DimExprContext> dimExpr() {
+		public List<? extends DimExprContext> dimExpr() {
 			return getRuleContexts(DimExprContext.class);
 		}
 		public DimExprContext dimExpr(int i) {
@@ -14250,12 +14377,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_dimExprs; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitDimExprs(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitDimExprs(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final DimExprsContext dimExprs() throws RecognitionException {
 		DimExprsContext _localctx = new DimExprsContext(_ctx, getState());
 		enterRule(_localctx, 408, RULE_dimExprs);
@@ -14298,7 +14426,7 @@ public class Java8Parser extends Parser {
 		public ExpressionContext expression() {
 			return getRuleContext(ExpressionContext.class,0);
 		}
-		public List<AnnotationContext> annotation() {
+		public List<? extends AnnotationContext> annotation() {
 			return getRuleContexts(AnnotationContext.class);
 		}
 		public AnnotationContext annotation(int i) {
@@ -14309,12 +14437,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_dimExpr; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitDimExpr(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitDimExpr(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final DimExprContext dimExpr() throws RecognitionException {
 		DimExprContext _localctx = new DimExprContext(_ctx, getState());
 		enterRule(_localctx, 410, RULE_dimExpr);
@@ -14364,12 +14493,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_constantExpression; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitConstantExpression(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitConstantExpression(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ConstantExpressionContext constantExpression() throws RecognitionException {
 		ConstantExpressionContext _localctx = new ConstantExpressionContext(_ctx, getState());
 		enterRule(_localctx, 412, RULE_constantExpression);
@@ -14403,18 +14533,18 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_expression; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitExpression(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitExpression(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ExpressionContext expression() throws RecognitionException {
 		ExpressionContext _localctx = new ExpressionContext(_ctx, getState());
 		enterRule(_localctx, 414, RULE_expression);
 		try {
 			setState(2586);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,293,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -14455,12 +14585,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_lambdaExpression; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitLambdaExpression(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitLambdaExpression(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final LambdaExpressionContext lambdaExpression() throws RecognitionException {
 		LambdaExpressionContext _localctx = new LambdaExpressionContext(_ctx, getState());
 		enterRule(_localctx, 416, RULE_lambdaExpression);
@@ -14499,19 +14630,19 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_lambdaParameters; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitLambdaParameters(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitLambdaParameters(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final LambdaParametersContext lambdaParameters() throws RecognitionException {
 		LambdaParametersContext _localctx = new LambdaParametersContext(_ctx, getState());
 		enterRule(_localctx, 418, RULE_lambdaParameters);
 		int _la;
 		try {
 			setState(2602);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,295,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -14563,7 +14694,7 @@ public class Java8Parser extends Parser {
 	}
 
 	public static class InferredFormalParameterListContext extends ParserRuleContext {
-		public List<TerminalNode> Identifier() { return getTokens(Java8Parser.Identifier); }
+		public List<? extends TerminalNode> Identifier() { return getTokens(Java8Parser.Identifier); }
 		public TerminalNode Identifier(int i) {
 			return getToken(Java8Parser.Identifier, i);
 		}
@@ -14572,12 +14703,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_inferredFormalParameterList; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitInferredFormalParameterList(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitInferredFormalParameterList(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final InferredFormalParameterListContext inferredFormalParameterList() throws RecognitionException {
 		InferredFormalParameterListContext _localctx = new InferredFormalParameterListContext(_ctx, getState());
 		enterRule(_localctx, 420, RULE_inferredFormalParameterList);
@@ -14628,12 +14760,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_lambdaBody; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitLambdaBody(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitLambdaBody(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final LambdaBodyContext lambdaBody() throws RecognitionException {
 		LambdaBodyContext _localctx = new LambdaBodyContext(_ctx, getState());
 		enterRule(_localctx, 422, RULE_lambdaBody);
@@ -14707,18 +14840,18 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_assignmentExpression; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitAssignmentExpression(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitAssignmentExpression(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final AssignmentExpressionContext assignmentExpression() throws RecognitionException {
 		AssignmentExpressionContext _localctx = new AssignmentExpressionContext(_ctx, getState());
 		enterRule(_localctx, 424, RULE_assignmentExpression);
 		try {
 			setState(2618);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,298,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -14762,12 +14895,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_assignment; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitAssignment(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitAssignment(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final AssignmentContext assignment() throws RecognitionException {
 		AssignmentContext _localctx = new AssignmentContext(_ctx, getState());
 		enterRule(_localctx, 426, RULE_assignment);
@@ -14808,18 +14942,18 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_leftHandSide; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitLeftHandSide(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitLeftHandSide(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final LeftHandSideContext leftHandSide() throws RecognitionException {
 		LeftHandSideContext _localctx = new LeftHandSideContext(_ctx, getState());
 		enterRule(_localctx, 428, RULE_leftHandSide);
 		try {
 			setState(2627);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,299,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -14861,12 +14995,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_assignmentOperator; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitAssignmentOperator(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitAssignmentOperator(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final AssignmentOperatorContext assignmentOperator() throws RecognitionException {
 		AssignmentOperatorContext _localctx = new AssignmentOperatorContext(_ctx, getState());
 		enterRule(_localctx, 430, RULE_assignmentOperator);
@@ -14909,18 +15044,18 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_conditionalExpression; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitConditionalExpression(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitConditionalExpression(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ConditionalExpressionContext conditionalExpression() throws RecognitionException {
 		ConditionalExpressionContext _localctx = new ConditionalExpressionContext(_ctx, getState());
 		enterRule(_localctx, 432, RULE_conditionalExpression);
 		try {
 			setState(2638);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,300,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -14969,12 +15104,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_conditionalOrExpression; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitConditionalOrExpression(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitConditionalOrExpression(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ConditionalOrExpressionContext conditionalOrExpression() throws RecognitionException {
 		return conditionalOrExpression(0);
 	}
@@ -15044,12 +15180,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_conditionalAndExpression; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitConditionalAndExpression(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitConditionalAndExpression(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ConditionalAndExpressionContext conditionalAndExpression() throws RecognitionException {
 		return conditionalAndExpression(0);
 	}
@@ -15119,12 +15256,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_inclusiveOrExpression; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitInclusiveOrExpression(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitInclusiveOrExpression(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final InclusiveOrExpressionContext inclusiveOrExpression() throws RecognitionException {
 		return inclusiveOrExpression(0);
 	}
@@ -15194,12 +15332,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_exclusiveOrExpression; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitExclusiveOrExpression(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitExclusiveOrExpression(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ExclusiveOrExpressionContext exclusiveOrExpression() throws RecognitionException {
 		return exclusiveOrExpression(0);
 	}
@@ -15269,12 +15408,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_andExpression; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitAndExpression(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitAndExpression(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final AndExpressionContext andExpression() throws RecognitionException {
 		return andExpression(0);
 	}
@@ -15344,12 +15484,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_equalityExpression; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitEqualityExpression(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitEqualityExpression(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final EqualityExpressionContext equalityExpression() throws RecognitionException {
 		return equalityExpression(0);
 	}
@@ -15379,7 +15520,6 @@ public class Java8Parser extends Parser {
 					_prevctx = _localctx;
 					{
 					setState(2704);
-					_errHandler.sync(this);
 					switch ( getInterpreter().adaptivePredict(_input,306,_ctx) ) {
 					case 1:
 						{
@@ -15440,12 +15580,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_relationalExpression; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitRelationalExpression(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitRelationalExpression(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final RelationalExpressionContext relationalExpression() throws RecognitionException {
 		return relationalExpression(0);
 	}
@@ -15475,7 +15616,6 @@ public class Java8Parser extends Parser {
 					_prevctx = _localctx;
 					{
 					setState(2727);
-					_errHandler.sync(this);
 					switch ( getInterpreter().adaptivePredict(_input,308,_ctx) ) {
 					case 1:
 						{
@@ -15569,12 +15709,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_shiftExpression; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitShiftExpression(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitShiftExpression(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final ShiftExpressionContext shiftExpression() throws RecognitionException {
 		return shiftExpression(0);
 	}
@@ -15604,7 +15745,6 @@ public class Java8Parser extends Parser {
 					_prevctx = _localctx;
 					{
 					setState(2748);
-					_errHandler.sync(this);
 					switch ( getInterpreter().adaptivePredict(_input,310,_ctx) ) {
 					case 1:
 						{
@@ -15682,12 +15822,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_additiveExpression; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitAdditiveExpression(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitAdditiveExpression(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final AdditiveExpressionContext additiveExpression() throws RecognitionException {
 		return additiveExpression(0);
 	}
@@ -15717,7 +15858,6 @@ public class Java8Parser extends Parser {
 					_prevctx = _localctx;
 					{
 					setState(2762);
-					_errHandler.sync(this);
 					switch ( getInterpreter().adaptivePredict(_input,312,_ctx) ) {
 					case 1:
 						{
@@ -15775,12 +15915,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_multiplicativeExpression; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitMultiplicativeExpression(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitMultiplicativeExpression(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final MultiplicativeExpressionContext multiplicativeExpression() throws RecognitionException {
 		return multiplicativeExpression(0);
 	}
@@ -15810,7 +15951,6 @@ public class Java8Parser extends Parser {
 					_prevctx = _localctx;
 					{
 					setState(2779);
-					_errHandler.sync(this);
 					switch ( getInterpreter().adaptivePredict(_input,314,_ctx) ) {
 					case 1:
 						{
@@ -15886,12 +16026,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_unaryExpression; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitUnaryExpression(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitUnaryExpression(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final UnaryExpressionContext unaryExpression() throws RecognitionException {
 		UnaryExpressionContext _localctx = new UnaryExpressionContext(_ctx, getState());
 		enterRule(_localctx, 454, RULE_unaryExpression);
@@ -15983,12 +16124,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_preIncrementExpression; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitPreIncrementExpression(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitPreIncrementExpression(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final PreIncrementExpressionContext preIncrementExpression() throws RecognitionException {
 		PreIncrementExpressionContext _localctx = new PreIncrementExpressionContext(_ctx, getState());
 		enterRule(_localctx, 456, RULE_preIncrementExpression);
@@ -16021,12 +16163,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_preDecrementExpression; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitPreDecrementExpression(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitPreDecrementExpression(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final PreDecrementExpressionContext preDecrementExpression() throws RecognitionException {
 		PreDecrementExpressionContext _localctx = new PreDecrementExpressionContext(_ctx, getState());
 		enterRule(_localctx, 458, RULE_preDecrementExpression);
@@ -16065,18 +16208,18 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_unaryExpressionNotPlusMinus; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitUnaryExpressionNotPlusMinus(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitUnaryExpressionNotPlusMinus(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final UnaryExpressionNotPlusMinusContext unaryExpressionNotPlusMinus() throws RecognitionException {
 		UnaryExpressionNotPlusMinusContext _localctx = new UnaryExpressionNotPlusMinusContext(_ctx, getState());
 		enterRule(_localctx, 460, RULE_unaryExpressionNotPlusMinus);
 		try {
 			setState(2805);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,317,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -16130,13 +16273,13 @@ public class Java8Parser extends Parser {
 		public ExpressionNameContext expressionName() {
 			return getRuleContext(ExpressionNameContext.class,0);
 		}
-		public List<PostIncrementExpression_lf_postfixExpressionContext> postIncrementExpression_lf_postfixExpression() {
+		public List<? extends PostIncrementExpression_lf_postfixExpressionContext> postIncrementExpression_lf_postfixExpression() {
 			return getRuleContexts(PostIncrementExpression_lf_postfixExpressionContext.class);
 		}
 		public PostIncrementExpression_lf_postfixExpressionContext postIncrementExpression_lf_postfixExpression(int i) {
 			return getRuleContext(PostIncrementExpression_lf_postfixExpressionContext.class,i);
 		}
-		public List<PostDecrementExpression_lf_postfixExpressionContext> postDecrementExpression_lf_postfixExpression() {
+		public List<? extends PostDecrementExpression_lf_postfixExpressionContext> postDecrementExpression_lf_postfixExpression() {
 			return getRuleContexts(PostDecrementExpression_lf_postfixExpressionContext.class);
 		}
 		public PostDecrementExpression_lf_postfixExpressionContext postDecrementExpression_lf_postfixExpression(int i) {
@@ -16147,12 +16290,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_postfixExpression; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitPostfixExpression(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitPostfixExpression(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final PostfixExpressionContext postfixExpression() throws RecognitionException {
 		PostfixExpressionContext _localctx = new PostfixExpressionContext(_ctx, getState());
 		enterRule(_localctx, 462, RULE_postfixExpression);
@@ -16161,7 +16305,6 @@ public class Java8Parser extends Parser {
 			enterOuterAlt(_localctx, 1);
 			{
 			setState(2809);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,318,_ctx) ) {
 			case 1:
 				{
@@ -16227,12 +16370,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_postIncrementExpression; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitPostIncrementExpression(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitPostIncrementExpression(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final PostIncrementExpressionContext postIncrementExpression() throws RecognitionException {
 		PostIncrementExpressionContext _localctx = new PostIncrementExpressionContext(_ctx, getState());
 		enterRule(_localctx, 464, RULE_postIncrementExpression);
@@ -16262,12 +16406,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_postIncrementExpression_lf_postfixExpression; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitPostIncrementExpression_lf_postfixExpression(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitPostIncrementExpression_lf_postfixExpression(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final PostIncrementExpression_lf_postfixExpressionContext postIncrementExpression_lf_postfixExpression() throws RecognitionException {
 		PostIncrementExpression_lf_postfixExpressionContext _localctx = new PostIncrementExpression_lf_postfixExpressionContext(_ctx, getState());
 		enterRule(_localctx, 466, RULE_postIncrementExpression_lf_postfixExpression);
@@ -16298,12 +16443,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_postDecrementExpression; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitPostDecrementExpression(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitPostDecrementExpression(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final PostDecrementExpressionContext postDecrementExpression() throws RecognitionException {
 		PostDecrementExpressionContext _localctx = new PostDecrementExpressionContext(_ctx, getState());
 		enterRule(_localctx, 468, RULE_postDecrementExpression);
@@ -16333,12 +16479,13 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_postDecrementExpression_lf_postfixExpression; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitPostDecrementExpression_lf_postfixExpression(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitPostDecrementExpression_lf_postfixExpression(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final PostDecrementExpression_lf_postfixExpressionContext postDecrementExpression_lf_postfixExpression() throws RecognitionException {
 		PostDecrementExpression_lf_postfixExpressionContext _localctx = new PostDecrementExpression_lf_postfixExpressionContext(_ctx, getState());
 		enterRule(_localctx, 470, RULE_postDecrementExpression_lf_postfixExpression);
@@ -16373,7 +16520,7 @@ public class Java8Parser extends Parser {
 		public UnaryExpressionNotPlusMinusContext unaryExpressionNotPlusMinus() {
 			return getRuleContext(UnaryExpressionNotPlusMinusContext.class,0);
 		}
-		public List<AdditionalBoundContext> additionalBound() {
+		public List<? extends AdditionalBoundContext> additionalBound() {
 			return getRuleContexts(AdditionalBoundContext.class);
 		}
 		public AdditionalBoundContext additionalBound(int i) {
@@ -16387,19 +16534,19 @@ public class Java8Parser extends Parser {
 		}
 		@Override public int getRuleIndex() { return RULE_castExpression; }
 		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof Java8Visitor ) return ((Java8Visitor<? extends T>)visitor).visitCastExpression(this);
+		public <Result> Result accept(ParseTreeVisitor<? extends Result> visitor) {
+			if ( visitor instanceof Java8Visitor<?> ) return ((Java8Visitor<? extends Result>)visitor).visitCastExpression(this);
 			else return visitor.visitChildren(this);
 		}
 	}
 
+	@RuleVersion(0)
 	public final CastExpressionContext castExpression() throws RecognitionException {
 		CastExpressionContext _localctx = new CastExpressionContext(_ctx, getState());
 		enterRule(_localctx, 472, RULE_castExpression);
 		int _la;
 		try {
 			setState(2855);
-			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,323,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
@@ -16626,7 +16773,7 @@ public class Java8Parser extends Parser {
 
 	private static final int _serializedATNSegments = 2;
 	private static final String _serializedATNSegment0 =
-		"\3\u0430\ud6d1\u8206\uad2d\u4417\uaef1\u8d80\uaadd\3m\u0b2c\4\2\t\2\4"+
+		"\3\uaf6f\u8320\u479d\ub75c\u4880\u1605\u191c\uab37\3m\u0b2c\4\2\t\2\4"+
 		"\3\t\3\4\4\t\4\4\5\t\5\4\6\t\6\4\7\t\7\4\b\t\b\4\t\t\t\4\n\t\n\4\13\t"+
 		"\13\4\f\t\f\4\r\t\r\4\16\t\16\4\17\t\17\4\20\t\20\4\21\t\21\4\22\t\22"+
 		"\4\23\t\23\4\24\t\24\4\25\t\25\4\26\t\26\4\27\t\27\4\30\t\30\4\31\t\31"+
@@ -16909,115 +17056,122 @@ public class Java8Parser extends Parser {
 		"\3\u00ee\3\u00ee\3\u00ee\7\u00ee\u0b17\n\u00ee\f\u00ee\16\u00ee\u0b1a"+
 		"\13\u00ee\3\u00ee\3\u00ee\3\u00ee\3\u00ee\3\u00ee\3\u00ee\7\u00ee\u0b22"+
 		"\n\u00ee\f\u00ee\16\u00ee\u0b25\13\u00ee\3\u00ee\3\u00ee\3\u00ee\5\u00ee"+
-		"\u0b2a\n\u00ee\3\u00ee\2\17\66:@\u01b4\u01b6\u01b8\u01ba\u01bc\u01be\u01c0"+
-		"\u01c2\u01c4\u01c6\u00ef\2\4\6\b\n\f\16\20\22\24\26\30\32\34\36 \"$&("+
-		"*,.\60\62\64\668:<>@BDFHJLNPRTVXZ\\^`bdfhjlnprtvxz|~\u0080\u0082\u0084"+
-		"\u0086\u0088\u008a\u008c\u008e\u0090\u0092\u0094\u0096\u0098\u009a\u009c"+
-		"\u009e\u00a0\u00a2\u00a4\u00a6\u00a8\u00aa\u00ac\u00ae\u00b0\u00b2\u00b4"+
-		"\u00b6\u00b8\u00ba\u00bc\u00be\u00c0\u00c2\u00c4\u00c6\u00c8\u00ca\u00cc"+
-		"\u00ce\u00d0\u00d2\u00d4\u00d6\u00d8\u00da\u00dc\u00de\u00e0\u00e2\u00e4"+
-		"\u00e6\u00e8\u00ea\u00ec\u00ee\u00f0\u00f2\u00f4\u00f6\u00f8\u00fa\u00fc"+
-		"\u00fe\u0100\u0102\u0104\u0106\u0108\u010a\u010c\u010e\u0110\u0112\u0114"+
-		"\u0116\u0118\u011a\u011c\u011e\u0120\u0122\u0124\u0126\u0128\u012a\u012c"+
-		"\u012e\u0130\u0132\u0134\u0136\u0138\u013a\u013c\u013e\u0140\u0142\u0144"+
-		"\u0146\u0148\u014a\u014c\u014e\u0150\u0152\u0154\u0156\u0158\u015a\u015c"+
-		"\u015e\u0160\u0162\u0164\u0166\u0168\u016a\u016c\u016e\u0170\u0172\u0174"+
-		"\u0176\u0178\u017a\u017c\u017e\u0180\u0182\u0184\u0186\u0188\u018a\u018c"+
-		"\u018e\u0190\u0192\u0194\u0196\u0198\u019a\u019c\u019e\u01a0\u01a2\u01a4"+
-		"\u01a6\u01a8\u01aa\u01ac\u01ae\u01b0\u01b2\u01b4\u01b6\u01b8\u01ba\u01bc"+
-		"\u01be\u01c0\u01c2\u01c4\u01c6\u01c8\u01ca\u01cc\u01ce\u01d0\u01d2\u01d4"+
-		"\u01d6\u01d8\u01da\2\6\3\2\65:\7\2\7\7\n\n\35\35\37\37\'\'\4\2\20\20\26"+
-		"\26\4\2DD]g\u0c1d\2\u01dc\3\2\2\2\4\u01e0\3\2\2\2\6\u01f0\3\2\2\2\b\u01f4"+
-		"\3\2\2\2\n\u01f6\3\2\2\2\f\u01f8\3\2\2\2\16\u01fd\3\2\2\2\20\u0201\3\2"+
-		"\2\2\22\u0220\3\2\2\2\24\u0222\3\2\2\2\26\u0230\3\2\2\2\30\u0237\3\2\2"+
-		"\2\32\u0239\3\2\2\2\34\u023b\3\2\2\2\36\u0240\3\2\2\2 \u024e\3\2\2\2\""+
-		"\u0253\3\2\2\2$\u0268\3\2\2\2&\u026f\3\2\2\2(\u027b\3\2\2\2*\u027d\3\2"+
-		"\2\2,\u0280\3\2\2\2.\u0284\3\2\2\2\60\u028e\3\2\2\2\62\u0293\3\2\2\2\64"+
-		"\u029e\3\2\2\2\66\u02a0\3\2\2\28\u02b0\3\2\2\2:\u02b2\3\2\2\2<\u02c2\3"+
-		"\2\2\2>\u02c4\3\2\2\2@\u02c6\3\2\2\2B\u02d2\3\2\2\2D\u02e5\3\2\2\2F\u02f3"+
-		"\3\2\2\2H\u02f9\3\2\2\2J\u02fb\3\2\2\2L\u02ff\3\2\2\2N\u0305\3\2\2\2P"+
-		"\u030c\3\2\2\2R\u0316\3\2\2\2T\u031a\3\2\2\2V\u031f\3\2\2\2X\u0337\3\2"+
-		"\2\2Z\u0339\3\2\2\2\\\u033d\3\2\2\2^\u0345\3\2\2\2`\u0348\3\2\2\2b\u034b"+
-		"\3\2\2\2d\u0353\3\2\2\2f\u0360\3\2\2\2h\u0367\3\2\2\2j\u036c\3\2\2\2l"+
-		"\u037b\3\2\2\2n\u037d\3\2\2\2p\u0385\3\2\2\2r\u038a\3\2\2\2t\u0390\3\2"+
-		"\2\2v\u0394\3\2\2\2x\u0398\3\2\2\2z\u039d\3\2\2\2|\u03a1\3\2\2\2~\u03ba"+
-		"\3\2\2\2\u0080\u03bc\3\2\2\2\u0082\u03c7\3\2\2\2\u0084\u03cb\3\2\2\2\u0086"+
-		"\u03cd\3\2\2\2\u0088\u03cf\3\2\2\2\u008a\u03d1\3\2\2\2\u008c\u03dc\3\2"+
-		"\2\2\u008e\u03e1\3\2\2\2\u0090\u03f1\3\2\2\2\u0092\u0404\3\2\2\2\u0094"+
-		"\u0408\3\2\2\2\u0096\u040a\3\2\2\2\u0098\u0418\3\2\2\2\u009a\u042a\3\2"+
-		"\2\2\u009c\u042f\3\2\2\2\u009e\u0437\3\2\2\2\u00a0\u044a\3\2\2\2\u00a2"+
-		"\u044f\3\2\2\2\u00a4\u0459\3\2\2\2\u00a6\u045c\3\2\2\2\u00a8\u0466\3\2"+
-		"\2\2\u00aa\u046a\3\2\2\2\u00ac\u046c\3\2\2\2\u00ae\u046e\3\2\2\2\u00b0"+
-		"\u0474\3\2\2\2\u00b2\u0481\3\2\2\2\u00b4\u0484\3\2\2\2\u00b6\u048d\3\2"+
-		"\2\2\u00b8\u048f\3\2\2\2\u00ba\u04c6\3\2\2\2\u00bc\u04cb\3\2\2\2\u00be"+
-		"\u04d5\3\2\2\2\u00c0\u04e1\3\2\2\2\u00c2\u04ec\3\2\2\2\u00c4\u04fa\3\2"+
-		"\2\2\u00c6\u04fc\3\2\2\2\u00c8\u0505\3\2\2\2\u00ca\u050a\3\2\2\2\u00cc"+
-		"\u051e\3\2\2\2\u00ce\u0520\3\2\2\2\u00d0\u0523\3\2\2\2\u00d2\u0531\3\2"+
-		"\2\2\u00d4\u0536\3\2\2\2\u00d6\u0541\3\2\2\2\u00d8\u0546\3\2\2\2\u00da"+
-		"\u0552\3\2\2\2\u00dc\u0557\3\2\2\2\u00de\u055f\3\2\2\2\u00e0\u056d\3\2"+
-		"\2\2\u00e2\u0572\3\2\2\2\u00e4\u0584\3\2\2\2\u00e6\u0586\3\2\2\2\u00e8"+
-		"\u058c\3\2\2\2\u00ea\u058e\3\2\2\2\u00ec\u0596\3\2\2\2\u00ee\u059e\3\2"+
-		"\2\2\u00f0\u05a5\3\2\2\2\u00f2\u05a7\3\2\2\2\u00f4\u05b0\3\2\2\2\u00f6"+
-		"\u05b8\3\2\2\2\u00f8\u05bb\3\2\2\2\u00fa\u05c1\3\2\2\2\u00fc\u05ca\3\2"+
-		"\2\2\u00fe\u05d2\3\2\2\2\u0100\u05d8\3\2\2\2\u0102\u05e2\3\2\2\2\u0104"+
-		"\u05e4\3\2\2\2\u0106\u05ea\3\2\2\2\u0108\u05f6\3\2\2\2\u010a\u05fd\3\2"+
-		"\2\2\u010c\u060b\3\2\2\2\u010e\u060d\3\2\2\2\u0110\u060f\3\2\2\2\u0112"+
-		"\u0613\3\2\2\2\u0114\u0617\3\2\2\2\u0116\u0621\3\2\2\2\u0118\u0623\3\2"+
-		"\2\2\u011a\u0629\3\2\2\2\u011c\u0631\3\2\2\2\u011e\u0643\3\2\2\2\u0120"+
-		"\u0645\3\2\2\2\u0122\u064b\3\2\2\2\u0124\u065a\3\2\2\2\u0126\u065d\3\2"+
-		"\2\2\u0128\u066e\3\2\2\2\u012a\u0670\3\2\2\2\u012c\u0672\3\2\2\2\u012e"+
-		"\u0678\3\2\2\2\u0130\u067e\3\2\2\2\u0132\u0688\3\2\2\2\u0134\u068c\3\2"+
-		"\2\2\u0136\u068e\3\2\2\2\u0138\u069e\3\2\2\2\u013a\u06b0\3\2\2\2\u013c"+
-		"\u06b2\3\2\2\2\u013e\u06b4\3\2\2\2\u0140\u06bc\3\2\2\2\u0142\u06cb\3\2"+
-		"\2\2\u0144\u06da\3\2\2\2\u0146\u06e0\3\2\2\2\u0148\u06e6\3\2\2\2\u014a"+
-		"\u06ec\3\2\2\2\u014c\u06f0\3\2\2\2\u014e\u0702\3\2\2\2\u0150\u0704\3\2"+
-		"\2\2\u0152\u070b\3\2\2\2\u0154\u0714\3\2\2\2\u0156\u071a\3\2\2\2\u0158"+
-		"\u0722\3\2\2\2\u015a\u0725\3\2\2\2\u015c\u072e\3\2\2\2\u015e\u0735\3\2"+
-		"\2\2\u0160\u0740\3\2\2\2\u0162\u074a\3\2\2\2\u0164\u076f\3\2\2\2\u0166"+
-		"\u0771\3\2\2\2\u0168\u078f\3\2\2\2\u016a\u0796\3\2\2\2\u016c\u0798\3\2"+
-		"\2\2\u016e\u079e\3\2\2\2\u0170\u07c8\3\2\2\2\u0172\u07ca\3\2\2\2\u0174"+
-		"\u07f3\3\2\2\2\u0176\u0848\3\2\2\2\u0178\u084a\3\2\2\2\u017a\u089c\3\2"+
-		"\2\2\u017c\u08a1\3\2\2\2\u017e\u08b0\3\2\2\2\u0180\u08b2\3\2\2\2\u0182"+
-		"\u08be\3\2\2\2\u0184\u08ca\3\2\2\2\u0186\u08d6\3\2\2\2\u0188\u08ef\3\2"+
-		"\2\2\u018a\u093f\3\2\2\2\u018c\u0941\3\2\2\2\u018e\u0984\3\2\2\2\u0190"+
-		"\u0986\3\2\2\2\u0192\u09bd\3\2\2\2\u0194\u09bf\3\2\2\2\u0196\u09ed\3\2"+
-		"\2\2\u0198\u0a05\3\2\2\2\u019a\u0a07\3\2\2\2\u019c\u0a11\3\2\2\2\u019e"+
-		"\u0a18\3\2\2\2\u01a0\u0a1c\3\2\2\2\u01a2\u0a1e\3\2\2\2\u01a4\u0a2c\3\2"+
-		"\2\2\u01a6\u0a2e\3\2\2\2\u01a8\u0a38\3\2\2\2\u01aa\u0a3c\3\2\2\2\u01ac"+
-		"\u0a3e\3\2\2\2\u01ae\u0a45\3\2\2\2\u01b0\u0a47\3\2\2\2\u01b2\u0a50\3\2"+
-		"\2\2\u01b4\u0a52\3\2\2\2\u01b6\u0a5d\3\2\2\2\u01b8\u0a68\3\2\2\2\u01ba"+
-		"\u0a73\3\2\2\2\u01bc\u0a7e\3\2\2\2\u01be\u0a89\3\2\2\2\u01c0\u0a97\3\2"+
-		"\2\2\u01c2\u0aae\3\2\2\2\u01c4\u0ac3\3\2\2\2\u01c6\u0ad1\3\2\2\2\u01c8"+
-		"\u0ae9\3\2\2\2\u01ca\u0aeb\3\2\2\2\u01cc\u0aee\3\2\2\2\u01ce\u0af7\3\2"+
-		"\2\2\u01d0\u0afb\3\2\2\2\u01d2\u0b04\3\2\2\2\u01d4\u0b07\3\2\2\2\u01d6"+
-		"\u0b09\3\2\2\2\u01d8\u0b0c\3\2\2\2\u01da\u0b29\3\2\2\2\u01dc\u01dd\t\2"+
-		"\2\2\u01dd\3\3\2\2\2\u01de\u01e1\5\6\4\2\u01df\u01e1\5\16\b\2\u01e0\u01de"+
-		"\3\2\2\2\u01e0\u01df\3\2\2\2\u01e1\5\3\2\2\2\u01e2\u01e4\5\u00e8u\2\u01e3"+
-		"\u01e2\3\2\2\2\u01e4\u01e7\3\2\2\2\u01e5\u01e3\3\2\2\2\u01e5\u01e6\3\2"+
-		"\2\2\u01e6\u01e8\3\2\2\2\u01e7\u01e5\3\2\2\2\u01e8\u01f1\5\b\5\2\u01e9"+
-		"\u01eb\5\u00e8u\2\u01ea\u01e9\3\2\2\2\u01eb\u01ee\3\2\2\2\u01ec\u01ea"+
-		"\3\2\2\2\u01ec\u01ed\3\2\2\2\u01ed\u01ef\3\2\2\2\u01ee\u01ec\3\2\2\2\u01ef"+
-		"\u01f1\7\5\2\2\u01f0\u01e5\3\2\2\2\u01f0\u01ec\3\2\2\2\u01f1\7\3\2\2\2"+
-		"\u01f2\u01f5\5\n\6\2\u01f3\u01f5\5\f\7\2\u01f4\u01f2\3\2\2\2\u01f4\u01f3"+
-		"\3\2\2\2\u01f5\t\3\2\2\2\u01f6\u01f7\t\3\2\2\u01f7\13\3\2\2\2\u01f8\u01f9"+
-		"\t\4\2\2\u01f9\r\3\2\2\2\u01fa\u01fe\5\20\t\2\u01fb\u01fe\5\36\20\2\u01fc"+
-		"\u01fe\5 \21\2\u01fd\u01fa\3\2\2\2\u01fd\u01fb\3\2\2\2\u01fd\u01fc\3\2"+
-		"\2\2\u01fe\17\3\2\2\2\u01ff\u0202\5\26\f\2\u0200\u0202\5\34\17\2\u0201"+
-		"\u01ff\3\2\2\2\u0201\u0200\3\2\2\2\u0202\u0207\3\2\2\2\u0203\u0206\5\24"+
-		"\13\2\u0204\u0206\5\32\16\2\u0205\u0203\3\2\2\2\u0205\u0204\3\2\2\2\u0206"+
-		"\u0209\3\2\2\2\u0207\u0205\3\2\2\2\u0207\u0208\3\2\2\2\u0208\21\3\2\2"+
-		"\2\u0209\u0207\3\2\2\2\u020a\u020c\5\u00e8u\2\u020b\u020a\3\2\2\2\u020c"+
-		"\u020f\3\2\2\2\u020d\u020b\3\2\2\2\u020d\u020e\3\2\2\2\u020e\u0210\3\2"+
-		"\2\2\u020f\u020d\3\2\2\2\u0210\u0212\7h\2\2\u0211\u0213\5,\27\2\u0212"+
-		"\u0211\3\2\2\2\u0212\u0213\3\2\2\2\u0213\u0221\3\2\2\2\u0214\u0215\5\20"+
-		"\t\2\u0215\u0219\7C\2\2\u0216\u0218\5\u00e8u\2\u0217\u0216\3\2\2\2\u0218"+
-		"\u021b\3\2\2\2\u0219\u0217\3\2\2\2\u0219\u021a\3\2\2\2\u021a\u021c\3\2"+
-		"\2\2\u021b\u0219\3\2\2\2\u021c\u021e\7h\2\2\u021d\u021f\5,\27\2\u021e"+
-		"\u021d\3\2\2\2\u021e\u021f\3\2\2\2\u021f\u0221\3\2\2\2\u0220\u020d\3\2"+
-		"\2\2\u0220\u0214\3\2\2\2\u0221\23\3\2\2\2\u0222\u0226\7C\2\2\u0223\u0225"+
-		"\5\u00e8u\2\u0224\u0223\3\2\2\2\u0225\u0228\3\2\2\2\u0226\u0224\3\2\2"+
-		"\2\u0226\u0227\3\2\2\2\u0227\u0229\3\2\2\2\u0228\u0226\3\2\2\2\u0229\u022b"+
-		"\7h\2\2\u022a\u022c\5,\27\2\u022b\u022a\3\2\2\2\u022b\u022c\3\2\2\2\u022c"+
+		"\u0b2a\n\u00ee\3\u00ee\2\2\17\66:@\u01b4\u01b6\u01b8\u01ba\u01bc\u01be"+
+		"\u01c0\u01c2\u01c4\u01c6\u00ef\2\2\4\2\6\2\b\2\n\2\f\2\16\2\20\2\22\2"+
+		"\24\2\26\2\30\2\32\2\34\2\36\2 \2\"\2$\2&\2(\2*\2,\2.\2\60\2\62\2\64\2"+
+		"\66\28\2:\2<\2>\2@\2B\2D\2F\2H\2J\2L\2N\2P\2R\2T\2V\2X\2Z\2\\\2^\2`\2"+
+		"b\2d\2f\2h\2j\2l\2n\2p\2r\2t\2v\2x\2z\2|\2~\2\u0080\2\u0082\2\u0084\2"+
+		"\u0086\2\u0088\2\u008a\2\u008c\2\u008e\2\u0090\2\u0092\2\u0094\2\u0096"+
+		"\2\u0098\2\u009a\2\u009c\2\u009e\2\u00a0\2\u00a2\2\u00a4\2\u00a6\2\u00a8"+
+		"\2\u00aa\2\u00ac\2\u00ae\2\u00b0\2\u00b2\2\u00b4\2\u00b6\2\u00b8\2\u00ba"+
+		"\2\u00bc\2\u00be\2\u00c0\2\u00c2\2\u00c4\2\u00c6\2\u00c8\2\u00ca\2\u00cc"+
+		"\2\u00ce\2\u00d0\2\u00d2\2\u00d4\2\u00d6\2\u00d8\2\u00da\2\u00dc\2\u00de"+
+		"\2\u00e0\2\u00e2\2\u00e4\2\u00e6\2\u00e8\2\u00ea\2\u00ec\2\u00ee\2\u00f0"+
+		"\2\u00f2\2\u00f4\2\u00f6\2\u00f8\2\u00fa\2\u00fc\2\u00fe\2\u0100\2\u0102"+
+		"\2\u0104\2\u0106\2\u0108\2\u010a\2\u010c\2\u010e\2\u0110\2\u0112\2\u0114"+
+		"\2\u0116\2\u0118\2\u011a\2\u011c\2\u011e\2\u0120\2\u0122\2\u0124\2\u0126"+
+		"\2\u0128\2\u012a\2\u012c\2\u012e\2\u0130\2\u0132\2\u0134\2\u0136\2\u0138"+
+		"\2\u013a\2\u013c\2\u013e\2\u0140\2\u0142\2\u0144\2\u0146\2\u0148\2\u014a"+
+		"\2\u014c\2\u014e\2\u0150\2\u0152\2\u0154\2\u0156\2\u0158\2\u015a\2\u015c"+
+		"\2\u015e\2\u0160\2\u0162\2\u0164\2\u0166\2\u0168\2\u016a\2\u016c\2\u016e"+
+		"\2\u0170\2\u0172\2\u0174\2\u0176\2\u0178\2\u017a\2\u017c\2\u017e\2\u0180"+
+		"\2\u0182\2\u0184\2\u0186\2\u0188\2\u018a\2\u018c\2\u018e\2\u0190\2\u0192"+
+		"\2\u0194\2\u0196\2\u0198\2\u019a\2\u019c\2\u019e\2\u01a0\2\u01a2\2\u01a4"+
+		"\2\u01a6\2\u01a8\2\u01aa\2\u01ac\2\u01ae\2\u01b0\2\u01b2\2\u01b4\2\u01b6"+
+		"\2\u01b8\2\u01ba\2\u01bc\2\u01be\2\u01c0\2\u01c2\2\u01c4\2\u01c6\2\u01c8"+
+		"\2\u01ca\2\u01cc\2\u01ce\2\u01d0\2\u01d2\2\u01d4\2\u01d6\2\u01d8\2\u01da"+
+		"\2\2\6\3\2\65:\7\2\7\7\n\n\35\35\37\37\'\'\4\2\20\20\26\26\4\2DD]g\u0c1d"+
+		"\2\u01dc\3\2\2\2\4\u01e0\3\2\2\2\6\u01f0\3\2\2\2\b\u01f4\3\2\2\2\n\u01f6"+
+		"\3\2\2\2\f\u01f8\3\2\2\2\16\u01fd\3\2\2\2\20\u0201\3\2\2\2\22\u0220\3"+
+		"\2\2\2\24\u0222\3\2\2\2\26\u0230\3\2\2\2\30\u0237\3\2\2\2\32\u0239\3\2"+
+		"\2\2\34\u023b\3\2\2\2\36\u0240\3\2\2\2 \u024e\3\2\2\2\"\u0253\3\2\2\2"+
+		"$\u0268\3\2\2\2&\u026f\3\2\2\2(\u027b\3\2\2\2*\u027d\3\2\2\2,\u0280\3"+
+		"\2\2\2.\u0284\3\2\2\2\60\u028e\3\2\2\2\62\u0293\3\2\2\2\64\u029e\3\2\2"+
+		"\2\66\u02a0\3\2\2\28\u02b0\3\2\2\2:\u02b2\3\2\2\2<\u02c2\3\2\2\2>\u02c4"+
+		"\3\2\2\2@\u02c6\3\2\2\2B\u02d2\3\2\2\2D\u02e5\3\2\2\2F\u02f3\3\2\2\2H"+
+		"\u02f9\3\2\2\2J\u02fb\3\2\2\2L\u02ff\3\2\2\2N\u0305\3\2\2\2P\u030c\3\2"+
+		"\2\2R\u0316\3\2\2\2T\u031a\3\2\2\2V\u031f\3\2\2\2X\u0337\3\2\2\2Z\u0339"+
+		"\3\2\2\2\\\u033d\3\2\2\2^\u0345\3\2\2\2`\u0348\3\2\2\2b\u034b\3\2\2\2"+
+		"d\u0353\3\2\2\2f\u0360\3\2\2\2h\u0367\3\2\2\2j\u036c\3\2\2\2l\u037b\3"+
+		"\2\2\2n\u037d\3\2\2\2p\u0385\3\2\2\2r\u038a\3\2\2\2t\u0390\3\2\2\2v\u0394"+
+		"\3\2\2\2x\u0398\3\2\2\2z\u039d\3\2\2\2|\u03a1\3\2\2\2~\u03ba\3\2\2\2\u0080"+
+		"\u03bc\3\2\2\2\u0082\u03c7\3\2\2\2\u0084\u03cb\3\2\2\2\u0086\u03cd\3\2"+
+		"\2\2\u0088\u03cf\3\2\2\2\u008a\u03d1\3\2\2\2\u008c\u03dc\3\2\2\2\u008e"+
+		"\u03e1\3\2\2\2\u0090\u03f1\3\2\2\2\u0092\u0404\3\2\2\2\u0094\u0408\3\2"+
+		"\2\2\u0096\u040a\3\2\2\2\u0098\u0418\3\2\2\2\u009a\u042a\3\2\2\2\u009c"+
+		"\u042f\3\2\2\2\u009e\u0437\3\2\2\2\u00a0\u044a\3\2\2\2\u00a2\u044f\3\2"+
+		"\2\2\u00a4\u0459\3\2\2\2\u00a6\u045c\3\2\2\2\u00a8\u0466\3\2\2\2\u00aa"+
+		"\u046a\3\2\2\2\u00ac\u046c\3\2\2\2\u00ae\u046e\3\2\2\2\u00b0\u0474\3\2"+
+		"\2\2\u00b2\u0481\3\2\2\2\u00b4\u0484\3\2\2\2\u00b6\u048d\3\2\2\2\u00b8"+
+		"\u048f\3\2\2\2\u00ba\u04c6\3\2\2\2\u00bc\u04cb\3\2\2\2\u00be\u04d5\3\2"+
+		"\2\2\u00c0\u04e1\3\2\2\2\u00c2\u04ec\3\2\2\2\u00c4\u04fa\3\2\2\2\u00c6"+
+		"\u04fc\3\2\2\2\u00c8\u0505\3\2\2\2\u00ca\u050a\3\2\2\2\u00cc\u051e\3\2"+
+		"\2\2\u00ce\u0520\3\2\2\2\u00d0\u0523\3\2\2\2\u00d2\u0531\3\2\2\2\u00d4"+
+		"\u0536\3\2\2\2\u00d6\u0541\3\2\2\2\u00d8\u0546\3\2\2\2\u00da\u0552\3\2"+
+		"\2\2\u00dc\u0557\3\2\2\2\u00de\u055f\3\2\2\2\u00e0\u056d\3\2\2\2\u00e2"+
+		"\u0572\3\2\2\2\u00e4\u0584\3\2\2\2\u00e6\u0586\3\2\2\2\u00e8\u058c\3\2"+
+		"\2\2\u00ea\u058e\3\2\2\2\u00ec\u0596\3\2\2\2\u00ee\u059e\3\2\2\2\u00f0"+
+		"\u05a5\3\2\2\2\u00f2\u05a7\3\2\2\2\u00f4\u05b0\3\2\2\2\u00f6\u05b8\3\2"+
+		"\2\2\u00f8\u05bb\3\2\2\2\u00fa\u05c1\3\2\2\2\u00fc\u05ca\3\2\2\2\u00fe"+
+		"\u05d2\3\2\2\2\u0100\u05d8\3\2\2\2\u0102\u05e2\3\2\2\2\u0104\u05e4\3\2"+
+		"\2\2\u0106\u05ea\3\2\2\2\u0108\u05f6\3\2\2\2\u010a\u05fd\3\2\2\2\u010c"+
+		"\u060b\3\2\2\2\u010e\u060d\3\2\2\2\u0110\u060f\3\2\2\2\u0112\u0613\3\2"+
+		"\2\2\u0114\u0617\3\2\2\2\u0116\u0621\3\2\2\2\u0118\u0623\3\2\2\2\u011a"+
+		"\u0629\3\2\2\2\u011c\u0631\3\2\2\2\u011e\u0643\3\2\2\2\u0120\u0645\3\2"+
+		"\2\2\u0122\u064b\3\2\2\2\u0124\u065a\3\2\2\2\u0126\u065d\3\2\2\2\u0128"+
+		"\u066e\3\2\2\2\u012a\u0670\3\2\2\2\u012c\u0672\3\2\2\2\u012e\u0678\3\2"+
+		"\2\2\u0130\u067e\3\2\2\2\u0132\u0688\3\2\2\2\u0134\u068c\3\2\2\2\u0136"+
+		"\u068e\3\2\2\2\u0138\u069e\3\2\2\2\u013a\u06b0\3\2\2\2\u013c\u06b2\3\2"+
+		"\2\2\u013e\u06b4\3\2\2\2\u0140\u06bc\3\2\2\2\u0142\u06cb\3\2\2\2\u0144"+
+		"\u06da\3\2\2\2\u0146\u06e0\3\2\2\2\u0148\u06e6\3\2\2\2\u014a\u06ec\3\2"+
+		"\2\2\u014c\u06f0\3\2\2\2\u014e\u0702\3\2\2\2\u0150\u0704\3\2\2\2\u0152"+
+		"\u070b\3\2\2\2\u0154\u0714\3\2\2\2\u0156\u071a\3\2\2\2\u0158\u0722\3\2"+
+		"\2\2\u015a\u0725\3\2\2\2\u015c\u072e\3\2\2\2\u015e\u0735\3\2\2\2\u0160"+
+		"\u0740\3\2\2\2\u0162\u074a\3\2\2\2\u0164\u076f\3\2\2\2\u0166\u0771\3\2"+
+		"\2\2\u0168\u078f\3\2\2\2\u016a\u0796\3\2\2\2\u016c\u0798\3\2\2\2\u016e"+
+		"\u079e\3\2\2\2\u0170\u07c8\3\2\2\2\u0172\u07ca\3\2\2\2\u0174\u07f3\3\2"+
+		"\2\2\u0176\u0848\3\2\2\2\u0178\u084a\3\2\2\2\u017a\u089c\3\2\2\2\u017c"+
+		"\u08a1\3\2\2\2\u017e\u08b0\3\2\2\2\u0180\u08b2\3\2\2\2\u0182\u08be\3\2"+
+		"\2\2\u0184\u08ca\3\2\2\2\u0186\u08d6\3\2\2\2\u0188\u08ef\3\2\2\2\u018a"+
+		"\u093f\3\2\2\2\u018c\u0941\3\2\2\2\u018e\u0984\3\2\2\2\u0190\u0986\3\2"+
+		"\2\2\u0192\u09bd\3\2\2\2\u0194\u09bf\3\2\2\2\u0196\u09ed\3\2\2\2\u0198"+
+		"\u0a05\3\2\2\2\u019a\u0a07\3\2\2\2\u019c\u0a11\3\2\2\2\u019e\u0a18\3\2"+
+		"\2\2\u01a0\u0a1c\3\2\2\2\u01a2\u0a1e\3\2\2\2\u01a4\u0a2c\3\2\2\2\u01a6"+
+		"\u0a2e\3\2\2\2\u01a8\u0a38\3\2\2\2\u01aa\u0a3c\3\2\2\2\u01ac\u0a3e\3\2"+
+		"\2\2\u01ae\u0a45\3\2\2\2\u01b0\u0a47\3\2\2\2\u01b2\u0a50\3\2\2\2\u01b4"+
+		"\u0a52\3\2\2\2\u01b6\u0a5d\3\2\2\2\u01b8\u0a68\3\2\2\2\u01ba\u0a73\3\2"+
+		"\2\2\u01bc\u0a7e\3\2\2\2\u01be\u0a89\3\2\2\2\u01c0\u0a97\3\2\2\2\u01c2"+
+		"\u0aae\3\2\2\2\u01c4\u0ac3\3\2\2\2\u01c6\u0ad1\3\2\2\2\u01c8\u0ae9\3\2"+
+		"\2\2\u01ca\u0aeb\3\2\2\2\u01cc\u0aee\3\2\2\2\u01ce\u0af7\3\2\2\2\u01d0"+
+		"\u0afb\3\2\2\2\u01d2\u0b04\3\2\2\2\u01d4\u0b07\3\2\2\2\u01d6\u0b09\3\2"+
+		"\2\2\u01d8\u0b0c\3\2\2\2\u01da\u0b29\3\2\2\2\u01dc\u01dd\t\2\2\2\u01dd"+
+		"\3\3\2\2\2\u01de\u01e1\5\6\4\2\u01df\u01e1\5\16\b\2\u01e0\u01de\3\2\2"+
+		"\2\u01e0\u01df\3\2\2\2\u01e1\5\3\2\2\2\u01e2\u01e4\5\u00e8u\2\u01e3\u01e2"+
+		"\3\2\2\2\u01e4\u01e7\3\2\2\2\u01e5\u01e3\3\2\2\2\u01e5\u01e6\3\2\2\2\u01e6"+
+		"\u01e8\3\2\2\2\u01e7\u01e5\3\2\2\2\u01e8\u01f1\5\b\5\2\u01e9\u01eb\5\u00e8"+
+		"u\2\u01ea\u01e9\3\2\2\2\u01eb\u01ee\3\2\2\2\u01ec\u01ea\3\2\2\2\u01ec"+
+		"\u01ed\3\2\2\2\u01ed\u01ef\3\2\2\2\u01ee\u01ec\3\2\2\2\u01ef\u01f1\7\5"+
+		"\2\2\u01f0\u01e5\3\2\2\2\u01f0\u01ec\3\2\2\2\u01f1\7\3\2\2\2\u01f2\u01f5"+
+		"\5\n\6\2\u01f3\u01f5\5\f\7\2\u01f4\u01f2\3\2\2\2\u01f4\u01f3\3\2\2\2\u01f5"+
+		"\t\3\2\2\2\u01f6\u01f7\t\3\2\2\u01f7\13\3\2\2\2\u01f8\u01f9\t\4\2\2\u01f9"+
+		"\r\3\2\2\2\u01fa\u01fe\5\20\t\2\u01fb\u01fe\5\36\20\2\u01fc\u01fe\5 \21"+
+		"\2\u01fd\u01fa\3\2\2\2\u01fd\u01fb\3\2\2\2\u01fd\u01fc\3\2\2\2\u01fe\17"+
+		"\3\2\2\2\u01ff\u0202\5\26\f\2\u0200\u0202\5\34\17\2\u0201\u01ff\3\2\2"+
+		"\2\u0201\u0200\3\2\2\2\u0202\u0207\3\2\2\2\u0203\u0206\5\24\13\2\u0204"+
+		"\u0206\5\32\16\2\u0205\u0203\3\2\2\2\u0205\u0204\3\2\2\2\u0206\u0209\3"+
+		"\2\2\2\u0207\u0205\3\2\2\2\u0207\u0208\3\2\2\2\u0208\21\3\2\2\2\u0209"+
+		"\u0207\3\2\2\2\u020a\u020c\5\u00e8u\2\u020b\u020a\3\2\2\2\u020c\u020f"+
+		"\3\2\2\2\u020d\u020b\3\2\2\2\u020d\u020e\3\2\2\2\u020e\u0210\3\2\2\2\u020f"+
+		"\u020d\3\2\2\2\u0210\u0212\7h\2\2\u0211\u0213\5,\27\2\u0212\u0211\3\2"+
+		"\2\2\u0212\u0213\3\2\2\2\u0213\u0221\3\2\2\2\u0214\u0215\5\20\t\2\u0215"+
+		"\u0219\7C\2\2\u0216\u0218\5\u00e8u\2\u0217\u0216\3\2\2\2\u0218\u021b\3"+
+		"\2\2\2\u0219\u0217\3\2\2\2\u0219\u021a\3\2\2\2\u021a\u021c\3\2\2\2\u021b"+
+		"\u0219\3\2\2\2\u021c\u021e\7h\2\2\u021d\u021f\5,\27\2\u021e\u021d\3\2"+
+		"\2\2\u021e\u021f\3\2\2\2\u021f\u0221\3\2\2\2\u0220\u020d\3\2\2\2\u0220"+
+		"\u0214\3\2\2\2\u0221\23\3\2\2\2\u0222\u0226\7C\2\2\u0223\u0225\5\u00e8"+
+		"u\2\u0224\u0223\3\2\2\2\u0225\u0228\3\2\2\2\u0226\u0224\3\2\2\2\u0226"+
+		"\u0227\3\2\2\2\u0227\u0229\3\2\2\2\u0228\u0226\3\2\2\2\u0229\u022b\7h"+
+		"\2\2\u022a\u022c\5,\27\2\u022b\u022a\3\2\2\2\u022b\u022c\3\2\2\2\u022c"+
 		"\25\3\2\2\2\u022d\u022f\5\u00e8u\2\u022e\u022d\3\2\2\2\u022f\u0232\3\2"+
 		"\2\2\u0230\u022e\3\2\2\2\u0230\u0231\3\2\2\2\u0231\u0233\3\2\2\2\u0232"+
 		"\u0230\3\2\2\2\u0233\u0235\7h\2\2\u0234\u0236\5,\27\2\u0235\u0234\3\2"+
@@ -17653,165 +17807,164 @@ public class Java8Parser extends Parser {
 		"\2\2\u093f\u0926\3\2\2\2\u093f\u0931\3\2\2\2\u0940\u018b\3\2\2\2\u0941"+
 		"\u0943\7C\2\2\u0942\u0944\5,\27\2\u0943\u0942\3\2\2\2\u0943\u0944\3\2"+
 		"\2\2\u0944\u0945\3\2\2\2\u0945\u0946\7h\2\2\u0946\u0948\7;\2\2\u0947\u0949"+
-		"\5\u0190\u00c9\2\u0948\u0947\3\2\2\2\u0948\u0949\3\2\2\2\u0949\u094a\3"+
-		"\2\2\2\u094a\u094b\7<\2\2\u094b\u018d\3\2\2\2\u094c\u094d\5> \2\u094d"+
-		"\u094f\7;\2\2\u094e\u0950\5\u0190\u00c9\2\u094f\u094e\3\2\2\2\u094f\u0950"+
-		"\3\2\2\2\u0950\u0951\3\2\2\2\u0951\u0952\7<\2\2\u0952\u0985\3\2\2\2\u0953"+
-		"\u0954\58\35\2\u0954\u0956\7C\2\2\u0955\u0957\5,\27\2\u0956\u0955\3\2"+
-		"\2\2\u0956\u0957\3\2\2\2\u0957\u0958\3\2\2\2\u0958\u0959\7h\2\2\u0959"+
-		"\u095b\7;\2\2\u095a\u095c\5\u0190\u00c9\2\u095b\u095a\3\2\2\2\u095b\u095c"+
-		"\3\2\2\2\u095c\u095d\3\2\2\2\u095d\u095e\7<\2\2\u095e\u0985\3\2\2\2\u095f"+
-		"\u0960\5<\37\2\u0960\u0962\7C\2\2\u0961\u0963\5,\27\2\u0962\u0961\3\2"+
-		"\2\2\u0962\u0963\3\2\2\2\u0963\u0964\3\2\2\2\u0964\u0965\7h\2\2\u0965"+
-		"\u0967\7;\2\2\u0966\u0968\5\u0190\u00c9\2\u0967\u0966\3\2\2\2\u0967\u0968"+
-		"\3\2\2\2\u0968\u0969\3\2\2\2\u0969\u096a\7<\2\2\u096a\u0985\3\2\2\2\u096b"+
-		"\u096c\7*";
+		"\5\u0190\u00c9\2\u0948\u0947\3\2\2\2\u0948\u0949\3\2\2\2";
 	private static final String _serializedATNSegment1 =
-		"\2\2\u096c\u096e\7C\2\2\u096d\u096f\5,\27\2\u096e\u096d\3\2\2\2\u096e"+
-		"\u096f\3\2\2\2\u096f\u0970\3\2\2\2\u0970\u0971\7h\2\2\u0971\u0973\7;\2"+
-		"\2\u0972\u0974\5\u0190\u00c9\2\u0973\u0972\3\2\2\2\u0973\u0974\3\2\2\2"+
-		"\u0974\u0975\3\2\2\2\u0975\u0985\7<\2\2\u0976\u0977\58\35\2\u0977\u0978"+
-		"\7C\2\2\u0978\u0979\7*\2\2\u0979\u097b\7C\2\2\u097a\u097c\5,\27\2\u097b"+
-		"\u097a\3\2\2\2\u097b\u097c\3\2\2\2\u097c\u097d\3\2\2\2\u097d\u097e\7h"+
-		"\2\2\u097e\u0980\7;\2\2\u097f\u0981\5\u0190\u00c9\2\u0980\u097f\3\2\2"+
-		"\2\u0980\u0981\3\2\2\2\u0981\u0982\3\2\2\2\u0982\u0983\7<\2\2\u0983\u0985"+
-		"\3\2\2\2\u0984\u094c\3\2\2\2\u0984\u0953\3\2\2\2\u0984\u095f\3\2\2\2\u0984"+
-		"\u096b\3\2\2\2\u0984\u0976\3\2\2\2\u0985\u018f\3\2\2\2\u0986\u098b\5\u01a0"+
-		"\u00d1\2\u0987\u0988\7B\2\2\u0988\u098a\5\u01a0\u00d1\2\u0989\u0987\3"+
-		"\2\2\2\u098a\u098d\3\2\2\2\u098b\u0989\3\2\2\2\u098b\u098c\3\2\2\2\u098c"+
-		"\u0191\3\2\2\2\u098d\u098b\3\2\2\2\u098e\u098f\5<\37\2\u098f\u0991\7\\"+
-		"\2\2\u0990\u0992\5,\27\2\u0991\u0990\3\2\2\2\u0991\u0992\3\2\2\2\u0992"+
-		"\u0993\3\2\2\2\u0993\u0994\7h\2\2\u0994\u09be\3\2\2\2\u0995\u0996\5\16"+
-		"\b\2\u0996\u0998\7\\\2\2\u0997\u0999\5,\27\2\u0998\u0997\3\2\2\2\u0998"+
-		"\u0999\3\2\2\2\u0999\u099a\3\2\2\2\u099a\u099b\7h\2\2\u099b\u09be\3\2"+
-		"\2\2\u099c\u099d\5\u0162\u00b2\2\u099d\u099f\7\\\2\2\u099e\u09a0\5,\27"+
-		"\2\u099f\u099e\3\2\2\2\u099f\u09a0\3\2\2\2\u09a0\u09a1\3\2\2\2\u09a1\u09a2"+
-		"\7h\2\2\u09a2\u09be\3\2\2\2\u09a3\u09a4\7*\2\2\u09a4\u09a6\7\\\2\2\u09a5"+
-		"\u09a7\5,\27\2\u09a6\u09a5\3\2\2\2\u09a6\u09a7\3\2\2\2\u09a7\u09a8\3\2"+
-		"\2\2\u09a8\u09be\7h\2\2\u09a9\u09aa\58\35\2\u09aa\u09ab\7C\2\2\u09ab\u09ac"+
-		"\7*\2\2\u09ac\u09ae\7\\\2\2\u09ad\u09af\5,\27\2\u09ae\u09ad\3\2\2\2\u09ae"+
-		"\u09af\3\2\2\2\u09af\u09b0\3\2\2\2\u09b0\u09b1\7h\2\2\u09b1\u09be\3\2"+
-		"\2\2\u09b2\u09b3\5\22\n\2\u09b3\u09b5\7\\\2\2\u09b4\u09b6\5,\27\2\u09b5"+
-		"\u09b4\3\2\2\2\u09b5\u09b6\3\2\2\2\u09b6\u09b7\3\2\2\2\u09b7\u09b8\7!"+
-		"\2\2\u09b8\u09be\3\2\2\2\u09b9\u09ba\5 \21\2\u09ba\u09bb\7\\\2\2\u09bb"+
-		"\u09bc\7!\2\2\u09bc\u09be\3\2\2\2\u09bd\u098e\3\2\2\2\u09bd\u0995\3\2"+
-		"\2\2\u09bd\u099c\3\2\2\2\u09bd\u09a3\3\2\2\2\u09bd\u09a9\3\2\2\2\u09bd"+
-		"\u09b2\3\2\2\2\u09bd\u09b9\3\2\2\2\u09be\u0193\3\2\2\2\u09bf\u09c1\7\\"+
-		"\2\2\u09c0\u09c2\5,\27\2\u09c1\u09c0\3\2\2\2\u09c1\u09c2\3\2\2\2\u09c2"+
-		"\u09c3\3\2\2\2\u09c3\u09c4\7h\2\2\u09c4\u0195\3\2\2\2\u09c5\u09c6\5<\37"+
-		"\2\u09c6\u09c8\7\\\2\2\u09c7\u09c9\5,\27\2\u09c8\u09c7\3\2\2\2\u09c8\u09c9"+
-		"\3\2\2\2\u09c9\u09ca\3\2\2\2\u09ca\u09cb\7h\2\2\u09cb\u09ee\3\2\2\2\u09cc"+
-		"\u09cd\5\16\b\2\u09cd\u09cf\7\\\2\2\u09ce\u09d0\5,\27\2\u09cf\u09ce\3"+
-		"\2\2\2\u09cf\u09d0\3\2\2\2\u09d0\u09d1\3\2\2\2\u09d1\u09d2\7h\2\2\u09d2"+
-		"\u09ee\3\2\2\2\u09d3\u09d4\7*\2\2\u09d4\u09d6\7\\\2\2\u09d5\u09d7\5,\27"+
-		"\2\u09d6\u09d5\3\2\2\2\u09d6\u09d7\3\2\2\2\u09d7\u09d8\3\2\2\2\u09d8\u09ee"+
-		"\7h\2\2\u09d9\u09da\58\35\2\u09da\u09db\7C\2\2\u09db\u09dc\7*\2\2\u09dc"+
-		"\u09de\7\\\2\2\u09dd\u09df\5,\27\2\u09de\u09dd\3\2\2\2\u09de\u09df\3\2"+
-		"\2\2\u09df\u09e0\3\2\2\2\u09e0\u09e1\7h\2\2\u09e1\u09ee\3\2\2\2\u09e2"+
-		"\u09e3\5\22\n\2\u09e3\u09e5\7\\\2\2\u09e4\u09e6\5,\27\2\u09e5\u09e4\3"+
-		"\2\2\2\u09e5\u09e6\3\2\2\2\u09e6\u09e7\3\2\2\2\u09e7\u09e8\7!\2\2\u09e8"+
-		"\u09ee\3\2\2\2\u09e9\u09ea\5 \21\2\u09ea\u09eb\7\\\2\2\u09eb\u09ec\7!"+
-		"\2\2\u09ec\u09ee\3\2\2\2\u09ed\u09c5\3\2\2\2\u09ed\u09cc\3\2\2\2\u09ed"+
-		"\u09d3\3\2\2\2\u09ed\u09d9\3\2\2\2\u09ed\u09e2\3\2\2\2\u09ed\u09e9\3\2"+
-		"\2\2\u09ee\u0197\3\2\2\2\u09ef\u09f0\7!\2\2\u09f0\u09f1\5\6\4\2\u09f1"+
-		"\u09f3\5\u019a\u00ce\2\u09f2\u09f4\5\"\22\2\u09f3\u09f2\3\2\2\2\u09f3"+
-		"\u09f4\3\2\2\2\u09f4\u0a06\3\2\2\2\u09f5\u09f6\7!\2\2\u09f6\u09f7\5\20"+
-		"\t\2\u09f7\u09f9\5\u019a\u00ce\2\u09f8\u09fa\5\"\22\2\u09f9\u09f8\3\2"+
-		"\2\2\u09f9\u09fa\3\2\2\2\u09fa\u0a06\3\2\2\2\u09fb\u09fc\7!\2\2\u09fc"+
-		"\u09fd\5\6\4\2\u09fd\u09fe\5\"\22\2\u09fe\u09ff\5\u00fa~\2\u09ff\u0a06"+
-		"\3\2\2\2\u0a00\u0a01\7!\2\2\u0a01\u0a02\5\20\t\2\u0a02\u0a03\5\"\22\2"+
-		"\u0a03\u0a04\5\u00fa~\2\u0a04\u0a06\3\2\2\2\u0a05\u09ef\3\2\2\2\u0a05"+
-		"\u09f5\3\2\2\2\u0a05\u09fb\3\2\2\2\u0a05\u0a00\3\2\2\2\u0a06\u0199\3\2"+
-		"\2\2\u0a07\u0a0b\5\u019c\u00cf\2\u0a08\u0a0a\5\u019c\u00cf\2\u0a09\u0a08"+
-		"\3\2\2\2\u0a0a\u0a0d\3\2\2\2\u0a0b\u0a09\3\2\2\2\u0a0b\u0a0c\3\2\2\2\u0a0c"+
-		"\u019b\3\2\2\2\u0a0d\u0a0b\3\2\2\2\u0a0e\u0a10\5\u00e8u\2\u0a0f\u0a0e"+
-		"\3\2\2\2\u0a10\u0a13\3\2\2\2\u0a11\u0a0f\3\2\2\2\u0a11\u0a12\3\2\2\2\u0a12"+
-		"\u0a14\3\2\2\2\u0a13\u0a11\3\2\2\2\u0a14\u0a15\7?\2\2\u0a15\u0a16\5\u01a0"+
-		"\u00d1\2\u0a16\u0a17\7@\2\2\u0a17\u019d\3\2\2\2\u0a18\u0a19\5\u01a0\u00d1"+
-		"\2\u0a19\u019f\3\2\2\2\u0a1a\u0a1d\5\u01a2\u00d2\2\u0a1b\u0a1d\5\u01aa"+
-		"\u00d6\2\u0a1c\u0a1a\3\2\2\2\u0a1c\u0a1b\3\2\2\2\u0a1d\u01a1\3\2\2\2\u0a1e"+
-		"\u0a1f\5\u01a4\u00d3\2\u0a1f\u0a20\7[\2\2\u0a20\u0a21\5\u01a8\u00d5\2"+
-		"\u0a21\u01a3\3\2\2\2\u0a22\u0a2d\7h\2\2\u0a23\u0a25\7;\2\2\u0a24\u0a26"+
-		"\5\u0098M\2\u0a25\u0a24\3\2\2\2\u0a25\u0a26\3\2\2\2\u0a26\u0a27\3\2\2"+
-		"\2\u0a27\u0a2d\7<\2\2\u0a28\u0a29\7;\2\2\u0a29\u0a2a\5\u01a6\u00d4\2\u0a2a"+
-		"\u0a2b\7<\2\2\u0a2b\u0a2d\3\2\2\2\u0a2c\u0a22\3\2\2\2\u0a2c\u0a23\3\2"+
-		"\2\2\u0a2c\u0a28\3\2\2\2\u0a2d\u01a5\3\2\2\2\u0a2e\u0a33\7h\2\2\u0a2f"+
-		"\u0a30\7B\2\2\u0a30\u0a32\7h\2\2\u0a31\u0a2f\3\2\2\2\u0a32\u0a35\3\2\2"+
-		"\2\u0a33\u0a31\3\2\2\2\u0a33\u0a34\3\2\2\2\u0a34\u01a7\3\2\2\2\u0a35\u0a33"+
-		"\3\2\2\2\u0a36\u0a39\5\u01a0\u00d1\2\u0a37\u0a39\5\u00fe\u0080\2\u0a38"+
-		"\u0a36\3\2\2\2\u0a38\u0a37\3\2\2\2\u0a39\u01a9\3\2\2\2\u0a3a\u0a3d\5\u01b2"+
-		"\u00da\2\u0a3b\u0a3d\5\u01ac\u00d7\2\u0a3c\u0a3a\3\2\2\2\u0a3c\u0a3b\3"+
-		"\2\2\2\u0a3d\u01ab\3\2\2\2\u0a3e\u0a3f\5\u01ae\u00d8\2\u0a3f\u0a40\5\u01b0"+
-		"\u00d9\2\u0a40\u0a41\5\u01a0\u00d1\2\u0a41\u01ad\3\2\2\2\u0a42\u0a46\5"+
-		"<\37\2\u0a43\u0a46\5\u017e\u00c0\2\u0a44\u0a46\5\u0184\u00c3\2\u0a45\u0a42"+
-		"\3\2\2\2\u0a45\u0a43\3\2\2\2\u0a45\u0a44\3\2\2\2\u0a46\u01af\3\2\2\2\u0a47"+
-		"\u0a48\t\5\2\2\u0a48\u01b1\3\2\2\2\u0a49\u0a51\5\u01b4\u00db\2\u0a4a\u0a4b"+
-		"\5\u01b4\u00db\2\u0a4b\u0a4c\7I\2\2\u0a4c\u0a4d\5\u01a0\u00d1\2\u0a4d"+
-		"\u0a4e\7J\2\2\u0a4e\u0a4f\5\u01b2\u00da\2\u0a4f\u0a51\3\2\2\2\u0a50\u0a49"+
-		"\3\2\2\2\u0a50\u0a4a\3\2\2\2\u0a51\u01b3\3\2\2\2\u0a52\u0a53\b\u00db\1"+
-		"\2\u0a53\u0a54\5\u01b6\u00dc\2\u0a54\u0a5a\3\2\2\2\u0a55\u0a56\f\3\2\2"+
-		"\u0a56\u0a57\7P\2\2\u0a57\u0a59\5\u01b6\u00dc\2\u0a58\u0a55\3\2\2\2\u0a59"+
-		"\u0a5c\3\2\2\2\u0a5a\u0a58\3\2\2\2\u0a5a\u0a5b\3\2\2\2\u0a5b\u01b5\3\2"+
-		"\2\2\u0a5c\u0a5a\3\2\2\2\u0a5d\u0a5e\b\u00dc\1\2\u0a5e\u0a5f\5\u01b8\u00dd"+
-		"\2\u0a5f\u0a65\3\2\2\2\u0a60\u0a61\f\3\2\2\u0a61\u0a62\7O\2\2\u0a62\u0a64"+
-		"\5\u01b8\u00dd\2\u0a63\u0a60\3\2\2\2\u0a64\u0a67\3\2\2\2\u0a65\u0a63\3"+
-		"\2\2\2\u0a65\u0a66\3\2\2\2\u0a66\u01b7\3\2\2\2\u0a67\u0a65\3\2\2\2\u0a68"+
-		"\u0a69\b\u00dd\1\2\u0a69\u0a6a\5\u01ba\u00de\2\u0a6a\u0a70\3\2\2\2\u0a6b"+
-		"\u0a6c\f\3\2\2\u0a6c\u0a6d\7X\2\2\u0a6d\u0a6f\5\u01ba\u00de\2\u0a6e\u0a6b"+
-		"\3\2\2\2\u0a6f\u0a72\3\2\2\2\u0a70\u0a6e\3\2\2\2\u0a70\u0a71\3\2\2\2\u0a71"+
-		"\u01b9\3\2\2\2\u0a72\u0a70\3\2\2\2\u0a73\u0a74\b\u00de\1\2\u0a74\u0a75"+
-		"\5\u01bc\u00df\2\u0a75\u0a7b\3\2\2\2\u0a76\u0a77\f\3\2\2\u0a77\u0a78\7"+
-		"Y\2\2\u0a78\u0a7a\5\u01bc\u00df\2\u0a79\u0a76\3\2\2\2\u0a7a\u0a7d\3\2"+
-		"\2\2\u0a7b\u0a79\3\2\2\2\u0a7b\u0a7c\3\2\2\2\u0a7c\u01bb\3\2\2\2\u0a7d"+
-		"\u0a7b\3\2\2\2\u0a7e\u0a7f\b\u00df\1\2\u0a7f\u0a80\5\u01be\u00e0\2\u0a80"+
-		"\u0a86\3\2\2\2\u0a81\u0a82\f\3\2\2\u0a82\u0a83\7W\2\2\u0a83\u0a85\5\u01be"+
-		"\u00e0\2\u0a84\u0a81\3\2\2\2\u0a85\u0a88\3\2\2\2\u0a86\u0a84\3\2\2\2\u0a86"+
-		"\u0a87\3\2\2\2\u0a87\u01bd\3\2\2\2\u0a88\u0a86\3\2\2\2\u0a89\u0a8a\b\u00e0"+
-		"\1\2\u0a8a\u0a8b\5\u01c0\u00e1\2\u0a8b\u0a94\3\2\2\2\u0a8c\u0a8d\f\4\2"+
-		"\2\u0a8d\u0a8e\7K\2\2\u0a8e\u0a93\5\u01c0\u00e1\2\u0a8f\u0a90\f\3\2\2"+
-		"\u0a90\u0a91\7N\2\2\u0a91\u0a93\5\u01c0\u00e1\2\u0a92\u0a8c\3\2\2\2\u0a92"+
-		"\u0a8f\3\2\2\2\u0a93\u0a96\3\2\2\2\u0a94\u0a92\3\2\2\2\u0a94\u0a95\3\2"+
-		"\2\2\u0a95\u01bf\3\2\2\2\u0a96\u0a94\3\2\2\2\u0a97\u0a98\b\u00e1\1\2\u0a98"+
-		"\u0a99\5\u01c2\u00e2\2\u0a99\u0aab\3\2\2\2\u0a9a\u0a9b\f\7\2\2\u0a9b\u0a9c"+
-		"\7F\2\2\u0a9c\u0aaa\5\u01c2\u00e2\2\u0a9d\u0a9e\f\6\2\2\u0a9e\u0a9f\7"+
-		"E\2\2\u0a9f\u0aaa\5\u01c2\u00e2\2\u0aa0\u0aa1\f\5\2\2\u0aa1\u0aa2\7L\2"+
-		"\2\u0aa2\u0aaa\5\u01c2\u00e2\2\u0aa3\u0aa4\f\4\2\2\u0aa4\u0aa5\7M\2\2"+
-		"\u0aa5\u0aaa\5\u01c2\u00e2\2\u0aa6\u0aa7\f\3\2\2\u0aa7\u0aa8\7\34\2\2"+
-		"\u0aa8\u0aaa\5\16\b\2\u0aa9\u0a9a\3\2\2\2\u0aa9\u0a9d\3\2\2\2\u0aa9\u0aa0"+
-		"\3\2\2\2\u0aa9\u0aa3\3\2\2\2\u0aa9\u0aa6\3\2\2\2\u0aaa\u0aad\3\2\2\2\u0aab"+
-		"\u0aa9\3\2\2\2\u0aab\u0aac\3\2\2\2\u0aac\u01c1\3\2\2\2\u0aad\u0aab\3\2"+
-		"\2\2\u0aae\u0aaf\b\u00e2\1\2\u0aaf\u0ab0\5\u01c4\u00e3\2\u0ab0\u0ac0\3"+
-		"\2\2\2\u0ab1\u0ab2\f\5\2\2\u0ab2\u0ab3\7F\2\2\u0ab3\u0ab4\7F\2\2\u0ab4"+
-		"\u0abf\5\u01c4\u00e3\2\u0ab5\u0ab6\f\4\2\2\u0ab6\u0ab7\7E\2\2\u0ab7\u0ab8"+
-		"\7E\2\2\u0ab8\u0abf\5\u01c4\u00e3\2\u0ab9\u0aba\f\3\2\2\u0aba\u0abb\7"+
-		"E\2\2\u0abb\u0abc\7E\2\2\u0abc\u0abd\7E\2\2\u0abd\u0abf\5\u01c4\u00e3"+
-		"\2\u0abe\u0ab1\3\2\2\2\u0abe\u0ab5\3\2\2\2\u0abe\u0ab9\3\2\2\2\u0abf\u0ac2"+
-		"\3\2\2\2\u0ac0\u0abe\3\2\2\2\u0ac0\u0ac1\3\2\2\2\u0ac1\u01c3\3\2\2\2\u0ac2"+
-		"\u0ac0\3\2\2\2\u0ac3\u0ac4\b\u00e3\1\2\u0ac4\u0ac5\5\u01c6\u00e4\2\u0ac5"+
-		"\u0ace\3\2\2\2\u0ac6\u0ac7\f\4\2\2\u0ac7\u0ac8\7S\2\2\u0ac8\u0acd\5\u01c6"+
-		"\u00e4\2\u0ac9\u0aca\f\3\2\2\u0aca\u0acb\7T\2\2\u0acb\u0acd\5\u01c6\u00e4"+
-		"\2\u0acc\u0ac6\3\2\2\2\u0acc\u0ac9\3\2\2\2\u0acd\u0ad0\3\2\2\2\u0ace\u0acc"+
-		"\3\2\2\2\u0ace\u0acf\3\2\2\2\u0acf\u01c5\3\2\2\2\u0ad0\u0ace\3\2\2\2\u0ad1"+
-		"\u0ad2\b\u00e4\1\2\u0ad2\u0ad3\5\u01c8\u00e5\2\u0ad3\u0adf\3\2\2\2\u0ad4"+
-		"\u0ad5\f\5\2\2\u0ad5\u0ad6\7U\2\2\u0ad6\u0ade\5\u01c8\u00e5\2\u0ad7\u0ad8"+
-		"\f\4\2\2\u0ad8\u0ad9\7V\2\2\u0ad9\u0ade\5\u01c8\u00e5\2\u0ada\u0adb\f"+
-		"\3\2\2\u0adb\u0adc\7Z\2\2\u0adc\u0ade\5\u01c8\u00e5\2\u0add\u0ad4\3\2"+
-		"\2\2\u0add\u0ad7\3\2\2\2\u0add\u0ada\3\2\2\2\u0ade\u0ae1\3\2\2\2\u0adf"+
-		"\u0add\3\2\2\2\u0adf\u0ae0\3\2\2\2\u0ae0\u01c7\3\2\2\2\u0ae1\u0adf\3\2"+
-		"\2\2\u0ae2\u0aea\5\u01ca\u00e6\2\u0ae3\u0aea\5\u01cc\u00e7\2\u0ae4\u0ae5"+
-		"\7S\2\2\u0ae5\u0aea\5\u01c8\u00e5\2\u0ae6\u0ae7\7T\2\2\u0ae7\u0aea\5\u01c8"+
-		"\u00e5\2\u0ae8\u0aea\5\u01ce\u00e8\2\u0ae9\u0ae2\3\2\2\2\u0ae9\u0ae3\3"+
-		"\2\2\2\u0ae9\u0ae4\3\2\2\2\u0ae9\u0ae6\3\2\2\2\u0ae9\u0ae8\3\2\2\2\u0aea"+
-		"\u01c9\3\2\2\2\u0aeb\u0aec\7Q\2\2\u0aec\u0aed\5\u01c8\u00e5\2\u0aed\u01cb"+
-		"\3\2\2\2\u0aee\u0aef\7R\2\2\u0aef\u0af0\5\u01c8\u00e5\2\u0af0\u01cd\3"+
-		"\2\2\2\u0af1\u0af8\5\u01d0\u00e9\2\u0af2\u0af3\7H\2\2\u0af3\u0af8\5\u01c8"+
-		"\u00e5\2\u0af4\u0af5\7G\2\2\u0af5\u0af8\5\u01c8\u00e5\2\u0af6\u0af8\5"+
-		"\u01da\u00ee\2\u0af7\u0af1\3\2\2\2\u0af7\u0af2\3\2\2\2\u0af7\u0af4\3\2"+
-		"\2\2\u0af7\u0af6\3\2\2\2\u0af8\u01cf\3\2\2\2\u0af9\u0afc\5\u0162\u00b2"+
-		"\2\u0afa\u0afc\5<\37\2\u0afb\u0af9\3\2\2\2\u0afb\u0afa\3\2\2\2\u0afc\u0b01"+
-		"\3\2\2\2\u0afd\u0b00\5\u01d4\u00eb\2\u0afe\u0b00\5\u01d8\u00ed\2\u0aff"+
-		"\u0afd\3\2\2\2\u0aff\u0afe\3\2\2\2\u0b00\u0b03\3\2\2\2\u0b01\u0aff\3\2"+
-		"\2\2\u0b01\u0b02\3\2\2\2\u0b02\u01d1\3\2\2\2\u0b03\u0b01\3\2\2\2\u0b04"+
+		"\u0949\u094a\3\2\2\2\u094a\u094b\7<\2\2\u094b\u018d\3\2\2\2\u094c\u094d"+
+		"\5> \2\u094d\u094f\7;\2\2\u094e\u0950\5\u0190\u00c9\2\u094f\u094e\3\2"+
+		"\2\2\u094f\u0950\3\2\2\2\u0950\u0951\3\2\2\2\u0951\u0952\7<\2\2\u0952"+
+		"\u0985\3\2\2\2\u0953\u0954\58\35\2\u0954\u0956\7C\2\2\u0955\u0957\5,\27"+
+		"\2\u0956\u0955\3\2\2\2\u0956\u0957\3\2\2\2\u0957\u0958\3\2\2\2\u0958\u0959"+
+		"\7h\2\2\u0959\u095b\7;\2\2\u095a\u095c\5\u0190\u00c9\2\u095b\u095a\3\2"+
+		"\2\2\u095b\u095c\3\2\2\2\u095c\u095d\3\2\2\2\u095d\u095e\7<\2\2\u095e"+
+		"\u0985\3\2\2\2\u095f\u0960\5<\37\2\u0960\u0962\7C\2\2\u0961\u0963\5,\27"+
+		"\2\u0962\u0961\3\2\2\2\u0962\u0963\3\2\2\2\u0963\u0964\3\2\2\2\u0964\u0965"+
+		"\7h\2\2\u0965\u0967\7;\2\2\u0966\u0968\5\u0190\u00c9\2\u0967\u0966\3\2"+
+		"\2\2\u0967\u0968\3\2\2\2\u0968\u0969\3\2\2\2\u0969\u096a\7<\2\2\u096a"+
+		"\u0985\3\2\2\2\u096b\u096c\7*\2\2\u096c\u096e\7C\2\2\u096d\u096f\5,\27"+
+		"\2\u096e\u096d\3\2\2\2\u096e\u096f\3\2\2\2\u096f\u0970\3\2\2\2\u0970\u0971"+
+		"\7h\2\2\u0971\u0973\7;\2\2\u0972\u0974\5\u0190\u00c9\2\u0973\u0972\3\2"+
+		"\2\2\u0973\u0974\3\2\2\2\u0974\u0975\3\2\2\2\u0975\u0985\7<\2\2\u0976"+
+		"\u0977\58\35\2\u0977\u0978\7C\2\2\u0978\u0979\7*\2\2\u0979\u097b\7C\2"+
+		"\2\u097a\u097c\5,\27\2\u097b\u097a\3\2\2\2\u097b\u097c\3\2\2\2\u097c\u097d"+
+		"\3\2\2\2\u097d\u097e\7h\2\2\u097e\u0980\7;\2\2\u097f\u0981\5\u0190\u00c9"+
+		"\2\u0980\u097f\3\2\2\2\u0980\u0981\3\2\2\2\u0981\u0982\3\2\2\2\u0982\u0983"+
+		"\7<\2\2\u0983\u0985\3\2\2\2\u0984\u094c\3\2\2\2\u0984\u0953\3\2\2\2\u0984"+
+		"\u095f\3\2\2\2\u0984\u096b\3\2\2\2\u0984\u0976\3\2\2\2\u0985\u018f\3\2"+
+		"\2\2\u0986\u098b\5\u01a0\u00d1\2\u0987\u0988\7B\2\2\u0988\u098a\5\u01a0"+
+		"\u00d1\2\u0989\u0987\3\2\2\2\u098a\u098d\3\2\2\2\u098b\u0989\3\2\2\2\u098b"+
+		"\u098c\3\2\2\2\u098c\u0191\3\2\2\2\u098d\u098b\3\2\2\2\u098e\u098f\5<"+
+		"\37\2\u098f\u0991\7\\\2\2\u0990\u0992\5,\27\2\u0991\u0990\3\2\2\2\u0991"+
+		"\u0992\3\2\2\2\u0992\u0993\3\2\2\2\u0993\u0994\7h\2\2\u0994\u09be\3\2"+
+		"\2\2\u0995\u0996\5\16\b\2\u0996\u0998\7\\\2\2\u0997\u0999\5,\27\2\u0998"+
+		"\u0997\3\2\2\2\u0998\u0999\3\2\2\2\u0999\u099a\3\2\2\2\u099a\u099b\7h"+
+		"\2\2\u099b\u09be\3\2\2\2\u099c\u099d\5\u0162\u00b2\2\u099d\u099f\7\\\2"+
+		"\2\u099e\u09a0\5,\27\2\u099f\u099e\3\2\2\2\u099f\u09a0\3\2\2\2\u09a0\u09a1"+
+		"\3\2\2\2\u09a1\u09a2\7h\2\2\u09a2\u09be\3\2\2\2\u09a3\u09a4\7*\2\2\u09a4"+
+		"\u09a6\7\\\2\2\u09a5\u09a7\5,\27\2\u09a6\u09a5\3\2\2\2\u09a6\u09a7\3\2"+
+		"\2\2\u09a7\u09a8\3\2\2\2\u09a8\u09be\7h\2\2\u09a9\u09aa\58\35\2\u09aa"+
+		"\u09ab\7C\2\2\u09ab\u09ac\7*\2\2\u09ac\u09ae\7\\\2\2\u09ad\u09af\5,\27"+
+		"\2\u09ae\u09ad\3\2\2\2\u09ae\u09af\3\2\2\2\u09af\u09b0\3\2\2\2\u09b0\u09b1"+
+		"\7h\2\2\u09b1\u09be\3\2\2\2\u09b2\u09b3\5\22\n\2\u09b3\u09b5\7\\\2\2\u09b4"+
+		"\u09b6\5,\27\2\u09b5\u09b4\3\2\2\2\u09b5\u09b6\3\2\2\2\u09b6\u09b7\3\2"+
+		"\2\2\u09b7\u09b8\7!\2\2\u09b8\u09be\3\2\2\2\u09b9\u09ba\5 \21\2\u09ba"+
+		"\u09bb\7\\\2\2\u09bb\u09bc\7!\2\2\u09bc\u09be\3\2\2\2\u09bd\u098e\3\2"+
+		"\2\2\u09bd\u0995\3\2\2\2\u09bd\u099c\3\2\2\2\u09bd\u09a3\3\2\2\2\u09bd"+
+		"\u09a9\3\2\2\2\u09bd\u09b2\3\2\2\2\u09bd\u09b9\3\2\2\2\u09be\u0193\3\2"+
+		"\2\2\u09bf\u09c1\7\\\2\2\u09c0\u09c2\5,\27\2\u09c1\u09c0\3\2\2\2\u09c1"+
+		"\u09c2\3\2\2\2\u09c2\u09c3\3\2\2\2\u09c3\u09c4\7h\2\2\u09c4\u0195\3\2"+
+		"\2\2\u09c5\u09c6\5<\37\2\u09c6\u09c8\7\\\2\2\u09c7\u09c9\5,\27\2\u09c8"+
+		"\u09c7\3\2\2\2\u09c8\u09c9\3\2\2\2\u09c9\u09ca\3\2\2\2\u09ca\u09cb\7h"+
+		"\2\2\u09cb\u09ee\3\2\2\2\u09cc\u09cd\5\16\b\2\u09cd\u09cf\7\\\2\2\u09ce"+
+		"\u09d0\5,\27\2\u09cf\u09ce\3\2\2\2\u09cf\u09d0\3\2\2\2\u09d0\u09d1\3\2"+
+		"\2\2\u09d1\u09d2\7h\2\2\u09d2\u09ee\3\2\2\2\u09d3\u09d4\7*\2\2\u09d4\u09d6"+
+		"\7\\\2\2\u09d5\u09d7\5,\27\2\u09d6\u09d5\3\2\2\2\u09d6\u09d7\3\2\2\2\u09d7"+
+		"\u09d8\3\2\2\2\u09d8\u09ee\7h\2\2\u09d9\u09da\58\35\2\u09da\u09db\7C\2"+
+		"\2\u09db\u09dc\7*\2\2\u09dc\u09de\7\\\2\2\u09dd\u09df\5,\27\2\u09de\u09dd"+
+		"\3\2\2\2\u09de\u09df\3\2\2\2\u09df\u09e0\3\2\2\2\u09e0\u09e1\7h\2\2\u09e1"+
+		"\u09ee\3\2\2\2\u09e2\u09e3\5\22\n\2\u09e3\u09e5\7\\\2\2\u09e4\u09e6\5"+
+		",\27\2\u09e5\u09e4\3\2\2\2\u09e5\u09e6\3\2\2\2\u09e6\u09e7\3\2\2\2\u09e7"+
+		"\u09e8\7!\2\2\u09e8\u09ee\3\2\2\2\u09e9\u09ea\5 \21\2\u09ea\u09eb\7\\"+
+		"\2\2\u09eb\u09ec\7!\2\2\u09ec\u09ee\3\2\2\2\u09ed\u09c5\3\2\2\2\u09ed"+
+		"\u09cc\3\2\2\2\u09ed\u09d3\3\2\2\2\u09ed\u09d9\3\2\2\2\u09ed\u09e2\3\2"+
+		"\2\2\u09ed\u09e9\3\2\2\2\u09ee\u0197\3\2\2\2\u09ef\u09f0\7!\2\2\u09f0"+
+		"\u09f1\5\6\4\2\u09f1\u09f3\5\u019a\u00ce\2\u09f2\u09f4\5\"\22\2\u09f3"+
+		"\u09f2\3\2\2\2\u09f3\u09f4\3\2\2\2\u09f4\u0a06\3\2\2\2\u09f5\u09f6\7!"+
+		"\2\2\u09f6\u09f7\5\20\t\2\u09f7\u09f9\5\u019a\u00ce\2\u09f8\u09fa\5\""+
+		"\22\2\u09f9\u09f8\3\2\2\2\u09f9\u09fa\3\2\2\2\u09fa\u0a06\3\2\2\2\u09fb"+
+		"\u09fc\7!\2\2\u09fc\u09fd\5\6\4\2\u09fd\u09fe\5\"\22\2\u09fe\u09ff\5\u00fa"+
+		"~\2\u09ff\u0a06\3\2\2\2\u0a00\u0a01\7!\2\2\u0a01\u0a02\5\20\t\2\u0a02"+
+		"\u0a03\5\"\22\2\u0a03\u0a04\5\u00fa~\2\u0a04\u0a06\3\2\2\2\u0a05\u09ef"+
+		"\3\2\2\2\u0a05\u09f5\3\2\2\2\u0a05\u09fb\3\2\2\2\u0a05\u0a00\3\2\2\2\u0a06"+
+		"\u0199\3\2\2\2\u0a07\u0a0b\5\u019c\u00cf\2\u0a08\u0a0a\5\u019c\u00cf\2"+
+		"\u0a09\u0a08\3\2\2\2\u0a0a\u0a0d\3\2\2\2\u0a0b\u0a09\3\2\2\2\u0a0b\u0a0c"+
+		"\3\2\2\2\u0a0c\u019b\3\2\2\2\u0a0d\u0a0b\3\2\2\2\u0a0e\u0a10\5\u00e8u"+
+		"\2\u0a0f\u0a0e\3\2\2\2\u0a10\u0a13\3\2\2\2\u0a11\u0a0f\3\2\2\2\u0a11\u0a12"+
+		"\3\2\2\2\u0a12\u0a14\3\2\2\2\u0a13\u0a11\3\2\2\2\u0a14\u0a15\7?\2\2\u0a15"+
+		"\u0a16\5\u01a0\u00d1\2\u0a16\u0a17\7@\2\2\u0a17\u019d\3\2\2\2\u0a18\u0a19"+
+		"\5\u01a0\u00d1\2\u0a19\u019f\3\2\2\2\u0a1a\u0a1d\5\u01a2\u00d2\2\u0a1b"+
+		"\u0a1d\5\u01aa\u00d6\2\u0a1c\u0a1a\3\2\2\2\u0a1c\u0a1b\3\2\2\2\u0a1d\u01a1"+
+		"\3\2\2\2\u0a1e\u0a1f\5\u01a4\u00d3\2\u0a1f\u0a20\7[\2\2\u0a20\u0a21\5"+
+		"\u01a8\u00d5\2\u0a21\u01a3\3\2\2\2\u0a22\u0a2d\7h\2\2\u0a23\u0a25\7;\2"+
+		"\2\u0a24\u0a26\5\u0098M\2\u0a25\u0a24\3\2\2\2\u0a25\u0a26\3\2\2\2\u0a26"+
+		"\u0a27\3\2\2\2\u0a27\u0a2d\7<\2\2\u0a28\u0a29\7;\2\2\u0a29\u0a2a\5\u01a6"+
+		"\u00d4\2\u0a2a\u0a2b\7<\2\2\u0a2b\u0a2d\3\2\2\2\u0a2c\u0a22\3\2\2\2\u0a2c"+
+		"\u0a23\3\2\2\2\u0a2c\u0a28\3\2\2\2\u0a2d\u01a5\3\2\2\2\u0a2e\u0a33\7h"+
+		"\2\2\u0a2f\u0a30\7B\2\2\u0a30\u0a32\7h\2\2\u0a31\u0a2f\3\2\2\2\u0a32\u0a35"+
+		"\3\2\2\2\u0a33\u0a31\3\2\2\2\u0a33\u0a34\3\2\2\2\u0a34\u01a7\3\2\2\2\u0a35"+
+		"\u0a33\3\2\2\2\u0a36\u0a39\5\u01a0\u00d1\2\u0a37\u0a39\5\u00fe\u0080\2"+
+		"\u0a38\u0a36\3\2\2\2\u0a38\u0a37\3\2\2\2\u0a39\u01a9\3\2\2\2\u0a3a\u0a3d"+
+		"\5\u01b2\u00da\2\u0a3b\u0a3d\5\u01ac\u00d7\2\u0a3c\u0a3a\3\2\2\2\u0a3c"+
+		"\u0a3b\3\2\2\2\u0a3d\u01ab\3\2\2\2\u0a3e\u0a3f\5\u01ae\u00d8\2\u0a3f\u0a40"+
+		"\5\u01b0\u00d9\2\u0a40\u0a41\5\u01a0\u00d1\2\u0a41\u01ad\3\2\2\2\u0a42"+
+		"\u0a46\5<\37\2\u0a43\u0a46\5\u017e\u00c0\2\u0a44\u0a46\5\u0184\u00c3\2"+
+		"\u0a45\u0a42\3\2\2\2\u0a45\u0a43\3\2\2\2\u0a45\u0a44\3\2\2\2\u0a46\u01af"+
+		"\3\2\2\2\u0a47\u0a48\t\5\2\2\u0a48\u01b1\3\2\2\2\u0a49\u0a51\5\u01b4\u00db"+
+		"\2\u0a4a\u0a4b\5\u01b4\u00db\2\u0a4b\u0a4c\7I\2\2\u0a4c\u0a4d\5\u01a0"+
+		"\u00d1\2\u0a4d\u0a4e\7J\2\2\u0a4e\u0a4f\5\u01b2\u00da\2\u0a4f\u0a51\3"+
+		"\2\2\2\u0a50\u0a49\3\2\2\2\u0a50\u0a4a\3\2\2\2\u0a51\u01b3\3\2\2\2\u0a52"+
+		"\u0a53\b\u00db\1\2\u0a53\u0a54\5\u01b6\u00dc\2\u0a54\u0a5a\3\2\2\2\u0a55"+
+		"\u0a56\f\3\2\2\u0a56\u0a57\7P\2\2\u0a57\u0a59\5\u01b6\u00dc\2\u0a58\u0a55"+
+		"\3\2\2\2\u0a59\u0a5c\3\2\2\2\u0a5a\u0a58\3\2\2\2\u0a5a\u0a5b\3\2\2\2\u0a5b"+
+		"\u01b5\3\2\2\2\u0a5c\u0a5a\3\2\2\2\u0a5d\u0a5e\b\u00dc\1\2\u0a5e\u0a5f"+
+		"\5\u01b8\u00dd\2\u0a5f\u0a65\3\2\2\2\u0a60\u0a61\f\3\2\2\u0a61\u0a62\7"+
+		"O\2\2\u0a62\u0a64\5\u01b8\u00dd\2\u0a63\u0a60\3\2\2\2\u0a64\u0a67\3\2"+
+		"\2\2\u0a65\u0a63\3\2\2\2\u0a65\u0a66\3\2\2\2\u0a66\u01b7\3\2\2\2\u0a67"+
+		"\u0a65\3\2\2\2\u0a68\u0a69\b\u00dd\1\2\u0a69\u0a6a\5\u01ba\u00de\2\u0a6a"+
+		"\u0a70\3\2\2\2\u0a6b\u0a6c\f\3\2\2\u0a6c\u0a6d\7X\2\2\u0a6d\u0a6f\5\u01ba"+
+		"\u00de\2\u0a6e\u0a6b\3\2\2\2\u0a6f\u0a72\3\2\2\2\u0a70\u0a6e\3\2\2\2\u0a70"+
+		"\u0a71\3\2\2\2\u0a71\u01b9\3\2\2\2\u0a72\u0a70\3\2\2\2\u0a73\u0a74\b\u00de"+
+		"\1\2\u0a74\u0a75\5\u01bc\u00df\2\u0a75\u0a7b\3\2\2\2\u0a76\u0a77\f\3\2"+
+		"\2\u0a77\u0a78\7Y\2\2\u0a78\u0a7a\5\u01bc\u00df\2\u0a79\u0a76\3\2\2\2"+
+		"\u0a7a\u0a7d\3\2\2\2\u0a7b\u0a79\3\2\2\2\u0a7b\u0a7c\3\2\2\2\u0a7c\u01bb"+
+		"\3\2\2\2\u0a7d\u0a7b\3\2\2\2\u0a7e\u0a7f\b\u00df\1\2\u0a7f\u0a80\5\u01be"+
+		"\u00e0\2\u0a80\u0a86\3\2\2\2\u0a81\u0a82\f\3\2\2\u0a82\u0a83\7W\2\2\u0a83"+
+		"\u0a85\5\u01be\u00e0\2\u0a84\u0a81\3\2\2\2\u0a85\u0a88\3\2\2\2\u0a86\u0a84"+
+		"\3\2\2\2\u0a86\u0a87\3\2\2\2\u0a87\u01bd\3\2\2\2\u0a88\u0a86\3\2\2\2\u0a89"+
+		"\u0a8a\b\u00e0\1\2\u0a8a\u0a8b\5\u01c0\u00e1\2\u0a8b\u0a94\3\2\2\2\u0a8c"+
+		"\u0a8d\f\4\2\2\u0a8d\u0a8e\7K\2\2\u0a8e\u0a93\5\u01c0\u00e1\2\u0a8f\u0a90"+
+		"\f\3\2\2\u0a90\u0a91\7N\2\2\u0a91\u0a93\5\u01c0\u00e1\2\u0a92\u0a8c\3"+
+		"\2\2\2\u0a92\u0a8f\3\2\2\2\u0a93\u0a96\3\2\2\2\u0a94\u0a92\3\2\2\2\u0a94"+
+		"\u0a95\3\2\2\2\u0a95\u01bf\3\2\2\2\u0a96\u0a94\3\2\2\2\u0a97\u0a98\b\u00e1"+
+		"\1\2\u0a98\u0a99\5\u01c2\u00e2\2\u0a99\u0aab\3\2\2\2\u0a9a\u0a9b\f\7\2"+
+		"\2\u0a9b\u0a9c\7F\2\2\u0a9c\u0aaa\5\u01c2\u00e2\2\u0a9d\u0a9e\f\6\2\2"+
+		"\u0a9e\u0a9f\7E\2\2\u0a9f\u0aaa\5\u01c2\u00e2\2\u0aa0\u0aa1\f\5\2\2\u0aa1"+
+		"\u0aa2\7L\2\2\u0aa2\u0aaa\5\u01c2\u00e2\2\u0aa3\u0aa4\f\4\2\2\u0aa4\u0aa5"+
+		"\7M\2\2\u0aa5\u0aaa\5\u01c2\u00e2\2\u0aa6\u0aa7\f\3\2\2\u0aa7\u0aa8\7"+
+		"\34\2\2\u0aa8\u0aaa\5\16\b\2\u0aa9\u0a9a\3\2\2\2\u0aa9\u0a9d\3\2\2\2\u0aa9"+
+		"\u0aa0\3\2\2\2\u0aa9\u0aa3\3\2\2\2\u0aa9\u0aa6\3\2\2\2\u0aaa\u0aad\3\2"+
+		"\2\2\u0aab\u0aa9\3\2\2\2\u0aab\u0aac\3\2\2\2\u0aac\u01c1\3\2\2\2\u0aad"+
+		"\u0aab\3\2\2\2\u0aae\u0aaf\b\u00e2\1\2\u0aaf\u0ab0\5\u01c4\u00e3\2\u0ab0"+
+		"\u0ac0\3\2\2\2\u0ab1\u0ab2\f\5\2\2\u0ab2\u0ab3\7F\2\2\u0ab3\u0ab4\7F\2"+
+		"\2\u0ab4\u0abf\5\u01c4\u00e3\2\u0ab5\u0ab6\f\4\2\2\u0ab6\u0ab7\7E\2\2"+
+		"\u0ab7\u0ab8\7E\2\2\u0ab8\u0abf\5\u01c4\u00e3\2\u0ab9\u0aba\f\3\2\2\u0aba"+
+		"\u0abb\7E\2\2\u0abb\u0abc\7E\2\2\u0abc\u0abd\7E\2\2\u0abd\u0abf\5\u01c4"+
+		"\u00e3\2\u0abe\u0ab1\3\2\2\2\u0abe\u0ab5\3\2\2\2\u0abe\u0ab9\3\2\2\2\u0abf"+
+		"\u0ac2\3\2\2\2\u0ac0\u0abe\3\2\2\2\u0ac0\u0ac1\3\2\2\2\u0ac1\u01c3\3\2"+
+		"\2\2\u0ac2\u0ac0\3\2\2\2\u0ac3\u0ac4\b\u00e3\1\2\u0ac4\u0ac5\5\u01c6\u00e4"+
+		"\2\u0ac5\u0ace\3\2\2\2\u0ac6\u0ac7\f\4\2\2\u0ac7\u0ac8\7S\2\2\u0ac8\u0acd"+
+		"\5\u01c6\u00e4\2\u0ac9\u0aca\f\3\2\2\u0aca\u0acb\7T\2\2\u0acb\u0acd\5"+
+		"\u01c6\u00e4\2\u0acc\u0ac6\3\2\2\2\u0acc\u0ac9\3\2\2\2\u0acd\u0ad0\3\2"+
+		"\2\2\u0ace\u0acc\3\2\2\2\u0ace\u0acf\3\2\2\2\u0acf\u01c5\3\2\2\2\u0ad0"+
+		"\u0ace\3\2\2\2\u0ad1\u0ad2\b\u00e4\1\2\u0ad2\u0ad3\5\u01c8\u00e5\2\u0ad3"+
+		"\u0adf\3\2\2\2\u0ad4\u0ad5\f\5\2\2\u0ad5\u0ad6\7U\2\2\u0ad6\u0ade\5\u01c8"+
+		"\u00e5\2\u0ad7\u0ad8\f\4\2\2\u0ad8\u0ad9\7V\2\2\u0ad9\u0ade\5\u01c8\u00e5"+
+		"\2\u0ada\u0adb\f\3\2\2\u0adb\u0adc\7Z\2\2\u0adc\u0ade\5\u01c8\u00e5\2"+
+		"\u0add\u0ad4\3\2\2\2\u0add\u0ad7\3\2\2\2\u0add\u0ada\3\2\2\2\u0ade\u0ae1"+
+		"\3\2\2\2\u0adf\u0add\3\2\2\2\u0adf\u0ae0\3\2\2\2\u0ae0\u01c7\3\2\2\2\u0ae1"+
+		"\u0adf\3\2\2\2\u0ae2\u0aea\5\u01ca\u00e6\2\u0ae3\u0aea\5\u01cc\u00e7\2"+
+		"\u0ae4\u0ae5\7S\2\2\u0ae5\u0aea\5\u01c8\u00e5\2\u0ae6\u0ae7\7T\2\2\u0ae7"+
+		"\u0aea\5\u01c8\u00e5\2\u0ae8\u0aea\5\u01ce\u00e8\2\u0ae9\u0ae2\3\2\2\2"+
+		"\u0ae9\u0ae3\3\2\2\2\u0ae9\u0ae4\3\2\2\2\u0ae9\u0ae6\3\2\2\2\u0ae9\u0ae8"+
+		"\3\2\2\2\u0aea\u01c9\3\2\2\2\u0aeb\u0aec\7Q\2\2\u0aec\u0aed\5\u01c8\u00e5"+
+		"\2\u0aed\u01cb\3\2\2\2\u0aee\u0aef\7R\2\2\u0aef\u0af0\5\u01c8\u00e5\2"+
+		"\u0af0\u01cd\3\2\2\2\u0af1\u0af8\5\u01d0\u00e9\2\u0af2\u0af3\7H\2\2\u0af3"+
+		"\u0af8\5\u01c8\u00e5\2\u0af4\u0af5\7G\2\2\u0af5\u0af8\5\u01c8\u00e5\2"+
+		"\u0af6\u0af8\5\u01da\u00ee\2\u0af7\u0af1\3\2\2\2\u0af7\u0af2\3\2\2\2\u0af7"+
+		"\u0af4\3\2\2\2\u0af7\u0af6\3\2\2\2\u0af8\u01cf\3\2\2\2\u0af9\u0afc\5\u0162"+
+		"\u00b2\2\u0afa\u0afc\5<\37\2\u0afb\u0af9\3\2\2\2\u0afb\u0afa\3\2\2\2\u0afc"+
+		"\u0b01\3\2\2\2\u0afd\u0b00\5\u01d4\u00eb\2\u0afe\u0b00\5\u01d8\u00ed\2"+
+		"\u0aff\u0afd\3\2\2\2\u0aff\u0afe\3\2\2\2\u0b00\u0b03\3\2\2\2\u0b01\u0aff"+
+		"\3\2\2\2\u0b01\u0b02\3\2\2\2\u0b02\u01d1\3\2\2\2\u0b03\u0b01\3\2\2\2\u0b04"+
 		"\u0b05\5\u01d0\u00e9\2\u0b05\u0b06\7Q\2\2\u0b06\u01d3\3\2\2\2\u0b07\u0b08"+
 		"\7Q\2\2\u0b08\u01d5\3\2\2\2\u0b09\u0b0a\5\u01d0\u00e9\2\u0b0a\u0b0b\7"+
 		"R\2\2\u0b0b\u01d7\3\2\2\2\u0b0c\u0b0d\7R\2\2\u0b0d\u01d9\3\2\2\2\u0b0e"+
@@ -17862,9 +18015,5 @@ public class Java8Parser extends Parser {
 	public static final ATN _ATN =
 		new ATNDeserializer().deserialize(_serializedATN.toCharArray());
 	static {
-		_decisionToDFA = new DFA[_ATN.getNumberOfDecisions()];
-		for (int i = 0; i < _ATN.getNumberOfDecisions(); i++) {
-			_decisionToDFA[i] = new DFA(_ATN.getDecisionState(i), i);
-		}
 	}
 }
