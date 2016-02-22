@@ -216,7 +216,7 @@ public class ParserJavaMojo extends AbstractI18nParserMojo {
                 MethodNameContext mnc = ctx.methodName();
                 TerminalNode tn = ctx.Identifier();
                 TypeNameContext tnc = ctx.typeName();
-                
+
                 Void aVoid = null;
                 if (!visitMethod(list, mnc, tn, tnc)) {
                     // continue visit
@@ -226,34 +226,38 @@ public class ParserJavaMojo extends AbstractI18nParserMojo {
             }
             
             protected boolean visitMethod(ArgumentListContext list, MethodNameContext mnc, TerminalNode tn, TypeNameContext tnc) {
-                String methodName = mnc != null ? mnc.getText() :
-                    tnc.getText() + "." + tn.getText();
 
                 boolean match = false;
-                if (simpleI18nMethodPrefix.contains(methodName)) {
-                    // key is argument 1 of child 2
-                    ExpressionContext argument = list.expression(0);
-                    String firstArgs = argument.getText();
-                    if (firstArgs.matches("^\"[^\"]+\"$")) {
-                        String key = firstArgs.substring(1).substring(0, firstArgs.length() - 2);
-                        if (getLog().isDebugEnabled()) {
-                            getLog().debug(file.getName() + " detected key = " + key);
+                
+                if (mnc != null || (tnc != null && tn != null)) {
+                    String methodName = mnc != null ? mnc.getText() :
+                        tnc.getText() + "." + tn.getText();
+
+                    if (simpleI18nMethodPrefix.contains(methodName)) {
+                        // key is argument 1 of child 2
+                        ExpressionContext argument = list.expression(0);
+                        String firstArgs = argument.getText();
+                        if (firstArgs.matches("^\"[^\"]+\"$")) {
+                            String key = firstArgs.substring(1).substring(0, firstArgs.length() - 2);
+                            if (getLog().isDebugEnabled()) {
+                                getLog().debug(file.getName() + " detected key = " + key);
+                            }
+                            ParserJavaMojo.JavaFileParser.this.registerKey(key);
+                            match = true;
                         }
-                        ParserJavaMojo.JavaFileParser.this.registerKey(key);
-                        match = true;
-                    }
-                    
-                } else if (complexI18nMethodPrefix.contains(methodName)) {
-                    // key is argument 2 of child 2
-                    ExpressionContext argument = list.expression(1);
-                    String firstArgs = argument.getText();
-                    if (firstArgs.matches("^\"[^\"]+\"$")) {
-                        String key = firstArgs.substring(1).substring(0, firstArgs.length() - 2);
-                        if (getLog().isDebugEnabled()) {
-                            getLog().debug(file.getName() + " detected key = " + key);
+                        
+                    } else if (complexI18nMethodPrefix.contains(methodName)) {
+                        // key is argument 2 of child 2
+                        ExpressionContext argument = list.expression(1);
+                        String firstArgs = argument.getText();
+                        if (firstArgs.matches("^\"[^\"]+\"$")) {
+                            String key = firstArgs.substring(1).substring(0, firstArgs.length() - 2);
+                            if (getLog().isDebugEnabled()) {
+                                getLog().debug(file.getName() + " detected key = " + key);
+                            }
+                            ParserJavaMojo.JavaFileParser.this.registerKey(key);
+                            match = true;
                         }
-                        ParserJavaMojo.JavaFileParser.this.registerKey(key);
-                        match = true;
                     }
                 }
 
