@@ -25,6 +25,7 @@
 
 package org.nuiton.i18n.plugin;
 
+import org.apache.maven.execution.MavenSession;
 import org.apache.maven.plugins.annotations.Parameter;
 import org.apache.maven.project.MavenProject;
 import org.nuiton.i18n.I18nUtil;
@@ -49,6 +50,9 @@ import java.util.TreeSet;
  * @author Julien Ruchaud - ruchaud@codelutin.com
  */
 public abstract class AbstractI18nMojo extends AbstractPlugin implements PluginWithEncoding {
+
+    @Parameter( defaultValue = "${session}", readonly = true )
+    protected MavenSession mavenSession;
 
     /**
      * Dependance du projet.
