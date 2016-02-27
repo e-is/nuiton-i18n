@@ -42,12 +42,12 @@ import java.util.List;
 /**
  * Implementation of a {@link I18nInitializer} using all i18n resources (from
  * artifacts) discovered in classpath.
- * <p/>
+ *
  * Will scan all classpath.
- * <p/>
+ *
  * <b>Note:</b> No order can be predicted with this implementation on bundles.
  *
- * @author tchemit <chemit@codelutin.com>
+ * @author Tony Chemit - chemit@codelutin.com
  * @since 1.1
  */
 public class ClassPathI18nInitializer extends I18nInitializer {

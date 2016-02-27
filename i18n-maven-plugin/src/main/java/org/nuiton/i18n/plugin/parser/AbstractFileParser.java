@@ -36,7 +36,7 @@ import java.util.regex.Pattern;
 /**
  * A abstract implementation of a {@link FileParser} with no logic.
  *
- * @author tchemit <chemit@codelutin.com>
+ * @author Tony Chemit - chemit@codelutin.com
  * @since 1.2
  */
 public abstract class AbstractFileParser implements FileParser {
@@ -146,7 +146,7 @@ public abstract class AbstractFileParser implements FileParser {
 
     /**
      * To prepare the file (if any thing to be done before scanning it).
-     * <p/>
+     *
      * By default do nothing, use directly the input file.
      *
      * @param file the incoming file

@@ -41,10 +41,10 @@ import java.util.Locale;
 
 /**
  * To split a previously csv i18n file into simple i18n bundles for the locales defined in {@link #locales}.
- * <p/>
+ *
  * The order of {@link #locales} will be used to extract for each locale i18n bundle (means the order defined
  * in the csv file is not used). Make sure to use exactly the same order.
- * <p/>
+ *
  * Created on 7/26/14.
  *
  * @author Tony Chemit - chemit@codelutin.com
@@ -71,8 +71,8 @@ public class SplitCsvBundleMojo extends AbstractCsvBundleMojo {
 
     /**
      * Name to use as prefix of generated files.
-     * <p/>
-     * <string>Note :</string> By default, use the artifact id.
+     *
+     * <strong>Note :</strong> By default, use the artifact id.
      */
     @Parameter(property = "i18n.artifactId", defaultValue = "${project.artifactId}", readonly = true)
     protected String artifactId;

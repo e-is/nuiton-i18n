@@ -36,11 +36,11 @@ import java.util.regex.Pattern;
 /**
  * Implementation of {@link BundleFormatConverter} to convert {@link Formatter}
  * syntax to a {@link MessageFormat} syntax.
- * <p/>
+ *
  * Created: 05/05/11
  *
- * @author fdesbois <desbois@codelutin.com>
- * @author tchemit <chemit@codelutin.com>
+ * @author Florian Desbois
+ * @author Tony Chemit - chemit@codelutin.com
  * @plexus.component role="org.nuiton.i18n.plugin.bundle.BundleFormatConverter" role-hint="toMessageFormat"
  * @since 2.4
  */

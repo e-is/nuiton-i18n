@@ -26,11 +26,11 @@ package org.nuiton.i18n.plugin.bundle;
 
 /**
  * Contract to make a conversion from a syntax to another one.
- * <p/>
- * <p/>
+ *
+ *
  * Created: 05/05/11
  *
- * @author fdesbois <desbois@codelutin.com>
+ * @author Florian Desbois
  *         $Id$
  * @since 2.4
  */

@@ -30,7 +30,7 @@ import java.util.Locale;
 /**
  * Implementation of {@link I18nMessageFormatter} based on {@link Formatter}
  * syntax.
- * <p/>
+ *
  * <strong>Note: </strong> This is the default message formatter used by
  * i18n system.
  *

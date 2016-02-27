@@ -39,25 +39,25 @@ import java.util.List;
 /**
  * A simple model for a sourceEntry represents by a basedir and includes and/or
  * exlucdes pattern.
- * <p/>
+ *
  * The class offers the usefull method : {@link #getIncludedFiles(File,
  * String[], String[])}
- * <p/>
+ *
  * to obtain the list of files from the {@link #basedir} directory which
  * respects the {@link #includes} and/or {@link #excludes} patterns using an
  * internal  {@link DirectoryScanner} object.
- * <p/>
+ *
  * Note : <b>The class does not extends <code>DirectoryScanner</code> since we
  * DO not want to expose his methods.</b>
  *
- * @author tchemit <chemit@codelutin.com>
+ * @author Tony Chemit - chemit@codelutin.com
  */
 public class SourceEntry {
 
     /**
      * If you want to restrict use of the entry, set the class name goal to this
      * property via {@link #setSpecificGoal(String)}.
-     * <p/>
+     *
      * If let to <code>null</code>, all goals can use this entry.
      */
     protected String specificGoal;
@@ -127,7 +127,7 @@ public class SourceEntry {
 
     /**
      * Test if a file is up to date and not to be treated.
-     * <p/>
+     *
      *
      * @param file the file path to test
      * @return {@code true} if file is up to date and do not need to be parsed

@@ -40,11 +40,11 @@ import java.util.Map;
 
 /**
  * Represents the store of languages of the i18n system.
- * <p/>
+ *
  * Replace the {@code org.nuiton.i18n.I18nLoader} class from project
  * http://maven-site.nuiton.org/nuiton-utils
  *
- * @author tchemit <chemit@codelutin.com>
+ * @author Tony Chemit - chemit@codelutin.com
  * @since 1.1
  */
 public class I18nStore {
@@ -78,7 +78,7 @@ public class I18nStore {
 
     /**
      * Obtain the current language setted in the store.
-     * <p/>
+     *
      * This language is used for all translations without locale information
      * (says the method {@link I18n#t(String, Object...)}).
      *
@@ -91,7 +91,7 @@ public class I18nStore {
 
     /**
      * Obtain the current locale setted in the store.
-     * <p/>
+     *
      * This locale is coming from the current language and is used for all
      * translations without locale information (says the method {@link I18n#t(String, Object...)}.
      *
@@ -104,7 +104,7 @@ public class I18nStore {
 
     /**
      * Sets the current locale for the store.
-     * <p/>
+     *
      * This will set the current language with this given locale.
      *
      * @param locale the new current locale
@@ -233,7 +233,7 @@ public class I18nStore {
 
     /**
      * Close store and release cache ofg language.
-     * <p/>
+     *
      * Current language will be also cleaned.
      */
     protected void close() {
@@ -264,7 +264,7 @@ public class I18nStore {
     /**
      * Recherche un object de type {@link I18nLanguage} pour la locale donnée
      * en paramètre dans le cache des langues chargées ({@link #languages}).
-     * <p/>
+     *
      * Si un tel objet n'existe pas, alors on en crée un et on le place dans le
      * cache.
      *

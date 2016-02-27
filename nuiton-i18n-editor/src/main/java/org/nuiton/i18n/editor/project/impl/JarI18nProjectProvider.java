@@ -40,7 +40,7 @@ import java.util.TreeMap;
 
 /**
  *
- * @author tchemit <chemit@codelutin.com>
+ * @author Tony Chemit - chemit@codelutin.com
  */
 public class JarI18nProjectProvider extends AbstractI18nProjectProvider<JarI18nProject> {
 

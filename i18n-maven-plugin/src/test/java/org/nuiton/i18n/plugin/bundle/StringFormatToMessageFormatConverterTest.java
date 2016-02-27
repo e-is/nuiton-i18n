@@ -29,10 +29,10 @@ import org.junit.Test;
 
 /**
  * Tests the {@link StringFormatToMessageFormatConverter}.
- * <p/>
+ *
  * Created: 05/05/11
  *
- * @author fdesbois <desbois@codelutin.com>
+ * @author Florian Desbois
  */
 public class StringFormatToMessageFormatConverterTest {
 

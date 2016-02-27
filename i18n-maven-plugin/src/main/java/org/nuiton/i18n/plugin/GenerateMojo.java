@@ -38,8 +38,8 @@ import java.util.Locale;
 /**
  * Merge new generated i18n bundles with older existing ones.
  *
- * @author jruchaud <ruchaud@codelutin.com>
- * @author chemit <chemit@codelutin.com>
+ * @author Julien Ruchaud - ruchaud@codelutin.com
+ * @author Tony Chemit - chemit@codelutin.com
  */
 @Mojo(name = "gen", defaultPhase = LifecyclePhase.GENERATE_RESOURCES)
 @Execute(goal = "get")
@@ -51,7 +51,7 @@ public class GenerateMojo extends AbstractI18nGenerateMojo {
 
     /**
      * To update generated files to user i18n files.
-     * <p/>
+     *
      * <b>Note :</b> By default, this is active, in order to have a project uptodate
      * with last i18n bundles detected.
      */
@@ -60,7 +60,7 @@ public class GenerateMojo extends AbstractI18nGenerateMojo {
 
     /**
      * Strict mode to only keep in user i18n detected i18n keys and remove obsolete keys.
-     * <p/>
+     *
      * <b>Note :</b> By default not active. Use this with care since it can
      * delete keys. Moreover if this flag is activated, then all files will be parsed.
      */
@@ -77,7 +77,7 @@ public class GenerateMojo extends AbstractI18nGenerateMojo {
 
     /**
      * A flag to show missing i18n translation.
-     * <p/>
+     *
      * <b>Note :</b> Need the {@link #checkBundle} to be activated).
      *
      * @since 1.0.0
@@ -87,7 +87,7 @@ public class GenerateMojo extends AbstractI18nGenerateMojo {
 
     /**
      * To keep a backup of old i18n bundles (suffiex by a {@code ~}).
-     * <p/>
+     *
      * <b>Note: </b> By default, this property is not active.
      */
     @Parameter(property = "i18n.keepBackup", defaultValue = "false")
@@ -95,7 +95,7 @@ public class GenerateMojo extends AbstractI18nGenerateMojo {
 
     /**
      * To keep generated getter files.
-     * <p/>
+     *
      * <b>Note: </b> By default, this property is not active.
      */
     @Parameter(property = "i18n.keepGetters", defaultValue = "false")

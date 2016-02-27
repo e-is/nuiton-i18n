@@ -66,7 +66,7 @@ import java.util.regex.Pattern;
  * <b>Note: </b> this goal must always be invoked before the {@code process-resources}
  * phase, otherwise all files will be considered as uptodate.
  *
- * @author tchemit <chemit@codelutin.com>
+ * @author Tony Chemit - chemit@codelutin.com
  * @since 2.1
  */
 @Mojo(name = "parserGWTJava", defaultPhase = LifecyclePhase.GENERATE_RESOURCES)
@@ -80,7 +80,7 @@ public class ParserGWTJavaMojo extends AbstractI18nParserMojo {
 
     /**
      * Default included files to process (ant-like expression).
-     * <p/>
+     *
      * <strong>Note:</strong> default value is **\/*.java
      */
     @Parameter(property = "i18n.defaultIncludes", defaultValue = DEFAULT_INCLUDES, required = true)

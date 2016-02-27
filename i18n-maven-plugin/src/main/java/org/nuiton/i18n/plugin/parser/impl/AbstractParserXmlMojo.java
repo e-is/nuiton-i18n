@@ -65,8 +65,8 @@ import java.util.regex.Pattern;
 /**
  * Abstract xml parser mojo.
  *
- * @author tchemit <chemit@codelutin.com>
- * @author jruchaud <ruchaud@codelutin.com>
+ * @author Tony Chemit - chemit@codelutin.com
+ * @author Julien Ruchaud - ruchaud@codelutin.com
  * @since 2.0
  */
 public abstract class AbstractParserXmlMojo extends AbstractI18nParserMojo {
@@ -85,7 +85,7 @@ public abstract class AbstractParserXmlMojo extends AbstractI18nParserMojo {
 
     /**
      * Extra rules files to use for detecting i18n keys in xml validation files.
-     * <p/>
+     *
      * <b>Note : </b> If the {@code coreRulesFile} is not defined, then you must
      * fill this parameter.
      *
@@ -96,7 +96,7 @@ public abstract class AbstractParserXmlMojo extends AbstractI18nParserMojo {
 
     /**
      * Defines namespaces mapping if needed.
-     * <p/>
+     *
      * Example :
      * <pre>
      * &lt;namespaces&gt;

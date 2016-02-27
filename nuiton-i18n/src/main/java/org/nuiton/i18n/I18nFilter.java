@@ -28,7 +28,7 @@
  *
  * Created: 2 déc. 2003
  *
- * @author Benjamin Poussin <poussin@codelutin.com>
+ * @author Benjamin Poussin - poussin@codelutin.com
  * Copyright Code Lutin
  * @version $Revision$
  *

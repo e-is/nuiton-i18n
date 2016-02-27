@@ -30,7 +30,7 @@ import java.util.Locale;
 /**
  * Implementation of {@link I18nMessageFormatter} based on
  * {@link MessageFormat} syntax.
- * <p/>
+ *
  * <strong>Note:</strong> A formatter will always be used even if there is no
  * parameters in translation. As {@link MessageFormat} requires to espece
  * quotes, we need to do this for every translation with or without parameters.

@@ -27,8 +27,7 @@ package org.nuiton.i18n;
 /**
  * Created: 30/04/11
  *
- * @author fdesbois <desbois@codelutin.com>
- *         $Id$
+ * @author Florian Desbois
  */
 public interface MessageConstants {
 

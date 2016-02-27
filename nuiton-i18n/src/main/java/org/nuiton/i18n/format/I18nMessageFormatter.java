@@ -28,13 +28,11 @@ import java.util.Locale;
 
 /**
  * Contract to format a i18n message.
- * <p/>
- * Created: 05/05/11
- * <p/>
- * $Id$
  *
- * @author fdesbois <desbois@codelutin.com>
- * @author tchemit <chemit@codelutin.com>
+ * Created: 05/05/11
+ *
+ * @author Florian Desbois
+ * @author Tony Chemit - chemit@codelutin.com
  * @see StringFormatI18nMessageFormatter
  * @see MessageFormatI18nMessageFormatter
  * @since 2.4
@@ -43,10 +41,10 @@ public interface I18nMessageFormatter {
 
     /**
      * Format a given {@code message} with {@code locale} and optinal {@code args}.
-     * <p/>
+     *
      * The main purpose is to replace placeholders in {@code message} with
      * {@code args} value.
-     * <p/>
+     *
      * This may depend on {@code locale} for date purpose for example.
      *
      * @param locale  locale to use for formatting (number, date, ...)

@@ -35,7 +35,7 @@ import static org.nuiton.i18n.I18n.*;
 
 /**
  *
- * @author tchemit <chemit@codelutin.com>
+ * @author Tony Chemit - chemit@codelutin.com
  */
 public class DirectoryI18nProjectProvider extends AbstractI18nProjectProvider<DirectoryI18nProject> {
 

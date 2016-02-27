@@ -36,7 +36,7 @@ import java.util.Locale;
 /**
  * Tests {@link I18nStore}.
  *
- * @author tchemit <chemit@codelutin.com>
+ * @author Tony Chemit - chemit@codelutin.com
  * @since 1.1
  */
 public class I18nStoreTest {

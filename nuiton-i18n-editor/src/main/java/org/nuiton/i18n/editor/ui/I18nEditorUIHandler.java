@@ -66,7 +66,7 @@ import static org.nuiton.i18n.I18n.t;
 import static org.nuiton.i18n.I18n.n;
 import static org.nuiton.i18n.editor.I18nEditorConfig.Option;
 
-/** @author tchemit <chemit@codelutin.com> */
+/** @author Tony Chemit - chemit@codelutin.com */
 @AutoLoad
 public class I18nEditorUIHandler {
 
@@ -75,7 +75,7 @@ public class I18nEditorUIHandler {
 
     /**
      * Methode pour initialiser l'ui principale sans l'afficher.
-     * <p/>
+     *
      * Si un projet est charge dans le context, alors on le charge dans l'ui.
      *
      * @param context    le context applicatif
@@ -265,7 +265,7 @@ public class I18nEditorUIHandler {
 
     /**
      * Méthode pour changer de mode d'affichage.
-     * <p/>
+     *
      * Si <code>fullscreen</code> est à {@code true} alors on passe en
      * mode console (c'est à dire en mode plein écran exclusif), sinon on
      * passe en mode fenetré normal.
@@ -287,7 +287,7 @@ public class I18nEditorUIHandler {
 
     /**
      * Methode pour changer la langue utilisee.
-     * <p/>
+     *
      * Cette action recharge le systeme i18n avec la nouvelle locale
      * donnee puis recherge les interfaces graphiques.
      *

@@ -45,7 +45,7 @@ import java.util.function.Consumer;
 /**
  * Tests the class {@link ParserJavaMojo.JavaFileParser}
  *
- * @author tchemit <chemit@codelutin.com>
+ * @author Tony Chemit - chemit@codelutin.com
  * @since 2.3
  */
 public class JavaFileParserTest {

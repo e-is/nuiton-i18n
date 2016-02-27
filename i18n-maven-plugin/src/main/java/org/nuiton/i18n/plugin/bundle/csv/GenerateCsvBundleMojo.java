@@ -42,10 +42,10 @@ import java.util.TreeMap;
 
 /**
  * To generate a csv file from the full bundle of the module.
- * <p/>
+ *
  * The csv file will have a first column with i18n keys, and a
  * column for each locale defined in {@link #locales}.
- * <p/>
+ *
  * Created on 7/26/14.
  *
  * @author Tony Chemit - chemit@codelutin.com
@@ -65,7 +65,7 @@ public class GenerateCsvBundleMojo extends AbstractCsvBundleMojo {
 
     /**
      * Encoding used to read any i18n property files.
-     * <p/>
+     *
      * If not defined, will use the {@link #encoding} parameter.
      */
     @Parameter(property = "i18n.bundleInputEncoding")
@@ -73,7 +73,7 @@ public class GenerateCsvBundleMojo extends AbstractCsvBundleMojo {
 
     /**
      * Encoding used to write any files.
-     * <p/>
+     *
      * If not defined, will use the {@link #encoding} parameter.
      */
     @Parameter(property = "i18n.bundleOutputEncoding")
@@ -88,13 +88,13 @@ public class GenerateCsvBundleMojo extends AbstractCsvBundleMojo {
 
     /**
      * Package name of the generate aggregated bundles.
-     * <p/>
+     *
      * <strong>Note:</strong> By default we use the <code>META-INF</code> package
      * since it is the favorite package of <code>I18n</code> runtime initializer.
-     * <p/>
+     *
      * The package name is dotted as it will be stored as folder like in Java
      * language.
-     * <p/>
+     *
      * Example :
      * <pre>
      *     package name : foo.bar
@@ -106,7 +106,7 @@ public class GenerateCsvBundleMojo extends AbstractCsvBundleMojo {
 
     /**
      * To add the generated csv file in the classpath.
-     * <p/>
+     *
      * If {@link #bundleCsvDirectory} is filled, then will add the generated csv file at the root of class-path,
      * otherwise will add add it in the {@link #bundleOutputPackage} package.
      */
@@ -121,7 +121,7 @@ public class GenerateCsvBundleMojo extends AbstractCsvBundleMojo {
 
     /**
      * If you want to specify where to generate the csv file.
-     * <p/>
+     *
      * If not filled, then will generate it in the same directory where bundles are stored.
      */
     @Parameter(property = "i18n.bundleCsvDirectory")
