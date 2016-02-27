@@ -69,6 +69,7 @@
     <mavenVersion>3.3.9</mavenVersion>
     <helperPluginVersion>2.3-SNAPSHOT</helperPluginVersion>
 
+    <antlr4Version>4.5</antlr4Version>
   </properties>
 
   <dependencyManagement>
@@ -134,7 +135,12 @@
       <dependency>
         <groupId>com.tunnelvisionlabs</groupId>
         <artifactId>antlr4-runtime</artifactId>
-        <version>4.5</version>
+        <version>${antlr4Version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.tunnelvisionlabs</groupId>
+        <artifactId>antlr4-annotations</artifactId>
+        <version>${antlr4Version}</version>
       </dependency>
 
       <dependency>
