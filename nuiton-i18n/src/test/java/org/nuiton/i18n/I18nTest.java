@@ -38,7 +38,7 @@ import java.util.Locale;
 /**
  * Test the class {@link I18n}.
  *
- * @author tchemit <chemit@codelutin.com>
+ * @author Tony Chemit - chemit@codelutin.com
  * @since 2.1
  */
 public class I18nTest {

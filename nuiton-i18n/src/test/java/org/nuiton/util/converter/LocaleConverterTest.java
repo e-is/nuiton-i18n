@@ -33,7 +33,7 @@ import java.util.Locale;
 /**
  * Tests {@link LocaleConverter}.
  *
- * @author tchemit <chemit@codelutin.com>
+ * @author Tony Chemit - chemit@codelutin.com
  */
 @Deprecated
 public class LocaleConverterTest extends TestCase {

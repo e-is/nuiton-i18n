@@ -31,7 +31,7 @@ import org.nuiton.io.SortedProperties;
 /**
  * Shared configuration for a parser mojo.
  *
- * @author tchemit <chemit@codelutin.com>
+ * @author Tony Chemit - chemit@codelutin.com
  * @since 1.2
  */
 public interface I18nParserConfiguration {

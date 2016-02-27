@@ -34,7 +34,7 @@ import java.util.Locale;
 /**
  * Created: 30/04/11
  *
- * @author fdesbois <desbois@codelutin.com>
+ * @author Florian Desbois
  *         $Id$
  */
 public class ReadTest {

@@ -41,7 +41,7 @@ import java.util.regex.Pattern;
 /**
  * To tes the {@link ParserStruts2Mojo.Struts2JspFileParser} parser.
  *
- * @author tchemit <chemit@codelutin.com>
+ * @author Tony Chemit - chemit@codelutin.com
  * @since 2.5
  */
 public class Struts2JspFileParserTest {

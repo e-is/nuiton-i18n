@@ -25,19 +25,9 @@
 
 package org.nuiton.i18n.plugin.parser.impl;
 
-import java.io.File;
-import java.io.IOException;
-import java.util.HashSet;
-import java.util.Set;
-import java.util.regex.Pattern;
-
 import org.antlr.v4.runtime.ANTLRInputStream;
-import org.antlr.v4.runtime.BailErrorStrategy;
 import org.antlr.v4.runtime.CommonTokenStream;
-import org.antlr.v4.runtime.DefaultErrorStrategy;
 import org.antlr.v4.runtime.TokenStream;
-import org.antlr.v4.runtime.atn.PredictionMode;
-import org.antlr.v4.runtime.misc.ParseCancellationException;
 import org.antlr.v4.runtime.tree.TerminalNode;
 import org.apache.commons.io.FileUtils;
 import org.apache.maven.plugin.logging.Log;
@@ -63,14 +53,20 @@ import org.nuiton.io.FileUpdater;
 import org.nuiton.io.FileUpdaterHelper;
 import org.nuiton.io.SortedProperties;
 
+import java.io.File;
+import java.io.IOException;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.regex.Pattern;
+
 /**
  * To parse java files to detect new i18n keys.
- * <p/>
+ *
  * <b>Note: </b> this goal must always be invoked before the {@code process-resources}
  * phase, otherwise all files will be considered as uptodate.
  *
- * @author jruchaud <ruchaud@codelutin.com>
- * @author tchemit <tchemit@codelutin.com>
+ * @author Julien Ruchaud - ruchaud@codelutin.com
+ * @author Tony Chemit - chemit@codelutin.com
  */
 @Mojo(name = "parserJava", defaultPhase = LifecyclePhase.GENERATE_RESOURCES)
 public class ParserJavaMojo extends AbstractI18nParserMojo {
@@ -83,7 +79,7 @@ public class ParserJavaMojo extends AbstractI18nParserMojo {
 
     /**
      * Default included files to process (ant-like expression).
-     * <p/>
+     *
      * <strong>Note:</strong> default value is **\/*.java
      */
     @Parameter(property = "i18n.defaultIncludes", defaultValue = DEFAULT_INCLUDES, required = true)

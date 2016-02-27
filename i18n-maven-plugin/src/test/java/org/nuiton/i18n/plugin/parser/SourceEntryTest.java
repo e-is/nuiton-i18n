@@ -34,7 +34,7 @@ import java.io.File;
 /**
  * Tests the {@link SourceEntry}.
  *
- * @author tchemit <chemit@codelutin.com>
+ * @author Tony Chemit - chemit@codelutin.com
  * @since 2.4.3
  */
 public class SourceEntryTest {

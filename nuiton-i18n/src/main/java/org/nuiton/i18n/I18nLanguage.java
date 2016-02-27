@@ -43,10 +43,10 @@ import java.util.Properties;
 
 /**
  * Represents a language in i18n system with all his translations.
- * <p/>
+ *
  * To obtain a translation, use the method {@link #translate(String)}
  *
- * @author tchemit <chemit@codelutin.com>
+ * @author Tony Chemit - chemit@codelutin.com
  * @since 1.1
  */
 public class I18nLanguage {

@@ -37,7 +37,7 @@ import java.util.Locale;
 /**
  * Created: 26 déc. 2009
  *
- * @author tchemit <chemit@codelutin.com>
+ * @author Tony Chemit - chemit@codelutin.com
  * @since 1.0
  */
 public abstract class AbstractI18nBundleMojo extends AbstractI18nMojo {
@@ -61,7 +61,7 @@ public abstract class AbstractI18nBundleMojo extends AbstractI18nMojo {
     /**
      * Pour obtenir les urls des fichiers i18n d'un projet (avec recherche dans
      * ses dépendances).
-     * <p/>
+     *
      * <b>Note:</b> L'ordre des urls reflète l'ordre des dépendances.
      *
      * @param locale la locale a traiter

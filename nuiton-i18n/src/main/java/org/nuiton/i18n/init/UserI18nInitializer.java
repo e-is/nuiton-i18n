@@ -45,7 +45,7 @@ import java.util.Properties;
  * Initializer which expose i18n resources in the {@link #userDirectory}, then
  * use resources from this user directories.
  *
- * @author tchemit <chemit@codelutin.com>
+ * @author Tony Chemit - chemit@codelutin.com
  * @since 1.1
  */
 public class UserI18nInitializer extends DefaultI18nInitializer {
@@ -145,7 +145,7 @@ public class UserI18nInitializer extends DefaultI18nInitializer {
 
     /**
      * Creates the user i18n structure or fill it if required.
-     * <p/>
+     *
      * will use the default initializer to obtain i18n resources from default
      * system, then copy them to the user directory.
      *
@@ -231,7 +231,7 @@ public class UserI18nInitializer extends DefaultI18nInitializer {
 
     /**
      * Hook to update the user i18n structure.
-     * <p/>
+     *
      * If you wants to do something specific, overriddes this method.
      *
      * @param directory the user directory where are i18n resources

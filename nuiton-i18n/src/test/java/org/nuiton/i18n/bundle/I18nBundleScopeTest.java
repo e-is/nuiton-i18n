@@ -33,7 +33,7 @@ import java.util.Locale;
 /**
  * Tests {@link I18nBundleScope}
  *
- * @author tchemit <chemit@codelutin.com>
+ * @author Tony Chemit - chemit@codelutin.com
  */
 public class I18nBundleScopeTest {
 

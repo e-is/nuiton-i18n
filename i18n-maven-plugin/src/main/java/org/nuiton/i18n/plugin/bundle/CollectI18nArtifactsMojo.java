@@ -55,11 +55,11 @@ import java.util.Map;
 /**
  * Detects any i18n artifacts in the dependencies of the project and store
  * their references in a file.
- * <p/>
+ *
  * The generated file will be used by {@code bundle} mojo to generate the final
  * aggregated bundle.
  *
- * @author tchemit <chemit@codelutin.com>
+ * @author Tony Chemit - chemit@codelutin.com
  * @since 1.0.2
  */
 @Mojo(name = "collect-i18n-artifacts",

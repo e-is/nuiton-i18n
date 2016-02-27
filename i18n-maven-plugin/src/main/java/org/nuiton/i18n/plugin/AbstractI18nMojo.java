@@ -42,11 +42,11 @@ import java.util.TreeSet;
 
 /**
  * Lower level i18n mojo abstraction.
- * <p/>
+ *
  * We defines here all commons parameters and shared behaviour.
  *
- * @author tchemit <chemit@codelutin.com>
- * @author jruchaud <ruchaud@codelutin.com>
+ * @author Tony Chemit - chemit@codelutin.com
+ * @author Julien Ruchaud - ruchaud@codelutin.com
  */
 public abstract class AbstractI18nMojo extends AbstractPlugin implements PluginWithEncoding {
 
@@ -60,7 +60,7 @@ public abstract class AbstractI18nMojo extends AbstractPlugin implements PluginW
 
     /**
      * Locales to treate, separated by comma.
-     * <p/>
+     *
      * Example :
      * <pre>fr_FR,en_GB</pre>
      */
@@ -73,7 +73,7 @@ public abstract class AbstractI18nMojo extends AbstractPlugin implements PluginW
 
     /**
      * Verbose flag.
-     * <p/>
+     *
      * <b>Note :</b> if not setted, we used the {@code maven.verbose} property.
      */
     @Parameter(property = "i18n.verbose", defaultValue = "${maven.verbose}")

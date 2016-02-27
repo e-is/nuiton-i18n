@@ -35,20 +35,20 @@ import java.util.Locale;
 
 /**
  * Class to represent a i18n Bundle.
- * <p/>
+ *
  * A bundle is defined by a resource prefix (eg /tmp/bundle.properties), and a
  * list of locale implemented entries.
- * <p/>
+ *
  * The property {@link #bundlePrefix} is the equals order property.
- * <p/>
+ *
  * The property {@link #entries} contains all entries defined for this bundle.
- * <p/>
+ *
  * The method {@link #getEntries(Locale)} filter entries for a given  locale,
  * including scope inclusive property.
- * <p/>
+ *
  * The method {@link #getEntries(I18nBundleScope)} filter entries for a given
  * scope, with no inclusive logi.
- * <p/>
+ *
  * Thoses filter methods return result in the order defines in {@link
  * I18nBundleEntry}, e.g
  * <pre>
@@ -59,7 +59,7 @@ import java.util.Locale;
  * In that way, we can load resource in the good order : load before more
  * general scope to more specialized.
  *
- * @author tchemit <chemit@codelutin.com>
+ * @author Tony Chemit - chemit@codelutin.com
  * @see I18nBundleScope
  * @see I18nBundleEntry
  */
@@ -84,7 +84,7 @@ public class I18nBundle implements Iterable<I18nBundleEntry> {
 
     /**
      * Obtain the entries for a given locale, with a inclusive scope search.
-     * <p/>
+     *
      * The order of result respect {@link I18nBundleEntry} order.
      *
      * @param locale the required locale
@@ -111,7 +111,7 @@ public class I18nBundle implements Iterable<I18nBundleEntry> {
     /**
      * Obtain the entries for a given <code>scope</code> with no incluvie
      * logic.
-     * <p/>
+     *
      * The order of result respect {@link I18nBundleEntry} order.
      *
      * @param scope the required scope

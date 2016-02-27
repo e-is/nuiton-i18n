@@ -49,7 +49,7 @@ import java.util.jar.JarFile;
 import java.util.jar.Manifest;
 import java.util.zip.ZipFile;
 
-/** @author tchemit <chemit@codelutin.com> */
+/** @author Tony Chemit - chemit@codelutin.com */
 public class I18nUtil {
 
     /** Logger. */
@@ -73,7 +73,7 @@ public class I18nUtil {
 
     /**
      * Parse a list of {@link Locale} seperated by comma.
-     * <p/>
+     *
      * Example : fr_FR,en_GB
      *
      * @param str the string representation of locale separated by comma
@@ -256,7 +256,7 @@ public class I18nUtil {
 
     /**
      * Returns the all urls to be used in a {@link URLClassLoader}.
-     * <p/>
+     *
      * If classloader  has only one url and the url is a jar, try to load in
      * manifest class-path.
      *
@@ -305,7 +305,7 @@ public class I18nUtil {
 
     /**
      * Recupere la liste des urls d'un {@link URLClassLoader}.
-     * <p/>
+     *
      * Note : Un cas particulier est positionné pour JBoss qui utilise la method
      * getAllURLs.
      *

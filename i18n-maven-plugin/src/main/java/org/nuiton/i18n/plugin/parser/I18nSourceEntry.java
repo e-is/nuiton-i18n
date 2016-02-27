@@ -32,7 +32,7 @@ import java.util.List;
 /**
  * Customized {@link SourceEntry} for parsers goals.
  *
- * @author tchemit <chemit@codelutin.com>
+ * @author Tony Chemit - chemit@codelutin.com
  */
 public class I18nSourceEntry extends SourceEntry {
 

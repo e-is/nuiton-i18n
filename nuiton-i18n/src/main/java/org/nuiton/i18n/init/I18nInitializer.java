@@ -43,8 +43,8 @@ import java.util.Properties;
  * Abstract object to resolv {@link I18nBundle} and prepare initialization of
  * {@link I18n}.
  *
- * @author tchemit <chemit@codelutin.com>
- * @author fdebois <debois@codelutin.com>
+ * @author Tony Chemit - chemit@codelutin.com
+ * @author Florian Desbois
  * @since 1.1
  */
 public abstract class I18nInitializer {

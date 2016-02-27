@@ -36,7 +36,7 @@ import java.util.Locale;
 /**
  * Created: 06/05/11
  *
- * @author fdesbois <desbois@codelutin.com>
+ * @author Florian Desbois
  *         $Id$
  */
 public class ReadMessageFormatTest {
