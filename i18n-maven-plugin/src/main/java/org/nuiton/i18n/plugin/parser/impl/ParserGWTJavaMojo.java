@@ -5,7 +5,7 @@
  * $Id$
  * $HeadURL$
  * %%
- * Copyright (C) 2011 CodeLutin, Tony Chemit
+ * Copyright (C) 2011 - 2016 CodeLutin, Tony Chemit
  * %%
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License as 
@@ -27,8 +27,6 @@ package org.nuiton.i18n.plugin.parser.impl;
 import org.antlr.v4.runtime.ANTLRInputStream;
 import org.antlr.v4.runtime.CommonTokenStream;
 import org.antlr.v4.runtime.TokenStream;
-import org.antlr.v4.runtime.misc.NotNull;
-import org.antlr.v4.runtime.tree.ParseTree;
 import org.apache.commons.io.IOUtils;
 import org.apache.maven.plugin.logging.Log;
 import org.apache.maven.plugins.annotations.LifecyclePhase;
@@ -40,9 +38,11 @@ import org.nuiton.i18n.plugin.parser.FileParser;
 import org.nuiton.i18n.plugin.parser.I18nSourceEntry;
 import org.nuiton.i18n.plugin.parser.ParserException;
 import org.nuiton.i18n.plugin.parser.SourceEntry;
-import org.nuiton.i18n.plugin.parser.java.JavaBaseVisitor;
-import org.nuiton.i18n.plugin.parser.java.JavaLexer;
-import org.nuiton.i18n.plugin.parser.java.JavaParser;
+import org.nuiton.i18n.plugin.parser.java.Java8BaseVisitor;
+import org.nuiton.i18n.plugin.parser.java.Java8Lexer;
+import org.nuiton.i18n.plugin.parser.java.Java8Parser;
+import org.nuiton.i18n.plugin.parser.java.Java8Parser.SingleElementAnnotationContext;
+import org.nuiton.i18n.plugin.parser.java.Java8Parser.TypeNameContext;
 import org.nuiton.io.FileUpdater;
 import org.nuiton.io.MirroredFileUpdater;
 import org.nuiton.io.SortedProperties;
@@ -198,10 +198,10 @@ public class ParserGWTJavaMojo extends AbstractI18nParserMojo {
             Reader inputStream = new InputStreamReader(new FileInputStream(file), "UTF-8");
             try {
                 // parse the file
-                TokenStream tokenStream = new CommonTokenStream(new JavaLexer(new ANTLRInputStream(inputStream)));
-                JavaParser parser = new JavaParser(tokenStream);
+                TokenStream tokenStream = new CommonTokenStream(new Java8Lexer(new ANTLRInputStream(inputStream)));
+                Java8Parser parser = new Java8Parser(tokenStream);
 
-                JavaParser.CompilationUnitContext compilationUnitContext = parser.compilationUnit();
+                Java8Parser.CompilationUnitContext compilationUnitContext = parser.compilationUnit();
                 compilationUnitContext.accept(new JavaParserVisitor(file));
                 inputStream.close();
             } catch (Exception e) {
@@ -215,7 +215,7 @@ public class ParserGWTJavaMojo extends AbstractI18nParserMojo {
         public void parseLine(File file, String line) throws IOException {
         }
 
-        protected class JavaParserVisitor extends JavaBaseVisitor<Void> {
+        protected class JavaParserVisitor extends Java8BaseVisitor<Void> {
 
             protected final Set<String> annotationPrefix;
 
@@ -228,31 +228,30 @@ public class ParserGWTJavaMojo extends AbstractI18nParserMojo {
                 annotationPrefix.add("LocalizableResource.Key");
                 annotationPrefix.add("com.google.gwt.i18n.client.LocalizableResource.Key");
             }
-
+            
             @Override
-            public Void visitAnnotation(@NotNull JavaParser.AnnotationContext ctx) {
+            public Void visitSingleElementAnnotation(SingleElementAnnotationContext ctx) {
                 boolean match = false;
-                if (ctx.getChildCount() > 3) {
-                    ParseTree child = ctx.getChild(1);
-                    String childText = child.getText();
-                    if (annotationPrefix.contains(childText)) {
-
-                        // key is argument 1 of child 2
-                        String firstArgs = ctx.getChild(3).getText();
-                        if (firstArgs.matches("^\"[^\"]+\"$")) {
-                            String key = firstArgs.substring(1).substring(0, firstArgs.length() - 2);
-                            if (getLog().isDebugEnabled()) {
-                                getLog().debug(file.getName() + " detected key = " + key);
-                            }
-                            ParserGWTJavaMojo.GWTJavaFileParser.this.registerKey(key);
+                
+                TypeNameContext typeName = ctx.typeName();
+                String childText = typeName.getText();
+                if (annotationPrefix.contains(childText)) {
+                    // key is argument 1 of child 2
+                    String firstArgs = ctx.elementValue().getText();
+                    if (firstArgs.matches("^\"[^\"]+\"$")) {
+                        String key = firstArgs.substring(1).substring(0, firstArgs.length() - 2);
+                        if (getLog().isDebugEnabled()) {
+                            getLog().debug(file.getName() + " detected key = " + key);
                         }
+                        ParserGWTJavaMojo.GWTJavaFileParser.this.registerKey(key);
                         match = true;
                     }
                 }
+
                 Void aVoid = null;
                 if (!match) {
                     // continue visit
-                    aVoid = super.visitAnnotation(ctx);
+                    aVoid = super.visitSingleElementAnnotation(ctx);
                 }
                 return aVoid;
             }

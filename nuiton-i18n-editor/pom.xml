@@ -3,7 +3,7 @@
   #%L
   I18n :: I18n Editor
   %%
-  Copyright (C) 2010 CodeLutin
+  Copyright (C) 2010 - 2016 CodeLutin
   %%
   This program is free software: you can redistribute it and/or modify
   it under the terms of the GNU General Public License as
@@ -32,7 +32,7 @@
   <parent>
     <groupId>org.nuiton</groupId>
     <artifactId>i18n</artifactId>
-    <version>2.9-SNAPSHOT</version>
+    <version>3.4-SNAPSHOT</version>
   </parent>
 
   <groupId>org.nuiton.i18n</groupId>
@@ -105,8 +105,8 @@
     <!-- main class in jar -->
     <maven.jar.main.class>org.nuiton.i18n.editor.I18nEditor</maven.jar.main.class>
 
-    <jaxxVersion>2.8-SNAPSHOT</jaxxVersion>
-    <nuitonUtilsVersion>3.0-SNAPSHOT</nuitonUtilsVersion>
+    <jaxxVersion>2.28.2</jaxxVersion>
+    <nuitonUtilsVersion>3.0-rc-11</nuitonUtilsVersion>
 
     <!-- default license to use  -->
     <license.licenseName>gpl_v3</license.licenseName>
