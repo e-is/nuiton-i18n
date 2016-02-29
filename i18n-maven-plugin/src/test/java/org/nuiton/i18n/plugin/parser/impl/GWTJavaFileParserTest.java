@@ -40,7 +40,7 @@ import java.util.Set;
 /**
  * Created on 2/4/14.
  *
- * @author Tony Chemit <chemit@codelutin.com>
+ * @author Tony Chemit - chemit@codelutin.com
  * @since 3.0
  */
 public class GWTJavaFileParserTest {

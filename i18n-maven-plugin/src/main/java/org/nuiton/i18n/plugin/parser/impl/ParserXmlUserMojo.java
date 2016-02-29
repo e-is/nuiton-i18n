@@ -39,12 +39,12 @@ import java.io.File;
 /**
  * To obtain i18n keys from xml files using the {@code userRulesFiles} (and
  * an optional {@code coreRuleFile} if any serves your purpose).
- * <p/>
+ *
  * <b>Note: </b> this goal must always be invoked before the
  * {@code process-resources} phase, otherwise all files will be considered as
  * uptodate.
  *
- * @author tchemit <chemit@codelutin.com>
+ * @author Tony Chemit - chemit@codelutin.com
  * @since 2.0
  */
 @Mojo(name = "parserXml", defaultPhase = LifecyclePhase.GENERATE_RESOURCES)

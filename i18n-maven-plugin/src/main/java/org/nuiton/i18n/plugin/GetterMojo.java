@@ -46,7 +46,7 @@ public class GetterMojo extends AbstractI18nGenerateMojo {
 
     /**
      * To keep generated getter files.
-     * <p/>
+     *
      * <b>Note: </b> By default, this property is not active.
      */
     @Parameter(property = "i18n.keepGetters", defaultValue = "false")

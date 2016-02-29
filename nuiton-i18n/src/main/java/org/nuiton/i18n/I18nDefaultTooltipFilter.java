@@ -26,10 +26,10 @@ package org.nuiton.i18n;
 
 /**
  * i18nDefaultTooltipFilter.java
- * <p/>
+ *
  * Created: 2 déc. 2003
  *
- * @author Benjamin Poussin <poussin@codelutin.com>
+ * @author Benjamin Poussin - poussin@codelutin.com
  * @deprecated since 2.4, this filter has nothing to do in i18n api, will be
  *             removed in version 3.0 and never replaced here...
  */

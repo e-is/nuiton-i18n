@@ -47,11 +47,11 @@ import java.util.Map;
 
 /**
  * Find i18n keys from xworks xml validation files.
- * <p/>
+ *
  * <b>Note: </b> this goal must always be invoked before the {@code process-resources}
  * phase, otherwise all files will be considered as uptodate.
  *
- * @author tchemit <chemit@codelutin.com>
+ * @author Tony Chemit - chemit@codelutin.com
  */
 @Mojo(name = "parserValidation", defaultPhase = LifecyclePhase.GENERATE_RESOURCES)
 public class ParserValidationMojo extends AbstractParserXmlMojo {
@@ -64,7 +64,7 @@ public class ParserValidationMojo extends AbstractParserXmlMojo {
 
     /**
      * Default included files to process (ant-like expression).
-     * <p/>
+     *
      * <strong>Note:</strong> default value is **\/**-validation.xml
      */
     @Parameter(property = "i18n.defaultIncludes", defaultValue = DEFAULT_INCLUDES, required = true)
@@ -73,7 +73,7 @@ public class ParserValidationMojo extends AbstractParserXmlMojo {
     /**
      * Defines the core rules file used to detect i18n keys in xml validation
      * files.
-     * <p/>
+     *
      * <b>Note :</b> If you do not want to use it, set it to empty and fill the
      * {@link #userRulesFiles} parameter.
      *

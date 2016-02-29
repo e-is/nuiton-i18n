@@ -29,17 +29,17 @@ import java.util.logging.Logger;
 
 /**
  * Une énumération pour représenter le pays d'une locale
- * <p/>
+ *
  * <a href="http://www.iso.org/iso/country_codes"><code>ISO 3166-1:1998 (ICS n°
  * 01.140.20)</code></a>.
- * <p/>
+ *
  * <a href="http://www.iso.org/iso/french_country_names_and_code_elements">la
  * liste des codes</a>
- * <p/>
+ *
  * Chaque pays est repésenté ainsi :
  * <pre>A2, //     A3     Number Country name</pre>
  *
- * @author tchemit <chemit@codelutin.com>
+ * @author Tony Chemit - chemit@codelutin.com
  */
 public enum CountryEnum {
 

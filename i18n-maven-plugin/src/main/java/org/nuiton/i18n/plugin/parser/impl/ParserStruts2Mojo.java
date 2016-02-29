@@ -49,7 +49,7 @@ import java.util.regex.Pattern;
 /**
  * To parse struts2 jsp and obtain all keys.
  *
- * @author tchemit <chemit@codelutin.com>
+ * @author Tony Chemit - chemit@codelutin.com
  * @since 2.5
  */
 @Mojo(name = "parserStruts2", defaultPhase = LifecyclePhase.GENERATE_RESOURCES)
@@ -63,7 +63,7 @@ public class ParserStruts2Mojo extends AbstractI18nParserMojo {
 
     /**
      * Default included files to process (ant-like expression).
-     * <p/>
+     *
      * <strong>Note:</strong> default value is **\/*.jsp
      */
     @Parameter(property = "i18n.defaultIncludes", defaultValue = DEFAULT_INCLUDES, required = true)

@@ -6,7 +6,7 @@
   $Id$
   $HeadURL$
   %%
-  Copyright (C) 2008 - 2010 CodeLutin
+  Copyright (C) 2008 - 2016 CodeLutin
   %%
   This program is free software: you can redistribute it and/or modify
   it under the terms of the GNU Lesser General Public License as
@@ -29,15 +29,15 @@
   <parent>
     <groupId>org.nuiton</groupId>
     <artifactId>nuitonpom</artifactId>
-    <version>1.2</version>
+    <version>7</version>
   </parent>
 
   <artifactId>i18n</artifactId>
-  <version>3.3</version>
+  <version>3.4</version>
   <packaging>pom</packaging>
   <name>I18n</name>
   <description>Nuiton i18n tools</description>
-  <url>https://doc.nuiton.org/i18n</url>
+  <url>http://i18n.nuiton.org</url>
   <inceptionYear>2008</inceptionYear>
 
   <modules>
@@ -46,11 +46,9 @@
   </modules>
 
   <scm>
-    <connection>scm:git:http://git.nuiton.org/i18n.git</connection>
-    <developerConnection>
-      scm:git:https://git.nuiton.org/i18n.git
-    </developerConnection>
-    <url>https://gitweb.nuiton.org/i18n.git</url>
+    <connection>scm:git:git@gitlab.nuiton.org:nuiton/i18n.git</connection>
+    <developerConnection>scm:git:git@gitlab.nuiton.org:nuiton/i18n.git</developerConnection>
+    <url>https://gitlab.nuiton.org/nuiton/i18n</url>
   </scm>
 
   <distributionManagement>
@@ -63,15 +61,14 @@
   <properties>
 
     <projectId>i18n</projectId>
-
-    <processorVersion>1.3</processorVersion>
-    <antlrVersion>4.3</antlrVersion>
+    <ciViewId>I18n</ciViewId>
 
     <!--Multilanguage maven-site -->
     <locales>fr,en</locales>
 
-    <mavenVersion>2.2.1</mavenVersion>
-
+    <mavenVersion>3.3.9</mavenVersion>
+    <helperPluginVersion>2.3.1</helperPluginVersion>
+    <antlr4Version>4.5</antlr4Version>
   </properties>
 
   <dependencyManagement>
@@ -80,19 +77,19 @@
       <dependency>
         <groupId>com.google.guava</groupId>
         <artifactId>guava</artifactId>
-        <version>17.0</version>
+        <version>19.0</version>
       </dependency>
       
       <dependency>
         <groupId>org.apache.commons</groupId>
         <artifactId>commons-collections4</artifactId>
-        <version>4.0</version>
+        <version>4.1</version>
       </dependency>
 
       <dependency>
         <groupId>org.apache.commons</groupId>
         <artifactId>commons-lang3</artifactId>
-        <version>3.3.2</version>
+        <version>3.4</version>
       </dependency>
 
       <dependency>
@@ -116,7 +113,7 @@
       <dependency>
         <groupId>junit</groupId>
         <artifactId>junit</artifactId>
-        <version>4.11</version>
+        <version>4.12</version>
         <scope>test</scope>
       </dependency>
 
@@ -130,24 +127,25 @@
       <dependency>
         <groupId>org.nuiton</groupId>
         <artifactId>nuiton-csv</artifactId>
-        <version>3.0-rc-1</version>
+        <version>3.0-rc-5</version>
       </dependency>
 
+      <!-- see http://stackoverflow.com/a/32918434/2038100 -->
       <dependency>
-        <groupId>org.antlr</groupId>
+        <groupId>com.tunnelvisionlabs</groupId>
         <artifactId>antlr4-runtime</artifactId>
-        <version>${antlrVersion}</version>
+        <version>${antlr4Version}</version>
       </dependency>
       <dependency>
-        <groupId>org.antlr</groupId>
+        <groupId>com.tunnelvisionlabs</groupId>
         <artifactId>antlr4-annotations</artifactId>
-        <version>${antlrVersion}</version>
+        <version>${antlr4Version}</version>
       </dependency>
 
       <dependency>
         <groupId>org.nuiton.processor</groupId>
         <artifactId>nuiton-processor</artifactId>
-        <version>${processorVersion}</version>
+        <version>1.3</version>
       </dependency>
 
       <dependency>
@@ -173,13 +171,27 @@
       <dependency>
         <groupId>org.apache.maven.shared</groupId>
         <artifactId>maven-dependency-tree</artifactId>
-        <version>2.1</version>
+        <version>3.0</version>
       </dependency>
 
       <!-- provided dependencies -->
       <dependency>
         <groupId>org.apache.maven</groupId>
-        <artifactId>maven-project</artifactId>
+        <artifactId>maven-core</artifactId>
+        <version>${mavenVersion}</version>
+        <scope>provided</scope>
+      </dependency>
+
+      <dependency>
+        <groupId>org.apache.maven</groupId>
+        <artifactId>maven-compat</artifactId>
+        <version>${mavenVersion}</version>
+        <scope>provided</scope>
+      </dependency>
+
+      <dependency>
+        <groupId>org.apache.maven</groupId>
+        <artifactId>maven-model</artifactId>
         <version>${mavenVersion}</version>
         <scope>provided</scope>
       </dependency>
@@ -208,13 +220,13 @@
       <dependency>
         <groupId>org.apache.struts.xwork</groupId>
         <artifactId>xwork-core</artifactId>
-        <version>2.3.16.3</version>
+        <version>2.3.24.1</version>
       </dependency>
 
       <dependency>
         <groupId>org.codehaus.plexus</groupId>
         <artifactId>plexus-utils</artifactId>
-        <version>3.0.17</version>
+        <version>3.0.22</version>
         <scope>compile</scope>
       </dependency>
 
@@ -228,7 +240,7 @@
         <plugin>
           <groupId>org.antlr</groupId>
           <artifactId>antlr4-maven-plugin</artifactId>
-          <version>${antlrVersion}</version>
+          <version>4.5.2-1</version>
         </plugin>
       </plugins>
     </pluginManagement>
@@ -261,12 +273,6 @@
           <plugin>
             <artifactId>maven-plugin-plugin</artifactId>
             <version>${pluginPluginVersion}</version>
-          </plugin>
-
-          <plugin>
-            <groupId>org.codehaus.mojo</groupId>
-            <artifactId>cobertura-maven-plugin</artifactId>
-            <version>${coberturaPluginVersion}</version>
           </plugin>
 
         </plugins>

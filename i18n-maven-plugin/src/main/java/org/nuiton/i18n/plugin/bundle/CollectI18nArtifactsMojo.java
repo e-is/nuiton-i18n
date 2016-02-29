@@ -26,10 +26,7 @@
 package org.nuiton.i18n.plugin.bundle;
 
 import org.apache.maven.artifact.Artifact;
-import org.apache.maven.artifact.factory.ArtifactFactory;
-import org.apache.maven.artifact.metadata.ArtifactMetadataSource;
 import org.apache.maven.artifact.repository.ArtifactRepository;
-import org.apache.maven.artifact.resolver.ArtifactCollector;
 import org.apache.maven.artifact.resolver.filter.ArtifactFilter;
 import org.apache.maven.artifact.resolver.filter.ScopeArtifactFilter;
 import org.apache.maven.plugins.annotations.Component;
@@ -37,9 +34,11 @@ import org.apache.maven.plugins.annotations.LifecyclePhase;
 import org.apache.maven.plugins.annotations.Mojo;
 import org.apache.maven.plugins.annotations.Parameter;
 import org.apache.maven.plugins.annotations.ResolutionScope;
-import org.apache.maven.shared.dependency.tree.DependencyNode;
-import org.apache.maven.shared.dependency.tree.DependencyTreeBuilder;
-import org.apache.maven.shared.dependency.tree.DependencyTreeBuilderException;
+import org.apache.maven.project.DefaultProjectBuildingRequest;
+import org.apache.maven.project.ProjectBuildingRequest;
+import org.apache.maven.shared.dependency.graph.DependencyGraphBuilder;
+import org.apache.maven.shared.dependency.graph.DependencyGraphBuilderException;
+import org.apache.maven.shared.dependency.graph.DependencyNode;
 import org.nuiton.i18n.bundle.I18nBundleEntry;
 import org.nuiton.plugin.DependencyUtil;
 
@@ -55,17 +54,17 @@ import java.util.Map;
 /**
  * Detects any i18n artifacts in the dependencies of the project and store
  * their references in a file.
- * <p/>
+ *
  * The generated file will be used by {@code bundle} mojo to generate the final
  * aggregated bundle.
  *
- * @author tchemit <chemit@codelutin.com>
+ * @author Tony Chemit - chemit@codelutin.com
  * @since 1.0.2
  */
 @Mojo(name = "collect-i18n-artifacts",
-      defaultPhase = LifecyclePhase.GENERATE_RESOURCES,
-      requiresProject = true,
-      requiresDependencyResolution = ResolutionScope.RUNTIME)
+        defaultPhase = LifecyclePhase.GENERATE_RESOURCES,
+        requiresProject = true,
+        requiresDependencyResolution = ResolutionScope.RUNTIME)
 public class CollectI18nArtifactsMojo extends AbstractI18nBundleMojo {
 
     /** Directory where to find project i18n files. */
@@ -86,31 +85,7 @@ public class CollectI18nArtifactsMojo extends AbstractI18nBundleMojo {
      * @since 1.0.2
      */
     @Component
-    protected DependencyTreeBuilder dependencyTreeBuilder;
-
-    /**
-     * Artifact Factory component.
-     *
-     * @since 1.0.2
-     */
-    @Component
-    protected ArtifactFactory factory;
-
-    /**
-     * Artifact metadata source component.
-     *
-     * @since 1.0.2
-     */
-    @Component
-    protected ArtifactMetadataSource artifactMetadataSource;
-
-    /**
-     * Artifact collector component.
-     *
-     * @since 1.0.2
-     */
-    @Component
-    protected ArtifactCollector collector;
+    protected DependencyGraphBuilder dependencyTreeBuilder;
 
     I18nArtifact[] i18nArtifacts;
 
@@ -136,7 +111,7 @@ public class CollectI18nArtifactsMojo extends AbstractI18nBundleMojo {
 
             if (!silent) {
                 getLog().info("generate collected i18n artifacts for locale " +
-                              locale);
+                                      locale);
             }
             URL[] urls = getCollectI18nResources(locale);
 
@@ -150,14 +125,14 @@ public class CollectI18nArtifactsMojo extends AbstractI18nBundleMojo {
             storeCollectI18nResources(bundleOut, urls);
 
             getLog().info("collected " + urls.length +
-                          " i18n artifacts for locale " + locale +
-                          " stored in " + bundleOut);
+                                  " i18n artifacts for locale " + locale +
+                                  " stored in " + bundleOut);
         }
     }
 
     @Override
     protected URL[] getCollectI18nResources(Locale locale)
-            throws IOException, DependencyTreeBuilderException {
+            throws IOException {
 
         // la locale par defaut est la première
         Locale defaultLocale = locales[0];
@@ -199,14 +174,11 @@ public class CollectI18nArtifactsMojo extends AbstractI18nBundleMojo {
      * artifacts.
      *
      * @return les artifacts  i18nables triés par leur ordre de chargement dans
-     *         le système i18n.
-     * @throws IOException                    while detecting bundles from
-     *                                        artifacts
-     * @throws DependencyTreeBuilderException if any error while building the
-     *                                        depencendy tree
+     * le système i18n.
+     * @throws IOException while detecting bundles from artifacts
      */
     protected I18nArtifact[] detectI18nArtifacts()
-            throws IOException, DependencyTreeBuilderException {
+            throws IOException, DependencyGraphBuilderException {
 
         Map<Artifact, I18nArtifact> dico =
                 new HashMap<Artifact, I18nArtifact>();
@@ -220,9 +192,18 @@ public class CollectI18nArtifactsMojo extends AbstractI18nBundleMojo {
         ArtifactFilter artifactFilter
                 = new ScopeArtifactFilter(Artifact.SCOPE_RUNTIME);
 
-        DependencyNode rootNode = dependencyTreeBuilder.buildDependencyTree(
-                project, localRepository, factory,
-                artifactMetadataSource, artifactFilter, collector);
+        ProjectBuildingRequest buildingRequest = new DefaultProjectBuildingRequest();
+        buildingRequest.setLocalRepository(localRepository);
+        buildingRequest.setProject(project);
+        buildingRequest.setRepositorySession(mavenSession.getRepositorySession());
+
+        DependencyNode rootNode = dependencyTreeBuilder.buildDependencyGraph(
+                buildingRequest, artifactFilter);
+
+
+//        DependencyNode rootNode = dependencyTreeBuilder.buildDependencyGraph(
+//                project, localRepository, factory,
+//                artifactMetadataSource, artifactFilter, collector);
 
         List<Artifact> artifacts = new ArrayList<Artifact>(dico.keySet());
 

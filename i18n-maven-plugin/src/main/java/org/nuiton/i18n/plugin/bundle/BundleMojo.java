@@ -65,19 +65,19 @@ import java.util.SortedSet;
 
 /**
  * Generate an aggregate i18n bundle for all dependencies of the project.
- * <p/>
+ *
  * The main idea is to have a final unique i18n bundle for a application to
  * launch, this really improve i18n loading time to have a unique named bundle,
  * no need to seek in all dependencies...
- * <p/>
+ *
  * Moreover, this permits also to deal with order of i18n keys, more precisly,
  * we want to use the higher level i18n key for an application. If the i18n
  * key is present on a library, we want to be able to override it in
  * application (or user wants it:)).
- * <p/>
+ *
  * This goal permits this using the dependencies graph order of artifacts.
  *
- * @author tchemit <chemit@codelutin.com>
+ * @author Tony Chemit - chemit@codelutin.com
  * @since 0.12
  */
 @Mojo(name = "bundle",
@@ -89,7 +89,7 @@ public class BundleMojo extends AbstractI18nBundleMojo {
 
     /**
      * Encoding used to load any i18n property files.
-     * <p/>
+     *
      * If not defined, will use the {@link #encoding} parameter.
      *
      * @since 2.4
@@ -99,7 +99,7 @@ public class BundleMojo extends AbstractI18nBundleMojo {
 
     /**
      * Encoding used to write any i18n property files.
-     * <p/>
+     *
      * If not defined, will use the {@link #encoding} parameter.
      *
      * @since 2.4
@@ -118,13 +118,13 @@ public class BundleMojo extends AbstractI18nBundleMojo {
 
     /**
      * Package name  of the generate aggregated bundles.
-     * <p/>
+     *
      * <strong>Note:</strong> By default we use the <code>META-INF</code> package
      * since it is the favorite package of <code>I18n</code> runtime initializer.
-     * <p/>
+     *
      * The package name is dotted as it will be stored as folder like in Java
      * language.
-     * <p/>
+     *
      * Example :
      * <pre>
      *     package name : foo.bar
@@ -155,7 +155,7 @@ public class BundleMojo extends AbstractI18nBundleMojo {
 
     /**
      * A flag to check that bundles are complete (no missing i18n translations).
-     * <p/>
+     *
      * <b>Note :</b> This behaviour will be activated is {@link #failsIfWarning} is on.
      *
      * @since 1.0.0
@@ -165,7 +165,7 @@ public class BundleMojo extends AbstractI18nBundleMojo {
 
     /**
      * A flag to show missing i18n translation.
-     * <p/>
+     *
      * <b>Note :</b> Need the {@link #checkBundle} to be activated).
      *
      * @since 1.0.0
@@ -176,7 +176,7 @@ public class BundleMojo extends AbstractI18nBundleMojo {
     /**
      * A flag to make the build fails if there is some warnings while generating
      * bundle, says when it misses some translations.
-     * <p/>
+     *
      * <b>Note :</b> This parameter should be used in a release profile to
      * ensure bundles are complete.
      *
@@ -198,7 +198,7 @@ public class BundleMojo extends AbstractI18nBundleMojo {
 
     /**
      * A flag to generate the i18n definition file.
-     * <p/>
+     *
      * This file contains all generated bundles and the paths of all i18n
      * artifacts used to make it.
      *
@@ -210,7 +210,7 @@ public class BundleMojo extends AbstractI18nBundleMojo {
     /**
      * A flag to generate the i18n csv file wich contains all translation for
      * all locales.
-     * <p/>
+     *
      * Useful to translate from a language to another one.
      *
      * @since 2.5
@@ -517,7 +517,7 @@ public class BundleMojo extends AbstractI18nBundleMojo {
 
     /**
      * Generates a csv file with all translations.
-     * <p/>
+     *
      * First column is key, second is first locale translation, ...
      *
      * @throws IOException if any IO problem while the copy.
@@ -600,7 +600,7 @@ public class BundleMojo extends AbstractI18nBundleMojo {
 
     /**
      * Generates the default bundle, says the bundle with no locale specialized.
-     * <p/>
+     *
      * This bundle is a copy of the bundle of the first locale (which in fact
      * is considered as the main locale).
      *

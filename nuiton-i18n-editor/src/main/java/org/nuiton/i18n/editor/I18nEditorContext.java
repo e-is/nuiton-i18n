@@ -33,12 +33,12 @@ import org.nuiton.i18n.editor.ui.I18nEditorUI;
 
 /**
  * Le contexte de l'application.
- * <p/>
+ *
  * On définit ici toutes les entrées du contexte.
- * <p/>
+ *
  * Note : cette classe possède une instance partagée accéssible via la méthode {@link #get()}.
  *
- * @author tchemit <chemit@codelutin.com>
+ * @author Tony Chemit - chemit@codelutin.com
  */
 public class I18nEditorContext extends DefaultApplicationContext {
 

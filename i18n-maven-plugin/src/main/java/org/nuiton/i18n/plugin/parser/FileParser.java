@@ -34,7 +34,7 @@ import java.io.IOException;
 /**
  * the contract of a i18n file parser.
  *
- * @author tchemit <chemit@codelutin.com>
+ * @author Tony Chemit - chemit@codelutin.com
  * @since 1.2
  */
 public interface FileParser {
@@ -54,7 +54,7 @@ public interface FileParser {
 
     /**
      * TODO As we do not used anylonger old language, we should directly
-     * <p/>
+     *
      * TODO use only a set of keys, no need to keep i18n value...
      *
      * @return the results of i18n keys found for the given file

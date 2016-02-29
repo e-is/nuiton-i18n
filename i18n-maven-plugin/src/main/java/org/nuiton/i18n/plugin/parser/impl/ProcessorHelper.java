@@ -45,7 +45,7 @@ import java.util.Set;
 /**
  * Helper of processor api.
  *
- * @author tchemit <chemit@codelutin.com>
+ * @author Tony Chemit - chemit@codelutin.com
  * @since 2.0
  */
 public class ProcessorHelper extends ProcessorUtil {
@@ -56,7 +56,7 @@ public class ProcessorHelper extends ProcessorUtil {
     /**
      * Abstract processor to be used with some smooth logic...
      *
-     * @author tchemit <chemit@codelutin.com>
+     * @author Tony Chemit - chemit@codelutin.com
      * @since 2.1
      */
     public abstract static class AbstractParserProcessor extends Processor {

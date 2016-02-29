@@ -40,7 +40,7 @@ public abstract class AbstractI18nGenerateMojo extends AbstractI18nMojo {
 
     /**
      * Name to use as prefix of generated files.
-     * <p/>
+     *
      * <b>Note :</b> By default, use the artifact id.
      */
     @Parameter(property = "i18n.artifactId", defaultValue = "${project.artifactId}", readonly = true)
@@ -61,7 +61,7 @@ public abstract class AbstractI18nGenerateMojo extends AbstractI18nMojo {
 
     /**
      * Prend en compte qu'un getter a été détecté.
-     * <p/>
+     *
      * Cela veut dire qu'un goal de parser a détecté des clefs. Il faudra donc
      * activer les goal get et gen.
      */

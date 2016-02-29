@@ -43,7 +43,7 @@ import org.nuiton.util.FileUtil;
 /**
  * Le modele de l'ui pour creer un projet via un assistant
  *
- * @author tchemit <chemit@codelutin.com>
+ * @author Tony Chemit - chemit@codelutin.com
  */
 public class ProjectUIModel extends WizardModel<ProjectStep> {
 

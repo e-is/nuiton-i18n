@@ -31,11 +31,11 @@ import java.util.logging.Logger;
  * Une énumération pour représenter le langue d'une locale définie dans la norme
  * <a href="http://www.iso.org/iso/iso_catalogue/catalogue_ics/catalogue_detail_ics.htm?csnumber=22109&ICS1=1&ICS2=140&ICS3=20"><code>ISO
  * 639-1:1998  (ICS n° 01.140.20)</code></a>.
- * <p/>
+ *
  * <a href="http://www.loc.gov/standards/iso639-2/php/French_list.php">la liste
  * des codes</a>
  *
- * @author tchemit <chemit@codelutin.com>
+ * @author Tony Chemit - chemit@codelutin.com
  */
 public enum LanguageEnum {
 

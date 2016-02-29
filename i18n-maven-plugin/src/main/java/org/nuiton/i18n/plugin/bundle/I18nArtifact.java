@@ -40,7 +40,7 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * @author tchemit <chemit@codelutin.com>
+ * @author Tony Chemit - chemit@codelutin.com
  * @since 0.12
  */
 public class I18nArtifact {

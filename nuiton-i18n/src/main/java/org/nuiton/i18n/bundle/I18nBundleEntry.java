@@ -39,20 +39,20 @@ import java.util.Properties;
 
 /**
  * A class to represent an entry in a bundle.
- * <p/>
+ *
  * The object matches exactly one resource file in a given scope.
- * <p/>
+ *
  * The object has three properties : <ul> <li> {@link #path} : the path to
  * resource file where to find transaltion for the entry. <li> {@link #locale} :
  * the locale of the entry <li> {link #scope} ; the scope of the entry </ul>
  * This object defines a equals order base on property {@link #path}.
- * <p/>
+ *
  * This object is {@link Comparable}, the order relation is defined like this :
  * <ul> <li> sort first on {@link #scope}, in the scope order (see {@link
  * I18nBundleScope}), <li> if scopes are equals, sort on {@link #locale} string
  * representation. </ul>
  *
- * @author tchemit <chemit@codelutin.com>
+ * @author Tony Chemit - chemit@codelutin.com
  * @see I18nBundleScope
  */
 public class I18nBundleEntry implements Comparable<I18nBundleEntry> {
@@ -68,7 +68,7 @@ public class I18nBundleEntry implements Comparable<I18nBundleEntry> {
 
     /**
      * Constructor if an bundle entry.
-     * <p/>
+     *
      * It is defined by a <code>path</code> of the resource file, a scope and a
      * locale.
      *
@@ -96,7 +96,7 @@ public class I18nBundleEntry implements Comparable<I18nBundleEntry> {
 
     /**
      * Method to match or not a bundle entry for a given scope and locale.
-     * <p/>
+     *
      * We use the inclusive property of scope, means that we accept all entries
      * on the path to the generalest entry for a givne locale.
      *

@@ -21,7 +21,7 @@ package org.nuiton.i18n.editor.ui;
 /**
  * Pour caracteriser le mode a utiliser dans le modele de navigation.
  *
- * @author tchemit <chemit@codelutin.com>
+ * @author Tony Chemit - chemit@codelutin.com
  */
 public enum TreeModelMode {
 

@@ -37,10 +37,10 @@ import java.util.Locale;
 
 /**
  * New generation I18n class.
- * <p/>
+ *
  * <b>Note:</b> This class replace the previous one in project {@code
  * nuiton-utils}.
- * <p/>
+ *
  * This class is a facility for internationalization. To use it in your soft,
  * you can either : <ul> <li> import the org.nuiton.i18n.I18n class, <li> init
  * the translation support with the init(String language) or init(String
@@ -50,7 +50,7 @@ import java.util.Locale;
  * language following the naming convention given in the
  * java.util.ResourceBundle javadoc and translate all the sentence. </ul>
  *
- * @author tchemit <chemit@codelutin.com>
+ * @author Tony Chemit - chemit@codelutin.com
  * @since 1.1
  */
 public class I18n {
@@ -76,7 +76,7 @@ public class I18n {
 
     /**
      * Formatter to apply on each translation.
-     * <p/>
+     *
      * This formatter can not be configured directly here, but must be setted
      * into the {@code initializer} used to configure the I18n system.
      *
@@ -96,20 +96,20 @@ public class I18n {
 
     /**
      * Initialize I18n system.
-     * <p/>
+     *
      * The {@code initializer} can be null, in that case it will use the default
      * implementation of it given by the method {@link I18n#getDefaultInitializer()}.
-     * <p/>
+     *
      * The {@code locale} can also be null, and in that case we will use the
      * default locale of the system given by the method
      * {@link Locale#getDefault()}.
-     * <p/>
+     *
      * <strong>We strongly recommand not to use the default initializer</strong>,
      * since this one scanq all the class-path to detects i18n files and can
      * <strong>NOT</strong> garantee the order of loading such files.
-     * <p/>
+     *
      * Prefer use at least the {@link DefaultI18nInitializer} instead.
-     * <p/>
+     *
      * In version 3.0, we will try to make the {@link DefaultI18nInitializer} the
      * default initializer using a convention over i18n files names.
      *
@@ -154,11 +154,11 @@ public class I18n {
     /**
      * Sets the default locale used by I18n for the method
      * {@link I18n#t(String, Object...)}.     *
-     * <p/>
+     *
      * As a side effect, it will also set this locale is the default locale in
      * the system (says the method {@link Locale#getDefault()} will return the
      * given locale).
-     * <p/>
+     *
      * <b>Note :</b> The I18n system must have been initialized by one of the
      * {@code init} method.
      *
@@ -176,7 +176,7 @@ public class I18n {
      * Obtain the default locale setted in I18n. This very locale is used in
      * translation when no locale information is given
      * (says in method {@link I18n#t(String, Object...)}.
-     * <p/>
+     *
      * <b>Note :</b> The I18n system must have been initialized by one of the
      * {@code init} method.
      *
@@ -350,16 +350,16 @@ public class I18n {
 
     /**
      * Retourne la chaine passée en argument.
-     * <p/>
+     *
      * Utile surtout pour collecter les chaines et ne pas les traduires à leur
      * apparition.
-     * <p/>
+     *
      * Par exemple :
      * <pre>String key = "nuitonutils.key";
      * String result = l(key)</pre>
      * fonctionnera, mais la chaine n'aura pas été marquée comme devant être
      * internationalisé.
-     * <p/>
+     *
      * Tres utile par exemple, pour crée des objets non internationnalisé, et
      * devant être traduit seulement à leur lecture suivant la locale du lecteur
      * et non du créateur.
@@ -376,16 +376,16 @@ public class I18n {
 
     /**
      * Retourne la chaine passée en argument.
-     * <p/>
+     *
      * Utile surtout pour collecter les chaines et ne pas les traduires à leur
      * apparition.
-     * <p/>
+     *
      * Par exemple :
      * <pre>String key = "nuitonutils.key";
      * String result = l(key)</pre>
      * fonctionnera, mais la chaine n'aura pas été marquée comme devant être
      * internationalisé.
-     * <p/>
+     *
      * Tres utile par exemple, pour crée des objets non internationnalisé, et
      * devant être traduit seulement à leur lecture suivant la locale du lecteur
      * et non du créateur.
@@ -416,7 +416,7 @@ public class I18n {
 
     /**
      * Close i18n caches, says the store if exists.
-     * <p/>
+     *
      * This method should be called to reset all caches (languages,
      * bundles,...)
      */
@@ -432,7 +432,7 @@ public class I18n {
 
     /**
      * Get the i18n store.
-     * <p/>
+     *
      * If store is not init, then instanciate it.
      *
      * @return the instanciated i18n store
@@ -457,7 +457,7 @@ public class I18n {
 
     /**
      * Obtain the registred language from the store.
-     * <p/>
+     *
      * If no language were registred in the store, then use the language
      * with the default locale of the store.
      *
@@ -471,10 +471,10 @@ public class I18n {
 
     /**
      * Obtain the language for the given {@code locale}.
-     * <p/>
+     *
      * If locale is {@code null}, it means we wants to use the language
      * registred in the store.
-     * <p/>
+     *
      * As a fallback if this language is not defined, we use the language of
      * the default locale of the store.
      *
@@ -518,7 +518,7 @@ public class I18n {
     /**
      * Init the store with given parameters and set the current language in the
      * store to the default given {@code locale}.
-     * <p/>
+     *
      * All values must be none {@code null}.
      *
      * @param initializer the initializer to use to detect bundles

@@ -40,7 +40,7 @@ import java.util.regex.Pattern;
 /**
  * Abstract implementation for parsing goal.
  *
- * @author tchemit <chemit@codelutin.com>
+ * @author Tony Chemit - chemit@codelutin.com
  */
 public abstract class AbstractI18nParserMojo extends AbstractI18nGenerateMojo implements I18nParserConfiguration {
 
@@ -75,7 +75,7 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nGenerateMojo im
 
     /**
      * Strict mode to only keep in user i18n detected i18n keys and remove obsolete keys.
-     * <p/>
+     *
      * <b>Note :</b> By default not active. Use this with care since it can
      * delete keys. Moreover if this flag is activated, then all files will be parsed.
      */
@@ -96,7 +96,7 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nGenerateMojo im
 
     /**
      * Flag to display touched files while parsing.
-     * <p/>
+     *
      * Note: the value will be always {@code true} if {@link #verbose} is
      * set at {@code true}.
      *
@@ -107,7 +107,7 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nGenerateMojo im
 
     /**
      * Flag to save previous getter in a backup before doing parsing.
-     * <p/>
+     *
      * Note: by default, do not perform backup (but it was here originaly so let
      * it possible...)
      *
@@ -126,7 +126,7 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nGenerateMojo im
 
     /**
      * A regex pattern to accept incoming keys.
-     * <p/>
+     *
      * Only incoming keys which match the pattern will be kept.
      *
      * @since 2.5
@@ -319,7 +319,7 @@ public abstract class AbstractI18nParserMojo extends AbstractI18nGenerateMojo im
 
     /**
      * Add the default entry to entries given in configuration.
-     * <p/>
+     *
      * This is a convinient method to simplify the configuration of the plugin.
      */
     protected void addDefaultEntry() {

@@ -48,10 +48,10 @@ import java.util.zip.ZipInputStream;
 
 /**
  * Usefull methods on bundles.
- * <p/>
+ *
  * <b>Note:</b> Replace the previous class {@code org.nuiton.i18n.bundle.I18nBundleFactory}.
  *
- * @author tchemit <chemit@codelutin.com>
+ * @author Tony Chemit - chemit@codelutin.com
  * @since 1.1
  */
 public class I18nBundleUtil {
@@ -135,13 +135,13 @@ public class I18nBundleUtil {
 
     /**
      * Filtrage des entrées de bundles pour une locale donnée.
-     * <p/>
+     *
      * On essaye de trouver les meilleurs entrées possibles (possibilité de
      * promotion).
-     * <p/>
+     *
      * Note: Cette méthode doit être utilisé pour trouver toutes les entrées à
      * charger par le système i18n pour une locale donnée.
-     * <p/>
+     *
      * Note: Par defaut, on n'effectue pas les promotions générales ({@link
      * #getBundleEntries(Locale, Locale, boolean, I18nBundle...)}
      *
@@ -158,10 +158,10 @@ public class I18nBundleUtil {
 
     /**
      * Filtrage des entrées de bundles pour une locale donnée.
-     * <p/>
+     *
      * On essaye de trouver les meilleurs entrées possibles (possibilité de
      * promotion).
-     * <p/>
+     *
      * Note: Cette méthode doit être utilisé pour trouver toutes les entrées à
      * charger par le système i18n pour une locale donnée.
      *
@@ -300,7 +300,7 @@ public class I18nBundleUtil {
     /**
      * Detecte les bundles i18n a partir des urls des fichiers de traduction
      * donnes.
-     * <p/>
+     *
      * Tous les entrées de bundles sont triees dans l'ordre des scopes i18n.
      *
      * @param urls les urls des fichiers de traductions
@@ -381,7 +381,7 @@ public class I18nBundleUtil {
 
     /**
      * Obtain some rescue entries for a given locale.
-     * <p/>
+     *
      * Note: <b>Calling this method implies there is no entry matched by the
      * common method {@link #getBundleEntries(Locale, Locale, I18nBundle...)}
      * returns a empty array.</b>
@@ -599,7 +599,7 @@ public class I18nBundleUtil {
     /**
      * Compute the search pattern according to the {@link File#separator} on
      * the underlying os.
-     * <p/>
+     *
      * Under linux this is {@code .*i18n/.+\.properties}, and under windows this
      * is {@code .*i18n\\\\.+\.properties}.
      *

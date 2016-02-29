@@ -38,12 +38,6 @@
 
   <body>
 
-    <head>
-
-      <link rel="stylesheet" type="text/css"
-            href="${siteCommonResourcesUrl}/public/css/mavenpom-site.css"/>
-    </head>
-
     <breadcrumbs>
       <item name="${project.name}" href="${project.url}/index.html"/>
       <item name="${project.version}"
@@ -81,6 +75,14 @@
     <menu ref="modules"/>
 
     <menu ref="reports"/>
+
+    <footer>
+      <div id='mavenProjectProperties' locale='fr'
+           projectId='${project.projectId}'
+           version='${project.siteDeployClassifier}'
+           sourcesType='${project.siteSourcesType}'
+           scmwebeditor_vmFiles=',library,'/>
+    </footer>
 
   </body>
 </project>

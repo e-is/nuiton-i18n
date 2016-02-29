@@ -10,4 +10,8 @@
 /*/*.ipr
 /*/*.iws
 /*/*.iml
-
+.settings
+*/.settings
+.project
+*/.project
+*/.classpath

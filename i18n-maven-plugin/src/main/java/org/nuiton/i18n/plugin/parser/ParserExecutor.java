@@ -133,10 +133,10 @@ public class ParserExecutor extends ThreadPoolExecutor
 
     /**
      * Ask the thread to stop.
-     * <p/>
+     *
      * It will finish all incoming files (but will not accept more files to
      * parse)
-     * <p/>
+     *
      * <b>Note:</b> The method does not return until all files are not
      * consumed.
      *
@@ -186,7 +186,7 @@ public class ParserExecutor extends ThreadPoolExecutor
 
     /**
      * This is a task to parse a {@link #file}.
-     * <p/>
+     *
      * The task will be executed in the executor service created in the thread.
      */
     class ParserTask implements Runnable {
@@ -257,7 +257,7 @@ public class ParserExecutor extends ThreadPoolExecutor
         /**
          * Register the result of the parsing of the {@link #file} after {@link
          * #run()} method was invoked.
-         * <p/>
+         *
          * This method should be invoked by the executor as an ending hook.
          *
          * @param treatedFiles list of files already treated

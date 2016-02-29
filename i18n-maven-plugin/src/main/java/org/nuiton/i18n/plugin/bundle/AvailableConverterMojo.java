@@ -35,10 +35,10 @@ import java.util.Map;
 
 /**
  * Mojo used to display available {@link BundleFormatConverter}.
- * <p/>
+ *
  * Created: 09/05/11
  *
- * @author fdesbois <desbois@codelutin.com>
+ * @author Florian Desbois
  *         $Id$
  * @since 2.4
  */

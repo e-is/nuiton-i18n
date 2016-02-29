@@ -43,7 +43,7 @@ import java.util.Properties;
  * Default implementation of a {@link I18nInitializer} using the default i18n
  * implementation (one unique bundle with a definition properties file).
  *
- * @author tchemit <chemit@codelutin.com>
+ * @author Tony Chemit - chemit@codelutin.com
  * @since 1.1
  */
 public class DefaultI18nInitializer extends I18nInitializer {

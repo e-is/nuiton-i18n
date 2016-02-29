@@ -32,7 +32,7 @@ import org.nuiton.i18n.editor.ui.project.ProjectUIModel;
  *
  * @param <P> le type de projet supporte.
  * 
- * @author tchemit <chemit@codelutin.com>
+ * @author Tony Chemit - chemit@codelutin.com
  */
 public abstract class AbstractI18nProjectProvider<P extends I18nProject> implements I18nProjectProvider<P> {
 
