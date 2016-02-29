@@ -67,8 +67,7 @@
     <locales>fr,en</locales>
 
     <mavenVersion>3.3.9</mavenVersion>
-    <helperPluginVersion>2.3-SNAPSHOT</helperPluginVersion>
-
+    <helperPluginVersion>2.3.1</helperPluginVersion>
     <antlr4Version>4.5</antlr4Version>
   </properties>
 
@@ -274,12 +273,6 @@
           <plugin>
             <artifactId>maven-plugin-plugin</artifactId>
             <version>${pluginPluginVersion}</version>
-          </plugin>
-
-          <plugin>
-            <groupId>org.codehaus.mojo</groupId>
-            <artifactId>cobertura-maven-plugin</artifactId>
-            <version>${coberturaPluginVersion}</version>
           </plugin>
 
         </plugins>
