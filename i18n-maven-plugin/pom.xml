@@ -40,6 +40,10 @@
 
   <properties>
 
+    <javaVersion>1.7</javaVersion>
+    <signatureArtifactId>java17</signatureArtifactId>
+    <signatureVersion>1.0</signatureVersion>
+
     <!-- Post Release configuration -->
     <skipPostRelease>false</skipPostRelease>
   </properties>
