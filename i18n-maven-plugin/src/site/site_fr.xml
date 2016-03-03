@@ -24,7 +24,9 @@
   #L%
   -->
 
-<project name="${project.name}">
+<project name="${project.name}" xmlns="http://maven.apache.org/DECORATION/1.6.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/DECORATION/1.6.0 http://maven.apache.org/xsd/decoration-1.6.0.xsd">
 
   <bannerLeft>
     <name>${project.name}</name>
@@ -32,12 +34,6 @@
   </bannerLeft>
 
   <body>
-
-    <head>
-
-      <link rel="stylesheet" type="text/css"
-            href="${siteCommonResourcesUrl}/public/css/mavenpom-site.css"/>
-    </head>
 
     <breadcrumbs>
       <item name="${project.name}" href="./index.html"/>

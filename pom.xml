@@ -29,11 +29,11 @@
   <parent>
     <groupId>org.nuiton</groupId>
     <artifactId>nuitonpom</artifactId>
-    <version>7</version>
+    <version>9</version>
   </parent>
 
   <artifactId>i18n</artifactId>
-  <version>3.4</version>
+  <version>3.4.1</version>
   <packaging>pom</packaging>
   <name>I18n</name>
   <description>Nuiton i18n tools</description>
@@ -51,24 +51,21 @@
     <url>https://gitlab.nuiton.org/nuiton/i18n</url>
   </scm>
 
-  <distributionManagement>
-    <site>
-      <id>${site.server}</id>
-      <url>${site.url}</url>
-    </site>
-  </distributionManagement>
-
   <properties>
 
     <projectId>i18n</projectId>
     <ciViewId>I18n</ciViewId>
-
+    
     <!--Multilanguage maven-site -->
     <locales>fr,en</locales>
 
     <mavenVersion>3.3.9</mavenVersion>
-    <helperPluginVersion>2.3.1</helperPluginVersion>
     <antlr4Version>4.5</antlr4Version>
+
+    <javaVersion>1.6</javaVersion>
+    <signatureArtifactId>java16</signatureArtifactId>
+    <signatureVersion>1.0</signatureVersion>
+
   </properties>
 
   <dependencyManagement>

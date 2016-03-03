@@ -24,7 +24,9 @@
   #L%
   -->
 
-<project name="${project.name}">
+<project name="${project.name}" xmlns="http://maven.apache.org/DECORATION/1.6.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/DECORATION/1.6.0 http://maven.apache.org/xsd/decoration-1.6.0.xsd">
 
   <bannerLeft>
     <name>${project.name}</name>
@@ -38,17 +40,17 @@
 
   <body>
 
-    <breadcrumbs>
-      <item name="${project.name}" href="${project.url}/index.html"/>
-      <item name="${project.version}"
-            href="${project.url}/${siteDeployClassifier}/index.html"/>
-    </breadcrumbs>
-
     <links>
       <item name="nuiton.org" href="https://forge.nuiton.org"/>
       <item name="CodeLutin" href="http://codelutin.com"/>
       <item name="Libre-Entreprise" href="http://www.libre-entreprise.org/"/>
     </links>
+
+    <breadcrumbs>
+      <item name="${project.name}" href="${project.url}/index.html"/>
+      <item name="${project.version}"
+            href="${project.url}/${siteDeployClassifier}/index.html"/>
+    </breadcrumbs>
 
     <menu name="Langue">
       <item name="English Version" href="./en/index.html"/>
@@ -72,7 +74,10 @@
       <item name="Etendre Initializer" href="extendInitializer.html"/>
     </menu>
 
-    <menu ref="modules"/>
+    <menu name="Modules">
+      <item name="I18n :: Api" href="./nuiton-i18n/index.html"/>
+      <item name="I18n :: Maven Plugin" href="./i18n-maven-plugin/index.html"/>
+    </menu>
 
     <menu ref="reports"/>
 

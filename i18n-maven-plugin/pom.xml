@@ -25,7 +25,7 @@
   <parent>
     <groupId>org.nuiton</groupId>
     <artifactId>i18n</artifactId>
-    <version>3.4</version>
+    <version>3.4.1</version>
   </parent>
 
   <groupId>org.nuiton.i18n</groupId>
@@ -39,6 +39,10 @@
   <inceptionYear>2007</inceptionYear>
 
   <properties>
+
+    <javaVersion>1.7</javaVersion>
+    <signatureArtifactId>java17</signatureArtifactId>
+    <signatureVersion>1.0</signatureVersion>
 
     <!-- Post Release configuration -->
     <skipPostRelease>false</skipPostRelease>
