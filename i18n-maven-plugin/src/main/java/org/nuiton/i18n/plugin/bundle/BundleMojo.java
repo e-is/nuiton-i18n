@@ -275,7 +275,7 @@ public class BundleMojo extends AbstractI18nBundleMojo {
             // check bundle if wants to fail on unsafe bundles
             checkBundle = true;
 
-            bundleValidation = new BundleValidation();
+            bundleValidation = new BundleValidation(locales);
         } else {
             bundleValidation = null;
         }
