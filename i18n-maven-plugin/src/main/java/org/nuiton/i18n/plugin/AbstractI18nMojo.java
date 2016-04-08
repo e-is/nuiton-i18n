@@ -29,6 +29,7 @@ import org.apache.maven.execution.MavenSession;
 import org.apache.maven.plugins.annotations.Parameter;
 import org.apache.maven.project.MavenProject;
 import org.nuiton.i18n.I18nUtil;
+import org.nuiton.i18n.plugin.bundle.BundleValidation;
 import org.nuiton.plugin.AbstractPlugin;
 import org.nuiton.plugin.PluginHelper;
 import org.nuiton.plugin.PluginWithEncoding;
@@ -121,13 +122,13 @@ public abstract class AbstractI18nMojo extends AbstractPlugin implements PluginW
     protected void checkBundle(Locale locale,
                                Properties propertiesOut,
                                boolean showEmpty,
-                               Map<Locale, SortedSet<String>> unsafeHolder) {
+                               BundleValidation bundleValidation) {
 
         // on verifie qu'il n'y a pas de traduction vide
         SortedSet<String> emptyEntries = PluginHelper.getEmptyKeys(propertiesOut);
         if (!emptyEntries.isEmpty()) {
-            if (unsafeHolder != null) {
-
+            if (bundleValidation != null) {
+                Map<Locale, SortedSet<String>> unsafeHolder = bundleValidation.getKeysMissingValues();
                 // push empties i18n keys in the holder
                 SortedSet<String> empties = unsafeHolder.get(locale);
                 if (empties == null) {

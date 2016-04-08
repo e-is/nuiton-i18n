@@ -52,7 +52,6 @@ import java.nio.charset.Charset;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -61,7 +60,6 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Properties;
 import java.util.Set;
-import java.util.SortedSet;
 
 /**
  * Generate an aggregate i18n bundle for all dependencies of the project.
@@ -185,8 +183,14 @@ public class BundleMojo extends AbstractI18nBundleMojo {
     @Parameter(property = "i18n.failsIfWarning", defaultValue = "false")
     protected boolean failsIfWarning;
 
-    /** to keep all none translated i18n keys by locale. */
-    protected Map<Locale, SortedSet<String>> unsafeMapping;
+    /**
+     * Contains validation result after {@link #checkBundle(Locale, Properties, boolean, BundleValidation)}.
+     *
+     * May be null if validation is disabled.
+     *
+     * @since 3.5
+     */
+    protected BundleValidation bundleValidation;
 
     /**
      * The definitive directory where to generate the bundles (includes the
@@ -271,9 +275,9 @@ public class BundleMojo extends AbstractI18nBundleMojo {
             // check bundle if wants to fail on unsafe bundles
             checkBundle = true;
 
-            unsafeMapping = new HashMap<Locale, SortedSet<String>>();
+            bundleValidation = new BundleValidation();
         } else {
-            unsafeMapping = null;
+            bundleValidation = null;
         }
 
         // get the definitive folder where to generate bundles (including
@@ -435,7 +439,7 @@ public class BundleMojo extends AbstractI18nBundleMojo {
                         " (detected sentences : " + propertiesOut.size() + ")");
             }
             if (checkBundle) {
-                checkBundle(locale, propertiesOut, showEmpty, unsafeMapping);
+                checkBundle(locale, propertiesOut, showEmpty, bundleValidation);
             }
         }
 
@@ -588,11 +592,11 @@ public class BundleMojo extends AbstractI18nBundleMojo {
             return;
         }
 
-        if (unsafeMapping != null && !unsafeMapping.isEmpty()) {
+        if (bundleValidation != null && bundleValidation.isFail()) {
 
             // there is at least one not complete bundle, faisl the build
             throw new MojoFailureException(
-                    "Bundles for locale(s) " + unsafeMapping.keySet() +
+                    "Bundles for locale(s) " + bundleValidation.getKeysMissingValues().keySet() +
                     " are not complete. Use the -Di18n.showEmpty to see " +
                     "missing translations.");
         }
