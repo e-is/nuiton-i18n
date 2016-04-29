@@ -1,0 +1,1 @@
+This is a test of check-bundles-integrity goal.
