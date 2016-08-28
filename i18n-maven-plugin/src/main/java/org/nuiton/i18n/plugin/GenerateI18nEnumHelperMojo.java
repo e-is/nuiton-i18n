@@ -6,7 +6,7 @@ import org.apache.commons.io.IOUtils;
 import org.apache.maven.plugins.annotations.LifecyclePhase;
 import org.apache.maven.plugins.annotations.Mojo;
 import org.apache.maven.plugins.annotations.Parameter;
-import org.nuiton.util.FileUtil;
+import org.nuiton.plugin.PluginHelper;
 
 import java.io.BufferedWriter;
 import java.io.File;
@@ -64,7 +64,7 @@ public class GenerateI18nEnumHelperMojo extends AbstractI18nMojo {
             packageName = getProject().getGroupId() + "." + getProject().getArtifactId().replaceAll("-", ".");
 
         }
-        File directory = FileUtil.getFileFromFQN(outputdirectory, packageName);
+        File directory = PluginHelper.getFile(outputdirectory, packageName.trim().split("\\."));
 
         File file = new File(directory, className + ".java");
         Files.createParentDirs(file);
@@ -95,8 +95,7 @@ public class GenerateI18nEnumHelperMojo extends AbstractI18nMojo {
             writer.write("    }\n");
             writer.write("\n");
             writer.write("    protected static <E extends Enum<E>> String getLabelKey(E e) {\n");
-            writer.write("        Class<? extends Enum> aClass = e.getClass();\n");
-            writer.write("        return \"" + prefix + "\" + aClass.getName() + \".\" + aClass.getSimpleName() + \".\" + e.name();\n");
+            writer.write("        return \"" + prefix + "\" + e.getClass().getName() + \".\" + e.name();\n");
             writer.write("    }\n");
             writer.write("\n");
             writer.write("    static {\n\n");
