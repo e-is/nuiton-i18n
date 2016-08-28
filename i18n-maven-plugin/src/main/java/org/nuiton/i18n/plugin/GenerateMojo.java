@@ -115,6 +115,7 @@ public class GenerateMojo extends AbstractI18nGenerateMojo {
      */
     @Parameter(property = "i18n.keepGetters", defaultValue = "false")
     protected boolean keepGetters;
+    protected BundleValidation bundleValidation;
 
     @Override
     protected boolean checkSkip() {
@@ -133,6 +134,9 @@ public class GenerateMojo extends AbstractI18nGenerateMojo {
             getLog().info("config - out basedir : " + out.getAbsolutePath());
             getLog().info("config - locales     : " + Arrays.toString(locales));
         }
+
+        bundleValidation = new BundleValidation(locales);
+
         for (Locale locale : locales) {
             if (!silent) {
                 getLog().info("prepare bundle for locale " + locale);
@@ -188,12 +192,10 @@ public class GenerateMojo extends AbstractI18nGenerateMojo {
 
             if (checkBundle) {
 
-                BundleValidation bundleValidation = new BundleValidation(locales);
                 ImmutableSet<String> keys = Maps.fromProperties(propertiesOut).keySet();
                 bundleValidation.getKeysPerLocale().putAll(locale, keys);
 
                 checkBundle(locale, propertiesOut, showEmpty, bundleValidation);
-                failsIfWarning(failsIfWarning, bundleValidation);
 
             }
 
@@ -215,5 +217,8 @@ public class GenerateMojo extends AbstractI18nGenerateMojo {
                 deleteFile(bundleGetterOut);
             }
         }
+
+        failsIfWarning(failsIfWarning, bundleValidation);
+
     }
 }
