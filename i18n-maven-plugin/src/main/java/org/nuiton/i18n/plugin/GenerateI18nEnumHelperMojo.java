@@ -19,7 +19,7 @@ import java.util.List;
  * Created on 28/08/16.
  *
  * @author Tony Chemit - chemit@codelutin.com
- * @since 3.5.3
+ * @since 3.6
  */
 @Mojo(name = "generateI18nEnumHelper", defaultPhase = LifecyclePhase.GENERATE_SOURCES)
 public class GenerateI18nEnumHelperMojo extends AbstractI18nMojo {
