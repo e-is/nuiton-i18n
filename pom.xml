@@ -33,7 +33,7 @@
   </parent>
 
   <artifactId>i18n</artifactId>
-  <version>3.5.2-SNAPSHOT</version>
+  <version>3.5.2</version>
   <packaging>pom</packaging>
   <name>I18n</name>
   <description>Nuiton i18n tools</description>
