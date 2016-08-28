@@ -443,7 +443,7 @@ public class BundleMojo extends AbstractI18nBundleMojo {
             }
         }
 
-        failsIfWarning();
+        failsIfWarning(failsIfWarning, bundleValidation);
 
         if (generateDefaultLocale) {
             generateDefaultBundle();
@@ -582,23 +582,6 @@ public class BundleMojo extends AbstractI18nBundleMojo {
 
         if (!isSilent()) {
             getLog().info("Generate csv bundle file at " + bundleCsvFile);
-        }
-    }
-
-    protected void failsIfWarning() throws MojoFailureException {
-        if (!failsIfWarning) {
-
-            // no check
-            return;
-        }
-
-        if (bundleValidation != null && bundleValidation.isFail()) {
-
-            // there is at least one not complete bundle, faisl the build
-            throw new MojoFailureException(
-                    "Bundles for locale(s) " + bundleValidation.getKeysMissingValues().keySet() +
-                    " are not complete. Use the -Di18n.showEmpty to see " +
-                    "missing translations.");
         }
     }
 
