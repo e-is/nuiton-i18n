@@ -25,10 +25,13 @@
 
 package org.nuiton.i18n.plugin;
 
+import com.google.common.collect.ImmutableSet;
+import com.google.common.collect.Maps;
 import org.apache.maven.plugins.annotations.Execute;
 import org.apache.maven.plugins.annotations.LifecyclePhase;
 import org.apache.maven.plugins.annotations.Mojo;
 import org.apache.maven.plugins.annotations.Parameter;
+import org.nuiton.i18n.plugin.bundle.BundleValidation;
 import org.nuiton.io.SortedProperties;
 
 import java.io.File;
@@ -84,6 +87,18 @@ public class GenerateMojo extends AbstractI18nGenerateMojo {
      */
     @Parameter(property = "i18n.showEmpty", defaultValue = "false", required = true)
     protected boolean showEmpty;
+
+    /**
+     * A flag to make the build fails if there is some warnings happens while generating bundle
+     * (says when it misses some translations).
+     *
+     * <b>Note :</b> This parameter should be used in a release profile to
+     * ensure bundles are complete.
+     *
+     * @since 3.5.1
+     */
+    @Parameter(property = "i18n.failsIfWarning", defaultValue = "false")
+    protected boolean failsIfWarning;
 
     /**
      * To keep a backup of old i18n bundles (suffiex by a {@code ~}).
@@ -172,7 +187,14 @@ public class GenerateMojo extends AbstractI18nGenerateMojo {
             }
 
             if (checkBundle) {
-                checkBundle(locale, propertiesOut, showEmpty, null);
+
+                BundleValidation bundleValidation = new BundleValidation(locales);
+                ImmutableSet<String> keys = Maps.fromProperties(propertiesOut).keySet();
+                bundleValidation.getKeysPerLocale().putAll(locale, keys);
+
+                checkBundle(locale, propertiesOut, showEmpty, bundleValidation);
+                failsIfWarning(failsIfWarning, bundleValidation);
+
             }
 
             if (genSrc) {

@@ -26,6 +26,7 @@
 package org.nuiton.i18n.plugin;
 
 import org.apache.maven.execution.MavenSession;
+import org.apache.maven.plugin.MojoFailureException;
 import org.apache.maven.plugins.annotations.Parameter;
 import org.apache.maven.project.MavenProject;
 import org.nuiton.i18n.I18nUtil;
@@ -213,5 +214,22 @@ public abstract class AbstractI18nMojo extends AbstractPlugin implements PluginW
     @Override
     public void setEncoding(String encoding) {
         this.encoding = encoding;
+    }
+
+    protected void failsIfWarning(boolean failsIfWarning, BundleValidation bundleValidation) throws MojoFailureException {
+        if (!failsIfWarning) {
+
+            // no check
+            return;
+        }
+
+        if (bundleValidation != null && bundleValidation.isFail()) {
+
+            // there is at least one not complete bundle, faisl the build
+            throw new MojoFailureException(
+                    "Bundles for locale(s) " + bundleValidation.getKeysMissingValues().keySet() +
+                            " are not complete. Use the -Di18n.showEmpty to see " +
+                            "missing translations.");
+        }
     }
 }
