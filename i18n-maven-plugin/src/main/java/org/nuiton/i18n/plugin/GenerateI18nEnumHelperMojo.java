@@ -297,7 +297,7 @@ public class GenerateI18nEnumHelperMojo extends AbstractI18nMojo {
 
         @Override
         public Void visitEnumConstant(@NotNull Java8Parser.EnumConstantContext ctx) {
-            String text = ctx.getText();
+            String text = ctx.getChild(0).getText();
             names.add(text);
             return super.visitEnumConstant(ctx);
         }
