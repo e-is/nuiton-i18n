@@ -37,7 +37,6 @@ import org.nuiton.i18n.plugin.parser.java.Java8BaseVisitor;
 import org.nuiton.i18n.plugin.parser.java.Java8Lexer;
 import org.nuiton.i18n.plugin.parser.java.Java8Parser;
 import org.nuiton.plugin.PluginHelper;
-import org.nuiton.util.FileUtil;
 
 import java.io.BufferedWriter;
 import java.io.File;
@@ -60,12 +59,6 @@ import java.util.TreeSet;
  */
 @Mojo(name = "generateI18nEnumHelper", defaultPhase = LifecyclePhase.GENERATE_SOURCES)
 public class GenerateI18nEnumHelperMojo extends AbstractI18nMojo {
-
-//    /**
-//     * Prefix to add to generated i18n keys.
-//     */
-//    @Parameter(property = "i18n.prefix")
-//    protected String prefix;
 
     /**
      * To set the package fully qualified name of the generated class.
@@ -230,7 +223,7 @@ public class GenerateI18nEnumHelperMojo extends AbstractI18nMojo {
             // try with antlr4
 
             File basedir = new File(new File(new File(getProject().getBasedir(), "src"), "main"), "java");
-            File file = FileUtil.getFileFromFQN(basedir, anEnumType);
+            File file = PluginHelper.getFile(basedir, anEnumType.trim().split("\\."));
             File javaFile = new File(file.getParentFile(), file.getName() + ".java");
 
             if (javaFile.exists()) {
