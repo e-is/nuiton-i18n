@@ -216,20 +216,37 @@ public abstract class AbstractI18nMojo extends AbstractPlugin implements PluginW
         this.encoding = encoding;
     }
 
-    protected void failsIfWarning(boolean failsIfWarning, BundleValidation bundleValidation) throws MojoFailureException {
+    protected void failsIfAnyKeyMissingValue(boolean failsIfWarning, BundleValidation bundleValidation) throws MojoFailureException {
         if (!failsIfWarning) {
 
             // no check
             return;
         }
 
-        if (bundleValidation != null && bundleValidation.isFail()) {
+        if (bundleValidation != null && bundleValidation.isAnyKeyMissingValue()) {
 
-            // there is at least one not complete bundle, faisl the build
+            // there is at least one not complete bundle, fails the build
             throw new MojoFailureException(
                     "Bundles for locale(s) " + bundleValidation.getKeysMissingValues().keySet() +
                             " are not complete. Use the -Di18n.showEmpty to see " +
                             "missing translations.");
+        }
+    }
+
+    protected void failsIfAnyKeyMissingInBundle(boolean failsIfWarning, BundleValidation bundleValidation) throws MojoFailureException {
+        if (!failsIfWarning) {
+
+            // no check
+            return;
+        }
+
+        if (bundleValidation != null && bundleValidation.isAnyKeyMissingInBundle()) {
+
+            // there is at least one not complete bundle, fails the build
+            throw new MojoFailureException(
+                    "Bundles for locale(s) " + bundleValidation.getMissingKeysPerLocale().keySet() +
+                            " are not complete. Use the -Di18n.showEmpty to see " +
+                            "missing keys.");
         }
     }
 }

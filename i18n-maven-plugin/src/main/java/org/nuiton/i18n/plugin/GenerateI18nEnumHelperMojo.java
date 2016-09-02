@@ -24,16 +24,31 @@ package org.nuiton.i18n.plugin;
 
 import com.google.common.base.Charsets;
 import com.google.common.io.Files;
+import org.antlr.v4.runtime.ANTLRInputStream;
+import org.antlr.v4.runtime.CommonTokenStream;
+import org.antlr.v4.runtime.TokenStream;
+import org.apache.commons.io.FileUtils;
 import org.apache.commons.io.IOUtils;
 import org.apache.maven.plugins.annotations.LifecyclePhase;
 import org.apache.maven.plugins.annotations.Mojo;
 import org.apache.maven.plugins.annotations.Parameter;
+import org.codehaus.plexus.util.StringUtils;
+import org.nuiton.i18n.plugin.parser.java.Java8BaseVisitor;
+import org.nuiton.i18n.plugin.parser.java.Java8Lexer;
+import org.nuiton.i18n.plugin.parser.java.Java8Parser;
 import org.nuiton.plugin.PluginHelper;
+import org.nuiton.util.FileUtil;
 
 import java.io.BufferedWriter;
 import java.io.File;
+import java.io.IOException;
 import java.util.Date;
+import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
+import java.util.StringTokenizer;
+import java.util.TreeSet;
 
 /**
  * Generate a i18n enum class helper.
@@ -46,11 +61,11 @@ import java.util.List;
 @Mojo(name = "generateI18nEnumHelper", defaultPhase = LifecyclePhase.GENERATE_SOURCES)
 public class GenerateI18nEnumHelperMojo extends AbstractI18nMojo {
 
-    /**
-     * Prefix to add to generated i18n keys.
-     */
-    @Parameter(property = "i18n.prefix")
-    protected String prefix;
+//    /**
+//     * Prefix to add to generated i18n keys.
+//     */
+//    @Parameter(property = "i18n.prefix")
+//    protected String prefix;
 
     /**
      * To set the package fully qualified name of the generated class.
@@ -58,25 +73,60 @@ public class GenerateI18nEnumHelperMojo extends AbstractI18nMojo {
      * By default, will use groupId.artifactId (with {@code -} replaced by {@code .}).
      */
     @Parameter(property = "i18n.packageName")
-    protected String packageName;
+    private String packageName;
 
     /**
      * Name of the generated class.
      */
     @Parameter(property = "i18n.className", defaultValue = "I18nEnumHelper", required = true)
-    protected String className;
+    private String className;
 
     /**
      * The root directory where to generated.
      */
     @Parameter(property = "i18n.outputdirectory", defaultValue = "${basedir}/target/generated-sources/java", required = true)
-    protected File outputdirectory;
+    private File outputdirectory;
 
     /**
-     * List of enums to scan to generate i18n keys.
+     * List of enumerations set to scan to generate i18n keys.
+     *
+     * <pre>
+     *     &lt;enumerationSets&gt;
+     *       &lt;enumerationSet&gt;
+     *         &lt;name&gt;label&lt;/name&gt;
+     *         &lt;pattern&gt;myPrefix.@CLASS_NAME@.@NAME@&lt;/pattern&gt;
+     *         &lt;enums&gt;
+     *           &lt;org.nuiton.Enum1&gt;
+     *           &lt;org.nuiton.Enum2&gt;
+     *           &lt;...&gt;
+     *         &lt;/enums&gt;
+     *       &lt;/enumerationSet&gt;
+     *     &lt;/enumerationSets&gt;
+     * </pre>
+     *
+     * Example with enum {@code enum org.nuiton.Enum1 { A,B }}, will generate i18n keys:
+     * <ul>
+     * <li>myPrefix.org.nuiton.Enum1.A</li>
+     * <li>myPrefix.org.nuiton.Enum1.B</li>
+     * </ul>
+     *
+     * In pattern, you can use variable
+     * <ul>
+     *
+     * <li>{@code @CLASS_NAME@} for enumeration class fully qualified name</li>
+     * <li>{@code @CLASS_SIMPLE_NAME@} for enumeration class simple name</li>
+     * <li>{@code @NAME@} for enumeration name</li>
+     * <li>{@code @ORDINAL@} for enumeration ordinal</li>
+     * </ul>
+     *
+     * Moreover, two methods will be also generated according to specified name to translate those keys :
+     * <pre>
+     *     public static String getLabel(Enum)
+     *     public static String getLabel(Locale, Enum)
+     * </pre>
      */
-    @Parameter(property = "i18n.enums", required = true)
-    protected List<String> enums;
+    @Parameter(required = true)
+    private List<EnumerationSet> enumerationSets;
 
     @Override
     protected void doAction() throws Exception {
@@ -108,42 +158,202 @@ public class GenerateI18nEnumHelperMojo extends AbstractI18nMojo {
             writer.write("\n");
             writer.write("public class " + className + " {\n");
             writer.write("\n");
-            writer.write("    public static <E extends Enum<E>> String getLabel(E e) {\n");
-            writer.write("        return t(getLabelKey(e));\n");
-            writer.write("    }\n");
-            writer.write("\n");
-            writer.write("    public static <E extends Enum<E>> String getLabel(Locale locale, E e) {\n");
-            writer.write("        return l(locale, getLabelKey(e));\n");
-            writer.write("    }\n");
-            writer.write("\n");
-            writer.write("    protected static <E extends Enum<E>> String getLabelKey(E e) {\n");
-            writer.write("        return \"" + prefix + "\" + e.getClass().getName() + \".\" + e.name();\n");
-            writer.write("    }\n");
-            writer.write("\n");
+
+            Set<String> names = new HashSet<>();
+            for (EnumerationSet enumerationSet : enumerationSets) {
+
+                if (names.add(enumerationSet.getName())) {
+
+                    String methodName = "get" + StringUtils.capitalise(enumerationSet.getName());
+
+                    writer.write("    public static <E extends Enum<E>> String " + methodName + "(E e) {\n");
+                    writer.write("        return t(" + methodName + "Key(e));\n");
+                    writer.write("    }\n");
+                    writer.write("\n");
+
+                    writer.write("    public static <E extends Enum<E>> String " + methodName + "(Locale locale, E e) {\n");
+                    writer.write("        return l(locale, " + methodName + "Key(e));\n");
+                    writer.write("    }\n");
+                    writer.write("\n");
+                    writer.write("    protected static <E extends Enum<E>> String " + methodName + "Key(E e) {\n");
+                    writer.write("        return " + enumerationSet.transformToMessage() + ";\n");
+                    writer.write("    }\n");
+                    writer.write("\n");
+
+                }
+            }
             writer.write("    static {\n\n");
 
-            for (String anEnumType : enums) {
+            for (EnumerationSet enumerationSet : enumerationSets) {
 
-                Class aClass = Class.forName(anEnumType);
-                if (!aClass.isEnum()) {
-                    throw new IllegalStateException("Type " + aClass.getName() + " is not an enum.");
-                }
+                for (String anEnumType : enumerationSet.getEnums()) {
 
-                getLog().info("Scan enum: " + aClass.getName());
-                for (Object o : aClass.getEnumConstants()) {
-                    Enum e = (Enum) o;
-                    writer.write("        n(\"" + prefix + aClass.getName() + "." + e.name() + "\");\n");
+                    int ordinal = 0;
+                    String simpleName = anEnumType.substring(anEnumType.lastIndexOf('.') + 1);
+                    for (String name : getEnumConstants(anEnumType)) {
+                        writer.write("        n(\"" + enumerationSet.transformToKey(anEnumType, simpleName, name, (ordinal++) + "") + "\");\n");
+                    }
                 }
-                writer.write("\n");
 
             }
 
-            writer.write("    }\n");
+            writer.write("\n    }\n");
             writer.write("}\n");
 
             writer.close();
         } finally {
             IOUtils.closeQuietly(writer);
+        }
+
+    }
+
+    private Set<String> getEnumConstants(String anEnumType) throws ClassNotFoundException, IOException {
+
+        getLog().info("Scan enum: " + anEnumType);
+
+        Set<String> result = new TreeSet<>();
+
+        try {
+            Class aClass = Class.forName(anEnumType);
+
+            if (!aClass.isEnum()) {
+                throw new IllegalStateException("Type " + aClass.getName() + " is not an enum.");
+            }
+
+            for (Object o : aClass.getEnumConstants()) {
+                result.add(((Enum) o).name());
+            }
+
+
+        } catch (ClassNotFoundException e) {
+
+            // try with antlr4
+
+            File basedir = new File(new File(new File(getProject().getBasedir(), "src"), "main"), "java");
+            File file = FileUtil.getFileFromFQN(basedir, anEnumType);
+            File javaFile = new File(file.getParentFile(), file.getName() + ".java");
+
+            if (javaFile.exists()) {
+
+                String content = FileUtils.readFileToString(javaFile, "UTF-8");
+                TokenStream tokenStream = new CommonTokenStream(new Java8Lexer(new ANTLRInputStream(content)));
+                Java8Parser parser = new Java8Parser(tokenStream);
+
+
+                // see http://stackoverflow.com/a/32918434/2038100
+                //parser.setErrorHandler(new BailErrorStrategy());
+                //parser.getInterpreter().setPredictionMode(PredictionMode.SLL);
+                //parser.getInterpreter().tail_call_preserves_sll = false;
+                parser.getInterpreter().enable_global_context_dfa = true;
+
+                JavaParserVisitor visitor = new JavaParserVisitor(javaFile);
+                parser.compilationUnit().accept(visitor);
+
+                Set<String> names = visitor.getNames();
+                result.addAll(names);
+
+            }
+
+        }
+
+
+        return result;
+
+    }
+
+    protected class JavaParserVisitor extends Java8BaseVisitor<Void> {
+
+        protected final Set<String> names;
+
+        protected final File file;
+
+        private JavaParserVisitor(File file) {
+            this.file = file;
+            names = new LinkedHashSet<>();
+        }
+
+        public Set<String> getNames() {
+            return names;
+        }
+
+        @Override
+        public Void visitEnumConstant(Java8Parser.EnumConstantContext ctx) {
+            String text = ctx.getChild(0).getText();
+            names.add(text);
+            return super.visitEnumConstant(ctx);
+        }
+
+    }
+
+    public static class EnumerationSet {
+
+        private String name;
+        private String pattern;
+        private List<String> enums;
+
+        public String getName() {
+            return name;
+        }
+
+        public void setName(String name) {
+            this.name = name;
+        }
+
+        public String getPattern() {
+            return pattern;
+        }
+
+        public void setPattern(String pattern) {
+            this.pattern = pattern;
+        }
+
+        public List<String> getEnums() {
+            return enums;
+        }
+
+        public void setEnums(List<String> enums) {
+            this.enums = enums;
+        }
+
+        public String transformToKey(String className, String simpleName, String name, String ordinal) {
+            String result = pattern;
+            result = result.replace("@CLASS_NAME@", className);
+            result = result.replace("@CLASS_SIMPLE_NAME@", simpleName);
+            result = result.replace("@NAME@", name);
+            result = result.replace("@ORDINAL@", ordinal);
+            return result;
+        }
+
+        public String transformToMessage() {
+            String result = "";
+            StringTokenizer stringTokenizer = new StringTokenizer(pattern, "@");
+            while (stringTokenizer.hasMoreTokens()) {
+                if (!result.isEmpty()) {
+                    result += " + ";
+                }
+                String token = stringTokenizer.nextToken();
+                switch (token) {
+                    case "CLASS_SIMPLE_NAME":
+                        result += "e.getClass().getSimpleName()";
+                        break;
+                    case "CLASS_NAME":
+                        result += "e.getClass().getName()";
+                        break;
+                    case "NAME":
+                        result += "e.name()";
+                        break;
+                    case "ORDINAL":
+                        result += "e.ordinal()";
+                        break;
+                    default:
+                        result += "\"" + token + "\"";
+
+                }
+            }
+            if (result.endsWith("+")) {
+                result = result.substring(0, result.length() - 1);
+            }
+            return result;
         }
 
     }

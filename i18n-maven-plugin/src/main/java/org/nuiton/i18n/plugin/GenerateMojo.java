@@ -88,17 +88,29 @@ public class GenerateMojo extends AbstractI18nGenerateMojo {
     @Parameter(property = "i18n.showEmpty", defaultValue = "false", required = true)
     protected boolean showEmpty;
 
+    @Parameter(property = "i18n.failsIfWarning", defaultValue = "false")
+    @Deprecated
+    protected boolean failsIfWarning;
+
     /**
-     * A flag to make the build fails if there is some warnings happens while generating bundle
-     * (says when it misses some translations).
+     * A flag to make the build fails if there is some missing key values.
      *
-     * <b>Note :</b> This parameter should be used in a release profile to
-     * ensure bundles are complete.
+     * <b>Note :</b> This parameter should be used in a release profile to ensure bundles are complete.
      *
      * @since 3.5.1
      */
-    @Parameter(property = "i18n.failsIfWarning", defaultValue = "false")
-    protected boolean failsIfWarning;
+    @Parameter(property = "i18n.failsIfAnyKeyMissingValue", defaultValue = "false")
+    protected boolean failsIfAnyKeyMissingValue;
+
+    /**
+     * A flag to make the build fails if there is some missing keys.
+     *
+     * <b>Note :</b> This parameter should be used in a release profile to ensure bundles are complete.
+     *
+     * @since 3.5.1
+     */
+    @Parameter(property = "i18n.failsIfAnyKeyMissingInBundle", defaultValue = "false")
+    protected boolean failsIfAnyKeyMissingInBundle;
 
     /**
      * To keep a backup of old i18n bundles (suffiex by a {@code ~}).
@@ -218,7 +230,8 @@ public class GenerateMojo extends AbstractI18nGenerateMojo {
             }
         }
 
-        failsIfWarning(failsIfWarning, bundleValidation);
+        failsIfAnyKeyMissingValue(failsIfWarning || failsIfAnyKeyMissingValue, bundleValidation);
+        failsIfAnyKeyMissingInBundle(failsIfAnyKeyMissingInBundle, bundleValidation);
 
     }
 }

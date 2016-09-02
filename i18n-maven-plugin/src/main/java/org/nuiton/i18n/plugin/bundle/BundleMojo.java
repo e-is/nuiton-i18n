@@ -29,7 +29,6 @@ import org.apache.commons.io.FileUtils;
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.maven.plugin.MojoExecutionException;
-import org.apache.maven.plugin.MojoFailureException;
 import org.apache.maven.plugins.annotations.Component;
 import org.apache.maven.plugins.annotations.Execute;
 import org.apache.maven.plugins.annotations.LifecyclePhase;
@@ -179,9 +178,31 @@ public class BundleMojo extends AbstractI18nBundleMojo {
      * ensure bundles are complete.
      *
      * @since 2.0
+     * @deprecated since 3.6.1, prefer use now {@link #failsIfAnyKeyMissingValue} or {@link #failsIfAnyKeyMissingInBundle}.
      */
     @Parameter(property = "i18n.failsIfWarning", defaultValue = "false")
+    @Deprecated
     protected boolean failsIfWarning;
+
+    /**
+     * A flag to make the build fails if there is some missing key values.
+     *
+     * <b>Note :</b> This parameter should be used in a release profile to ensure bundles are complete.
+     *
+     * @since 3.6.1
+     */
+    @Parameter(property = "i18n.failsIfAnyKeyMissingValue", defaultValue = "false")
+    protected boolean failsIfAnyKeyMissingValue;
+
+    /**
+     * A flag to make the build fails if there is some missing keys.
+     *
+     * <b>Note :</b> This parameter should be used in a release profile to ensure bundles are complete.
+     *
+     * @since 3.6.1
+     */
+    @Parameter(property = "i18n.failsIfAnyKeyMissingInBundle", defaultValue = "false")
+    protected boolean failsIfAnyKeyMissingInBundle;
 
     /**
      * Contains validation result after {@link #checkBundle(Locale, Properties, boolean, BundleValidation)}.
@@ -443,7 +464,8 @@ public class BundleMojo extends AbstractI18nBundleMojo {
             }
         }
 
-        failsIfWarning(failsIfWarning, bundleValidation);
+        failsIfAnyKeyMissingValue(failsIfWarning || failsIfAnyKeyMissingValue, bundleValidation);
+        failsIfAnyKeyMissingInBundle(failsIfAnyKeyMissingInBundle, bundleValidation);
 
         if (generateDefaultLocale) {
             generateDefaultBundle();
