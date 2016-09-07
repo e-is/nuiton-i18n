@@ -191,13 +191,16 @@ public class GenerateI18nEnumHelperMojo extends AbstractI18nMojo {
             }
 
             writer.write("\n    }\n");
+
+            writer.write("\n    protected static String removeAnonymousSuffix(String className) {\n");
+            writer.write("        return className.contains(\"$\") ? className.substring(0, className.indexOf(\"$\")) : className;");
+            writer.write("\n    }\n");
             writer.write("}\n");
 
             writer.close();
         } finally {
             IOUtils.closeQuietly(writer);
         }
-
     }
 
     private Set<String> getEnumConstants(String anEnumType) throws ClassNotFoundException, IOException {
@@ -330,7 +333,7 @@ public class GenerateI18nEnumHelperMojo extends AbstractI18nMojo {
                         result += "e.getClass().getSimpleName()";
                         break;
                     case "CLASS_NAME":
-                        result += "e.getClass().getName()";
+                        result += "removeAnonymousSuffix(e.getClass().getName())";
                         break;
                     case "NAME":
                         result += "e.name()";
