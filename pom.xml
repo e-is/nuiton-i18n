@@ -60,7 +60,7 @@
     <locales>fr,en</locales>
 
     <mavenVersion>3.3.9</mavenVersion>
-    <antlr4Version>4.5</antlr4Version>
+    <antlr4Version>4.5.3</antlr4Version>
 
     <javaVersion>1.6</javaVersion>
     <signatureArtifactId>java16</signatureArtifactId>
