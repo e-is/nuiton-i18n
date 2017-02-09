@@ -27,7 +27,7 @@ package org.nuiton.i18n;
 
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
-import org.nuiton.converter.ConverterUtil;
+import org.nuiton.converter.LocaleConverter;
 import org.nuiton.i18n.format.I18nMessageFormatter;
 import org.nuiton.i18n.format.StringFormatI18nMessageFormatter;
 
@@ -70,6 +70,7 @@ public class I18nUtil {
     public static final Locale DEFAULT_LOCALE = Locale.UK;
 
     public static final String[] EMPTY_STRING_ARRAY = new String[0];
+    public static final LocaleConverter LOCALE_CONVERTER = new LocaleConverter();
 
     /**
      * Parse a list of {@link Locale} seperated by comma.
@@ -87,7 +88,7 @@ public class I18nUtil {
             String s = bundlesToUse[i].trim();
             // on devrait verifier que le bundle existe
             try {
-                Locale l = (Locale) ConverterUtil.convert(Locale.class, s);
+                Locale l = LOCALE_CONVERTER.valueOf(s);
                 result.add(l);
             } catch (Exception e) {
                 throw new IllegalArgumentException("bundle " + s +
@@ -104,7 +105,7 @@ public class I18nUtil {
             return newLocale(null, null);
         }
         try {
-            return ConverterUtil.convert(Locale.class, str);
+            return LOCALE_CONVERTER.valueOf(str);
         } catch (Exception e) {
             if (log.isWarnEnabled()) {
                 log.warn("could not load locale '" + str +
