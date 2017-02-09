@@ -72,6 +72,7 @@
     <dependency>
       <groupId>com.tunnelvisionlabs</groupId>
       <artifactId>antlr4-annotations</artifactId>
+      <scope>runtime</scope>
     </dependency>
     <dependency>
       <groupId>org.nuiton.processor</groupId>
