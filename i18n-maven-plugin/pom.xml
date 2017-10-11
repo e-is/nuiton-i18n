@@ -25,7 +25,7 @@
   <parent>
     <groupId>org.nuiton</groupId>
     <artifactId>i18n</artifactId>
-    <version>3.6.4-SNAPSHOT</version>
+    <version>3.7-SNAPSHOT</version>
   </parent>
 
   <groupId>org.nuiton.i18n</groupId>
@@ -135,8 +135,8 @@
 
     <!-- pour parser les fichiers de validation -->
     <dependency>
-      <groupId>org.apache.struts.xwork</groupId>
-      <artifactId>xwork-core</artifactId>
+      <groupId>org.apache.struts</groupId>
+      <artifactId>struts2-core</artifactId>
       <exclusions>
         <exclusion>
           <groupId>asm</groupId>
