@@ -65,8 +65,8 @@
     <mavenVersion>3.3.9</mavenVersion>
     <antlr4Version>4.6.0.3</antlr4Version>
 
-    <javaVersion>1.6</javaVersion>
-    <signatureArtifactId>java16</signatureArtifactId>
+    <javaVersion>1.8</javaVersion>
+    <signatureArtifactId>java18</signatureArtifactId>
     <signatureVersion>1.0</signatureVersion>
 
   </properties>
