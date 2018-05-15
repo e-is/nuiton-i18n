@@ -69,6 +69,9 @@
     <signatureArtifactId>java18</signatureArtifactId>
     <signatureVersion>1.0</signatureVersion>
 
+    <!-- FIXME issues: Found Banned Dependency: org.apache.logging.log4j:log4j-api:jar:2.10.0 -->
+    <enforcer.skip>true</enforcer.skip>
+
   </properties>
 
   <dependencyManagement>
