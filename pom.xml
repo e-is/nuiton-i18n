@@ -63,6 +63,7 @@
     <redmine.skipGenerateNewsAnnouncement>true</redmine.skipGenerateNewsAnnouncement>
     <redmine.skipUpdateVersion>true</redmine.skipUpdateVersion>
     <redmine.skipNextVersion>true</redmine.skipNextVersion>
+    <redmine.skipGenerateChanges>true</redmine.skipGenerateChanges>
 
     <!--Multilanguage maven-site -->
     <locales>fr,en</locales>
