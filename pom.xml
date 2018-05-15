@@ -33,7 +33,7 @@
   </parent>
 
   <artifactId>i18n</artifactId>
-  <version>3.7-SNAPSHOT</version>
+  <version>3.7</version>
   <packaging>pom</packaging>
   <name>I18n</name>
   <description>Nuiton i18n tools</description>
@@ -49,6 +49,7 @@
     <connection>scm:git:git@gitlab.nuiton.org:nuiton/i18n.git</connection>
     <developerConnection>scm:git:git@gitlab.nuiton.org:nuiton/i18n.git</developerConnection>
     <url>https://gitlab.nuiton.org/nuiton/i18n</url>
+    <tag>i18n-3.7</tag>
   </scm>
 
   <properties>
