@@ -58,6 +58,7 @@
 
     <!-- FIXME issues are no longer on redmine since migration to gitlab -->
     <redmine.skipGenerateChanges>true</redmine.skipGenerateChanges>
+    <redmine.skipGenerateNewsAnnouncement>true</redmine.skipGenerateNewsAnnouncement>
 
     <!--Multilanguage maven-site -->
     <locales>fr,en</locales>
