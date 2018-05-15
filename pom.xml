@@ -55,7 +55,10 @@
 
     <projectId>i18n</projectId>
     <ciViewId>I18n</ciViewId>
-    
+
+    <!-- FIXME issues are no longer on redmine since migration to gitlab -->
+    <redmine.skipGenerateChanges>true</redmine.skipGenerateChanges>
+
     <!--Multilanguage maven-site -->
     <locales>fr,en</locales>
 
