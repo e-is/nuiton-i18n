@@ -57,8 +57,15 @@
     <ciViewId>I18n</ciViewId>
 
     <!-- FIXME issues are no longer on redmine since migration to gitlab -->
+    <redmine.skipDisplayData>true</redmine.skipDisplayData>
     <redmine.skipGenerateChanges>true</redmine.skipGenerateChanges>
+    <redmine.skipPublishAttachments>true</redmine.skipPublishAttachments>
+    <redmine.skipPublishNews>true</redmine.skipPublishNews>
+    <redmine.skipGenerateEmailAnnouncement>true</redmine.skipGenerateEmailAnnouncement>
     <redmine.skipGenerateNewsAnnouncement>true</redmine.skipGenerateNewsAnnouncement>
+    <redmine.skipUpdateVersion>true</redmine.skipUpdateVersion>
+    <redmine.skipNextVersion>true</redmine.skipNextVersion>
+    <redmine.skipHelp>true</redmine.skipHelp>
 
     <!--Multilanguage maven-site -->
     <locales>fr,en</locales>
