@@ -203,8 +203,7 @@ public class I18nBundleUtil {
 
         try {
             // on calcule toutes les urls utilisable dans le classloader donnee
-            List<URL> urlToSeek = new ArrayList<URL>();
-            urlToSeek.addAll(Arrays.asList(urls));
+            List<URL> urlToSeek = new ArrayList<>(Arrays.asList(urls));
 
             // on va maintenant supprimer toutes les urls qui ne respectent pas
             // le pattern i18n : il faut que la resource contienne un

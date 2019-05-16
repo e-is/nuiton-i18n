@@ -76,9 +76,9 @@ public class ClassPathI18nInitializer extends I18nInitializer {
 
     public URL[] resolvURLs() throws Exception {
         // on calcule toutes les urls utilisable dans le classloader donnee
-        List<URL> urlToSeek = new ArrayList<URL>();
         URLClassLoader loader = (URLClassLoader) getLoader();
-        urlToSeek.addAll(Arrays.asList(I18nUtil.getDeepURLs(loader)));
+        URL[] deepURLs = I18nUtil.getDeepURLs(loader);
+        List<URL> urlToSeek = new ArrayList<>(Arrays.asList(deepURLs));
 
         // on va maintenant supprimer toutes les urls qui ne respectent pas
         // le pattern i18n : il faut que la resource contienne un repertoire i18n

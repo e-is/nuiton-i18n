@@ -213,7 +213,7 @@ public class I18nUtil {
                 log.trace("search '" + pattern + "' in " + repository);
             }
 
-            List<URL> urlList = new ArrayList<URL>();
+            List<URL> urlList = new ArrayList<>();
             File[] filesList = repository.listFiles();
 
             if (filesList != null) {
@@ -265,8 +265,8 @@ public class I18nUtil {
      * @return all the url found in the classloader
      */
     static public URL[] getDeepURLs(URLClassLoader loader) {
-        Stack<URL> urlToTreate = new Stack<URL>();
-        List<URL> urlTreated = new ArrayList<URL>();
+        Stack<URL> urlToTreate = new Stack<>();
+        List<URL> urlTreated = new ArrayList<>();
 
         // first get the urls from classloader
         URL[] result = getURLs(loader);
@@ -285,8 +285,7 @@ public class I18nUtil {
                     if (newArrayURLs == null) {
                         continue;
                     }
-                    List<URL> newURLs = Arrays.asList(newArrayURLs);
-                    for (URL newURL : newURLs) {
+                    for (URL newURL : newArrayURLs) {
                         if (!urlTreated.contains(newURL) &&
                             !urlToTreate.contains(newURL)) {
                             urlToTreate.add(newURL);
