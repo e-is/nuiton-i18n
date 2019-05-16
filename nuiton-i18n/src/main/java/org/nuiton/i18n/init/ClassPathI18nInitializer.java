@@ -32,7 +32,6 @@ import org.nuiton.i18n.bundle.I18nBundle;
 import org.nuiton.i18n.bundle.I18nBundleUtil;
 
 import java.net.URL;
-import java.net.URLClassLoader;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Iterator;
@@ -76,8 +75,8 @@ public class ClassPathI18nInitializer extends I18nInitializer {
 
     public URL[] resolvURLs() throws Exception {
         // on calcule toutes les urls utilisable dans le classloader donnee
-        URLClassLoader loader = (URLClassLoader) getLoader();
-        URL[] deepURLs = I18nUtil.getDeepURLs(loader);
+        ClassLoader classLoader = getLoader();
+        URL[] deepURLs = I18nUtil.tryGetDeepURLs(classLoader).orElse(new URL[0]);
         List<URL> urlToSeek = new ArrayList<>(Arrays.asList(deepURLs));
 
         // on va maintenant supprimer toutes les urls qui ne respectent pas

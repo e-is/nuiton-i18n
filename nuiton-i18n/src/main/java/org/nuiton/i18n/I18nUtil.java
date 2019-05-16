@@ -43,6 +43,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
+import java.util.Optional;
 import java.util.Stack;
 import java.util.jar.Attributes;
 import java.util.jar.JarFile;
@@ -253,6 +254,32 @@ public class I18nUtil {
                     " (pattern " + pattern + ") " + eee.getMessage(), eee);
             //throw new ResourceException("Le fichier n'a pu être converti en URL", eee);
         }
+    }
+
+    /**
+     * Returns the all URLs to be used in a {@link ClassLoader}.
+     *
+     * If the given classloader is an URLClassLoader, will do the same as {@link #getDeepURLs(URLClassLoader)}.
+     * Otherwise this method will try to find URLs by another way.
+     *
+     * @param loader the classloader (if null will use system one)
+     * @return all the url found in the classloader if applicable
+     * @see #getDeepURLs(URLClassLoader)
+     */
+    public static Optional<URL[]> tryGetDeepURLs(ClassLoader loader) {
+
+        if (loader instanceof URLClassLoader) {
+            URLClassLoader urlClassLoader = (URLClassLoader) loader;
+            URL[] result = getDeepURLs(urlClassLoader);
+            return Optional.of(result);
+        }
+
+        if (log.isWarnEnabled()) {
+            log.warn("ClassLoader is not an URLClassLoader, it may not work as expected: " + loader.getClass().getName());
+        }
+
+        Optional<URL[]> empty = Optional.empty();
+        return empty;
     }
 
     /**
