@@ -68,8 +68,9 @@
     <!--Multilanguage maven-site -->
     <locales>fr,en</locales>
 
-    <mavenVersion>3.3.9</mavenVersion>
-    <antlr4Version>4.6.0.3</antlr4Version>
+    <mavenVersion>3.6.1</mavenVersion>
+    <pluginPluginVersion>3.6.0</pluginPluginVersion>
+    <antlr4Version>4.7.3</antlr4Version>
 
     <javaVersion>1.8</javaVersion>
     <signatureArtifactId>java18</signatureArtifactId>
@@ -180,7 +181,7 @@
       <dependency>
         <groupId>org.apache.maven.shared</groupId>
         <artifactId>maven-dependency-tree</artifactId>
-        <version>3.0</version>
+        <version>3.0.1</version>
       </dependency>
 
       <!-- provided dependencies -->
@@ -236,7 +237,7 @@
       <dependency>
         <groupId>org.codehaus.plexus</groupId>
         <artifactId>plexus-utils</artifactId>
-        <version>3.0.24</version>
+        <version>3.2.0</version>
         <scope>compile</scope>
       </dependency>
 
