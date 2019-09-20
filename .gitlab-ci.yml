@@ -1,0 +1,35 @@
+stages:
+- build
+- check-can-release
+- qa
+
+# Pour les branches
+maven:
+  image: registry.nuiton.org/codelutin/dockerfiles:maven-release-debian9-openjdk8-with-frequent-libraries
+  stage: build
+  script: mvn --batch-mode clean package
+  except:
+    - master
+    - develop
+    - /^release/.*$/
+    - schedules
+
+# Sur develop, on vérifie que c'est releasable
+maven-verify:
+  image: registry.nuiton.org/codelutin/dockerfiles:maven-release-debian9-openjdk8-with-frequent-libraries
+  stage: check-can-release
+  script: mvn --batch-mode clean verify -DperformRelease
+  only:
+    - develop
+  except:
+    - schedules
+
+# Sonar uniquement si planifié
+sonar:
+  image: registry.nuiton.org/codelutin/dockerfiles:maven-release-debian9-openjdk8-with-frequent-libraries
+  stage: qa
+  script:
+    - mvn clean package org.sonarsource.scanner.maven:sonar-maven-plugin:3.6.1.1688:sonar -Dsonar.host.url="https://qa.codelutin.com"
+  only:
+    - schedules
+
