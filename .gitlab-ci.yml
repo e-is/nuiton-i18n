@@ -1,3 +1,7 @@
+include:
+  - project: 'codelutin/ci'
+    file: '/ci.yml'
+
 stages:
 - build
 - check-can-release
@@ -30,7 +34,7 @@ sonar:
   stage: qa
   script:
     - export MAVEN_OPTS="-Xmx1024m"
-    - mvn clean package org.sonarsource.scanner.maven:sonar-maven-plugin:3.6.1.1688:sonar -Dsonar.host.url="https://qa.codelutin.com"
+    - mvn clean package org.sonarsource.scanner.maven:sonar-maven-plugin:$MAVEN_SONAR_PLUGIN_VERSION:sonar -Dsonar.host.url="$SONAR_INSTANCE_URL"
   only:
     - schedules
 
