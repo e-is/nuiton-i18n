@@ -39,8 +39,13 @@ import java.net.URISyntaxException;
 import java.net.URL;
 import java.net.URLClassLoader;
 import java.nio.charset.Charset;
+import java.nio.file.FileSystemNotFoundException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Enumeration;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
@@ -48,6 +53,8 @@ import java.util.Stack;
 import java.util.jar.Attributes;
 import java.util.jar.JarFile;
 import java.util.jar.Manifest;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import java.util.zip.ZipFile;
 
 /** @author Tony Chemit - chemit@codelutin.com */
@@ -272,14 +279,45 @@ public class I18nUtil {
             URLClassLoader urlClassLoader = (URLClassLoader) loader;
             URL[] result = getDeepURLs(urlClassLoader);
             return Optional.of(result);
-        }
+        } else {
+            try {
+                Enumeration<URL> urls = ClassLoader.getSystemResources("");
 
-        if (log.isWarnEnabled()) {
-            log.warn("ClassLoader is not an URLClassLoader, it may not work as expected: " + loader.getClass().getName());
-        }
+                List<URL> classpathUris = new ArrayList<>();
 
-        Optional<URL[]> empty = Optional.empty();
-        return empty;
+                for (; urls.hasMoreElements(); ) {
+                    try (Stream<Path> walk = Files.walk(Paths.get(urls.nextElement().toURI()))) {
+
+                        List<URL> result = walk.filter(Files::isRegularFile)
+                                .map(Path::toUri).map(uri -> {
+                                    try {
+                                        return uri.toURL();
+                                    } catch (MalformedURLException e) {
+                                        if (log.isWarnEnabled()) {
+                                            log.warn("An error occured while walking through classpath, it may not work as expected",e);
+                                        }
+                                        return null;
+                                    }
+                                }).collect(Collectors.toList());
+
+                        classpathUris.addAll(result);
+
+                    } catch (IOException | URISyntaxException | FileSystemNotFoundException e) {
+                        if (log.isWarnEnabled()) {
+                            log.warn("An error occured while walking through classpath, it may not work as expected",e);
+                        }
+                    }
+                }
+
+                return Optional.of(classpathUris.toArray(new URL[0]));
+            } catch (IOException e) {
+                if (log.isWarnEnabled()) {
+                    log.warn("An error occured while walking through classpath, it may not work as expected",e);
+                }
+                return Optional.empty();
+            }
+
+        }
     }
 
     /**
