@@ -25,7 +25,7 @@
   <parent>
     <groupId>org.nuiton</groupId>
     <artifactId>i18n</artifactId>
-    <version>3.7</version>
+    <version>3.8</version>
   </parent>
 
   <groupId>org.nuiton.i18n</groupId>
@@ -45,7 +45,7 @@
     <signatureVersion>1.0</signatureVersion>
 
     <!-- Post Release configuration -->
-    <skipPostRelease>false</skipPostRelease>
+    <skipPostRelease>true</skipPostRelease>
   </properties>
   <dependencies>
 

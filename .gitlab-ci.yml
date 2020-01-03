@@ -1,0 +1,40 @@
+include:
+  - project: 'codelutin/ci'
+    file: '/ci.yml'
+
+stages:
+- build
+- check-can-release
+- qa
+
+# Pour les branches
+maven:
+  image: registry.nuiton.org/codelutin/dockerfiles:maven-release-debian9-openjdk8-with-frequent-libraries
+  stage: build
+  script: mvn --batch-mode clean package
+  except:
+    - master
+    - develop
+    - /^release/.*$/
+    - schedules
+
+# Sur develop, on vérifie que c'est releasable
+maven-verify:
+  image: registry.nuiton.org/codelutin/dockerfiles:maven-release-debian9-openjdk8-with-frequent-libraries
+  stage: check-can-release
+  script: mvn --batch-mode clean verify -DperformRelease
+  only:
+    - develop
+  except:
+    - schedules
+
+# Sonar uniquement si planifié
+sonar:
+  image: registry.nuiton.org/codelutin/dockerfiles:maven-release-debian9-openjdk8-with-frequent-libraries
+  stage: qa
+  script:
+    - export MAVEN_OPTS="-Xmx1024m"
+    - mvn clean package org.sonarsource.scanner.maven:sonar-maven-plugin:$MAVEN_SONAR_PLUGIN_VERSION:sonar -Dsonar.host.url="$SONAR_INSTANCE_URL"
+  only:
+    - schedules
+

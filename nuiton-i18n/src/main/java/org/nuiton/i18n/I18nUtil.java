@@ -35,18 +35,27 @@ import java.io.File;
 import java.io.IOException;
 import java.lang.reflect.Method;
 import java.net.MalformedURLException;
+import java.net.URI;
 import java.net.URISyntaxException;
 import java.net.URL;
 import java.net.URLClassLoader;
 import java.nio.charset.Charset;
+import java.nio.file.FileSystemNotFoundException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Enumeration;
 import java.util.List;
 import java.util.Locale;
+import java.util.Objects;
+import java.util.Optional;
 import java.util.Stack;
 import java.util.jar.Attributes;
 import java.util.jar.JarFile;
 import java.util.jar.Manifest;
+import java.util.stream.Stream;
 import java.util.zip.ZipFile;
 
 /** @author Tony Chemit - chemit@codelutin.com */
@@ -213,7 +222,7 @@ public class I18nUtil {
                 log.trace("search '" + pattern + "' in " + repository);
             }
 
-            List<URL> urlList = new ArrayList<URL>();
+            List<URL> urlList = new ArrayList<>();
             File[] filesList = repository.listFiles();
 
             if (filesList != null) {
@@ -256,6 +265,67 @@ public class I18nUtil {
     }
 
     /**
+     * Returns the all URLs to be used in a {@link ClassLoader}.
+     *
+     * If the given classloader is an URLClassLoader, will do the same as {@link #getDeepURLs(URLClassLoader)}.
+     * Otherwise this method will try to find URLs by another way.
+     *
+     * @param loader the classloader (if null will use system one)
+     * @return all the url found in the classloader if applicable
+     * @see #getDeepURLs(URLClassLoader)
+     */
+    public static Optional<URL[]> tryGetDeepURLs(ClassLoader loader) {
+
+        if (loader instanceof URLClassLoader) {
+            URLClassLoader urlClassLoader = (URLClassLoader) loader;
+            URL[] result = getDeepURLs(urlClassLoader);
+            return Optional.of(result);
+        } else {
+            try {
+
+                List<URL> classpathUris = new ArrayList<>();
+
+                Enumeration<URL> urls = ClassLoader.getSystemResources("");
+                while (urls.hasMoreElements()) {
+                    try (Stream<Path> walk = Files.walk(Paths.get(urls.nextElement().toURI()))) {
+
+                        walk.filter(Files::isRegularFile)
+                                .map(Path::toUri)
+                                .map(I18nUtil::safeUriToUrlOrNull)
+                                .filter(Objects::nonNull)
+                                .forEach(classpathUris::add);
+
+                    } catch (IOException | URISyntaxException | FileSystemNotFoundException e) {
+                        if (log.isWarnEnabled()) {
+                            log.warn("An error occurred while walking through classpath, it may not work as expected", e);
+                        }
+                    }
+                }
+
+                URL[] result = classpathUris.toArray(new URL[0]);
+                return Optional.of(result);
+            } catch (IOException e) {
+                if (log.isWarnEnabled()) {
+                    log.warn("An error occured while walking through classpath, it may not work as expected",e);
+                }
+                return Optional.empty();
+            }
+
+        }
+    }
+
+    private static URL safeUriToUrlOrNull(URI uri) {
+        try {
+            return uri.toURL();
+        } catch (MalformedURLException e) {
+            if (log.isWarnEnabled()) {
+                log.warn("An error occured while walking through classpath, it may not work as expected",e);
+            }
+            return null;
+        }
+    }
+
+    /**
      * Returns the all urls to be used in a {@link URLClassLoader}.
      *
      * If classloader  has only one url and the url is a jar, try to load in
@@ -265,8 +335,8 @@ public class I18nUtil {
      * @return all the url found in the classloader
      */
     static public URL[] getDeepURLs(URLClassLoader loader) {
-        Stack<URL> urlToTreate = new Stack<URL>();
-        List<URL> urlTreated = new ArrayList<URL>();
+        Stack<URL> urlToTreate = new Stack<>();
+        List<URL> urlTreated = new ArrayList<>();
 
         // first get the urls from classloader
         URL[] result = getURLs(loader);
@@ -285,8 +355,7 @@ public class I18nUtil {
                     if (newArrayURLs == null) {
                         continue;
                     }
-                    List<URL> newURLs = Arrays.asList(newArrayURLs);
-                    for (URL newURL : newURLs) {
+                    for (URL newURL : newArrayURLs) {
                         if (!urlTreated.contains(newURL) &&
                             !urlToTreate.contains(newURL)) {
                             urlToTreate.add(newURL);
