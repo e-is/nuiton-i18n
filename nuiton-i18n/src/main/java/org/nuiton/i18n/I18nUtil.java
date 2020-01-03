@@ -64,11 +64,11 @@ public class I18nUtil {
     /** Logger. */
     private static final Log log = LogFactory.getLog(I18nUtil.class);
 
-    public static final String ISO_8859_1_ENCONDING = "ISO-8859-1";
+    public static final String ISO_8859_1_ENCODING = "ISO-8859-1";
 
-    public static final String UTF_8_ENCONDING = "UTF-8";
+    public static final String UTF_8_ENCODING = "UTF-8";
 
-    public static final String DEFAULT_ENCODING = UTF_8_ENCONDING;
+    public static final String DEFAULT_ENCODING = UTF_8_ENCODING;
 
     public static final Charset DEFAULT_CHARSET =
             Charset.forName(DEFAULT_ENCODING);
