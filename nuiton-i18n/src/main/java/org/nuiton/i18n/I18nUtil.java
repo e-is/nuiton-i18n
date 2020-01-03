@@ -35,6 +35,7 @@ import java.io.File;
 import java.io.IOException;
 import java.lang.reflect.Method;
 import java.net.MalformedURLException;
+import java.net.URI;
 import java.net.URISyntaxException;
 import java.net.URL;
 import java.net.URLClassLoader;
@@ -48,12 +49,12 @@ import java.util.Arrays;
 import java.util.Enumeration;
 import java.util.List;
 import java.util.Locale;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Stack;
 import java.util.jar.Attributes;
 import java.util.jar.JarFile;
 import java.util.jar.Manifest;
-import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import java.util.zip.ZipFile;
 
@@ -281,35 +282,28 @@ public class I18nUtil {
             return Optional.of(result);
         } else {
             try {
-                Enumeration<URL> urls = ClassLoader.getSystemResources("");
 
                 List<URL> classpathUris = new ArrayList<>();
 
-                for (; urls.hasMoreElements(); ) {
+                Enumeration<URL> urls = ClassLoader.getSystemResources("");
+                while (urls.hasMoreElements()) {
                     try (Stream<Path> walk = Files.walk(Paths.get(urls.nextElement().toURI()))) {
 
-                        List<URL> result = walk.filter(Files::isRegularFile)
-                                .map(Path::toUri).map(uri -> {
-                                    try {
-                                        return uri.toURL();
-                                    } catch (MalformedURLException e) {
-                                        if (log.isWarnEnabled()) {
-                                            log.warn("An error occured while walking through classpath, it may not work as expected",e);
-                                        }
-                                        return null;
-                                    }
-                                }).collect(Collectors.toList());
-
-                        classpathUris.addAll(result);
+                        walk.filter(Files::isRegularFile)
+                                .map(Path::toUri)
+                                .map(I18nUtil::safeUriToUrlOrNull)
+                                .filter(Objects::nonNull)
+                                .forEach(classpathUris::add);
 
                     } catch (IOException | URISyntaxException | FileSystemNotFoundException e) {
                         if (log.isWarnEnabled()) {
-                            log.warn("An error occured while walking through classpath, it may not work as expected",e);
+                            log.warn("An error occurred while walking through classpath, it may not work as expected", e);
                         }
                     }
                 }
 
-                return Optional.of(classpathUris.toArray(new URL[0]));
+                URL[] result = classpathUris.toArray(new URL[0]);
+                return Optional.of(result);
             } catch (IOException e) {
                 if (log.isWarnEnabled()) {
                     log.warn("An error occured while walking through classpath, it may not work as expected",e);
@@ -317,6 +311,17 @@ public class I18nUtil {
                 return Optional.empty();
             }
 
+        }
+    }
+
+    private static URL safeUriToUrlOrNull(URI uri) {
+        try {
+            return uri.toURL();
+        } catch (MalformedURLException e) {
+            if (log.isWarnEnabled()) {
+                log.warn("An error occured while walking through classpath, it may not work as expected",e);
+            }
+            return null;
         }
     }
 
