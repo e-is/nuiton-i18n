@@ -52,7 +52,7 @@ public class I18nTest {
     }
 
     @Test
-    public void _() {
+    public void t() {
 
         String expected, actual;
 

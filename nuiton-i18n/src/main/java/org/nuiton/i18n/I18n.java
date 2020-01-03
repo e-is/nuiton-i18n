@@ -317,21 +317,6 @@ public class I18n {
      * @param args    les parametres pour le message.
      * @return la traduction si possible ou la chaine passee en parametre
      * sinon.
-     * @deprecated since 2.9, will be removed soon or later (hopes before Java SE 9), as part of syntax
-     *             keyword for lambda functions. Prefer use now method {@link #t(String, Object...)}
-     */
-    @Deprecated
-    public static String _(String message, Object... args) {
-        return t(message, args);
-    }
-
-    /**
-     * Retourne la chaine traduite si possible.
-     *
-     * @param message message formate avec {@link I18nMessageFormatter}
-     * @param args    les parametres pour le message.
-     * @return la traduction si possible ou la chaine passee en parametre
-     * sinon.
      */
     public static String t(String message, Object... args) {
 
