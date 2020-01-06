@@ -56,6 +56,7 @@ import java.util.jar.Attributes;
 import java.util.jar.JarFile;
 import java.util.jar.Manifest;
 import java.util.stream.Stream;
+import java.util.zip.ZipException;
 import java.util.zip.ZipFile;
 
 /** @author Tony Chemit - chemit@codelutin.com */
@@ -160,7 +161,14 @@ public class I18nUtil {
             if (log.isTraceEnabled()) {
                 log.trace("zip to search " + file);
             }
-            return new ZipFile(file).getEntry(directory + "/") != null;
+            try {
+                return new ZipFile(file).getEntry(directory + "/") != null;
+            } catch (ZipException ze) {
+                if (log.isWarnEnabled()) {
+                    log.warn("Unable to open JAR/ZIP: " + fileName, ze);
+                }
+                return false;
+            }
         }
         if (file.isDirectory()) {
             // cas ou le ichier du classLoader est un repertoire
