@@ -34,7 +34,7 @@ sonar:
   stage: qa
   script:
     - export MAVEN_OPTS="-Xmx1024m"
-    - mvn clean package org.sonarsource.scanner.maven:sonar-maven-plugin:$MAVEN_SONAR_PLUGIN_VERSION:sonar -Dsonar.host.url="$SONAR_INSTANCE_URL"
+    - mvn  -e -U clean verify -DskipRelease org.sonarsource.scanner.maven:sonar-maven-plugin:$MAVEN_SONAR_PLUGIN_VERSION:sonar -Dsonar.host.url="$SONAR_INSTANCE_URL"
   only:
     - schedules
 
