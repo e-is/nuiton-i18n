@@ -38,15 +38,6 @@
   </description>
   <inceptionYear>2007</inceptionYear>
 
-  <properties>
-
-    <javaVersion>1.7</javaVersion>
-    <signatureArtifactId>java17</signatureArtifactId>
-    <signatureVersion>1.0</signatureVersion>
-
-    <!-- Post Release configuration -->
-    <skipPostRelease>true</skipPostRelease>
-  </properties>
   <dependencies>
 
     <dependency>
@@ -159,6 +150,11 @@
     </dependency>
 
     <dependency>
+      <groupId>org.codehaus.plexus</groupId>
+      <artifactId>plexus-component-annotations</artifactId>
+    </dependency>
+
+    <dependency>
       <groupId>log4j</groupId>
       <artifactId>log4j</artifactId>
       <scope>runtime</scope>
@@ -246,7 +242,7 @@
                 <tagletArtifact>
                   <groupId>org.apache.maven.plugin-tools</groupId>
                   <artifactId>maven-plugin-tools-javadoc</artifactId>
-                  <version>${pluginPluginVersion}</version>
+                  <version>3.5.2</version>
                 </tagletArtifact>
                 <tagletArtifact>
                   <groupId>org.codehaus.plexus</groupId>

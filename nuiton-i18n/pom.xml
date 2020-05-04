@@ -35,13 +35,6 @@
   <description>Api of i18n system</description>
   <inceptionYear>2004</inceptionYear>
 
-  <properties>
-
-    <!-- extra files to include in release -->
-    <redmine.releaseFiles>${redmine.libReleaseFiles}</redmine.releaseFiles>
-
-  </properties>
-
   <dependencies>
 
     <dependency>

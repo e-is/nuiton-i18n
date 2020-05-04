@@ -29,7 +29,7 @@
   <parent>
     <groupId>org.nuiton</groupId>
     <artifactId>nuitonpom</artifactId>
-    <version>10.5</version>
+    <version>11.8-SNAPSHOT</version>
   </parent>
 
   <artifactId>i18n</artifactId>
@@ -53,17 +53,7 @@
 
   <properties>
 
-    <projectId>i18n</projectId>
-    <ciViewId>I18n</ciViewId>
-
-    <!-- FIXME issues are no longer on redmine since migration to gitlab -->
-    <redmine.skipPublishAttachments>true</redmine.skipPublishAttachments>
-    <redmine.skipPublishNews>true</redmine.skipPublishNews>
-    <redmine.skipGenerateEmailAnnouncement>true</redmine.skipGenerateEmailAnnouncement>
-    <redmine.skipGenerateNewsAnnouncement>true</redmine.skipGenerateNewsAnnouncement>
-    <redmine.skipUpdateVersion>true</redmine.skipUpdateVersion>
-    <redmine.skipNextVersion>true</redmine.skipNextVersion>
-    <redmine.skipGenerateChanges>true</redmine.skipGenerateChanges>
+    <gitlabProjectName>i18n</gitlabProjectName>
 
     <!--Multilanguage maven-site -->
     <locales>fr,en</locales>
@@ -75,9 +65,6 @@
     <javaVersion>1.8</javaVersion>
     <signatureArtifactId>java18</signatureArtifactId>
     <signatureVersion>1.0</signatureVersion>
-
-    <!-- FIXME issues: Found Banned Dependency: org.apache.logging.log4j:log4j-api:jar:2.10.0 -->
-    <enforcer.skip>true</enforcer.skip>
 
   </properties>
 
@@ -239,6 +226,12 @@
         <artifactId>plexus-utils</artifactId>
         <version>3.3.0</version>
         <scope>compile</scope>
+      </dependency>
+
+      <dependency>
+        <groupId>org.codehaus.plexus</groupId>
+        <artifactId>plexus-component-annotations</artifactId>
+        <version>2.0.0</version>
       </dependency>
 
     </dependencies>
