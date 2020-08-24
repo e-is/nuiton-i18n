@@ -40,8 +40,8 @@ sonar:
 
 pages:
   stage: reporting
-#  only:
-#    - master
+  only:
+    - master
   artifacts:
     paths:
       - public
