@@ -27,6 +27,7 @@ package org.nuiton.i18n.plugin.bundle;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
+import org.codehaus.plexus.component.annotations.Component;
 
 import java.text.MessageFormat;
 import java.util.Formatter;
@@ -41,9 +42,9 @@ import java.util.regex.Pattern;
  *
  * @author Florian Desbois
  * @author Tony Chemit - chemit@codelutin.com
- * @plexus.component role="org.nuiton.i18n.plugin.bundle.BundleFormatConverter" role-hint="toMessageFormat"
  * @since 2.4
  */
+@Component(role = BundleFormatConverter.class, hint = "toMessageFormat")
 public class StringFormatToMessageFormatConverter implements BundleFormatConverter {
 
     /** Logger. */

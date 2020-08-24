@@ -26,7 +26,7 @@
   <parent>
     <groupId>org.nuiton</groupId>
     <artifactId>i18n</artifactId>
-    <version>4.0-rc-2</version>
+    <version>4.0</version>
   </parent>
 
   <groupId>org.nuiton.i18n</groupId>
@@ -34,13 +34,6 @@
   <name>I18n :: Api</name>
   <description>Api of i18n system</description>
   <inceptionYear>2004</inceptionYear>
-
-  <properties>
-
-    <!-- extra files to include in release -->
-    <redmine.releaseFiles>${redmine.libReleaseFiles}</redmine.releaseFiles>
-
-  </properties>
 
   <dependencies>
 

@@ -24,9 +24,9 @@
   #L%
   -->
 
-<project name="${project.name}" xmlns="http://maven.apache.org/DECORATION/1.6.0"
+<project name="${project.name}" xmlns="http://maven.apache.org/DECORATION/1.8.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/DECORATION/1.6.0 http://maven.apache.org/xsd/decoration-1.6.0.xsd">
+         xsi:schemaLocation="http://maven.apache.org/DECORATION/1.8.0 http://maven.apache.org/xsd/decoration-1.8.0.xsd">
 
   <bannerLeft>
     <name>${project.name}</name>
@@ -47,8 +47,7 @@
     </links>
 
     <breadcrumbs>
-      <item name="${project.name}" href="${project.url}/index.html"/>
-      <item name="${project.version}" href="${project.url}/${siteDeployClassifier}/en/index.html"/>
+      <item name="${project.name}" href="${this.url}/index.html"/>
     </breadcrumbs>
 
     <menu name="Language">
@@ -80,12 +79,12 @@
 
     <menu ref="reports"/>
 
-    <footer>
+    <footer><![CDATA[
       <div id='mavenProjectProperties' locale='en'
            projectId='${project.projectId}'
            version='${project.siteDeployClassifier}'
            sourcesType='${project.siteSourcesType}'
            scmwebeditor_vmFiles=',library,'/>
-    </footer>
+    ]]></footer>
   </body>
 </project>
