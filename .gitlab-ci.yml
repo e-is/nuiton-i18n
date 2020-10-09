@@ -37,8 +37,6 @@ sonar:
 
 pages:
   stage: reporting
-  only:
-    - master
   artifacts:
     paths:
       - public
