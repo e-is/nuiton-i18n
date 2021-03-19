@@ -66,6 +66,8 @@
     <signatureArtifactId>java18</signatureArtifactId>
     <signatureVersion>1.0</signatureVersion>
 
+    <!-- This is required in order to build with Java 15+ -->
+    <jacocoPluginVersion>0.8.6</jacocoPluginVersion>
   </properties>
 
   <dependencyManagement>
@@ -256,7 +258,6 @@
       <plugin>
         <groupId>org.jacoco</groupId>
         <artifactId>jacoco-maven-plugin</artifactId>
-        <version>0.8.5</version>
         <executions>
           <execution>
             <id>default-prepare-agent</id>
