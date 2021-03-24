@@ -32,6 +32,7 @@ import org.nuiton.i18n.bundle.I18nBundle;
 import org.nuiton.i18n.bundle.I18nBundleUtil;
 
 import java.net.URL;
+import java.net.URLClassLoader;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Iterator;
@@ -43,6 +44,8 @@ import java.util.List;
  * artifacts) discovered in classpath.
  *
  * Will scan all classpath.
+ *
+ * This class requires an URLClassLoader, otherwise an exception will be thrown.
  *
  * <b>Note:</b> No order can be predicted with this implementation on bundles.
  *
@@ -74,9 +77,13 @@ public class ClassPathI18nInitializer extends I18nInitializer {
     }
 
     public URL[] resolvURLs() throws Exception {
+
         // on calcule toutes les urls utilisable dans le classloader donnee
-        ClassLoader classLoader = getLoader();
-        URL[] deepURLs = I18nUtil.tryGetDeepURLs(classLoader).orElse(new URL[0]);
+        if (!(loader instanceof URLClassLoader)) {
+            throw new IllegalStateException("This instance of I18nInitializer is only compatible with URLClassLoader");
+        }
+        URLClassLoader urlClassLoader = (URLClassLoader) loader;
+        URL[] deepURLs = I18nUtil.getDeepURLs(urlClassLoader);
         List<URL> urlToSeek = new ArrayList<>(Arrays.asList(deepURLs));
 
         // on va maintenant supprimer toutes les urls qui ne respectent pas
@@ -100,6 +107,7 @@ public class ClassPathI18nInitializer extends I18nInitializer {
             log.debug("detect " + urlToSeek.size() +
                       " i18n capable url (out of " + size + ")");
         }
+
         // on effectue la recherche des urls des resources i18n (tous les
         // fichiers de traductions) sur toutes les urls precedemment calculees)
         URL[] url1 = urlToSeek.toArray(new URL[urlToSeek.size()]);
