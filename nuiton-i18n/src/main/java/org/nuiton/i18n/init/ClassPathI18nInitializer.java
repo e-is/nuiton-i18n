@@ -110,8 +110,7 @@ public class ClassPathI18nInitializer extends I18nInitializer {
 
         // on effectue la recherche des urls des resources i18n (tous les
         // fichiers de traductions) sur toutes les urls precedemment calculees)
-        URL[] url1 = urlToSeek.toArray(new URL[urlToSeek.size()]);
-        URL[] result = I18nBundleUtil.getURLs(url1);
+        URL[] result = I18nBundleUtil.getURLs(urlToSeek);
         if (log.isDebugEnabled()) {
             for (URL url : result) {
                 log.debug(url.toString());
