@@ -37,6 +37,7 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.nio.charset.Charset;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -90,11 +91,9 @@ public class ProcessorHelper extends ProcessorUtil {
 
             filter.setVerbose(verbose);
             setInputFilter(filter);
-            InputStream in = new FileInputStream(filein);
 
-            try {
-                OutputStream out = new ByteArrayOutputStream();
-                try {
+            try (InputStream in = new FileInputStream(filein)) {
+                try (OutputStream out = new ByteArrayOutputStream()) {
                     doProcess(this, in, out, encoding);
                     String lines = out.toString();
                     for (String line : lines.split("\n")) {
@@ -103,24 +102,20 @@ public class ProcessorHelper extends ProcessorUtil {
                             result.add(key);
                         }
                     }
-                } finally {
-                    out.close();
                 }
-            } finally {
-                in.close();
             }
         }
 
         public void saveKeysToFile(File fileout,
                                    Set<String> keys) throws IOException {
             StringBuilder buffer = new StringBuilder();
-            List<String> sortedKeys = new ArrayList<String>(keys);
+            List<String> sortedKeys = new ArrayList<>(keys);
             Collections.sort(sortedKeys);
 
-            for (String key : keys) {
+            for (String key : sortedKeys) {
                 buffer.append(key).append("\n");
             }
-            FileUtils.writeStringToFile(fileout, buffer.toString());
+            FileUtils.writeStringToFile(fileout, buffer.toString(), Charset.defaultCharset());
         }
     }
 

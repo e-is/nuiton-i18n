@@ -25,7 +25,7 @@
 
 package org.nuiton.i18n.plugin.parser.impl;
 
-import org.antlr.v4.runtime.ANTLRInputStream;
+import org.antlr.v4.runtime.CharStreams;
 import org.antlr.v4.runtime.CommonTokenStream;
 import org.antlr.v4.runtime.TokenStream;
 import org.antlr.v4.runtime.tree.TerminalNode;
@@ -149,7 +149,7 @@ public class ParserJavaMojo extends AbstractI18nParserMojo {
             // quick check if there is a org.nuiton.i18n.I18n match in content to avoid a costy parsing
             if (content.contains("org.nuiton.i18n.I18n")) {
 
-                TokenStream tokenStream = new CommonTokenStream(new Java8Lexer(new ANTLRInputStream(content)));
+                TokenStream tokenStream = new CommonTokenStream(new Java8Lexer(CharStreams.fromString(content)));
                 Java8Parser parser = new Java8Parser(tokenStream);
 
                 try {

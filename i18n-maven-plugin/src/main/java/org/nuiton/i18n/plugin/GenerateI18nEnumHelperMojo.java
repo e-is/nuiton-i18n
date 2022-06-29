@@ -24,7 +24,7 @@ package org.nuiton.i18n.plugin;
 
 import com.google.common.base.Charsets;
 import com.google.common.io.Files;
-import org.antlr.v4.runtime.ANTLRInputStream;
+import org.antlr.v4.runtime.CharStreams;
 import org.antlr.v4.runtime.CommonTokenStream;
 import org.antlr.v4.runtime.TokenStream;
 import org.apache.commons.io.FileUtils;
@@ -203,7 +203,7 @@ public class GenerateI18nEnumHelperMojo extends AbstractI18nMojo {
         }
     }
 
-    private Set<String> getEnumConstants(String anEnumType) throws ClassNotFoundException, IOException {
+    private Set<String> getEnumConstants(String anEnumType) throws IOException {
 
         getLog().info("Scan enum: " + anEnumType);
 
@@ -232,7 +232,7 @@ public class GenerateI18nEnumHelperMojo extends AbstractI18nMojo {
             if (javaFile.exists()) {
 
                 String content = FileUtils.readFileToString(javaFile, "UTF-8");
-                TokenStream tokenStream = new CommonTokenStream(new Java8Lexer(new ANTLRInputStream(content)));
+                TokenStream tokenStream = new CommonTokenStream(new Java8Lexer(CharStreams.fromString(content)));
                 Java8Parser parser = new Java8Parser(tokenStream);
 
 
