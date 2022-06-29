@@ -26,11 +26,13 @@ package org.nuiton.i18n;
 
 import org.junit.After;
 import org.junit.Assert;
+import org.junit.Assume;
 import org.junit.Before;
 import org.junit.Test;
 import org.nuiton.i18n.format.MessageFormatI18nMessageFormatter;
 import org.nuiton.i18n.init.DefaultI18nInitializer;
 
+import java.net.URLClassLoader;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.GregorianCalendar;
@@ -63,6 +65,8 @@ public class I18nTest {
     @Test
     public void testWithNoInit() {
 
+        // Ce test ne peut pas fonctionner avec un ClassPathI18nInitializer si on a pas d'URLClassLoader
+        Assume.assumeTrue(getClass().getClassLoader() instanceof URLClassLoader);
 
         String expected;
         String actual;
@@ -78,6 +82,8 @@ public class I18nTest {
     @Test
     public void testWithNoInit2() {
 
+        // Ce test ne peut pas fonctionner avec un ClassPathI18nInitializer si on a pas d'URLClassLoader
+        Assume.assumeTrue(getClass().getClassLoader() instanceof URLClassLoader);
 
         String expected;
         String actual;
@@ -96,6 +102,9 @@ public class I18nTest {
 
     @Test
     public void testDefaultInit() {
+
+        // Ce test ne peut pas fonctionner avec un ClassPathI18nInitializer si on a pas d'URLClassLoader
+        Assume.assumeTrue(getClass().getClassLoader() instanceof URLClassLoader);
 
         Assert.assertNull(I18n.store);
 

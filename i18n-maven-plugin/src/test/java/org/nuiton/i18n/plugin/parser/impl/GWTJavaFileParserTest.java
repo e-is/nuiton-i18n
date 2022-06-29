@@ -34,6 +34,7 @@ import org.nuiton.io.SortedProperties;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.charset.Charset;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -56,7 +57,7 @@ public class GWTJavaFileParserTest {
     protected Set<String> detectedKeys;
 
     @Before
-    public void setUp() throws Exception {
+    public void setUp() {
         oldParser = new SortedProperties(ENCODING);
 
         parser = new ParserGWTJavaMojo.GWTJavaFileParser(
@@ -70,12 +71,12 @@ public class GWTJavaFileParserTest {
                 detectedKeys.add(key);
             }
         };
-        detectedKeys = new HashSet<String>();
+        detectedKeys = new HashSet<>();
     }
 
 
     @After
-    public void tearDown() throws Exception {
+    public void tearDown() {
         detectedKeys.clear();
         detectedKeys = null;
         parser = null;
@@ -97,7 +98,7 @@ public class GWTJavaFileParserTest {
                               "}";
 
         File file = new File(FileUtils.getTempDirectory(), "getKeys");
-        FileUtils.write(file, classContent);
+        FileUtils.write(file, classContent, Charset.defaultCharset());
 
         parseFile(file, new String[]{"d","e","f"}, "a", "b", "c");
     }

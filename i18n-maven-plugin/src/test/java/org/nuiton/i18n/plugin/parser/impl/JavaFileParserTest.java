@@ -32,15 +32,11 @@ import org.junit.Before;
 import org.junit.Test;
 import org.nuiton.io.SortedProperties;
 
-import static org.nuiton.i18n.I18n.t;
-
 import java.io.File;
 import java.io.IOException;
-import java.util.ArrayList;
+import java.nio.charset.Charset;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
-import java.util.function.Consumer;
 
 /**
  * Tests the class {@link ParserJavaMojo.JavaFileParser}
@@ -62,7 +58,7 @@ public class JavaFileParserTest {
     protected Set<String> detectedKeys;
 
     @Before
-    public void setUp() throws Exception {
+    public void setUp() {
         oldParser = new SortedProperties(ENCODING);
 
 
@@ -77,11 +73,11 @@ public class JavaFileParserTest {
                 detectedKeys.add(key);
             }
         };
-        detectedKeys = new HashSet<String>();
+        detectedKeys = new HashSet<>();
     }
 
     @After
-    public void tearDown() throws Exception {
+    public void tearDown() {
         detectedKeys.clear();
         detectedKeys = null;
         parser = null;
@@ -105,7 +101,7 @@ public class JavaFileParserTest {
                               "}";
 
         File file = new File(FileUtils.getTempDirectory(), "getKeys");
-        FileUtils.write(file, classContent);
+        FileUtils.write(file, classContent, Charset.defaultCharset());
 
         parseLine(file, new String[]{"e"}, "a", "b", "c", "d");
     }
@@ -128,7 +124,7 @@ public class JavaFileParserTest {
                               "}";
 
         File file = new File(FileUtils.getTempDirectory(), "getKeys2");
-        FileUtils.write(file, classContent);
+        FileUtils.write(file, classContent, Charset.defaultCharset());
 
         parseLine(file, new String[]{"e"}, "a", "b", "c", "d");
     }
@@ -154,7 +150,7 @@ public class JavaFileParserTest {
                               "}";
 
         File file = new File(FileUtils.getTempDirectory(), "getKeys3");
-        FileUtils.write(file, classContent);
+        FileUtils.write(file, classContent, Charset.defaultCharset());
 
         parseLine(file, new String[]{"e", "aa"}, "a", "b", "c", "d");
     }
@@ -187,7 +183,7 @@ public class JavaFileParserTest {
                               "}";
 
         File file = new File(FileUtils.getTempDirectory(), "getKeys4");
-        FileUtils.write(file, classContent);
+        FileUtils.write(file, classContent, Charset.defaultCharset());
 
         parseLine(file, new String[]{}, "javaGetter.key1", "javaGetter.key3", "javaGetter.key3");
     }
@@ -215,7 +211,7 @@ public class JavaFileParserTest {
             "}";
         
         File file = new File(FileUtils.getTempDirectory(), "getJava8Keys");
-        FileUtils.write(file, classContent);
+        FileUtils.write(file, classContent, Charset.defaultCharset());
 
         parseLine(file, new String[]{"s"}, "new string found", "new string found 2", "new string in consumer");
     }
@@ -236,7 +232,7 @@ public class JavaFileParserTest {
             "}";
             
         File file = new File(FileUtils.getTempDirectory(), "getDoubleTKeys");
-        FileUtils.write(file, classContent);
+        FileUtils.write(file, classContent, Charset.defaultCharset());
 
         parseLine(file, new String[]{"no"}, "test deux t");
     }

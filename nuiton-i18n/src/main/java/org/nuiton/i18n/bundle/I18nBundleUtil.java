@@ -36,6 +36,7 @@ import java.net.URL;
 import java.net.URLClassLoader;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Iterator;
@@ -199,11 +200,11 @@ public class I18nBundleUtil {
      * @param urls les urls à inspecter pour trouver des resources i18n
      * @return la liste des urls de bundle i18n
      */
-    public static URL[] getURLs(URL... urls) {
+    public static URL[] getURLs(Collection<URL> urls) {
 
         try {
             // on calcule toutes les urls utilisable dans le classloader donnee
-            List<URL> urlToSeek = new ArrayList<>(Arrays.asList(urls));
+            List<URL> urlToSeek = new ArrayList<>(urls);
 
             // on va maintenant supprimer toutes les urls qui ne respectent pas
             // le pattern i18n : il faut que la resource contienne un
@@ -229,7 +230,7 @@ public class I18nBundleUtil {
                           " i18n capable url (out of " + size + ")");
             }
 
-            List<URL> listURLs = new ArrayList<URL>();
+            List<URL> listURLs = new ArrayList<>();
 
             for (URL url : urlToSeek) {
                 // on recherche tous les fichiers de traduction pour cet url
@@ -272,11 +273,23 @@ public class I18nBundleUtil {
             return listURLs.toArray(new URL[listURLs.size()]);
         } catch (Exception eee) {
             if (log.isWarnEnabled()) {
-                log.warn("Unable to find urls for urls : " + Arrays.toString(urls) +
+                log.warn("Unable to find urls for urls : " + urls +
                          " for reason " + eee.getMessage(), eee);
             }
             return EMPTY_URL_ARRAY;
         }
+    }
+
+    /**
+     * Recherche la liste des url de toutes les resources i18n, i.e les urls des
+     * fichiers de traduction.
+     *
+     * @param url l'URL à inspecter pour trouver des resources i18n
+     * @return la liste des urls de bundle i18n
+     */
+    public static URL[] getURLs(URL url) {
+        URL[] result = getURLs(Collections.singleton(url));
+        return result;
     }
 
     /**

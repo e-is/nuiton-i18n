@@ -14,39 +14,35 @@ stages:
 maven:
   stage: build
   script: mvn --batch-mode clean package
-  except:
-    - master
-    - develop
-    - /^release/.*$/
-    - schedules
+  rules:
+    - if: '$CI_COMMIT_BRANCH =~ "/^feature\/.*$/"'
+
 
 # Sur develop, on vérifie que c'est releasable
 maven-verify:
   stage: check-can-release
   script: mvn --batch-mode clean verify -DperformRelease
-  only:
-    - develop
-  except:
-    - schedules
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "develop" && $CI_PIPELINE_SOURCE != "schedule"'
 
 # Sonar uniquement si planifié
 sonar:
   stage: qa
   script:
     - export MAVEN_OPTS="-Xmx1024m"
-    - mvn  -e -U clean verify -DskipRelease org.sonarsource.scanner.maven:sonar-maven-plugin:$MAVEN_SONAR_PLUGIN_VERSION:sonar -Dsonar.host.url="$SONAR_INSTANCE_URL"
-  only:
-    - schedules
+    - mvn  -e -U clean verify -DskipRelease org.sonarsource.scanner.maven:sonar-maven-plugin:$MAVEN_SONAR_PLUGIN_VERSION:sonar -Dsonar.host.url="$SONAR_INSTANCE_URL" -Dsonar.projectKey=org.nuiton:i18n
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+
 
 pages:
   stage: reporting
-#  only:
-#    - master
   artifacts:
     paths:
       - public
   script:
     - mvn site -Preporting && mvn site:stage
     - mv target/staging/nuitonpom/i18n public
-  except:
-    - schedules
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "master" && $CI_PIPELINE_SOURCE != "schedule"'
+

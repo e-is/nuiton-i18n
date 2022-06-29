@@ -24,7 +24,7 @@
  */
 package org.nuiton.i18n.plugin.parser.impl;
 
-import org.antlr.v4.runtime.ANTLRInputStream;
+import org.antlr.v4.runtime.CharStreams;
 import org.antlr.v4.runtime.CommonTokenStream;
 import org.antlr.v4.runtime.TokenStream;
 import org.apache.commons.io.IOUtils;
@@ -52,6 +52,7 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.Reader;
+import java.nio.charset.StandardCharsets;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.regex.Pattern;
@@ -172,33 +173,13 @@ public class ParserGWTJavaMojo extends AbstractI18nParserMojo {
             super(log, encoding, oldParser, acceptKeyPattern, showTouchedFiles);
         }
 
-
-//        protected File prepareFile(File file) throws IOException {
-//
-//            // clean the jsp to make it xml
-//
-//            File result = entryUpdater.getMirrorFile(file);
-//            if (isVerbose()) {
-//                getLog().info("Will process [" + file + "] to " + result);
-//            }
-//            try {
-//                createDirectoryIfNecessary(result.getParentFile());
-//            } catch (IOException e) {
-//                // don't care about it...
-//            }
-//            GWTJavaProcessor processor = new GWTJavaProcessor();
-//            processor.setVerbose(isVerbose());
-//            processor.process(file, result, getEncoding());
-//            return result;
-//        }
-
         @Override
         public void parseFile(File file) throws IOException {
 
-            Reader inputStream = new InputStreamReader(new FileInputStream(file), "UTF-8");
+            Reader inputStream = new InputStreamReader(new FileInputStream(file), StandardCharsets.UTF_8);
             try {
                 // parse the file
-                TokenStream tokenStream = new CommonTokenStream(new Java8Lexer(new ANTLRInputStream(inputStream)));
+                TokenStream tokenStream = new CommonTokenStream(new Java8Lexer(CharStreams.fromReader(inputStream)));
                 Java8Parser parser = new Java8Parser(tokenStream);
 
                 Java8Parser.CompilationUnitContext compilationUnitContext = parser.compilationUnit();
@@ -223,7 +204,7 @@ public class ParserGWTJavaMojo extends AbstractI18nParserMojo {
 
             private JavaParserVisitor(File file) {
                 this.file = file;
-                annotationPrefix = new HashSet<String>();
+                annotationPrefix = new HashSet<>();
                 annotationPrefix.add("Key");
                 annotationPrefix.add("LocalizableResource.Key");
                 annotationPrefix.add("com.google.gwt.i18n.client.LocalizableResource.Key");
