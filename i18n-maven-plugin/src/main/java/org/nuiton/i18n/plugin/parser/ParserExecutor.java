@@ -60,10 +60,10 @@ public class ParserExecutor extends ThreadPoolExecutor
     protected int nbFiles;
 
     public ParserExecutor(I18nParserConfiguration configuration) {
-        super(8, 10, 1L, TimeUnit.SECONDS, new LinkedBlockingQueue<Runnable>());
+        super(8, 10, 1L, TimeUnit.SECONDS, new LinkedBlockingQueue<>());
         this.configuration = configuration;
-        touchedFiles = new ArrayList<File>();
-        treatedFiles = new ArrayList<File>();
+        touchedFiles = new ArrayList<>();
+        treatedFiles = new ArrayList<>();
     }
 
     @Override
@@ -164,6 +164,9 @@ public class ParserExecutor extends ThreadPoolExecutor
             awaitTermination(2, TimeUnit.DAYS);
         } catch (InterruptedException e) {
             getLog().error(e);
+
+            // Restore interrupted state...
+            Thread.currentThread().interrupt();
         }
 
         if (getLog().isDebugEnabled()) {

@@ -74,7 +74,7 @@ public class I18nBundleUtil {
      * @return la liste des locales rencontrées
      */
     public static Locale[] getLocales(I18nBundle... bundles) {
-        Set<Locale> result = new HashSet<Locale>();
+        Set<Locale> result = new HashSet<>();
         for (I18nBundle i18nBundle : bundles) {
             for (I18nBundleEntry entry : i18nBundle.getEntries()) {
                 Locale o = entry.getLocale();
@@ -83,7 +83,7 @@ public class I18nBundleUtil {
                 }
             }
         }
-        return result.toArray(new Locale[result.size()]);
+        return result.toArray(new Locale[0]);
     }
 
     /**
@@ -93,11 +93,11 @@ public class I18nBundleUtil {
      * @return la liste des noms de bundle rencontrées
      */
     public static String[] getBundleNames(I18nBundle... bundles) {
-        List<String> result = new ArrayList<String>();
+        List<String> result = new ArrayList<>();
         for (I18nBundle i18nBundle : bundles) {
             result.add(i18nBundle.getBundlePrefix());
         }
-        return result.toArray(new String[result.size()]);
+        return result.toArray(new String[0]);
     }
 
     /**
@@ -108,13 +108,13 @@ public class I18nBundleUtil {
      * @return les bundles qui correspondent à la locale donnée.
      */
     public static I18nBundle[] getBundles(Locale l, I18nBundle... bundles) {
-        List<I18nBundle> result = new ArrayList<I18nBundle>();
+        List<I18nBundle> result = new ArrayList<>();
         for (I18nBundle i18nBundle : bundles) {
             if (i18nBundle.matchLocale(l)) {
                 result.add(i18nBundle);
             }
         }
-        return result.toArray(new I18nBundle[result.size()]);
+        return result.toArray(new I18nBundle[0]);
     }
 
     /**
@@ -124,14 +124,14 @@ public class I18nBundleUtil {
      * @return toutes les entrées de bundles.
      */
     public static I18nBundleEntry[] getBundleEntries(I18nBundle... bundles) {
-        List<I18nBundleEntry> result = new ArrayList<I18nBundleEntry>();
+        List<I18nBundleEntry> result = new ArrayList<>();
         for (I18nBundle i18nBundle : bundles) {
             List<I18nBundleEntry> list = i18nBundle.getEntries();
             if (!list.isEmpty()) {
                 result.addAll(list);
             }
         }
-        return result.toArray(new I18nBundleEntry[result.size()]);
+        return result.toArray(new I18nBundleEntry[0]);
     }
 
     /**
@@ -180,7 +180,7 @@ public class I18nBundleUtil {
                                                      boolean promuteGeneral,
                                                      I18nBundle... bundles) {
 
-        List<I18nBundleEntry> result = new ArrayList<I18nBundleEntry>();
+        List<I18nBundleEntry> result = new ArrayList<>();
         for (I18nBundle i18nBundle : bundles) {
             I18nBundleEntry[] entries = i18nBundle.getEntries(l);
             if (entries.length == 0) {
@@ -190,7 +190,7 @@ public class I18nBundleUtil {
             }
             result.addAll(Arrays.asList(entries));
         }
-        return result.toArray(new I18nBundleEntry[result.size()]);
+        return result.toArray(new I18nBundleEntry[0]);
     }
 
     /**
@@ -270,7 +270,7 @@ public class I18nBundleUtil {
                 }
 
             }
-            return listURLs.toArray(new URL[listURLs.size()]);
+            return listURLs.toArray(new URL[0]);
         } catch (Exception eee) {
             if (log.isWarnEnabled()) {
                 log.warn("Unable to find urls for urls : " + urls +
@@ -288,8 +288,7 @@ public class I18nBundleUtil {
      * @return la liste des urls de bundle i18n
      */
     public static URL[] getURLs(URL url) {
-        URL[] result = getURLs(Collections.singleton(url));
-        return result;
+        return getURLs(Collections.singleton(url));
     }
 
     /**
@@ -321,8 +320,8 @@ public class I18nBundleUtil {
      */
     public static List<I18nBundle> detectBundles(URL... urls) {
 
-        List<String> bundleNames = new ArrayList<String>();
-        List<I18nBundle> bundles = new ArrayList<I18nBundle>();
+        List<String> bundleNames = new ArrayList<>();
+        List<I18nBundle> bundles = new ArrayList<>();
 
         for (URL url : urls) {
 
@@ -435,7 +434,7 @@ public class I18nBundleUtil {
             return new I18nBundleEntry[]{entry};
         }
 
-        List<I18nBundleEntry> result = new ArrayList<I18nBundleEntry>();
+        List<I18nBundleEntry> result = new ArrayList<>();
 
         switch (scope) {
             case FULL:
@@ -451,7 +450,7 @@ public class I18nBundleUtil {
                 }
                 break;
         }
-        return result.toArray(new I18nBundleEntry[result.size()]);
+        return result.toArray(new I18nBundleEntry[0]);
     }
 
     protected static void promuteFull(I18nBundle bundle,
@@ -562,45 +561,40 @@ public class I18nBundleUtil {
     protected static List<URL> getURLsFromJar(URL incomingURL, File jarfile) {
 
 
-        /**
+        /*
          * fix ano-1812
          * use this fixed pattern instead of getSearchBundlePattern() because ZipEntry.getName() always use 'linux' path description
          */
         String pattern = ".*i18n/.+\\.properties";
         
-        try {
-            ZipInputStream zis = new ZipInputStream(new FileInputStream(jarfile));
-            try {
-                List<URL> result = new ArrayList<URL>();
-                ClassLoader cl = new URLClassLoader(
-                        new URL[]{incomingURL},
-                        I18nBundleUtil.class.getClassLoader());
-                while (zis.available() != 0) {
-                    ZipEntry entry = zis.getNextEntry();
+        try (ZipInputStream zis = new ZipInputStream(new FileInputStream(jarfile))) {
+            List<URL> result = new ArrayList<>();
+            ClassLoader cl = new URLClassLoader(
+                    new URL[]{incomingURL},
+                    I18nBundleUtil.class.getClassLoader());
+            while (zis.available() != 0) {
+                ZipEntry entry = zis.getNextEntry();
 
-                    if (entry == null) {
-                        break;
-                    }
-
-                    String name = entry.getName();
-
-                    if (name.matches(pattern)) {
-                        // on recupere le fichier correspondant au pattern dans le
-                        // classloader
-                        if (log.isDebugEnabled()) {
-                            log.debug(name + " accepted for pattern " + pattern);
-                        }
-                        URL url = cl.getResource(name);
-                        // on ajoute le fichier correspondant au pattern dans la
-                        // liste
-                        result.add(url);
-                    }
+                if (entry == null) {
+                    break;
                 }
 
-                return result;
-            } finally {
-                zis.close();
+                String name = entry.getName();
+
+                if (name.matches(pattern)) {
+                    // on recupere le fichier correspondant au pattern dans le
+                    // classloader
+                    if (log.isDebugEnabled()) {
+                        log.debug(name + " accepted for pattern " + pattern);
+                    }
+                    URL url = cl.getResource(name);
+                    // on ajoute le fichier correspondant au pattern dans la
+                    // liste
+                    result.add(url);
+                }
             }
+
+            return result;
         } catch (Exception eee) {
             throw new RuntimeException(
                     "n'a pas pu trouve la resource dans le jar " +
@@ -634,7 +628,7 @@ public class I18nBundleUtil {
                 log.debug("search '" + pattern + "' in " + repository);
             }
 
-            List<URL> urlList = new ArrayList<URL>();
+            List<URL> urlList = new ArrayList<>();
             File[] filesList = repository.listFiles();
 
             if (filesList != null) {

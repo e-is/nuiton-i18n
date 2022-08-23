@@ -58,15 +58,12 @@ public class I18nTest {
     }
 
     @After
-    public void after() throws Exception {
+    public void after() {
         I18n.close();
     }
 
     @Test
     public void testWithNoInit() {
-
-        // Ce test ne peut pas fonctionner avec un ClassPathI18nInitializer si on a pas d'URLClassLoader
-        Assume.assumeTrue(getClass().getClassLoader() instanceof URLClassLoader);
 
         String expected;
         String actual;
@@ -81,9 +78,6 @@ public class I18nTest {
 
     @Test
     public void testWithNoInit2() {
-
-        // Ce test ne peut pas fonctionner avec un ClassPathI18nInitializer si on a pas d'URLClassLoader
-        Assume.assumeTrue(getClass().getClassLoader() instanceof URLClassLoader);
 
         String expected;
         String actual;
@@ -103,12 +97,9 @@ public class I18nTest {
     @Test
     public void testDefaultInit() {
 
-        // Ce test ne peut pas fonctionner avec un ClassPathI18nInitializer si on a pas d'URLClassLoader
-        Assume.assumeTrue(getClass().getClassLoader() instanceof URLClassLoader);
-
         Assert.assertNull(I18n.store);
 
-        I18n.init(null, (Locale) null);
+        I18n.init(null, null);
 
         Assert.assertNotNull(I18n.store);
         Assert.assertNotNull(I18n.getDefaultLocale());
@@ -136,7 +127,6 @@ public class I18nTest {
         // passage en français
 
         I18n.init(initializer, Locale.FRANCE);
-//        I18n.getStore().setLanguage(Locale.FRANCE);
 
         expected = "Clé avec %s";
         actual = I18n.t("key.with.param");
@@ -149,7 +139,6 @@ public class I18nTest {
         // passage en anglais
 
         I18n.setDefaultLocale(Locale.UK);
-//        I18n.getStore().setLanguage(Locale.UK);
 
         expected = "Key with %s";
         actual = I18n.t("key.with.param");
@@ -162,7 +151,6 @@ public class I18nTest {
         // passage langue inconnue
 
         I18n.setDefaultLocale(Locale.CHINA);
-//        I18n.getStore().setLanguage(Locale.CHINA);
 
         expected = "key.with.param";
         actual = I18n.t("key.with.param");
@@ -192,8 +180,6 @@ public class I18nTest {
         Assert.assertEquals(expected, actual);
 
         // en anglais
-
-//        I18n.getStore().setLanguage(Locale.UK);
 
         expected = "Key with %s";
         actual = I18n.l(Locale.UK, "key.with.param");

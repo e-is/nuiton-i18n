@@ -35,27 +35,18 @@ import java.io.File;
 import java.io.IOException;
 import java.lang.reflect.Method;
 import java.net.MalformedURLException;
-import java.net.URI;
 import java.net.URISyntaxException;
 import java.net.URL;
 import java.net.URLClassLoader;
 import java.nio.charset.Charset;
-import java.nio.file.FileSystemNotFoundException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Enumeration;
 import java.util.List;
 import java.util.Locale;
-import java.util.Objects;
-import java.util.Optional;
 import java.util.Stack;
 import java.util.jar.Attributes;
 import java.util.jar.JarFile;
 import java.util.jar.Manifest;
-import java.util.stream.Stream;
 import java.util.zip.ZipException;
 import java.util.zip.ZipFile;
 
@@ -92,7 +83,7 @@ public class I18nUtil {
      * @throws IllegalArgumentException ia a locale is not valid
      */
     public static Locale[] parseLocales(String str) throws IllegalArgumentException {
-        List<Locale> result = new ArrayList<Locale>();
+        List<Locale> result = new ArrayList<>();
         String[] bundlesToUse = str.split(",");
         for (String value : bundlesToUse) {
             String s = value.trim();
@@ -161,8 +152,8 @@ public class I18nUtil {
             if (log.isTraceEnabled()) {
                 log.trace("zip to search " + file);
             }
-            try {
-                return new ZipFile(file).getEntry(directory + "/") != null;
+            try (ZipFile zip = new ZipFile(file)) {
+                return zip.getEntry(directory + "/") != null;
             } catch (ZipException ze) {
                 if (log.isWarnEnabled()) {
                     log.warn("Unable to open JAR/ZIP: " + fileName, ze);
@@ -192,7 +183,7 @@ public class I18nUtil {
      */
     static public boolean isJar(String name) {
         if (name != null && name.length() > 4) {
-            String ext = name.substring(name.length() - 4, name.length());
+            String ext = name.substring(name.length() - 4);
             return ".jar".equalsIgnoreCase(ext);
         }
         return false;
@@ -206,7 +197,7 @@ public class I18nUtil {
      */
     static public boolean isZip(String name) {
         if (name != null && name.length() > 4) {
-            String ext = name.substring(name.length() - 4, name.length());
+            String ext = name.substring(name.length() - 4);
             return ".zip".equalsIgnoreCase(ext);
         }
         return false;
@@ -268,7 +259,6 @@ public class I18nUtil {
             throw new IllegalArgumentException(
                     "Erreur lors de la conversion de l'url " + repository +
                     " (pattern " + pattern + ") " + eee.getMessage(), eee);
-            //throw new ResourceException("Le fichier n'a pu être converti en URL", eee);
         }
     }
 
@@ -317,7 +307,7 @@ public class I18nUtil {
                 }
             }
         }
-        return urlTreated.toArray(new URL[urlToTreate.size()]);
+        return urlTreated.toArray(new URL[0]);
     }
 
     /**
