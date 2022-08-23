@@ -567,11 +567,11 @@ public class I18nBundleUtil {
          */
         String pattern = ".*i18n/.+\\.properties";
         
-        try (ZipInputStream zis = new ZipInputStream(new FileInputStream(jarfile))) {
-            List<URL> result = new ArrayList<>();
-            ClassLoader cl = new URLClassLoader(
+        try (ZipInputStream zis = new ZipInputStream(new FileInputStream(jarfile));
+             URLClassLoader cl = new URLClassLoader(
                     new URL[]{incomingURL},
-                    I18nBundleUtil.class.getClassLoader());
+                    I18nBundleUtil.class.getClassLoader())) {
+            List<URL> result = new ArrayList<>();
             while (zis.available() != 0) {
                 ZipEntry entry = zis.getNextEntry();
 
