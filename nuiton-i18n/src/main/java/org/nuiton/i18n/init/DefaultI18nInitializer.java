@@ -52,17 +52,17 @@ public class DefaultI18nInitializer extends I18nInitializer {
     private static final Log log =
             LogFactory.getLog(DefaultI18nInitializer.class);
 
-    public static String UNIQUE_BUNDLE_DEF = "%1$s-definition.properties";
+    public static final String UNIQUE_BUNDLE_DEF = "%1$s-definition.properties";
 
-    public static String UNIQUE_BUNDLE_ENTRY = "%1$s_%2$s.properties";
+    public static final String UNIQUE_BUNDLE_ENTRY = "%1$s_%2$s.properties";
 
-    public static String BUNDLE_DEF_LOCALES = "locales";
+    public static final String BUNDLE_DEF_LOCALES = "locales";
 
-    public static String BUNDLE_DEF_VERSION = "version";
+    public static final String BUNDLE_DEF_VERSION = "version";
 
-    public static String BUNDLE_DEF_ENCODING = "encoding";
+    public static final String BUNDLE_DEF_ENCODING = "encoding";
 
-    public static String BUNDLES_FOR_LOCALE = "bundles.";
+    public static final String BUNDLES_FOR_LOCALE = "bundles.";
 
     /** the name of the bundle. */
     protected final String bundleName;
