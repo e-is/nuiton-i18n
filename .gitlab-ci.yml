@@ -2,9 +2,6 @@ include:
   - project: 'codelutin/ci'
     file: '/ci.yml'
 
-tags:
-  - h3n1r3_maven_release
-
 image: maven:3.9-eclipse-temurin-21-alpine
 
 stages:
@@ -23,6 +20,8 @@ maven:
 
 # Sur develop, on vérifie que c'est releasable
 maven-verify:
+  tags:
+    - h3n1r3_maven_release
   stage: check-can-release
   script: mvn --batch-mode clean verify -DperformRelease
   rules:
@@ -30,6 +29,8 @@ maven-verify:
 
 # Sonar uniquement si planifié
 sonar:
+  tags:
+    - h3n1r3_maven_release
   stage: qa
   script:
     - export MAVEN_OPTS="-Xmx1024m"
