@@ -21,7 +21,7 @@ maven:
 # Sur develop, on vérifie que c'est releasable
 maven-verify:
   tags:
-    - h3n1r3_maven_release
+    - maven-release
   stage: check-can-release
   script: mvn --batch-mode clean verify -DperformRelease
   rules:
@@ -30,7 +30,7 @@ maven-verify:
 # Sonar uniquement si planifié
 sonar:
   tags:
-    - h3n1r3_maven_release
+    - maven-release
   stage: qa
   script:
     - export MAVEN_OPTS="-Xmx1024m"
