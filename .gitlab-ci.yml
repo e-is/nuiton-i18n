@@ -2,7 +2,10 @@ include:
   - project: 'codelutin/ci'
     file: '/ci.yml'
 
-image: registry.nuiton.org/codelutin/dockerfiles:maven-release-mvn3-6-3-openjdk11
+tags:
+  - h3n1r3_maven_release
+
+image: maven:3.9-eclipse-temurin-21-alpine
 
 stages:
 - build
@@ -45,4 +48,3 @@ pages:
     - mv target/staging/nuitonpom/i18n public
   rules:
     - if: '$CI_COMMIT_BRANCH == "master" && $CI_PIPELINE_SOURCE != "schedule"'
-
