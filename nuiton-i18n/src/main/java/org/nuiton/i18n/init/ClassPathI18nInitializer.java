@@ -25,6 +25,7 @@
 
 package org.nuiton.i18n.init;
 
+import io.github.classgraph.ClassGraph;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.nuiton.i18n.I18nUtil;
@@ -32,9 +33,6 @@ import org.nuiton.i18n.bundle.I18nBundle;
 import org.nuiton.i18n.bundle.I18nBundleUtil;
 
 import java.net.URL;
-import java.net.URLClassLoader;
-import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Iterator;
 import java.util.List;
 
@@ -77,14 +75,7 @@ public class ClassPathI18nInitializer extends I18nInitializer {
     }
 
     public URL[] resolvURLs() throws Exception {
-
-        // on calcule toutes les urls utilisable dans le classloader donnee
-        if (!(loader instanceof URLClassLoader)) {
-            throw new IllegalStateException("This instance of I18nInitializer is only compatible with URLClassLoader");
-        }
-        URLClassLoader urlClassLoader = (URLClassLoader) loader;
-        URL[] deepURLs = I18nUtil.getDeepURLs(urlClassLoader);
-        List<URL> urlToSeek = new ArrayList<>(Arrays.asList(deepURLs));
+        List<URL> urlToSeek = new ClassGraph().getClasspathURLs();
 
         // on va maintenant supprimer toutes les urls qui ne respectent pas
         // le pattern i18n : il faut que la resource contienne un repertoire i18n

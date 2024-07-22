@@ -2,7 +2,7 @@ include:
   - project: 'codelutin/ci'
     file: '/ci.yml'
 
-image: registry.nuiton.org/codelutin/dockerfiles:maven-release-mvn3-6-3-openjdk11
+image: maven:3.9-eclipse-temurin-21-alpine
 
 stages:
 - build
@@ -20,15 +20,22 @@ maven:
 
 # Sur develop, on vérifie que c'est releasable
 maven-verify:
+  tags:
+    - maven-release
   stage: check-can-release
-  script: mvn --batch-mode clean verify -DperformRelease
+  script: 
+    - apk add gpg gpg-agent
+    - mvn --batch-mode clean verify -DperformRelease
   rules:
     - if: '$CI_COMMIT_BRANCH == "develop" && $CI_PIPELINE_SOURCE != "schedule"'
 
 # Sonar uniquement si planifié
 sonar:
+  tags:
+    - maven-release
   stage: qa
   script:
+    - apk add gpg gpg-agent
     - export MAVEN_OPTS="-Xmx1024m"
     - mvn  -e -U clean verify -DskipRelease org.sonarsource.scanner.maven:sonar-maven-plugin:$MAVEN_SONAR_PLUGIN_VERSION:sonar -Dsonar.host.url="$SONAR_INSTANCE_URL" -Dsonar.projectKey=org.nuiton:i18n
   rules:
@@ -45,4 +52,3 @@ pages:
     - mv target/staging/nuitonpom/i18n public
   rules:
     - if: '$CI_COMMIT_BRANCH == "master" && $CI_PIPELINE_SOURCE != "schedule"'
-

@@ -141,7 +141,7 @@ public class Java8Parser extends Parser {
 		RULE_postfixExpression = 231, RULE_postIncrementExpression = 232, RULE_postIncrementExpression_lf_postfixExpression = 233, 
 		RULE_postDecrementExpression = 234, RULE_postDecrementExpression_lf_postfixExpression = 235, 
 		RULE_castExpression = 236;
-	public static final String[] ruleNames = {
+	protected static final String[] ruleNames = {
 		"literal", "type", "primitiveType", "numericType", "integralType", "floatingPointType", 
 		"referenceType", "classOrInterfaceType", "classType", "classType_lf_classOrInterfaceType", 
 		"classType_lfno_classOrInterfaceType", "interfaceType", "interfaceType_lf_classOrInterfaceType", 
@@ -249,7 +249,7 @@ public class Java8Parser extends Parser {
 	 * @deprecated Use {@link #VOCABULARY} instead.
 	 */
 	@Deprecated
-	public static final String[] tokenNames;
+	protected static final String[] tokenNames;
 	static {
 		tokenNames = new String[_SYMBOLIC_NAMES.length];
 		for (int i = 0; i < tokenNames.length; i++) {
