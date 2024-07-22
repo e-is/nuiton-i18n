@@ -48,6 +48,7 @@ pages:
     paths:
       - public
   script:
+    - apk add git
     - mvn site -Preporting && mvn site:stage
     - mv target/staging/nuitonpom/i18n public
   rules:
