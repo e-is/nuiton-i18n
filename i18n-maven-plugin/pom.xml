@@ -206,6 +206,9 @@
               <goal>helpmojo</goal>
               <goal>descriptor</goal>
             </goals>
+            <configuration>
+              <requiredJavaVersion>[1.8,)</requiredJavaVersion>
+            </configuration>
           </execution>
         </executions>
       </plugin>

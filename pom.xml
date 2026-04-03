@@ -232,6 +232,13 @@
         <artifactId>struts2-core</artifactId>
         <version>6.7.4</version>
         <scope>compile</scope>
+        <exclusions>
+          <exclusion>
+            <!-- freemarker is not needed here, and requires Java 16 -->
+            <groupId>org.freemarker</groupId>
+            <artifactId>freemarker</artifactId>
+          </exclusion>
+        </exclusions>
       </dependency>
 
       <dependency>
