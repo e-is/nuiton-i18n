@@ -25,7 +25,7 @@
 
 package org.nuiton.i18n.plugin.parser.impl;
 
-import org.apache.struts2.util.DomHelper;
+import com.opensymphony.xwork2.util.DomHelper;
 import org.apache.commons.io.FileUtils;
 import org.apache.maven.plugins.annotations.LifecyclePhase;
 import org.apache.maven.plugins.annotations.Mojo;
