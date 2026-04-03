@@ -4,7 +4,7 @@ package org.nuiton.i18n;
  * #%L
  * I18n :: Api
  * %%
- * Copyright (C) 2004 - 2020 CodeLutin
+ * Copyright (C) 2004 - 2026 Code Lutin
  * %%
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License as

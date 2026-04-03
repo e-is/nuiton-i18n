@@ -4,10 +4,8 @@ package org.nuiton.i18n.plugin.parser.java;
 /*
  * #%L
  * I18n :: Maven Plugin
- * $Id$
- * $HeadURL$
  * %%
- * Copyright (C) 2016 CodeLutin
+ * Copyright (C) 2007 - 2026 Code Lutin
  * %%
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License as
