@@ -31,13 +31,10 @@ maven-verify:
 
 # Sonar uniquement si planifié
 sonar:
-  tags:
-    - maven-release
   stage: qa
   script:
-    - apk add gpg gpg-agent
     - export MAVEN_OPTS="-Xmx1024m"
-    - mvn  -e -U clean verify -DskipRelease org.sonarsource.scanner.maven:sonar-maven-plugin:$MAVEN_SONAR_PLUGIN_VERSION:sonar -Dsonar.host.url="$SONAR_INSTANCE_URL" -Dsonar.projectKey=org.nuiton:i18n
+    - mvn -e -U clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:$MAVEN_SONAR_PLUGIN_VERSION:sonar -Dsonar.host.url="$SONAR_INSTANCE_URL"
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule"'
 
