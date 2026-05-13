@@ -2,44 +2,40 @@ include:
   - project: 'codelutin/ci'
     file: '/ci.yml'
 
-image: maven:3.9-eclipse-temurin-21-alpine
-
 stages:
 - build
-- check-can-release
+- deploy
 - qa
 - reporting
 
-# Pour les branches
+# On envoie sur Nexus que pour la branche develop. On fait juste un build sur les autres branches et tags.
 maven:
+  image: maven:3.9-eclipse-temurin-17-noble
   stage: build
   script: mvn --batch-mode clean package
   rules:
-    - if: '$CI_COMMIT_BRANCH =~ "/^feature\/.*$/"'
+    - if: ($CI_COMMIT_TAG || $CI_COMMIT_BRANCH && $CI_COMMIT_BRANCH != "develop") && $CI_PIPELINE_SOURCE != "schedule"
 
-
-# Sur develop, on vérifie que c'est releasable
-maven-verify:
+maven-deploy:
+  image: maven:3.9-eclipse-temurin-17-noble
+  stage: deploy
+  script: mvn clean verify deploy -DperformRelease
+  rules:
+    - if: $CI_COMMIT_BRANCH == "develop" && $CI_PIPELINE_SOURCE != "schedule"
   tags:
     - maven-release
-  stage: check-can-release
-  script: 
-    - apk add gpg gpg-agent
-    - mvn --batch-mode clean verify -DperformRelease
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "develop" && $CI_PIPELINE_SOURCE != "schedule"'
 
 # Sonar uniquement si planifié
 sonar:
+  image: maven:3.9-eclipse-temurin-17-noble
   stage: qa
   script:
-    - export MAVEN_OPTS="-Xmx1024m"
-    - mvn -e -U clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:$MAVEN_SONAR_PLUGIN_VERSION:sonar -Dsonar.host.url="$SONAR_INSTANCE_URL"
+    - mvn clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:$MAVEN_SONAR_PLUGIN_VERSION:sonar -Dsonar.host.url="$SONAR_INSTANCE_URL"
   rules:
-    - if: '$CI_PIPELINE_SOURCE == "schedule"'
-
+    - if: $CI_PIPELINE_SOURCE == "schedule"
 
 pages:
+  image: maven:3.9-eclipse-temurin-21-alpine
   stage: reporting
   artifacts:
     paths:
@@ -47,6 +43,6 @@ pages:
   script:
     - apk add git
     - mvn site -Preporting && mvn site:stage
-    - mv target/staging/nuitonpom/i18n public
+    - mv target/staging/fr/nuitonpom/i18n public
   rules:
     - if: '$CI_COMMIT_BRANCH == "master" && $CI_PIPELINE_SOURCE != "schedule"'
