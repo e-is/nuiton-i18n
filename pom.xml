@@ -32,7 +32,7 @@
   <packaging>pom</packaging>
   <name>I18n</name>
   <description>Nuiton i18n tools</description>
-  <url>http://i18n.nuiton.org</url>
+  <url>https://i18n.nuiton.org</url>
   <inceptionYear>2008</inceptionYear>
 
   <modules>
@@ -47,7 +47,6 @@
   </scm>
 
   <properties>
-
     <gitlabProjectName>i18n</gitlabProjectName>
 
     <!--Multilanguage maven-site -->
