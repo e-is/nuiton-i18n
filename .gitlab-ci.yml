@@ -1,6 +1,6 @@
 include:
-  - project: 'codelutin/ci'
-    file: '/ci.yml'
+  - project: codelutin/ci
+    file: ci.yml
 
 stages:
 - build
@@ -10,16 +10,18 @@ stages:
 
 # On envoie sur Nexus que pour la branche develop. On fait juste un build sur les autres branches et tags.
 maven:
-  image: maven:3.9-eclipse-temurin-17-noble
+  image: maven:3.9-eclipse-temurin-25-noble
   stage: build
   script: mvn --batch-mode clean package
   rules:
     - if: ($CI_COMMIT_TAG || $CI_COMMIT_BRANCH && $CI_COMMIT_BRANCH != "develop") && $CI_PIPELINE_SOURCE != "schedule"
 
 maven-deploy:
-  image: maven:3.9-eclipse-temurin-17-noble
+  image: maven:3.9-eclipse-temurin-25-noble
   stage: deploy
-  script: mvn clean verify deploy -DperformRelease
+  script:
+    - apt-get update && apt-get install -y gpg gpg-agent --no-install-recommends
+    - mvn clean verify deploy -DperformRelease
   rules:
     - if: $CI_COMMIT_BRANCH == "develop" && $CI_PIPELINE_SOURCE != "schedule"
   tags:
@@ -27,15 +29,15 @@ maven-deploy:
 
 # Sonar uniquement si planifié
 sonar:
-  image: maven:3.9-eclipse-temurin-17-noble
+  image: maven:3.9-eclipse-temurin-25-noble
   stage: qa
   script:
-    - mvn clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:$MAVEN_SONAR_PLUGIN_VERSION:sonar -Dsonar.host.url="$SONAR_INSTANCE_URL"
+    - mvn clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.host.url="$SONAR_INSTANCE_URL"
   rules:
     - if: $CI_PIPELINE_SOURCE == "schedule"
 
 pages:
-  image: maven:3.9-eclipse-temurin-21-alpine
+  image: maven:3.9-eclipse-temurin-25-alpine
   stage: reporting
   artifacts:
     paths:
