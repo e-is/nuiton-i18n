@@ -32,7 +32,7 @@
   <packaging>pom</packaging>
   <name>I18n</name>
   <description>Nuiton i18n tools</description>
-  <url>https://i18n.nuiton.org</url>
+  <url>https://nuiton.page.nuiton.org/i18n</url>
   <inceptionYear>2008</inceptionYear>
 
   <modules>
