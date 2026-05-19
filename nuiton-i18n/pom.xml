@@ -36,11 +36,6 @@
   <dependencies>
 
     <dependency>
-      <groupId>org.apache.commons</groupId>
-      <artifactId>commons-lang3</artifactId>
-    </dependency>
-
-    <dependency>
       <groupId>org.nuiton</groupId>
       <artifactId>nuiton-converter</artifactId>
     </dependency>
@@ -63,12 +58,6 @@
     <dependency>
       <groupId>commons-io</groupId>
       <artifactId>commons-io</artifactId>
-    </dependency>
-
-    <dependency>
-      <groupId>org.apache.struts</groupId>
-      <artifactId>struts2-core</artifactId>
-      <scope>provided</scope>
     </dependency>
 
     <dependency>
