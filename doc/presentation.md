@@ -1,44 +1,19 @@
-~~~
-~~ #%L
-~~ I18n
-~~ %%
-~~ Copyright (C) 2008 - 2026 Code Lutin
-~~ %%
-~~ This program is free software: you can redistribute it and/or modify
-~~ it under the terms of the GNU Lesser General Public License as 
-~~ published by the Free Software Foundation, either version 3 of the 
-~~ License, or (at your option) any later version.
-~~ 
-~~ This program is distributed in the hope that it will be useful,
-~~ but WITHOUT ANY WARRANTY; without even the implied warranty of
-~~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-~~ GNU General Lesser Public License for more details.
-~~ 
-~~ You should have received a copy of the GNU General Lesser Public 
-~~ License along with this program.  If not, see
-~~ <http://www.gnu.org/licenses/lgpl-3.0.html>.
-~~ #L%
-~~~
-   ---
-Présentation
-   ---
-
-Présentation
+# Présentation
 
   La librairie Nuiton I18n a un fonctionnement relativement simple. Les chaînes
-  à traduire sont simplement marquées par la méthode I18n._("Chaîne à traduire").
+  à traduire sont simplement marquées par la méthode `I18n._("Chaîne à traduire")`.
   Il est possible de marquer des chaînes à ne pas traduire par la méthode
-  I18n.n_("Chaîne à ne pas traduire").
+  `I18n.n_("Chaîne à ne pas traduire")`.
 
   La librairie doit être initialisée au lancement de votre application par une
-  des méthodes I18n.init() qui peuvent prendre en paramètre, un initializer et
+  des méthodes `I18n.init()` qui peuvent prendre en paramètre, un initializer et
   une locale, ou une chaîne décrivant la langue,...
 
   Les chaînes à traduire doivent être rentrées dans un fichier de propriétés
   situé dans le classpath de votre application, dans un dossier i18n, et nommé
-  de la manière suivante : xxx_fr_FR.properties par exemple.
+  de la manière suivante : `xxx_fr_FR.properties` par exemple.
 
-  A l'initialisation, la librairie recherche dans le classpath tous les fichiers
+  À l'initialisation, la librairie recherche dans le classpath tous les fichiers
   de traduction correspondant à la langue définie (dans les dossiers i18n du
   classpath à proprement parler) et charge toutes les traductions correspondant
   à la langue affichée. Ensuite, à l'affichage, à chaque fois qu'une chaîne est

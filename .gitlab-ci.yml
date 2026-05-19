@@ -6,7 +6,6 @@ stages:
 - build
 - deploy
 - qa
-- reporting
 
 # On envoie sur Nexus que pour la branche develop. On fait juste un build sur les autres branches et tags.
 maven:
@@ -35,16 +34,3 @@ sonar:
     - mvn clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.host.url="$SONAR_INSTANCE_URL"
   rules:
     - if: $CI_PIPELINE_SOURCE == "schedule"
-
-pages:
-  image: maven:3.9-eclipse-temurin-25-alpine
-  stage: reporting
-  artifacts:
-    paths:
-      - public
-  script:
-    - apk add git
-    - mvn site -Preporting && mvn site:stage
-    - mv target/staging/fr/nuitonpom/i18n public
-  rules:
-    - if: '$CI_COMMIT_BRANCH == "master" && $CI_PIPELINE_SOURCE != "schedule"'

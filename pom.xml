@@ -30,9 +30,10 @@
   <artifactId>i18n</artifactId>
   <version>4.3-SNAPSHOT</version>
   <packaging>pom</packaging>
+
   <name>I18n</name>
   <description>Nuiton i18n tools</description>
-  <url>https://nuiton.page.nuiton.org/i18n</url>
+  <url>https://gitlab.nuiton.org/nuiton/i18n</url>
   <inceptionYear>2008</inceptionYear>
 
   <modules>
@@ -48,9 +49,6 @@
 
   <properties>
     <gitlabProjectName>i18n</gitlabProjectName>
-
-    <!--Multilanguage maven-site -->
-    <locales>fr,en</locales>
 
     <mavenVersion>3.9.15</mavenVersion>
 

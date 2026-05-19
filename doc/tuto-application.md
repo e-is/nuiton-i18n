@@ -1,50 +1,22 @@
-~~~
-~~ #%L
-~~ I18n
-~~ %%
-~~ Copyright (C) 2008 - 2026 Code Lutin
-~~ %%
-~~ This program is free software: you can redistribute it and/or modify
-~~ it under the terms of the GNU Lesser General Public License as 
-~~ published by the Free Software Foundation, either version 3 of the 
-~~ License, or (at your option) any later version.
-~~ 
-~~ This program is distributed in the hope that it will be useful,
-~~ but WITHOUT ANY WARRANTY; without even the implied warranty of
-~~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-~~ GNU General Lesser Public License for more details.
-~~ 
-~~ You should have received a copy of the GNU General Lesser Public 
-~~ License along with this program.  If not, see
-~~ <http://www.gnu.org/licenses/lgpl-3.0.html>.
-~~ #L%
-~~~
+# Tutoriel d'application utilisant Nuiton I18n et une librairie utilisant Nuiton I18n (utilisation de Maven)
 
-   ---
-Tutoriel d'application utilisant Nuiton I18n et une librairie utilisant
-Nuiton I18n (utilisation de Maven)
-   ---
-
-Tutoriel d'application utilisant Nuiton I18n et une librairie utilisant
-Nuiton I18n (utilisation de Maven)
-
-  Dans ce tutoriel nous allons créer une application qui affichera un message
+  Dans ce tutoriel, nous allons créer une application qui affichera un message
   à l'utilisateur et appellera l'unique méthode de la librairie que nous avons
   créé dans le tutoriel précédent. Nous supposons donc dans ce tutoriel que vous
   avez suivi les deux précédents tutoriels afin de ne pas tout reprendre depuis
   le début.
 
-* Configuration du plugin I18n
+## Configuration du plugin I18n
 
   Dans la configuration du plugin I18n, nous allons rajouter le goal bundle. Ce
   goal récupère toutes les chaînes de charactère de l'application et de ses
   librairies afin de créer un bundle unique.
 
--------------------
+```xml
 <goal>bundle</goal>
--------------------
+```
 
-* Le code de l'application
+## Le code de l'application
 
   Lors des précédents exemples, nous utilisions les valeurs par défaut de Nuiton
   I18n, mais afin d'optimiser le chargement, dans une application finale, il est
@@ -56,7 +28,7 @@ Nuiton I18n (utilisation de Maven)
   que le bundle en question, ce qui peut faire économiser jusqu'à une dizaine de
   secondes au démarrage de l'application, suivant la taille du classpath.
 
--------------------------------------------------------------------------------
+```java
 package org.myOrganisation.myApplication;
 
 import org.myOrganisation.myLibrary.myLibrary;
@@ -74,16 +46,13 @@ public class myApplication {
         myLibrary.myMethod();
     }
 }
--------------------------------------------------------------------------------
+```
 
-* Configuration
+## Configuration
 
   Vous ne devrez pas oublier de préciser le classpath et la classe principale
   dans la configuration des plugins Maven.
 
-* Sources du tutoriel
+## Sources du tutoriel
 
-  * {{{./application-i18n.zip}Sources du tutoriel (zip)}}
-
-  * {{{./application-i18n.tar.gz}Sources du tutoriel (tar.gz)}}
-
+  * [Sources du tutoriel (zip)](resources/application-i18n.zip)

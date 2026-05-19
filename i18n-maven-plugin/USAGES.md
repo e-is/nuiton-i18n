@@ -1,51 +1,20 @@
-~~~
-~~ #%L
-~~ I18n :: Maven Plugin
-~~ %%
-~~ Copyright (C) 2007 - 2026 Code Lutin
-~~ %%
-~~ This program is free software: you can redistribute it and/or modify
-~~ it under the terms of the GNU Lesser General Public License as 
-~~ published by the Free Software Foundation, either version 3 of the 
-~~ License, or (at your option) any later version.
-~~ 
-~~ This program is distributed in the hope that it will be useful,
-~~ but WITHOUT ANY WARRANTY; without even the implied warranty of
-~~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-~~ GNU General Lesser Public License for more details.
-~~ 
-~~ You should have received a copy of the GNU General Lesser Public 
-~~ License along with this program.  If not, see
-~~ <http://www.gnu.org/licenses/lgpl-3.0.html>.
-~~ #L%
-~~~
+# Usages
 
-----
-Usages
-----
-----
-2009-08-22
-----
-
-How it works
+## How it works
 
   The i18n plugin works in at least two phases :
 
-  * first, it parses some sources to build for each bundle a called <getter> file
-    which contains all keys found in sources.
+  * first, it parses some sources to build for each bundle a called `getter` file which contains all keys found in
+    sources ;
+  * in a second time, the `getter` files are merged with the existing translations files ;
+  * at last, we can make an optimized bundle which merge the module i18n with all his dependencies (this is good idea
+    when the module is a final application... see below section)
 
-  * in a second time, the <getter> files are merged with the existing translations
-    files.
-
-  * at last, we can make a optimized bundle which merge the module i18n with all
-    his dependencies (this is good idea when the module is a final application...
-    see below section)
-
-* directory layout
+### Directory layout
 
   Here is the directory layout convention used by the plugin
 
------------------------------------------------------------------------------
+```
 mymodule/
 |-- src
 |   `-- main
@@ -63,21 +32,18 @@ mymodule/
         `-- i18n
             |-- mymodule-en_GB.properties
             `-- mymodule-fr_FR.properties
+```
 
------------------------------------------------------------------------------
+### Parse files
 
-* Parse files
+  The plugin offers some build-in parsers, each parser has his goal prefix by `parser` :
 
-  The plugin offers some build-in parsers, each parser has his goal prefix by <parser> :
+  * `parserJava` : parses some Java source files to detect `I18n._` and `I18n.n_` invocations in code ;
+  * `parserValidation` : parse some xWorks validation files.
 
-  * parserJava : parse some java source files to detect <I18n._> and <I18n.n_> invocations in code
+  Each parser goal has some default values, if you respect the plugin conventions, you should have nothing to configure.
 
-  * parserValidation : parse some xWorks validation files
-
-  Each parser goal has some default values, if you respect the plugin conventions,
-  you should have nothing to configure.
-
------------------------------------------------------------------------------
+```xml
 <plugin>
     <groupId>org.nuiton.i18n</groupId>
     <artifactId>i18n-maven-plugin</artifactId>
@@ -89,15 +55,14 @@ mymodule/
         </execution>
     </executions>
 </plugin>
------------------------------------------------------------------------------
+```
 
-  will parse all java files in <src/main/java> and will generate the <getter> files
-  in <target/generated-sources/i18n>.
+  will parse all Java files in `src/main/java` and will generate the `getter` files in `target/generated-sources/i18n`.
 
-  Moreover, it is possible to defined more directories to be scanned, like in next
-  example, where we also scan the <src/main/java2> :
+  Moreover, it is possible to defined more directories to be scanned, like in the example below, where we also scan the
+  `src/main/java2` :
 
------------------------------------------------------------------------------
+```xml
 <plugin>
     <groupId>org.nuiton.i18n</groupId>
     <artifactId>i18n-maven-plugin</artifactId>
@@ -116,17 +81,17 @@ mymodule/
         </execution>
     </executions>
 </plugin>
------------------------------------------------------------------------------
+```
 
   The entries can be more complex.
 
-  For example, it is possible to filter via some includes/excludes, or 
-  attach the entry only for a specific parser via the <specificGoal> property.
+  For example, it is possible to filter via some includes/excludes, or attach the entry only for a specific parser via
+  the `specificGoal` property.
 
-  When using an entry, the default entry for the parser is not used, but it can 
-  be activated via the <treateDefaultEntry> property.
+  When using an entry, the default entry for the parser is not used, but it can be activated via the
+  `treateDefaultEntry` property.
 
------------------------------------------------------------------------------
+```xml
 <plugin>
     <groupId>org.nuiton.i18n</groupId>
     <artifactId>i18n-maven-plugin</artifactId>
@@ -151,26 +116,20 @@ mymodule/
         </execution>
     </executions>
 </plugin>
------------------------------------------------------------------------------
+```
 
-
-  Consult the javadoc of the <org.nuiton.util.SourceEntry> class in
-  {{{http://maven-site.nuiton.org/maven-helper-plugin/apidocs/index.html}maven-helper-plugin}}
-  library.
-
-* Build bundles
+### Build bundles
 
   After the files were parsed, it is time to build the i18n bundles of the module.
 
-  * The default location of those files are in <src/main/resources/i18n>.
+  * The default location of those files are in `src/main/resources/i18n` ;
+  * The default file names of the bundles are `artifactId-bundle.properties`.
 
-  * The default file names of the bundles are <artifactId-bundle.properties>
+#### The gen goal
 
-**  The gen goal
+  the `gen` goal rebuild those files, using the getter files previously built.
 
-  the <gen> goal rebuild those files, using the getter files previously builded.
-
------------------------------------------------------------------------------
+```xml
 <plugin>
     <groupId>org.nuiton.i18n</groupId>
     <artifactId>i18n-maven-plugin</artifactId>
@@ -182,20 +141,20 @@ mymodule/
         </execution>
     </executions>
 </plugin>
------------------------------------------------------------------------------
+```
 
-**  The bundle goal
+##### The bundle goal
 
-  The <bundle> goal build the bundles for a final application which aggregate
+  The `bundle` goal build the bundles for a final application which aggregate
   all i18n bundles of all dependencies of the module.
 
-  This is a good idea to do it, since the loading of the runtime <i18n> system
-  is much more faster with only one file to deal with.
+  This is a good idea to do it, since the loading of the runtime `i18n` system
+  is much faster with only one file to deal with.
 
-  The final bundles builded will be placed directly in <target/classes/META-INF> since
-  this is an only runtime bundle and it should never to add in module's sources.
+  The final bundles built will be placed directly in `target/classes/META-INF` since
+  this is an only runtime bundle, and it should never to add in module's sources.
 
------------------------------------------------------------------------------
+```xml
 <plugin>
     <groupId>org.nuiton.i18n</groupId>
     <artifactId>i18n-maven-plugin</artifactId>
@@ -207,12 +166,11 @@ mymodule/
         </execution>
     </executions>
 </plugin>
------------------------------------------------------------------------------
+```
 
-* All in one
+### All in one
 
-
------------------------------------------------------------------------------
+```xml
 <plugin>
     <groupId>org.nuiton.i18n</groupId>
     <artifactId>i18n-maven-plugin</artifactId>
@@ -226,15 +184,15 @@ mymodule/
         </execution>
     </executions>
 </plugin>
------------------------------------------------------------------------------
+```
 
-Csv Bundle (since 3.3)
+## Csv Bundle (since 3.3)
 
-* Generate a csv bundle
+### Generate a csv bundle
 
   You can generate a single csv file with the bundles via the generate-csv-bundle (after a bundle invocation).
 
------------------------------------------------------------------------------
+```xml
 <plugin>
     <groupId>org.nuiton.i18n</groupId>
     <artifactId>i18n-maven-plugin</artifactId>
@@ -247,31 +205,31 @@ Csv Bundle (since 3.3)
         </execution>
     </executions>
 </plugin>
------------------------------------------------------------------------------
+```
 
   You can then give the csv file to people to edit it.
 
-* Split or merge a csv bundle
+### Split or merge a csv bundle
 
   Having them the csv file filled by people you can then split it back to some i18n bundle files with
-  the <<split-csv-bundle>> mojo.
+  the `split-csv-bundle` mojo.
 
-  Event better you can merge it back to the i18n files of a module using the <<merge-back-csv-bundle>> mojo.
+  Event better you can merge it back to the i18n files of a module using the `merge-back-csv-bundle` mojo.
 
-And there is more for you!
+## And there is more for you!
 
   There is some other interesting properties in the plugin, for example it is
   possible to translate the new i18n key detected while parsing via a swing ui.
 
-* Generate I18n keys for enumerations (since 3.6)
+### Generate I18n keys for enumerations (since 3.6)
 
-  You can generate a java file, with i18n keys based on some enumerations constants.
+  You can generate a Java file, with i18n keys based on some enumerations constants.
 
   To do this, you need to describe how to generate i18n keys from you enumeration.
 
   The following example explains how to do this:
 
------------------------------------------------------------------------------
+```xml
 <plugin>
   <groupId>org.nuiton.i18n</groupId>
   <artifactId>i18n-maven-plugin</artifactId>
@@ -303,11 +261,11 @@ And there is more for you!
         </execution>
   </executions>
 </plugin>
------------------------------------------------------------------------------
+```
 
-  will generate:
+  will generate :
 
------------------------------------------------------------------------------
+```java
 public class I18nEnumHelper {
 
     public static <E extends Enum<E>> String getLabel(E e) {
@@ -340,11 +298,7 @@ public class I18nEnumHelper {
         n("observe.enum.fr.ird.observe.services.dto.constants.GearType.seine");
         n("fr.ird.observe.application.swing.configuration.constants.CreationMode.no");
         n("fr.ird.observe.application.swing.configuration.constants.CreationMode.no.description");
-        ...
-
+        // ...
     }
 }
------------------------------------------------------------------------------
-
-  To see all the features of the plugin, consult the
-  {{{./plugin-info.html}goals details}} page.
+```
