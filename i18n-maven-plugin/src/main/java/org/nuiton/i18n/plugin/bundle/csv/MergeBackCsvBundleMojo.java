@@ -4,7 +4,7 @@ package org.nuiton.i18n.plugin.bundle.csv;
  * #%L
  * I18n :: Maven Plugin
  * %%
- * Copyright (C) 2007 - 2014 CodeLutin
+ * Copyright (C) 2007 - 2026 Code Lutin
  * %%
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License as

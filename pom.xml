@@ -2,22 +2,17 @@
 <!--
   #%L
   I18n
-
-  $Id$
-  $HeadURL$
   %%
-  Copyright (C) 2008 - 2016 CodeLutin
+  Copyright (C) 2008 - 2026 Code Lutin
   %%
   This program is free software: you can redistribute it and/or modify
   it under the terms of the GNU Lesser General Public License as
   published by the Free Software Foundation, either version 3 of the
   License, or (at your option) any later version.
-
   This program is distributed in the hope that it will be useful,
   but WITHOUT ANY WARRANTY; without even the implied warranty of
   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   GNU General Lesser Public License for more details.
-
   You should have received a copy of the GNU General Lesser Public
   License along with this program.  If not, see
   <http://www.gnu.org/licenses/lgpl-3.0.html>.
@@ -29,15 +24,16 @@
   <parent>
     <groupId>org.nuiton</groupId>
     <artifactId>nuitonpom</artifactId>
-    <version>11.17</version>
+    <version>12.1</version>
   </parent>
 
   <artifactId>i18n</artifactId>
-  <version>4.2</version>
+  <version>4.3</version>
   <packaging>pom</packaging>
+
   <name>I18n</name>
   <description>Nuiton i18n tools</description>
-  <url>http://i18n.nuiton.org</url>
+  <url>https://gitlab.nuiton.org/nuiton/i18n</url>
   <inceptionYear>2008</inceptionYear>
 
   <modules>
@@ -52,20 +48,18 @@
   </scm>
 
   <properties>
-
     <gitlabProjectName>i18n</gitlabProjectName>
 
-    <!--Multilanguage maven-site -->
-    <locales>fr,en</locales>
+    <mavenVersion>3.9.15</mavenVersion>
 
-    <mavenVersion>3.9.8</mavenVersion>
-    <pluginPluginVersion>3.13.1</pluginPluginVersion>
     <antlr4Version>4.9.0</antlr4Version>
+    <nuiton-csv.version>3.2</nuiton-csv.version>
+    <nuiton-converter.version>1.1</nuiton-converter.version>
+    <nuiton-processor.version>1.4</nuiton-processor.version>
 
     <javaVersion>1.8</javaVersion>
     <signatureArtifactId>java18</signatureArtifactId>
     <signatureVersion>1.0</signatureVersion>
-    <javadocJreApiVersion>8</javadocJreApiVersion>
   </properties>
 
   <dependencyManagement>
@@ -74,43 +68,37 @@
       <dependency>
         <groupId>com.google.guava</groupId>
         <artifactId>guava</artifactId>
-        <version>33.2.1-jre</version>
+        <version>33.6.0-jre</version>
       </dependency>
 
       <dependency>
         <groupId>io.github.classgraph</groupId>
         <artifactId>classgraph</artifactId>
-        <version>4.8.174</version>
+        <version>4.8.184</version>
       </dependency>
       
       <dependency>
         <groupId>org.apache.commons</groupId>
         <artifactId>commons-collections4</artifactId>
-        <version>4.5.0-M2</version>
+        <version>4.5.0</version>
       </dependency>
 
       <dependency>
         <groupId>org.apache.commons</groupId>
         <artifactId>commons-lang3</artifactId>
-        <version>3.15.0</version>
+        <version>3.20.0</version>
       </dependency>
 
       <dependency>
         <groupId>commons-io</groupId>
         <artifactId>commons-io</artifactId>
-        <version>2.16.1</version>
+        <version>2.22.0</version>
       </dependency>
 
       <dependency>
         <groupId>commons-logging</groupId>
         <artifactId>commons-logging</artifactId>
-        <version>1.3.3</version>
-      </dependency>
-
-      <dependency>
-        <groupId>commons-beanutils</groupId>
-        <artifactId>commons-beanutils</artifactId>
-        <version>1.9.4</version>
+        <version>1.3.6</version>
       </dependency>
 
       <dependency>
@@ -123,21 +111,21 @@
       <dependency>
         <groupId>org.apache.logging.log4j</groupId>
         <artifactId>log4j-api</artifactId>
-        <version>2.23.1</version>
+        <version>2.26.0</version>
         <scope>provided</scope>
       </dependency>
 
       <dependency>
         <groupId>org.apache.logging.log4j</groupId>
         <artifactId>log4j-core</artifactId>
-        <version>2.23.1</version>
+        <version>2.26.0</version>
         <scope>test</scope>
       </dependency>
 
       <dependency>
         <groupId>org.nuiton</groupId>
         <artifactId>nuiton-csv</artifactId>
-        <version>3.1</version>
+        <version>${nuiton-csv.version}</version>
       </dependency>
 
       <!-- see http://stackoverflow.com/a/32918434/2038100 -->
@@ -155,13 +143,13 @@
       <dependency>
         <groupId>org.nuiton.processor</groupId>
         <artifactId>nuiton-processor</artifactId>
-        <version>1.3</version>
+        <version>${nuiton-processor.version}</version>
       </dependency>
 
       <dependency>
         <groupId>org.nuiton</groupId>
         <artifactId>nuiton-converter</artifactId>
-        <version>1.0</version>
+        <version>${nuiton-converter.version}</version>
       </dependency>
 
       <dependency>
@@ -171,8 +159,8 @@
         <exclusions>
 
           <exclusion>
-            <groupId>velocity</groupId>
-            <artifactId>velocity</artifactId>
+            <groupId>org.apache.velocity</groupId>
+            <artifactId>velocity-engine-core</artifactId>
           </exclusion>
 
         </exclusions>
@@ -188,13 +176,6 @@
       <dependency>
         <groupId>org.apache.maven</groupId>
         <artifactId>maven-core</artifactId>
-        <version>${mavenVersion}</version>
-        <scope>provided</scope>
-      </dependency>
-
-      <dependency>
-        <groupId>org.apache.maven</groupId>
-        <artifactId>maven-compat</artifactId>
         <version>${mavenVersion}</version>
         <scope>provided</scope>
       </dependency>
@@ -230,14 +211,21 @@
       <dependency>
         <groupId>org.apache.struts</groupId>
         <artifactId>struts2-core</artifactId>
-        <version>6.4.0</version>
+        <version>6.9.0</version>
         <scope>compile</scope>
+        <exclusions>
+          <exclusion>
+            <!-- freemarker is not needed here, and requires Java 16 -->
+            <groupId>org.freemarker</groupId>
+            <artifactId>freemarker</artifactId>
+          </exclusion>
+        </exclusions>
       </dependency>
 
       <dependency>
         <groupId>org.codehaus.plexus</groupId>
         <artifactId>plexus-utils</artifactId>
-        <version>4.0.1</version>
+        <version>4.0.3</version>
         <scope>compile</scope>
       </dependency>
 
@@ -250,7 +238,7 @@
       <dependency>
         <groupId>org.apache.maven.resolver</groupId>
         <artifactId>maven-resolver-api</artifactId>
-        <version>1.9.20</version>
+        <version>1.9.27</version>
       </dependency>
 
     </dependencies>
@@ -266,7 +254,6 @@
           <artifactId>antlr4-maven-plugin</artifactId>
           <version>4.13.1</version>
         </plugin>
-
       </plugins>
     </pluginManagement>
 
@@ -288,6 +275,24 @@
             <goals>
               <goal>report</goal>
             </goals>
+          </execution>
+        </executions>
+      </plugin>
+
+      <plugin>
+        <artifactId>maven-dependency-plugin</artifactId>
+        <inherited>true</inherited>
+        <executions>
+          <execution>
+            <id>analyze</id>
+            <goals>
+              <goal>analyze-only</goal>
+            </goals>
+            <configuration>
+              <verbose>true</verbose>
+              <failOnWarning>true</failOnWarning>
+              <ignoreNonCompile>true</ignoreNonCompile>
+            </configuration>
           </execution>
         </executions>
       </plugin>

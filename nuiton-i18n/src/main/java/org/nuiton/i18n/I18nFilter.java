@@ -1,11 +1,8 @@
 /*
  * #%L
  * I18n :: Api
- * 
- * $Id$
- * $HeadURL$
  * %%
- * Copyright (C) 2004 - 2010 CodeLutin
+ * Copyright (C) 2004 - 2026 Code Lutin
  * %%
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License as 
@@ -23,22 +20,12 @@
  * #L%
  */
 
-/**
- * i18nFilter.java
- *
- * Created: 2 déc. 2003
- *
- * @author Benjamin Poussin - poussin@codelutin.com
- * Copyright Code Lutin
- * @version $Revision$
- *
- * Mise a jour: $Date$
- * par : */
 
 package org.nuiton.i18n;
 
 public interface I18nFilter { // I18nFilter
 
     String applyFilter(String message);
+
 } // I18nFilter
 

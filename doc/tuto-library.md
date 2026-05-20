@@ -1,35 +1,6 @@
-~~~
-~~ #%L
-~~ I18n
-~~ 
-~~ $Id$
-~~ $HeadURL$
-~~ %%
-~~ Copyright (C) 2008 - 2010 CodeLutin
-~~ %%
-~~ This program is free software: you can redistribute it and/or modify
-~~ it under the terms of the GNU Lesser General Public License as 
-~~ published by the Free Software Foundation, either version 3 of the 
-~~ License, or (at your option) any later version.
-~~ 
-~~ This program is distributed in the hope that it will be useful,
-~~ but WITHOUT ANY WARRANTY; without even the implied warranty of
-~~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-~~ GNU General Lesser Public License for more details.
-~~ 
-~~ You should have received a copy of the GNU General Lesser Public 
-~~ License along with this program.  If not, see
-~~ <http://www.gnu.org/licenses/lgpl-3.0.html>.
-~~ #L%
-~~~
-  ---
-Tutoriel de librairie utilisant Nuiton I18n (utilisation de Maven)
-  ---
+# Tutoriel de librairie utilisant Nuiton I18n (utilisation de Maven)
 
-Tutoriel de librairie utilisant Nuiton I18n (utilisation de Maven)
-
-* Pourquoi un tutoriel différent pour une librairie et pour une application
-finale ?
+## Pourquoi un tutoriel différent pour une librairie et pour une application finale ?
 
   Lorsque l'on crée une application finale, au moment du build, on crée un
   bundle regroupant les chaînes de l'application et de ses dépendances afin
@@ -38,17 +9,17 @@ finale ?
   bundle n'est réalisé, l'utilisation et la configuration de la librairie est
   donc plus simple.
 
-* Le tutoriel
+## Le tutoriel
 
   Dans ce tutoriel nous allons créer une librairie avec une classe unique qui va
   juste afficher un message. C'est ce message qui sera traduit.
 
-* Créons le projet Maven et configurons le plugin Nuiton I18n
+## Créons le projet Maven et configurons le plugin Nuiton I18n
 
   Créons un projet Maven standard. Dans le pom.xml, nous allons configurer le
   plugin Maven Nuiton I18n.
 
--------------------------------------------------------------------------------
+```xml
 <plugin>
     <groupId>org.nuiton.i18n</groupId>
     <artifactId>i18n-maven-plugin</artifactId>
@@ -62,10 +33,10 @@ finale ?
         </execution>
     </executions>
 </plugin>
--------------------------------------------------------------------------------
+```
 
   Dans la configuration du plugin, nous spécifions les goals à effectuer. Le
-  goal parserJava extrait toutes les chaînes de charactère à traduire du code
+  goal parserJava extrait toutes les chaînes de caractères à traduire du code
   java. Le goal gen récupère le fichier de ressources contenant les chaînes déjà
   traduites et y ajoute les chaînes extraites par le goal parserJava qui ne sont
   pas déjà présentes. Vous pouvez ensuite traduire les chaînes.
@@ -73,19 +44,19 @@ finale ?
   Afin que le plugin fonctionne, il ne faut pas oublier d'ajouter la librairie
   Nuiton I18n dans les dépendances.
 
--------------------------------------------------------------------------------
+```xml
 <dependency>
     <groupId>org.nuiton.i18n</groupId>
     <artifactId>nuiton-i18n-api</artifactId>
     <version>${projet.version}</version>
     <scope>compile</scope>
 </dependency>
--------------------------------------------------------------------------------
+```
 
   Comme nous réalisons un import static, il faut configurer le plugin maven de
   compilation
 
--------------------------------------------------------------------------------
+```xml
 <plugin>
     <artifactId>maven-compiler-plugin</artifactId>
     <version>2.1</version>
@@ -97,12 +68,12 @@ finale ?
         <showWarnings>true</showWarnings>
     </configuration>
 </plugin>
--------------------------------------------------------------------------------
+```
 
   Et pour récupérer le plugin et la librairie Nuiton I18n, il ne faut pas
   oublier d'ajouter les dépots nuiton.
 
--------------------------------------------------------------------------------
+```xml
 <repositories>
 
     <!-- depot des releases nuiton -->
@@ -110,7 +81,7 @@ finale ?
     <repository>
         <id>nuiton.release</id>
         <name>NuitonReleaseRepository</name>
-        <url>http://maven.nuiton.org/release</url>
+        <url>https://maven.nuiton.org/release</url>
         <snapshots>
             <enabled>false</enabled>
         </snapshots>
@@ -125,7 +96,7 @@ finale ?
     <repository>
         <id>nuiton.snapshot</id>
         <name>NuitonSnapshotRepository</name>
-        <url>http://maven.nuiton.org/snapshot</url>
+        <url>https://maven.nuiton.org/snapshot</url>
         <snapshots>
             <enabled>true</enabled>
             <checksumPolicy>fail</checksumPolicy>
@@ -145,7 +116,7 @@ finale ?
 
         <id>nuiton.release</id>
         <name>NuitonReleaseRepository</name>
-        <url>http://maven.nuiton.org/release</url>
+        <url>https://maven.nuiton.org/release</url>
         <snapshots>
             <enabled>false</enabled>
         </snapshots>
@@ -160,7 +131,7 @@ finale ?
     <pluginRepository>
         <id>nuiton.snapshot</id>
         <name>NuitonSnapshotRepository</name>
-        <url>http://maven.nuiton.org/snapshot</url>
+        <url>https://maven.nuiton.org/snapshot</url>
         <snapshots>
             <enabled>true</enabled>
             <checksumPolicy>fail</checksumPolicy>
@@ -171,14 +142,14 @@ finale ?
     </pluginRepository>
 
 </pluginRepositories>
--------------------------------------------------------------------------------
+```
 
-* Créons notre librairie
+## Créons notre librairie
 
   Notre librairie, pour faire simple, ne contiendra qu'une classe et une
   méthode statique
 
--------------------------------------------------------------------------------
+```java
 package org.myOrganisation.myLibrary;
 
 import static org.nuiton.i18n.I18n.t;
@@ -189,9 +160,9 @@ public class myLibrary {
         System.out.println(_("My message to translate"));
     }
 }
--------------------------------------------------------------------------------
+```
 
-* Premier build
+## Premier build
 
   Lorsque vous buildez votre librairie pour la première fois avec la commande
   mvn compile, vous devez obtenir la création de deux nouveaux fichiers de
@@ -200,13 +171,11 @@ public class myLibrary {
   Vous pouvez traduire la chaîne de charactère dans les deux langues, vous aurez
   alors la traduction disponibles dans vos prochains builds.
 
-* Second build
+## Second build
 
   Si vous buildez de nouveau la librairie, puis l'intégrez dans une application
   finale utilisant Nuiton I18n, le message sera affiché traduit.
 
-* Sources du tutoriel
+## Sources du tutoriel
 
-  * {{{./library-i18n.zip}Sources du tutoriel (zip)}}
-
-  * {{{./library-i18n.tar.gz}Sources du tutoriel (tar.gz)}}
+  * [Sources du tutoriel (zip)](resources/library-i18n.zip)

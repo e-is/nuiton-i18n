@@ -1,42 +1,13 @@
-~~~
-~~ #%L
-~~ I18n
-~~ 
-~~ $Id$
-~~ $HeadURL$
-~~ %%
-~~ Copyright (C) 2008 - 2010 CodeLutin
-~~ %%
-~~ This program is free software: you can redistribute it and/or modify
-~~ it under the terms of the GNU Lesser General Public License as 
-~~ published by the Free Software Foundation, either version 3 of the 
-~~ License, or (at your option) any later version.
-~~ 
-~~ This program is distributed in the hope that it will be useful,
-~~ but WITHOUT ANY WARRANTY; without even the implied warranty of
-~~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-~~ GNU General Lesser Public License for more details.
-~~ 
-~~ You should have received a copy of the GNU General Lesser Public 
-~~ License along with this program.  If not, see
-~~ <http://www.gnu.org/licenses/lgpl-3.0.html>.
-~~ #L%
-~~~
-
-   ---
-Nuiton I18n Hello World
-   ---
-
-Nuiton I18n Hello World
+# Nuiton I18n Hello World
 
   Ce premier tutorial a pour objectif de vous montrer comment se servir de la
   librairie Nuiton I18n de la manière la plus simple qui soit. Nous allons créer
   une classe Main qui affiche le texte Hello World, puis nous allons traduire
-  ce texte en plusieures langues.
+  ce texte en plusieurs langues.
 
   La classe java correspondante ressemble à ça :
 
-----------------------------------------------------------------------------
+```java
 import static org.nuiton.i18n.I18n.t;
 import static org.nuiton.i18n.I18n.n;
 
@@ -47,27 +18,27 @@ class HelloWorld {
         System.out.println(n_("Goodbye World"));
     }
 }
-----------------------------------------------------------------------------
+```
 
-  Si on compile et qu'on lance cette classe (attention a bien mettre les jar
+  Si on compile et qu'on lance cette classe (attention à bien mettre les JAR
   de nuiton-i18n, commons-logging et commons-beanutils dans le classpath ou ça
   ne fonctionnera pas), on obtiendra le résultat suivant :
 
--------------
+```
 Hello World
 Goodbye World
--------------
+```
 
-  Cherchons maintenant à traduire ces chaînes de charactères. Nous allons créer
-  un fichier de ressources nommé helloWorld_fr_FR.properties que nous mettrons
+  Cherchons maintenant à traduire ces chaînes de caractères. Nous allons créer
+  un fichier de ressources nommé `helloWorld_fr_FR.properties` que nous mettrons
   dans un dossier i18n et qui contient les chaînes
   traduites dans la langue souhaitée. Par exemple ici en français (Attention,
   tous les caractères spéciaux et espaces doivent être échappés par \ ).
 
-----------
+```properties
 Hello\ World = Bonjour le monde
 Goodbye\ World = Au revoir le monde
-----------
+```
 
   On recompile et teste la classe (mettre le répertoire contenant i18n dans le
   classpath ou Nuiton I18n ne récupèrera pas le fichier de propriété). On
@@ -75,10 +46,9 @@ Goodbye\ World = Au revoir le monde
   n'a pas été initialisé. Nous allons donc modifier notre classe en rajoutant
   la ligne
 
-----
+```java
 org.nuiton.i18n.I18n.init(null, Locale.FRANCE);
-
-----
+```
 
   avant le premier appel à la librairie Nuiton I18n. Cela a pour effet de dire
   à Nuiton I18n quelle langue utiliser (en l'occurence le français). Comme nous
@@ -88,7 +58,7 @@ org.nuiton.i18n.I18n.init(null, Locale.FRANCE);
   Pour tester il suffit de recompiler et de relancer l'application, vous devriez
   obtenir :
 
-----
+```
 2 avr. 2010 16:13:29 org.nuiton.i18n.init.I18nInitializer resolvBundles
 INFO: 1 bundle(s) found, in 1 file(s).
 2 avr. 2010 16:13:29 org.nuiton.i18n.I18nStore init
@@ -97,25 +67,23 @@ INFO: 1 bundle(s) found, [1 file(s)].
 INFO: I18nLanguage <locale: fr_FR, nbStences:2>, nbEntries: 1, nbSentences: 2.
 Bonjour le monde
 Goodbye World
-----
+```
 
-  Cela peut parraitre étrange mais c'est tout à fait normal. Les premières
+  Cela peut paraître étrange, mais c'est tout à fait normal. Les premières
   lignes vous renseignent de l'évolution de l'initialisation. Ce sont des logs
   qui proviennent de Nuiton I18n. On peut y voir le nombre de Bundles trouvés.
   Dans notre cas 1. Et au moment du choix de langue, la locale chargée et le
   nombre de chaînes trouvées. Dans notre cas : 2. Ensuite apparait notre
   application traduite. Oui, mais la dernière ligne n'est pas traduite me
   direz-vous. Et bien si vous reprenez la classe que nous avons écrite, la
-  chaîne Goodbye World est passée en paramètre de la méthode n_() et non de la
-  méthode _(). La méthode n_() indique une chaîne qui est traduite à d'autres
+  chaîne Goodbye World est passée en paramètre de la méthode `n_()` et non de la
+  méthode `_()`. La méthode `n_()` indique une chaîne qui est traduite à d'autres
   endroits de l'application mais qui ne doit pas être traduite ici. Elle est
   donc remplacée par la chaîne non traduite.
 
 Félicitation, vous venez de traduire votre première application avec Nuiton I18n
 
-Sources du tutoriel
+# Sources du tutoriel
 
-  Les sources de ce tutoriel sont téléchargeables
-  {{{./helloworld.zip}ici (zip)}} ou {{{./helloworld.tar.gz}ici (tar.gz)}}.
-  Elles sont packagées avec les librairies nécessaires à la compilation et
-  l'exécution de cet exemple.
+  Les sources de ce tutoriel sont téléchargeables [ici](resources/helloworld.zip).
+  Elles sont packagées avec les librairies nécessaires à la compilation et l'exécution de cet exemple.
