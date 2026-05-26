@@ -24,6 +24,7 @@ package org.nuiton.i18n;
 import org.junit.After;
 import org.junit.Assert;
 import org.junit.Test;
+import org.nuiton.i18n.format.MessageFormatI18nMessageFormatter;
 import org.nuiton.i18n.init.DefaultI18nInitializer;
 import org.nuiton.i18n.init.I18nInitializer;
 
