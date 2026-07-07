@@ -28,7 +28,7 @@
   </parent>
 
   <artifactId>i18n</artifactId>
-  <version>5.0-rc-1</version>
+  <version>5.0-rc-2-SNAPSHOT</version>
   <packaging>pom</packaging>
 
   <name>I18n</name>
