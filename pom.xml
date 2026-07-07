@@ -53,7 +53,7 @@
     <mavenVersion>3.9.15</mavenVersion>
 
     <antlr4Version>4.9.0</antlr4Version>
-    <nuiton-csv.version>4.0-rc-1-SNAPSHOT</nuiton-csv.version>
+    <nuiton-csv.version>4.0-rc-1</nuiton-csv.version>
     <nuiton-converter.version>1.1</nuiton-converter.version>
     <nuiton-processor.version>1.4</nuiton-processor.version>
 
