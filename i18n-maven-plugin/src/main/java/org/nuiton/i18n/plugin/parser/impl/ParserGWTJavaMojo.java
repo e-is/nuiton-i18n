@@ -21,10 +21,8 @@
  */
 package org.nuiton.i18n.plugin.parser.impl;
 
-import org.antlr.v4.runtime.CharStreams;
-import org.antlr.v4.runtime.CommonTokenStream;
-import org.antlr.v4.runtime.TokenStream;
-import org.apache.commons.io.IOUtils;
+import com.github.javaparser.ast.CompilationUnit;
+import com.github.javaparser.ast.expr.SingleMemberAnnotationExpr;
 import org.apache.maven.plugin.logging.Log;
 import org.apache.maven.plugins.annotations.LifecyclePhase;
 import org.apache.maven.plugins.annotations.Mojo;
@@ -33,24 +31,18 @@ import org.nuiton.i18n.plugin.parser.AbstractFileParser;
 import org.nuiton.i18n.plugin.parser.AbstractI18nParserMojo;
 import org.nuiton.i18n.plugin.parser.FileParser;
 import org.nuiton.i18n.plugin.parser.I18nSourceEntry;
+import org.nuiton.i18n.plugin.parser.JavaSourceParser;
 import org.nuiton.i18n.plugin.parser.ParserException;
 import org.nuiton.i18n.plugin.parser.SourceEntry;
-import org.nuiton.i18n.plugin.parser.java.Java8BaseVisitor;
-import org.nuiton.i18n.plugin.parser.java.Java8Lexer;
-import org.nuiton.i18n.plugin.parser.java.Java8Parser;
-import org.nuiton.i18n.plugin.parser.java.Java8Parser.SingleElementAnnotationContext;
-import org.nuiton.i18n.plugin.parser.java.Java8Parser.TypeNameContext;
 import org.nuiton.io.FileUpdater;
 import org.nuiton.io.MirroredFileUpdater;
 import org.nuiton.io.SortedProperties;
 
 import java.io.File;
-import java.io.FileInputStream;
 import java.io.IOException;
-import java.io.InputStreamReader;
-import java.io.Reader;
-import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
 import java.util.HashSet;
+import java.util.Optional;
 import java.util.Set;
 import java.util.regex.Pattern;
 
@@ -161,6 +153,11 @@ public class ParserGWTJavaMojo extends AbstractI18nParserMojo {
 
     protected static class GWTJavaFileParser extends AbstractFileParser {
 
+        /** Names (as written in the code) of the annotation which gives a key. */
+        private static final Set<String> KEY_ANNOTATIONS = new HashSet<>(Arrays.asList(
+                "Key",
+                "LocalizableResource.Key",
+                "com.google.gwt.i18n.client.LocalizableResource.Key"));
 
         public GWTJavaFileParser(Log log,
                                  String encoding,
@@ -173,19 +170,11 @@ public class ParserGWTJavaMojo extends AbstractI18nParserMojo {
         @Override
         public void parseFile(File file) throws IOException {
 
-            Reader inputStream = new InputStreamReader(new FileInputStream(file), StandardCharsets.UTF_8);
             try {
-                // parse the file
-                TokenStream tokenStream = new CommonTokenStream(new Java8Lexer(CharStreams.fromReader(inputStream)));
-                Java8Parser parser = new Java8Parser(tokenStream);
-
-                Java8Parser.CompilationUnitContext compilationUnitContext = parser.compilationUnit();
-                compilationUnitContext.accept(new JavaParserVisitor(file));
-                inputStream.close();
-            } catch (Exception e) {
+                Optional<CompilationUnit> compilationUnit = JavaSourceParser.parse(file, getLog());
+                compilationUnit.ifPresent(unit -> unit.walk(SingleMemberAnnotationExpr.class, annotation -> parseAnnotation(file, annotation)));
+            } catch (RuntimeException e) {
                 throw new ParserException(e);
-            } finally {
-                IOUtils.closeQuietly(inputStream);
             }
         }
 
@@ -193,46 +182,17 @@ public class ParserGWTJavaMojo extends AbstractI18nParserMojo {
         public void parseLine(File file, String line) throws IOException {
         }
 
-        protected class JavaParserVisitor extends Java8BaseVisitor<Void> {
-
-            protected final Set<String> annotationPrefix;
-
-            protected final File file;
-
-            private JavaParserVisitor(File file) {
-                this.file = file;
-                annotationPrefix = new HashSet<>();
-                annotationPrefix.add("Key");
-                annotationPrefix.add("LocalizableResource.Key");
-                annotationPrefix.add("com.google.gwt.i18n.client.LocalizableResource.Key");
+        /** Register the key of an annotation, if this is {@code @Key("key")}. */
+        private void parseAnnotation(File file, SingleMemberAnnotationExpr annotation) {
+            if (!KEY_ANNOTATIONS.contains(annotation.getNameAsString())) {
+                return;
             }
-            
-            @Override
-            public Void visitSingleElementAnnotation(SingleElementAnnotationContext ctx) {
-                boolean match = false;
-                
-                TypeNameContext typeName = ctx.typeName();
-                String childText = typeName.getText();
-                if (annotationPrefix.contains(childText)) {
-                    // key is argument 1 of child 2
-                    String firstArgs = ctx.elementValue().getText();
-                    if (firstArgs.matches("^\"[^\"]+\"$")) {
-                        String key = firstArgs.substring(1).substring(0, firstArgs.length() - 2);
-                        if (getLog().isDebugEnabled()) {
-                            getLog().debug(file.getName() + " detected key = " + key);
-                        }
-                        ParserGWTJavaMojo.GWTJavaFileParser.this.registerKey(key);
-                        match = true;
-                    }
+            JavaSourceParser.getKey(annotation.getMemberValue()).ifPresent(key -> {
+                if (getLog().isDebugEnabled()) {
+                    getLog().debug(file.getName() + " detected key = " + key);
                 }
-
-                Void aVoid = null;
-                if (!match) {
-                    // continue visit
-                    aVoid = super.visitSingleElementAnnotation(ctx);
-                }
-                return aVoid;
-            }
+                registerKey(key);
+            });
         }
     }
 }

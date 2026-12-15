@@ -22,20 +22,16 @@ package org.nuiton.i18n.plugin;
  * #L%
  */
 
+import com.github.javaparser.ast.CompilationUnit;
+import com.github.javaparser.ast.body.EnumConstantDeclaration;
 import com.google.common.base.Charsets;
 import com.google.common.io.Files;
-import org.antlr.v4.runtime.CharStreams;
-import org.antlr.v4.runtime.CommonTokenStream;
-import org.antlr.v4.runtime.TokenStream;
-import org.apache.commons.io.FileUtils;
 import org.apache.commons.io.IOUtils;
 import org.apache.maven.plugins.annotations.LifecyclePhase;
 import org.apache.maven.plugins.annotations.Mojo;
 import org.apache.maven.plugins.annotations.Parameter;
 import org.codehaus.plexus.util.StringUtils;
-import org.nuiton.i18n.plugin.parser.java.Java8BaseVisitor;
-import org.nuiton.i18n.plugin.parser.java.Java8Lexer;
-import org.nuiton.i18n.plugin.parser.java.Java8Parser;
+import org.nuiton.i18n.plugin.parser.JavaSourceParser;
 import org.nuiton.plugin.PluginHelper;
 
 import java.io.BufferedWriter;
@@ -43,8 +39,8 @@ import java.io.File;
 import java.io.IOException;
 import java.util.Date;
 import java.util.HashSet;
-import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import java.util.StringTokenizer;
 import java.util.TreeSet;
@@ -223,7 +219,7 @@ public class GenerateI18nEnumHelperMojo extends AbstractI18nMojo {
 
         } catch (ClassNotFoundException e) {
 
-            // try with antlr4
+            // not in the classpath: try with the source file
 
             File basedir = new File(new File(new File(getProject().getBasedir(), "src"), "main"), "java");
             File file = PluginHelper.getFile(basedir, anEnumType.trim().split("\\."));
@@ -231,22 +227,8 @@ public class GenerateI18nEnumHelperMojo extends AbstractI18nMojo {
 
             if (javaFile.exists()) {
 
-                String content = FileUtils.readFileToString(javaFile, "UTF-8");
-                TokenStream tokenStream = new CommonTokenStream(new Java8Lexer(CharStreams.fromString(content)));
-                Java8Parser parser = new Java8Parser(tokenStream);
-
-
-                // see http://stackoverflow.com/a/32918434/2038100
-                //parser.setErrorHandler(new BailErrorStrategy());
-                //parser.getInterpreter().setPredictionMode(PredictionMode.SLL);
-                //parser.getInterpreter().tail_call_preserves_sll = false;
-                parser.getInterpreter().enable_global_context_dfa = true;
-
-                JavaParserVisitor visitor = new JavaParserVisitor(javaFile);
-                parser.compilationUnit().accept(visitor);
-
-                Set<String> names = visitor.getNames();
-                result.addAll(names);
+                Optional<CompilationUnit> compilationUnit = JavaSourceParser.parse(javaFile, getLog());
+                compilationUnit.ifPresent(unit -> unit.walk(EnumConstantDeclaration.class, constant -> result.add(constant.getNameAsString())));
 
             }
 
@@ -254,30 +236,6 @@ public class GenerateI18nEnumHelperMojo extends AbstractI18nMojo {
 
 
         return result;
-
-    }
-
-    protected class JavaParserVisitor extends Java8BaseVisitor<Void> {
-
-        protected final Set<String> names;
-
-        protected final File file;
-
-        private JavaParserVisitor(File file) {
-            this.file = file;
-            names = new LinkedHashSet<>();
-        }
-
-        public Set<String> getNames() {
-            return names;
-        }
-
-        @Override
-        public Void visitEnumConstant(Java8Parser.EnumConstantContext ctx) {
-            String text = ctx.getChild(0).getText();
-            names.add(text);
-            return super.visitEnumConstant(ctx);
-        }
 
     }
 
