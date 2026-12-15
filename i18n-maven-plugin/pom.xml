@@ -54,15 +54,12 @@
       <artifactId>guava</artifactId>
     </dependency>
 
+    <!-- to parse java files -->
     <dependency>
-      <groupId>com.tunnelvisionlabs</groupId>
-      <artifactId>antlr4-runtime</artifactId>
+      <groupId>com.github.javaparser</groupId>
+      <artifactId>javaparser-core</artifactId>
     </dependency>
-    <dependency>
-      <groupId>com.tunnelvisionlabs</groupId>
-      <artifactId>antlr4-annotations</artifactId>
-      <scope>runtime</scope>
-    </dependency>
+
     <dependency>
       <groupId>org.nuiton.processor</groupId>
       <artifactId>nuiton-processor</artifactId>
@@ -312,40 +309,6 @@
                 <phase>integration-test</phase>
               </execution>
             </executions>
-          </plugin>
-        </plugins>
-      </build>
-    </profile>
-
-    <profile>
-      <id>generate-java-parser</id>
-
-      <build>
-        <defaultGoal>generate-sources</defaultGoal>
-        <plugins>
-          <plugin>
-            <groupId>org.antlr</groupId>
-            <artifactId>antlr4-maven-plugin</artifactId>
-            <executions>
-              <execution>
-                <goals>
-                  <goal>antlr4</goal>
-                </goals>
-                <phase>generate-sources</phase>
-                <configuration>
-                  <encoding>UTF-8</encoding>
-                  <listener>true</listener>
-                  <visitor>true</visitor>
-                  <sourceDirectory>${project.basedir}/src/main/antlr4</sourceDirectory>
-                  <outputDirectory>${project.basedir}/src/main/java/org/nuiton/i18n/plugin/parser/java</outputDirectory>
-                  <arguments>
-                    <argument>-package</argument>
-                    <argument>org.nuiton.i18n.plugin.parser.java</argument>
-                  </arguments>
-                </configuration>
-              </execution>
-            </executions>
-
           </plugin>
         </plugins>
       </build>

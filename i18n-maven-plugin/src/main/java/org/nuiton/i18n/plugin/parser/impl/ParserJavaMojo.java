@@ -22,10 +22,10 @@
 
 package org.nuiton.i18n.plugin.parser.impl;
 
-import org.antlr.v4.runtime.CharStreams;
-import org.antlr.v4.runtime.CommonTokenStream;
-import org.antlr.v4.runtime.TokenStream;
-import org.antlr.v4.runtime.tree.TerminalNode;
+import com.github.javaparser.ast.CompilationUnit;
+import com.github.javaparser.ast.NodeList;
+import com.github.javaparser.ast.expr.Expression;
+import com.github.javaparser.ast.expr.MethodCallExpr;
 import org.apache.commons.io.FileUtils;
 import org.apache.maven.plugin.logging.Log;
 import org.apache.maven.plugins.annotations.LifecyclePhase;
@@ -35,24 +35,18 @@ import org.nuiton.i18n.plugin.parser.AbstractFileParser;
 import org.nuiton.i18n.plugin.parser.AbstractI18nParserMojo;
 import org.nuiton.i18n.plugin.parser.FileParser;
 import org.nuiton.i18n.plugin.parser.I18nSourceEntry;
+import org.nuiton.i18n.plugin.parser.JavaSourceParser;
 import org.nuiton.i18n.plugin.parser.ParserException;
 import org.nuiton.i18n.plugin.parser.SourceEntry;
-import org.nuiton.i18n.plugin.parser.java.Java8BaseVisitor;
-import org.nuiton.i18n.plugin.parser.java.Java8Lexer;
-import org.nuiton.i18n.plugin.parser.java.Java8Parser;
-import org.nuiton.i18n.plugin.parser.java.Java8Parser.ArgumentListContext;
-import org.nuiton.i18n.plugin.parser.java.Java8Parser.ExpressionContext;
-import org.nuiton.i18n.plugin.parser.java.Java8Parser.MethodInvocationContext;
-import org.nuiton.i18n.plugin.parser.java.Java8Parser.MethodInvocation_lfno_primaryContext;
-import org.nuiton.i18n.plugin.parser.java.Java8Parser.MethodNameContext;
-import org.nuiton.i18n.plugin.parser.java.Java8Parser.TypeNameContext;
 import org.nuiton.io.FileUpdater;
 import org.nuiton.io.FileUpdaterHelper;
 import org.nuiton.io.SortedProperties;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.Arrays;
 import java.util.HashSet;
+import java.util.Optional;
 import java.util.Set;
 import java.util.regex.Pattern;
 
@@ -129,6 +123,9 @@ public class ParserJavaMojo extends AbstractI18nParserMojo {
 
     protected static class JavaFileParser extends AbstractFileParser {
 
+        /** Classes (as written in the code) of the i18n methods, when they are not statically imported. */
+        private static final Set<String> I18N_CLASSES = new HashSet<>(Arrays.asList("I18n", "org.nuiton.i18n.I18n"));
+
         public JavaFileParser(Log log,
                               String encoding,
                               SortedProperties oldParser,
@@ -146,34 +143,13 @@ public class ParserJavaMojo extends AbstractI18nParserMojo {
             // quick check if there is a org.nuiton.i18n.I18n match in content to avoid a costy parsing
             if (content.contains("org.nuiton.i18n.I18n")) {
 
-                TokenStream tokenStream = new CommonTokenStream(new Java8Lexer(CharStreams.fromString(content)));
-                Java8Parser parser = new Java8Parser(tokenStream);
-
                 try {
-
-                    // see http://stackoverflow.com/a/32918434/2038100
-                    //parser.setErrorHandler(new BailErrorStrategy());
-                    //parser.getInterpreter().setPredictionMode(PredictionMode.SLL);
-                    //parser.getInterpreter().tail_call_preserves_sll = false;
-                    parser.getInterpreter().enable_global_context_dfa = true;
-
-                    Java8Parser.CompilationUnitContext compilationUnitContext = parser.compilationUnit();
-                    compilationUnitContext.accept(new JavaParserVisitor(file));
-
-                } /*catch (ParseCancellationException e) {
-                    // see http://stackoverflow.com/a/32918434/2038100
-                    parser.setErrorHandler(new DefaultErrorStrategy());
-                    parser.getInterpreter().setPredictionMode(PredictionMode.LL);
-                    // parser.getInterpreter().tail_call_preserves_sll = false;
-                    // parser.getInterpreter().enable_global_context_dfa = true;
-
-                    Java8Parser.CompilationUnitContext compilationUnitContext = parser.compilationUnit();
-                    compilationUnitContext.accept(new JavaParserVisitor(file));
-
-                } */catch (Exception e) {
+                    Optional<CompilationUnit> compilationUnit = JavaSourceParser.parse(file, getLog());
+                    compilationUnit.ifPresent(unit -> unit.walk(MethodCallExpr.class, call -> parseMethodCall(file, call)));
+                } catch (RuntimeException e) {
                     throw new ParserException(e);
                 }
-                
+
             }
         }
 
@@ -181,98 +157,50 @@ public class ParserJavaMojo extends AbstractI18nParserMojo {
         public void parseLine(File file, String line) throws IOException {
         }
 
-        protected class JavaParserVisitor extends Java8BaseVisitor<Void> {
+        /**
+         * Register the key of a method call, if this is a call to {@code n("key")}, {@code t("key", ...)} or
+         * {@code l(locale, "key", ...)}.
+         */
+        private void parseMethodCall(File file, MethodCallExpr call) {
 
-            protected final Set<String> simpleI18nMethodPrefix;
-
-            protected final Set<String> complexI18nMethodPrefix;
-
-            protected final File file;
-
-            private JavaParserVisitor(File file) {
-                this.file = file;
-                simpleI18nMethodPrefix = new HashSet<String>();
-                complexI18nMethodPrefix = new HashSet<String>();
-                simpleI18nMethodPrefix.add("org.nuiton.i18n.I18n.n");
-                simpleI18nMethodPrefix.add("org.nuiton.i18n.I18n.t");
-                simpleI18nMethodPrefix.add("I18n.n");
-                simpleI18nMethodPrefix.add("I18n.t");
-                simpleI18nMethodPrefix.add("n");
-                simpleI18nMethodPrefix.add("t");
-                complexI18nMethodPrefix.add("org.nuiton.i18n.I18n.l");
-                complexI18nMethodPrefix.add("I18n.l");
-                complexI18nMethodPrefix.add("l");
+            int keyIndex;
+            switch (call.getNameAsString()) {
+                case "n":
+                case "t":
+                    keyIndex = 0;
+                    break;
+                case "l":
+                    keyIndex = 1;
+                    break;
+                default:
+                    return;
             }
-            
-            @Override
-            public Void visitMethodInvocation_lfno_primary(MethodInvocation_lfno_primaryContext ctx) {
 
-                ArgumentListContext list = ctx.argumentList();
-                MethodNameContext mnc = ctx.methodName();
-                TerminalNode tn = ctx.Identifier();
-                TypeNameContext tnc = ctx.typeName();
-                
-                Void aVoid = null;
-                if (!visitMethod(list, mnc, tn, tnc)) {
-                    // continue visit
-                    aVoid = super.visitMethodInvocation_lfno_primary(ctx);
+            if (!isI18nScope(call)) {
+                return;
+            }
+
+            NodeList<Expression> arguments = call.getArguments();
+            if (arguments.size() <= keyIndex) {
+                return;
+            }
+            JavaSourceParser.getKey(arguments.get(keyIndex)).ifPresent(key -> {
+                if (getLog().isDebugEnabled()) {
+                    getLog().debug(file.getName() + " detected key = " + key);
                 }
-                return aVoid;
+                registerKey(key);
+            });
+        }
+
+        /** Is the method called without scope (static import), or on the class I18n ? */
+        private boolean isI18nScope(MethodCallExpr call) {
+            Optional<Expression> scope = call.getScope();
+            if (!scope.isPresent()) {
+                return true;
             }
-            
-            @Override
-            public Void visitMethodInvocation(MethodInvocationContext ctx) {
-                ArgumentListContext list = ctx.argumentList();
-                MethodNameContext mnc = ctx.methodName();
-                TerminalNode tn = ctx.Identifier();
-                TypeNameContext tnc = ctx.typeName();
-
-                Void aVoid = null;
-                if (!visitMethod(list, mnc, tn, tnc)) {
-                    // continue visit
-                    aVoid = super.visitMethodInvocation(ctx);
-                }
-                return aVoid;
-            }
-            
-            protected boolean visitMethod(ArgumentListContext list, MethodNameContext mnc, TerminalNode tn, TypeNameContext tnc) {
-
-                boolean match = false;
-                
-                if (mnc != null || (tnc != null && tn != null)) {
-                    String methodName = mnc != null ? mnc.getText() :
-                        tnc.getText() + "." + tn.getText();
-
-                    if (simpleI18nMethodPrefix.contains(methodName)) {
-                        // key is argument 1 of child 2
-                        ExpressionContext argument = list.expression(0);
-                        String firstArgs = argument.getText();
-                        if (firstArgs.matches("^\"[^\"]+\"$")) {
-                            String key = firstArgs.substring(1).substring(0, firstArgs.length() - 2);
-                            if (getLog().isDebugEnabled()) {
-                                getLog().debug(file.getName() + " detected key = " + key);
-                            }
-                            ParserJavaMojo.JavaFileParser.this.registerKey(key);
-                            match = true;
-                        }
-                        
-                    } else if (complexI18nMethodPrefix.contains(methodName)) {
-                        // key is argument 2 of child 2
-                        ExpressionContext argument = list.expression(1);
-                        String firstArgs = argument.getText();
-                        if (firstArgs.matches("^\"[^\"]+\"$")) {
-                            String key = firstArgs.substring(1).substring(0, firstArgs.length() - 2);
-                            if (getLog().isDebugEnabled()) {
-                                getLog().debug(file.getName() + " detected key = " + key);
-                            }
-                            ParserJavaMojo.JavaFileParser.this.registerKey(key);
-                            match = true;
-                        }
-                    }
-                }
-
-                return match;
-            }
+            Expression expression = scope.get();
+            return (expression.isNameExpr() || expression.isFieldAccessExpr())
+                   && I18N_CLASSES.contains(expression.toString());
         }
     }
 }

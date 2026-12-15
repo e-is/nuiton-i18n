@@ -234,6 +234,104 @@ public class JavaFileParserTest {
         parseLine(file, new String[]{"no"}, "test deux t");
     }
 
+    /**
+     * The syntax added after java 8 is supported: keys used inside and after each construct must be detected.
+     */
+    @Test
+    public void getRecentJavaKeys() throws IOException {
+        String classContent = "" +
+            "package org.nuiton.i18n;\n" +
+            "import static org.nuiton.i18n.I18n.t;\n" +
+            "public sealed interface TestRecentJava permits TestRecentJava.A, TestRecentJava.B {\n" +
+            "    record A(String name, int size) implements TestRecentJava {\n" +
+            "        A { if (size < 0) throw new IllegalArgumentException(t(\"record\")); }\n" +
+            "    }\n" +
+            "    final class B implements TestRecentJava { }\n" +
+            "    default String patternMatching(Object o) {\n" +
+            "        if (o instanceof String s && !s.isEmpty()) return t(\"instanceof\", s);\n" +
+            "        if (o instanceof A(String name, var size)) return t(\"record pattern\", name);\n" +
+            "        if (!(o instanceof java.util.List<?> list)) return t(\"generic instanceof\");\n" +
+            "        return t(\"after instanceof\", list);\n" +
+            "    }\n" +
+            "    default String switches(Object o, int i) {\n" +
+            "        var label = switch (i) {\n" +
+            "            case 1, 2 -> t(\"switch arrow\");\n" +
+            "            case 3 -> { String yield3 = t(\"switch block\"); yield yield3; }\n" +
+            "            case 4 -> throw new IllegalStateException(t(\"switch throw\"));\n" +
+            "            default -> t(\"switch default\");\n" +
+            "        };\n" +
+            "        return label + switch (o) {\n" +
+            "            case null -> t(\"switch null\");\n" +
+            "            case A a when a.size() > 10 -> t(\"switch guard\");\n" +
+            "            default -> \"\";\n" +
+            "        };\n" +
+            "    }\n" +
+            "    private String textBlock() {\n" +
+            "        String text = \"\"\"\n" +
+            "            some \"text\" with t(\"not a key\")\n" +
+            "            \"\"\";\n" +
+            "        return t(\"after text block\", text);\n" +
+            "    }\n" +
+            "}\n";
+
+        File file = new File(FileUtils.getTempDirectory(), "getRecentJavaKeys");
+        FileUtils.write(file, classContent, Charset.defaultCharset());
+
+        parseLine(file, new String[]{"not a key"},
+                  "record", "instanceof", "record pattern", "generic instanceof", "after instanceof",
+                  "switch arrow", "switch block", "switch throw", "switch default", "switch null", "switch guard",
+                  "after text block");
+    }
+
+    /**
+     * Only the methods of I18n are used, with a simple string as key.
+     */
+    @Test
+    public void getOnlyI18nKeys() throws IOException {
+        String classContent = "" +
+            "package org.nuiton.i18n;" +
+            "import org.nuiton.i18n.I18n;" +
+            "class TestScope {" +
+            "   void test(Other other, String s) {" +
+            "       other.t(\"other object\");" +
+            "       Other.n(\"other class\");" +
+            "       this.t(\"this\");" +
+            "       other.get().t(\"chained\");" +
+            "       I18n.t(\"prefix.\" + s);" +
+            "       I18n.t(\"\");" +
+            "       I18n.l(null);" +
+            "       I18n.t(s, \"parameter\");" +
+            "       new Other(I18n.t(\"argument\")).call(() -> { return I18n.t(\"lambda\"); });" +
+            "   }" +
+            "}";
+
+        File file = new File(FileUtils.getTempDirectory(), "getOnlyI18nKeys");
+        FileUtils.write(file, classContent, Charset.defaultCharset());
+
+        parseLine(file, new String[]{"other object", "other class", "this", "chained", "prefix.", "", "parameter"},
+                  "argument", "lambda");
+    }
+
+    /**
+     * A file with a syntax error must not stop the build: the keys of the valid methods are still detected.
+     */
+    @Test
+    public void getKeysWithSyntaxError() throws IOException {
+        String classContent = "" +
+            "package org.nuiton.i18n;\n" +
+            "import org.nuiton.i18n.I18n;\n" +
+            "class TestSyntaxError {\n" +
+            "   String before() { return I18n.t(\"before\"); }\n" +
+            "   String error() { int = ; return null; }\n" +
+            "   String after() { return I18n.t(\"after\"); }\n" +
+            "}\n";
+
+        File file = new File(FileUtils.getTempDirectory(), "getKeysWithSyntaxError");
+        FileUtils.write(file, classContent, Charset.defaultCharset());
+
+        parseLine(file, new String[]{}, "before", "after");
+    }
+
     protected void parseLine(File f, String[] notExpectedKeys, String... expectedKeys) throws IOException {
         parser.parseFile(f);
 
