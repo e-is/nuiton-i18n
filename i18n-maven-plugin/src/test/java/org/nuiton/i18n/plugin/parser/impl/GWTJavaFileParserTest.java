@@ -101,6 +101,31 @@ public class GWTJavaFileParserTest {
         parseFile(file, new String[]{"d","e","f"}, "a", "b", "c");
     }
 
+    /**
+     * The syntax added after java 8 is supported (here: sealed, record, pattern matching, switch expression, text block).
+     */
+    @Test
+    public void testParseRecentJavaFile() throws Exception {
+        String classContent = "" +
+                              "package org.nuiton.i18n;\n" +
+                              "public sealed interface TestRecent permits TestRecent.Labels {\n" +
+                              "@Key(\"before\") String before();\n" +
+                              "record Labels(@Key(\"component\") String name) implements TestRecent {\n" +
+                              "    Labels { if (name instanceof String s && s.isEmpty()) name = null; }\n" +
+                              "    @LocalizableResource.Key(\"record method\") public String before() {\n" +
+                              "        return switch (name) { case \"a\" -> \"b\"; default -> \"\"\"\n" +
+                              "            @Key(\"text block\") \"\"\"; };\n" +
+                              "    }\n" +
+                              "}\n" +
+                              "@Key(\"after\") String after();\n" +
+                              "}";
+
+        File file = new File(FileUtils.getTempDirectory(), "getRecentGwtKeys");
+        FileUtils.write(file, classContent, Charset.defaultCharset());
+
+        parseFile(file, new String[]{"text block"}, "before", "component", "record method", "after");
+    }
+
     protected void parseFile(File f, String[] notExpectedKeys, String... expectedKeys) throws IOException {
         parser.parseFile(f);
 
