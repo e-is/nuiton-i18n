@@ -284,6 +284,31 @@ public class JavaFileParserTest {
     }
 
     /**
+     * The code written for an old java version is still supported, even if it is refused by the recent ones.
+     */
+    @Test
+    public void getOldJavaKeys() throws IOException {
+        String classContent = "" +
+            "package org.nuiton.i18n;" +
+            "import org.nuiton.i18n.I18n;" +
+            "class TestOldJava {" +
+            "   strictfp void test() {" +
+            "       int _ = 1, yield = 2, var = 3, record = 4;" +
+            "       yield = yield + 1;" +
+            "       Thread.yield();" +
+            "       I18n.t(\"after\");" +
+            "   }" +
+            "   class var { String s = I18n.t(\"class var\"); }" +
+            "   class record { String s = I18n.t(\"class record\"); }" +
+            "}";
+
+        File file = new File(FileUtils.getTempDirectory(), "getOldJavaKeys");
+        FileUtils.write(file, classContent, Charset.defaultCharset());
+
+        parseLine(file, new String[]{}, "after", "class var", "class record");
+    }
+
+    /**
      * Only the methods of I18n are used, with a simple string as key.
      */
     @Test

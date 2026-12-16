@@ -60,10 +60,12 @@ public class JavaSourceParser {
      */
     public static Optional<CompilationUnit> parse(File file, Log log) throws IOException {
         ParserConfiguration configuration = new ParserConfiguration()
-                // accept any syntax, without checking it against a given java version: this is the job of the compiler
-                .setLanguageLevel(ParserConfiguration.LanguageLevel.RAW)
+                // the most recent syntax (RAW is not usable: it does not support the yield statement)
+                .setLanguageLevel(ParserConfiguration.LanguageLevel.BLEEDING_EDGE)
                 .setCharacterEncoding(StandardCharsets.UTF_8)
                 .setAttributeComments(false);
+        // accept any syntax, without checking it against a given java version: this is the job of the compiler
+        configuration.getProcessors().clear();
 
         ParseResult<CompilationUnit> result = new JavaParser(configuration).parse(file);
         if (!result.isSuccessful() && log.isWarnEnabled()) {
